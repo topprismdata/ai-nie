@@ -21,3 +21,12 @@ node_modules/
 # Local scratch
 /tmp/
 *.log
+
+# Reference PDFs: local private reading cache only.
+# Copyright discipline: this repo does NOT redistribute third-party PDFs,
+# even author-archived ones. See references/README.md.
+references/papers/*
+references/specs/*
+!references/papers/.gitkeep
+!references/specs/.gitkeep
+references/_doi_verification.json

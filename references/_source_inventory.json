@@ -1,0 +1,1865 @@
+[
+  {
+    "law_id": "EMP-ROSENHOLTZ-2005-CLUTTER",
+    "citation": "Rosenholtz, R., Li, Y., Mansfield, J., & Jin, Z. (2005). Feature congestion: A measure of display clutter. In Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '05), Portland, OR, USA. ACM. https://doi.org/10.1145/1054972.1055078",
+    "verdict": "CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://web.mit.edu/rruth/www/Papers/RosenholtzEtAlCHI2005Clutter.pdf"
+    ],
+    "paywall_urls": [
+      "https://dl.acm.org/doi/10.1145/1054972.1055078"
+    ],
+    "all_sources": [
+      {
+        "url": "https://web.mit.edu/rruth/www/Papers/RosenholtzEtAlCHI2005Clutter.pdf",
+        "kind": "author_pdf",
+        "note": "MIT 作者官方全文，已通读核对全部数字"
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/1054972.1055078",
+        "kind": "publisher",
+        "note": "ACM DL 正式记录，确认标题/作者/DOI"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-ROSENHOLTZ-2007-CLUTTER",
+    "citation": "Rosenholtz, R., Li, Y., & Nakano, L. (2007). Measuring visual clutter. Journal of Vision, 7(2):17, 1-22. https://doi.org/10.1167/7.2.17",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://news.mit.edu/2007/mits-clutter-detector-could-cut-confusion"
+    ],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18217832",
+        "kind": "publisher",
+        "note": "NCBI PubMed 官方摘要（E-utilities 抓取），确认三度量与搜索绩效相关结论"
+      },
+      {
+        "url": "https://jov.arvojournals.org/article.aspx?articleid=2122001",
+        "kind": "publisher",
+        "note": "Journal of Vision (ARVO) 官方文章页记录（卷期页/DOI/作者）"
+      },
+      {
+        "url": "https://news.mit.edu/2007/mits-clutter-detector-could-cut-confusion",
+        "kind": "publisher",
+        "note": "MIT News 官方报道：确认地图找符号搜索实验与 20 人/25 图排序为『earlier work'(即 2005)"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-TREISMAN-1980-FIT",
+    "citation": "Treisman, A. M., & Gelade, G. (1980). A feature-integration theory of attention. Cognitive Psychology, 12(1), 97-136. https://doi.org/10.1016/0010-0285(80)90005-5",
+    "verdict": "CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [
+      "https://facultypsy.hope.edu/psychlabs/exp/visualsearch/readings/TreismanGelade_1980.pdf",
+      "https://search.bwh.harvard.edu/new/pubs/GS1_JEPHPP89.pdf"
+    ],
+    "paywall_urls": [
+      "https://www.sciencedirect.com/science/article/abs/pii/0010028580900055"
+    ],
+    "all_sources": [
+      {
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/0010028580900055",
+        "kind": "publisher",
+        "note": "Elsevier 出版方页面：Cognitive Psychology 12(1):97-136, 1980-01"
+      },
+      {
+        "url": "https://facultypsy.hope.edu/psychlabs/exp/visualsearch/readings/TreismanGelade_1980.pdf",
+        "kind": "author_pdf",
+        "note": "原文公开副本（扫描件，验证引文与全文存在）"
+      },
+      {
+        "url": "https://search.bwh.harvard.edu/new/pubs/GS1_JEPHPP89.pdf",
+        "kind": "publisher",
+        "note": "Wolfe, Cave & Franzel 1989 JEP:HPP（Guided Search 原文）明确转引 T&G 1980 斜率 28.7/67.1 ms per item"
+      },
+      {
+        "url": "http://wexler.free.fr/library/files/treisman%20(1990)%20conjunction%20search%20revisited.pdf",
+        "kind": "author_pdf",
+        "note": "Treisman 1990：早期联合实验 display-size 效应约 40-100 ms/item"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-WICKENS-2008-SEEV",
+    "citation": "模型出处：Wickens, C. D., Goh, J., Helleberg, J., Horrey, W. J., & Talleur, D. A. (2003). Attentional models of multitask pilot performance using advanced display technology. Human Factors, 45(3), 360-380. https://doi.org/10.1518/hfes.45.3.360.27250；SEEV 名称与四因子定型另见 Wickens, C. D., & McCarley, J. S. (2008). Applied Attention Theory. CRC Press（专著，非 Human Factors 期刊）。claim DOI 所指验证研究：Steelman, K. S., McCarley, J. S., & Wickens, C. D. (2013). Great expectations: Top-down attention modulates the costs of clutter and eccentricity. Journal of Experimental Psychology: Applied, 19(4), 403-419. https://doi.org/10.1037/a0034546",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24188333",
+        "kind": "publisher",
+        "note": "PubMed 摘要（PMID 24188333）：确认 claim DOI 解析为 Steelman 2013 JEP:Applied 及其实验设计与验证域"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/14702989",
+        "kind": "publisher",
+        "note": "PubMed 摘要（PMID 14702989）：Wickens et al. 2003 Human Factors 45(3):360-380，SEEV 正典出处，94%/90% 方差"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21702332",
+        "kind": "publisher",
+        "note": "PubMed 摘要：Steelman et al. 2011 Human Factors 53(2):142-153，模拟座舱扫描数据验证"
+      },
+      {
+        "url": "https://journals.sagepub.com/doi/pdf/10.1518/hfes.45.3.360.27250",
+        "kind": "publisher",
+        "note": "SAGE 出版方 Human Factors 2003 论文页"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-YOST-NORTH-2007-ATTENTION",
+    "citation": "正确论文：Yost, B., Haciahmetoglu, Y., & North, C. (2007). Beyond visual acuity: The perceptual scalability of information visualizations for large displays. In Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '07), pp. 101-110. https://doi.org/10.1145/1240624.1240639。同研究线前作：Yost, B., & North, C. (2006). The perceptual scalability of visualization. IEEE Transactions on Visualization and Computer Graphics, 12(5), 837-844. https://doi.org/10.1109/TVCG.2006.184。变化盲视正典出处：Nowell, L., Hetzler, E., & Marquini, T. (2001). Change blindness in information visualization: A case study. IEEE InfoVis 2001. https://doi.org/10.1109/INFVIS.2001.963274",
+    "verdict": "MISATTRIBUTED",
+    "gate": "NOT_USABLE",
+    "oa_urls": [],
+    "paywall_urls": [
+      "https://doi.org/10.1145/1240624.1240639"
+    ],
+    "all_sources": [
+      {
+        "url": "https://api.crossref.org/works/10.1057/palgrave.ivs.9500141",
+        "kind": "doi",
+        "note": "Crossref 全记录：该 DOI 实为 Eick, Mauger & Ratner 2007 信息可视化期刊 6(1):64-74（证明 claim DOI 错挂）"
+      },
+      {
+        "url": "https://doi.org/10.1145/1240624.1240639",
+        "kind": "doi",
+        "note": "Yost/Haciahmetoglu/North 真实论文（Crossref：CHI '07, pp.101-110, 2007）"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17080807",
+        "kind": "publisher",
+        "note": "PubMed 摘要：Yost & North 2006 TVCG 12(5):837-844，方法与结论（N=12、2Mp vs 32Mp、时间/准确度/负荷）"
+      },
+      {
+        "url": "https://www.semanticscholar.org/paper/Change-blindness-in-information-visualization%3A-a-Nowell-Hetzler/766333dd8b2bbbd7f3233b309c816475c80ab5d5",
+        "kind": "doi",
+        "note": "Nowell et al. 2001 InfoVis 变化盲视案例研究（DOI 10.1109/INFVIS.2001.963274），claim 所述范式的正典出处"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-MINIUKOVICH-2014-CLUTTER-GRID",
+    "citation": "Miniukovich, A., & De Angeli, A. (2014). Quantification of interface visual complexity. In Proceedings of the 2014 International Working Conference on Advanced Visual Interfaces (AVI '14), Como, Italy. ACM. https://doi.org/10.1145/2598153.2598173；后续：Miniukovich, A., & De Angeli, A. (2015). Computation of interface aesthetics. In Proceedings of the 33rd Annual ACM Conference on Human Factors in Computing Systems (CHI '15). ACM. https://doi.org/10.1145/2702123.2702575",
+    "verdict": "MISATTRIBUTED",
+    "gate": "NOT_USABLE",
+    "oa_urls": [],
+    "paywall_urls": [
+      "https://dl.acm.org/doi/10.1145/2598153.2598173",
+      "https://dl.acm.org/doi/10.1145/2702123.2702575"
+    ],
+    "all_sources": [
+      {
+        "url": "https://api.crossref.org/works/10.1145/2556288.2557125",
+        "kind": "doi",
+        "note": "Crossref 全记录：该 DOI 实为 Čopič Pucihar et al. CHI '14 手持 AR 论文 pp.197-206（证明 claim DOI 错挂）"
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/2598153.2598173",
+        "kind": "publisher",
+        "note": "ACM DL：真正的 Quantification of interface visual complexity（AVI '14）"
+      },
+      {
+        "url": "https://bia.unibz.it/esploro/fulltext/conferenceProceeding/Quantification-of-interface-visual-complexity/991006493492201241?institution=39UBZ_INST&mId=13298687350001241&repId=12293006560001241",
+        "kind": "author_pdf",
+        "note": "Bolzano 大学机构库官方开放获取全文（已通读，PDF 页脚含 DOI 10.1145/2598153.2598173）"
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/2702123.2702575",
+        "kind": "publisher",
+        "note": "CHI '15 Computation of interface aesthetics 正式记录"
+      },
+      {
+        "url": "https://iris.unitn.it/handle/11572/116796",
+        "kind": "author_pdf",
+        "note": "Trento 大学 IRIS 机构库记录：CHI 2015 摘要（150ms/4s 曝光、网页 R²≤0.49、app R²≤0.32）"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-REINECKE-2013-VISUAL-COMPLEXITY",
+    "citation": "Reinecke, K., Yeh, T., Miratrix, L., Mardiko, R., Zhao, Y., Liu, J., & Gajos, K. Z. (2013). Predicting users' first impressions of website aesthetics with a quantification of perceived visual complexity and colorfulness. In Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '13), Paris, France. ACM. https://doi.org/10.1145/2470654.2481281",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://kgajos.seas.harvard.edu/papers/reinecke13aesthetics.pdf"
+    ],
+    "paywall_urls": [
+      "https://dl.acm.org/doi/10.1145/2470654.2481281"
+    ],
+    "all_sources": [
+      {
+        "url": "https://kgajos.seas.harvard.edu/papers/reinecke13aesthetics.pdf",
+        "kind": "author_pdf",
+        "note": "Gajos 组（Harvard）作者官方全文，已通读核对全部数字"
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/2470654.2481281",
+        "kind": "publisher",
+        "note": "ACM DL 正式记录（CHI '13，DOI 确认）"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-ENDSLEY-1995-SA",
+    "citation": "Endsley, M. R. (1995). Toward a theory of situation awareness in dynamic systems. Human Factors, 37(1), 32-64. https://doi.org/10.1518/001872095779049543；失误分布：Jones, D. G., & Endsley, M. R. (1996). Sources of situation awareness errors in aviation. Aviation, Space, and Environmental Medicine, 67(6), 507-512. PMID 8827130",
+    "verdict": "CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://api.crossref.org/works/10.1518/001872095779049543",
+        "kind": "doi",
+        "note": "Crossref 全记录：Human Factors 37(1):32-64，1995，含三层级/注意工作记忆/错误分类学摘要"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/8827130",
+        "kind": "publisher",
+        "note": "PubMed 摘要（PMID 8827130）：Jones & Endsley 1996 ASRS 分析，76.3/20.3/3.4 逐字核上"
+      },
+      {
+        "url": "https://maritimesafetyinnovationlab.org/wp-content/uploads/2018/11/Endsley-Theory-of-Situational-Awareness.pdf",
+        "kind": "author_pdf",
+        "note": "Endsley 理论章节副本（三层级定义与 L1-L3 结构图辅助核对）"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-CLEVELAND-MCGILL-1984-PERCEPTION",
+    "citation": "Cleveland, W.S. & McGill, R. (1984). Graphical Perception: Theory, Experimentation, and Application to the Development of Graphical Methods. Journal of the American Statistical Association, 79(387), 531-554. DOI 10.1080/01621459.1984.10478080. [引用本身无误]",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [
+      "http://euclid.psych.yorku.ca/www/psy6135/papers/ClevelandMcGill1984.pdf",
+      "https://www.statsclass.org/dsci310/Notes/Cleveland_McGill_EPT.pdf"
+    ],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://doi.org/10.1080/01621459.1984.10478080",
+        "kind": "doi",
+        "note": "JASA 79(387):531-554 元数据核实"
+      },
+      {
+        "url": "http://euclid.psych.yorku.ca/www/psy6135/papers/ClevelandMcGill1984.pdf",
+        "kind": "author_pdf",
+        "note": "全文（JSTOR 存档）：层级原文、两实验设计与误差倍数、色相/纹理排除声明"
+      },
+      {
+        "url": "https://www.statsclass.org/dsci310/Notes/Cleveland_McGill_EPT.pdf",
+        "kind": "author_pdf",
+        "note": "全文第二副本，交叉核对实验数值"
+      },
+      {
+        "url": "https://doi.org/10.1126/science.229.4716.828",
+        "kind": "doi",
+        "note": "1985 Science 续篇（10项任务层级图含 slope/颜色饱和度）——KB 中'斜率/色相'表述的实际出处，与1984 JASA 是两篇论文"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-HEER-BOSTOCK-2010-PERCEPTION",
+    "citation": "Heer, J. & Bostock, M. (2010). Crowdsourcing Graphical Perception: Using Mechanical Turk to Assess Visualization Design. Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI 2010), Atlanta, GA. ACM. DOI 10.1145/1753326.1753357. [DOI 已纠正：原 1753409 属 Li/Dey/Forlizzi]",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [
+      "https://idl.cs.washington.edu/files/2010-MTurk-CHI.pdf",
+      "http://vis.stanford.edu/papers/crowdsourcing-graphical-perception"
+    ],
+    "paywall_urls": [
+      "https://doi.org/10.1145/1753326.1753357"
+    ],
+    "all_sources": [
+      {
+        "url": "https://doi.org/10.1145/1753326.1753357",
+        "kind": "doi",
+        "note": "ACM DL 元数据核实"
+      },
+      {
+        "url": "https://idl.cs.washington.edu/files/2010-MTurk-CHI.pdf",
+        "kind": "author_pdf",
+        "note": "作者官方全文：样本量(82/186)、复制结果、角度vs长度阴性结果原文"
+      },
+      {
+        "url": "http://vis.stanford.edu/papers/crowdsourcing-graphical-perception",
+        "kind": "publisher",
+        "note": "Stanford Vis Group 论文页"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-SAKET-2019-VISTASKS",
+    "citation": "Saket, B., Endert, A. & Demiralp, Ç. (2019). Task-Based Effectiveness of Basic Visualizations. IEEE Transactions on Visualization and Computer Graphics, 25(7), 2505-2512 (2018-05-04 online). DOI 10.1109/TVCG.2018.2829750. [作者/期刊/DOI/N=180(203招募、180完成)均无误]",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://arxiv.org/html/1709.08546v3",
+      "https://va.gatech.edu/endert/files/peng-tvcg.pdf"
+    ],
+    "paywall_urls": [
+      "https://doi.org/10.1109/TVCG.2018.2829750"
+    ],
+    "all_sources": [
+      {
+        "url": "https://doi.org/10.1109/TVCG.2018.2829750",
+        "kind": "doi",
+        "note": "CrossRef：TVCG 2019-07-01 出版核实"
+      },
+      {
+        "url": "https://arxiv.org/html/1709.08546v3",
+        "kind": "author_pdf",
+        "note": "作者官方预印本全文：pilot 50-300点原文、Table I 全部统计量、G1-G5 指南、Limitations 5-34标记声明"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29994001",
+        "kind": "pmc",
+        "note": "PubMed 25(7):2505-2512 卷期页码核实"
+      },
+      {
+        "url": "https://va.gatech.edu/endert/files/peng-tvcg.pdf",
+        "kind": "author_pdf",
+        "note": "作者官方 PDF 第二副本"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-BERTIN-1967-VISUAL-VARIABLES",
+    "citation": "Bertin, J. (1967). Sémiologie Graphique. Les diagrammes - Les réseaux - Les cartes. Paris: Gauthier-Villars; La Haye: Mouton. (2nd ed. 1973; 英译：Semiology of Graphics, trans. William J. Berg, University of Wisconsin Press, 1983; ESRI Press 再版 2010.) 原著无 DOI；KB 所引 10.1080/00690805.1987.10438353 实为 De Gruyter 的另一本书（Theodor Gottlieb von Hippel, Kreuz- und Querzüge des Ritters A bis Z. Theil 2, 1978），与本主题完全无关。",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://doi.org/10.1080/00690805.1987.10438353",
+        "kind": "doi",
+        "note": "CrossRef 核实：KB 所引 DOI 实为 von Hippel 1978 无关书籍——DOI 错误证据"
+      },
+      {
+        "url": "https://iv.samizdat.co/2021/static/bertin-slides.pdf",
+        "kind": "standard",
+        "note": "Bertin 专源：1967 七变量清单与 retinal variables 概念（Shape/Size/Value/Color/Orientation/Texture + Position）"
+      },
+      {
+        "url": "https://www.esri.com/content/dam/esrisites/en-us/esri-press/book-pages/sample-page/semiology-graphics-diagrams-networks-maps.pdf",
+        "kind": "publisher",
+        "note": "ESRI Press 2010 英译版样章：视网膜变量'独立于平面位置'原文"
+      },
+      {
+        "url": "https://graphworkflow.com/retinal/",
+        "kind": "standard",
+        "note": "Bertin 术语专源：六个视网膜变量逐项定义、可承载 ≠/≡/O/Q 的核实"
+      },
+      {
+        "url": "https://www.historyofinformation.com/detail.php?id=3361",
+        "kind": "standard",
+        "note": "1967 年 Gauthier-Villars/Mouton 初版书目信息"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-BATEMAN-2010-EMBELLISHMENT",
+    "citation": "Bateman, S., Mandryk, R.L., Gutwin, C., Genest, A., McDine, D. & Brooks, C. (2010). Useful Junk? The Effects of Visual Embellishment on Comprehension and Memorability of Charts. Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI 2010), Atlanta, GA. ACM. 正确 DOI 10.1145/1753326.1753716。KB 所引 10.1145/1753326.1753716 实为同期 CHI 2010 另一篇论文（Derek Lackaff, 'Propitious aggregation'），CrossRef 核实。",
+    "verdict": "MISATTRIBUTED",
+    "gate": "NOT_USABLE",
+    "oa_urls": [
+      "https://sites.stat.columbia.edu/gelman/communication/Bateman2010.pdf"
+    ],
+    "paywall_urls": [
+      "https://doi.org/10.1145/1753326.1753716",
+      "https://dl.acm.org/doi/10.1145/1753326.1753716"
+    ],
+    "all_sources": [
+      {
+        "url": "https://doi.org/10.1145/1753326.1753716",
+        "kind": "doi",
+        "note": "CrossRef 核实：KB 所引 DOI 实为 Lackaff 'Propitious aggregation'——DOI 错误证据"
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/1753326.1753716",
+        "kind": "doi",
+        "note": "Useful Junk? 正确 DOI"
+      },
+      {
+        "url": "https://sites.stat.columbia.edu/gelman/communication/Bateman2010.pdf",
+        "kind": "author_pdf",
+        "note": "全文：摘要、N=20、全部 t 值/p 值、作者五点结论、审慎声明"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-GESTALT-COMMON-REGION",
+    "citation": "共同区域出处应为 Palmer, S.E. (1992). Common region: A new principle of perceptual grouping. Cognitive Psychology, 24(3), 436-447. DOI 10.1016/0010-0285(92)90014-S（独著）。Palmer, S.E. & Rock, I. (1994) 的真实论文是 Rethinking perceptual organization: The role of uniform connectedness. Psychonomic Bulletin & Review, 1(1), 29-55. DOI 10.3758/BF03200760（均匀连通性框架，非共同区域原始文献）。Wertheimer, M. (1923). Untersuchungen zur Lehre von der Gestalt II. Psychologische Forschung, 4, 301-350（邻近/相似经典出处，归属无误）。KB 所引 10.1111/1467-9280.1994.tb00384.x 不存在（doi.org 404，含 j. 前缀变体同样 404）。",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://doi.org/10.1111/1467-9280.1994.tb00384.x",
+        "kind": "doi",
+        "note": "KB 所引 DOI 返回 404（j. 前缀变体亦 404）——DOI 不存在证据"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/1516361",
+        "kind": "pmc",
+        "note": "Palmer 1992 摘要：'capable of overcoming...proximity and similarity' 原文"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24203413",
+        "kind": "pmc",
+        "note": "Palmer & Rock 1994 真实论文（Psychon Bull Rev 1(1):29-55, DOI 10.3758/BF03200760）：UC 框架摘要"
+      },
+      {
+        "url": "https://e-edu.nbu.bg/pluginfile.php/951829/mod_resource/content/1/Stephen-Palmer%20-%20Common%20region%20-%20A%20new%20principle%20of%20perceptual%20grouping%201992.pdf",
+        "kind": "author_pdf",
+        "note": "Palmer 1992 全文扫描件（文本抽取失败，摘要经 PubMed 交叉核实）"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-SHNEIDERMAN-1996-MANTRA",
+    "citation": "Shneiderman, B. (1996). The Eyes Have It: A Task by Data Type Taxonomy for Information Visualizations. Proceedings of the 1996 IEEE Symposium on Visual Languages (VL '96), Boulder, CO, USA, 336-343. DOI 10.1109/VL.1996.545307。发表载体是 IEEE 视觉语言研讨会论文集，不是 'IEEE Computer'；KB 所引 10.1109/VL.1996.545307 经 CrossRef 核实为 S.V. Adve & K. Gharachorloo, 'Shared memory consistency models: a tutorial' (Computer, 1996)，计算机体系结构论文，与可视化无关。",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [],
+    "paywall_urls": [
+      "https://doi.org/10.1109/VL.1996.545307",
+      "https://ieeexplore.ieee.org/document/545307",
+      "https://dl.acm.org/doi/10.5555/832277.834354"
+    ],
+    "all_sources": [
+      {
+        "url": "https://doi.org/10.1109/VL.1996.545307",
+        "kind": "doi",
+        "note": "CrossRef 核实：KB 所引 DOI 实为 Adve & Gharachorloo 共享内存一致性教程——DOI 错误证据"
+      },
+      {
+        "url": "https://ieeexplore.ieee.org/document/545307",
+        "kind": "publisher",
+        "note": "IEEE Xplore：The Eyes Have It 正确条目（VL 1996, pp.336-343）"
+      },
+      {
+        "url": "https://www.semanticscholar.org/paper/1ca641a3ec2cb3445fd62a4350a73401485603fb",
+        "kind": "standard",
+        "note": "Semantic Scholar：正确 DOI 10.1109/VL.1996.545307 核实"
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.5555/832277.834354",
+        "kind": "publisher",
+        "note": "ACM DL：Proceedings of the 1996 IEEE Symposium on Visual Languages 书目核实"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-OULASVIRTA-2018-AIM-METRICS",
+    "citation": "Oulasvirta, A., De Pascale, S., Koch, J., Langerak, T., Jokinen, J., Todi, K., Laine, M., Kristhombuge, M., Zhu, Y., Miniukovich, A., Palmas, G. & Weinkauf, T. (2018). Aalto Interface Metrics (AIM): A Service and Codebase for Computational GUI Evaluation. Adjunct Proceedings of the 31st Annual ACM Symposium on User Interface Software and Technology (UIST '18 Adjunct), Berlin, Germany. DOI 10.1145/3266037.3266087。发表载体是 UIST 2018 Adjunct，不是 CHI 2018；未找到 AIM 的 TOCHI 2020 期刊版。KB 所引 10.1145/3173574.3173698 经 CrossRef 核实为 Ghosh et al., 'Safety vs. Surveillance' (CHI 2018)，无关论文。",
+    "verdict": "OVERSTATED",
+    "gate": "NOT_USABLE",
+    "oa_urls": [],
+    "paywall_urls": [
+      "https://doi.org/10.1145/3173574.3173698",
+      "https://dl.acm.org/doi/10.1145/3266037.3266087"
+    ],
+    "all_sources": [
+      {
+        "url": "https://doi.org/10.1145/3173574.3173698",
+        "kind": "doi",
+        "note": "CrossRef 核实：KB 所引 DOI 实为 Ghosh et al. 'Safety vs. Surveillance'——DOI 错误证据"
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3266037.3266087",
+        "kind": "doi",
+        "note": "AIM 正确 DOI（UIST '18 Adjunct）"
+      },
+      {
+        "url": "https://interfacemetrics.aalto.fi/static/publications/oulasvirta_et_al_2018.pdf",
+        "kind": "author_pdf",
+        "note": "作者官方全文：'17 metrics and models' 原文、Table 1 完整指标清单、四大类、无 Fitts/无优化实验/无18-32%的证据"
+      },
+      {
+        "url": "https://github.com/aalto-ui/aim",
+        "kind": "standard",
+        "note": "官方代码库（MIT），佐证服务真实存在"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-COWAN-2001-4CHUNKS",
+    "citation": "Cowan, N. (2001). The magical number 4 in short-term memory: A reconsideration of mental storage capacity. Behavioral and Brain Sciences, 24(1), 87-114 (peer commentary to p. 185). https://doi.org/10.1017/S0140525X01003922",
+    "verdict": "CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [
+      "https://memory.psych.missouri.edu/assets/doc/articles/2001/cowan-bbs-2001.pdf"
+    ],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://doi.org/10.1017/S0140525X01003922",
+        "kind": "doi",
+        "note": "Cambridge Core 解析正常，标题/卷期一致"
+      },
+      {
+        "url": "https://memory.psych.missouri.edu/assets/doc/articles/2001/cowan-bbs-2001.pdf",
+        "kind": "author_pdf",
+        "note": "全文：摘要、3-5 约四组块、对 7±2 的修正、四种边界条件"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11515286",
+        "kind": "pmc",
+        "note": "PubMed 收录确认"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-MILLER-1956-CHUNKING",
+    "citation": "Miller, G. A. (1956). The magical number seven, plus or minus two: Some limits on our capacity for processing information. Psychological Review, 63(2), 81-97. https://doi.org/10.1037/h0043158",
+    "verdict": "CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://psychclassics.yorku.ca/Miller/"
+    ],
+    "paywall_urls": [
+      "https://psycnet.apa.org/doi/10.1037/h0043158"
+    ],
+    "all_sources": [
+      {
+        "url": "https://psychclassics.yorku.ca/Miller/",
+        "kind": "author_pdf",
+        "note": "全文转录：一维限定原句、通道容量 1.6-3.9 bits、recoding 论证"
+      },
+      {
+        "url": "https://psycnet.apa.org/doi/10.1037/h0043158",
+        "kind": "doi",
+        "note": "APA 官方 DOI 记录 63(2):81-97"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/13310704",
+        "kind": "pmc",
+        "note": "PubMed 收录确认"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-PETERSON-1959-DECAY",
+    "citation": "Peterson, L. R., & Peterson, M. J. (1959). Short-term retention of individual verbal items. Journal of Experimental Psychology, 58(3), 193-198. https://doi.org/10.1037/h0049234",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://psych.hanover.edu/classes/Cognition/papers/Peterson%20&%20Peterson%201959.pdf",
+      "https://garfield.library.upenn.edu/classics1982/A1982PC82000001.pdf"
+    ],
+    "paywall_urls": [
+      "https://psycnet.apa.org/record/1960-05499-001"
+    ],
+    "all_sources": [
+      {
+        "url": "https://psych.hanover.edu/classes/Cognition/papers/Peterson%20&%20Peterson%201959.pdf",
+        "kind": "author_pdf",
+        "note": "原刊扫描件（58(3):193-198）；文本层缺失，数字经多源交叉"
+      },
+      {
+        "url": "https://psycnet.apa.org/record/1960-05499-001",
+        "kind": "publisher",
+        "note": "APA PsycNet 记录"
+      },
+      {
+        "url": "https://www.nickoh.com/emacs_files/psychology/ss_dir/peterson_peterson1959.html",
+        "kind": "standard",
+        "note": "3 秒≈80%、18 秒≈6% 的数据点与复述阻断程序"
+      },
+      {
+        "url": "https://garfield.library.upenn.edu/classics1982/A1982PC82000001.pdf",
+        "kind": "standard",
+        "note": "Garfield Citation Classics 对该文的官方评注"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-SWELLER-1992-SPLIT-ATTENTION",
+    "citation": "Chandler, P., & Sweller, J. (1992). The split-attention effect as a factor in the design of instruction. British Journal of Educational Psychology, 62(2), 233-246. https://doi.org/10.1111/j.2044-8279.1992.tb01017.x",
+    "verdict": "CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [],
+    "paywall_urls": [
+      "https://link.springer.com/content/pdf/10.1007/s10648-019-09465-5.pdf"
+    ],
+    "all_sources": [
+      {
+        "url": "https://doi.org/10.1111/j.2044-8279.1992.tb01017.x",
+        "kind": "doi",
+        "note": "Wiley/BPS 正式页面，DOI 解析"
+      },
+      {
+        "url": "https://www.davidlewisphd.com/courses/EDD8121/readings/1992-ChandlerSweller-SplitAttention.pdf",
+        "kind": "author_pdf",
+        "note": "PDF 扉页确认 62, 233-246, 1992"
+      },
+      {
+        "url": "https://link.springer.com/content/pdf/10.1007/s10648-019-09465-5.pdf",
+        "kind": "publisher",
+        "note": "Sweller 2019 综述表 1 官方收录该效应谱系"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-SWELLER-2019-CLT-20YEARS",
+    "citation": "Sweller, J., van Merriënboer, J. J. G., & Paas, F. (2019). Cognitive architecture and instructional design: 20 years later. Educational Psychology Review, 31(2), 261-292. https://doi.org/10.1007/s10648-019-09465-5",
+    "verdict": "CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [],
+    "paywall_urls": [
+      "https://link.springer.com/content/pdf/10.1007/s10648-019-09465-5.pdf",
+      "https://link.springer.com/article/10.1007/s10648-019-09465-5"
+    ],
+    "all_sources": [
+      {
+        "url": "https://link.springer.com/content/pdf/10.1007/s10648-019-09465-5.pdf",
+        "kind": "publisher",
+        "note": "开放获取全文：31:261-292，样例效应与专长约束原文"
+      },
+      {
+        "url": "https://link.springer.com/article/10.1007/s10648-019-09465-5",
+        "kind": "publisher",
+        "note": "Springer 正式页"
+      },
+      {
+        "url": "https://eric.ed.gov/?id=EJ1217401",
+        "kind": "standard",
+        "note": "ERIC 收录确认"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-KALYUGA-2003-EXPERTISE-REVERSAL",
+    "citation": "Kalyuga, S., Ayres, P., Chandler, P., & Sweller, J. (2003). The expertise reversal effect. Educational Psychologist, 38(1), 23-31. https://doi.org/10.1207/S15326985EP3801_4",
+    "verdict": "CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [],
+    "paywall_urls": [
+      "https://www.tandfonline.com/doi/abs/10.1207/S15326985EP3801_4",
+      "https://psycnet.apa.org/record/2003-04803-004"
+    ],
+    "all_sources": [
+      {
+        "url": "https://www.tandfonline.com/doi/abs/10.1207/S15326985EP3801_4",
+        "kind": "publisher",
+        "note": "T&F 正式页 38(1):23-31"
+      },
+      {
+        "url": "https://ro.uow.edu.au/ndownloader/files/50479548",
+        "kind": "author_pdf",
+        "note": "全文：页眉确认作者顺序、摘要核心主张"
+      },
+      {
+        "url": "https://psycnet.apa.org/record/2003-04803-004",
+        "kind": "publisher",
+        "note": "APA PsycNet 记录"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-HICK-HYMAN-1952-CHOICE",
+    "citation": "Hick, W. E. (1952). On the rate of gain of information. Quarterly Journal of Experimental Psychology, 4(1), 11-26. https://doi.org/10.1080/17470215208416600；Hyman, R. (1953). Stimulus information as a determinant of reaction time. Journal of Experimental Psychology, 45(3), 188-196. https://doi.org/10.1037/h0056940",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://web.ics.purdue.edu/~dws/pubs/ProctorSchneider_2018_QJEP.pdf"
+    ],
+    "paywall_urls": [
+      "https://psycnet.apa.org/doi/10.1037/h0056940"
+    ],
+    "all_sources": [
+      {
+        "url": "https://web.ics.purdue.edu/~dws/pubs/ProctorSchneider_2018_QJEP.pdf",
+        "kind": "publisher",
+        "note": "权威综述全文：Hick 实验细节、公式谱系、斜率波动与边界条件"
+      },
+      {
+        "url": "https://journals.sagepub.com/doi/10.1080/17470215208416600",
+        "kind": "publisher",
+        "note": "Hick 1952 正式页（正文 403，DOI 与卷期页经综述与 OA 渠道确认）"
+      },
+      {
+        "url": "https://psycnet.apa.org/doi/10.1037/h0056940",
+        "kind": "doi",
+        "note": "Hyman 1953 JEP 45(3):188-196"
+      },
+      {
+        "url": "https://www.mathematicalpsychology.com/Hick_Hyman_Law",
+        "kind": "standard",
+        "note": "b≈150 ms/bit 典型值与公式两种形式"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-LEROY-2009-ATTENTION-RESIDUE",
+    "citation": "Leroy, S. (2009). Why is it so hard to do my work? The challenge of attention residue when switching between work tasks. Organizational Behavior and Human Decision Processes, 109(2), 168-181. https://doi.org/10.1016/j.obhdp.2009.04.002",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [],
+    "paywall_urls": [
+      "https://www.sciencedirect.com/science/article/abs/pii/S0749597809000399"
+    ],
+    "all_sources": [
+      {
+        "url": "https://fscourses.s3.ca-central-1.amazonaws.com/TAOF/sophie+Leroy+rgdt6.pdf",
+        "kind": "author_pdf",
+        "note": "作者手稿全文：两实验 N、任务、统计量齐全"
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S0749597809000399",
+        "kind": "publisher",
+        "note": "OBHDP 109(2):168-181, July 2009 正式记录"
+      },
+      {
+        "url": "https://ideas.repec.org/a/eee/jobhdp/v109y2009i2p168-181.html",
+        "kind": "standard",
+        "note": "卷期页独立确认"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-GRIER-2015-NASATLX-META",
+    "citation": "Grier, R. A. (2015). How high is high? A meta-analysis of NASA-TLX global workload scores. Proceedings of the Human Factors and Ergonomics Society Annual Meeting, 59(1), 1727-1731. https://doi.org/10.1177/1541931215591373",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://doi.org/10.1177/1541931215591373",
+        "kind": "doi",
+        "note": "SAGE 正式页（全文 403）"
+      },
+      {
+        "url": "https://journals.sagepub.com/doi/10.1177/1541931215591373",
+        "kind": "publisher",
+        "note": "摘要：'over 1000 global NASA-TLX scores from over 200 publications'"
+      },
+      {
+        "url": "https://www.researchgate.net/publication/283521725",
+        "kind": "standard",
+        "note": "表格标题证实按计分方式与任务类型的分布结构；59(1):1727-1731"
+      },
+      {
+        "url": "https://mortenhertzum.dk/publ/ERGONOMICS2021.pdf",
+        "kind": "publisher",
+        "note": "Hertzum 2021：556 研究常模（域均值 35-56），确认 Grier 仅报总分"
+      },
+      {
+        "url": "https://research-collective.com/everything-you-need-to-know-about-the-nasa-tlx",
+        "kind": "standard",
+        "note": "引文核验 + Bolton 2023 总分测量学批评"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-WCAG22-2023-TARGET-REDUNDANT",
+    "citation": "W3C. Web Content Accessibility Guidelines (WCAG) 2.2. W3C Recommendation, 2023-10-05（现行版 2024-12-12）. SC 2.5.8 Target Size (Minimum) (Level AA)；SC 2.4.11 Focus Not Obscured (Minimum) (Level AA)；SC 3.3.7 Redundant Entry (Level A). https://www.w3.org/TR/WCAG22/",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [
+      "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+      "https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html",
+      "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html",
+      "https://www.w3.org/TR/WCAG22/"
+    ],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+        "kind": "standard",
+        "note": "SC 2.5.8 全文：AA 级、24×24、五项例外逐条原文"
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html",
+        "kind": "standard",
+        "note": "SC 3.3.7 Level A + 三项例外"
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html",
+        "kind": "standard",
+        "note": "SC 2.4.11 AA + 部分遮挡通过/用户打开内容豁免"
+      },
+      {
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "kind": "standard",
+        "note": "规范正文，最新 REC 2024-12-12"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-COOPER-UNDO-VS-CONFIRM",
+    "citation": "① W3C WCAG 2.2 SC 3.3.4 Error Prevention (Legal, Financial, Data)（Level AA）：对法律承诺/金融交易/用户可控数据修改删除/测试提交，Reversible | Checked | Confirmed 三者至少其一。https://www.w3.org/TR/WCAG22/#error-prevention-legal-financial-data ② Aza Raskin. \"Never Use a Warning When you Mean Undo.\" A List Apart, Issue No. 241, 2007-07-21（网络杂志文章，非 CHI 论文）. https://alistapart.com/article/neveruseawarning ③ Alan Cooper et al., About Face（Wiley）——执业者设计主张（本轮未逐页核验书中原文）",
+    "verdict": "MISATTRIBUTED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html",
+      "https://www.w3.org/TR/WCAG22/#error-prevention-legal-financial-data"
+    ],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html",
+        "kind": "standard",
+        "note": "SC 3.3.4 AA 全文：Reversible/Checked/Confirmed 三选一，并列无排序；'不意图对每次保存要求确认'原文"
+      },
+      {
+        "url": "https://alistapart.com/article/neveruseawarning",
+        "kind": "author_pdf",
+        "note": "Aza Raskin 文章真实出处：A List Apart Issue 241, 2007-07-21（非 CHI 2007）"
+      },
+      {
+        "url": "https://www.w3.org/TR/WCAG22/#error-prevention-legal-financial-data",
+        "kind": "standard",
+        "note": "规范条文位置"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-AMERSHI-2019-HAI18",
+    "citation": "Saleema Amershi, Dan Weld, Mihaela Vorvoreanu, Adam Fourney, Besmira Nushi, Penny Collisson, Jina Suh, Shamsi Iqbal, Paul N. Bennett, Kori Inkpen, Jaime Teevan, Ruth Kikin-Gil, Eric Horvitz. Guidelines for Human-AI Interaction. CHI 2019, Glasgow. doi:10.1145/3290605.3300233（Honorable Mention）",
+    "verdict": "CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [
+      "https://hci.stanford.edu/courses/cs194h/2024/wi/readings/restricted/Saleema_AI_UX_Guidelines.pdf"
+    ],
+    "paywall_urls": [
+      "https://dl.acm.org/doi/10.1145/3290605.3300233"
+    ],
+    "all_sources": [
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3290605.3300233",
+        "kind": "publisher",
+        "note": "CHI'19 论文页（Free access），摘要含 49 设计从业者/20 产品"
+      },
+      {
+        "url": "https://hci.stanford.edu/courses/cs194h/2024/wi/readings/restricted/Saleema_AI_UX_Guidelines.pdf",
+        "kind": "author_pdf",
+        "note": "作者 PDF 全文：Table 1 十八条原文、Phase1-4 流程、168 条建议、49 参与者、11 专家"
+      },
+      {
+        "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2019/01/HAI.Guidelines.CHI2019.v10.share_.pdf",
+        "kind": "author_pdf",
+        "note": "微软官方 slides：'150+ recommendations, 4 rounds of iteration and validation'"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-BUCINCA-2021-CFF",
+    "citation": "Zana Buçinca, Maja Barbara Malaya, Krzysztof Z. Gajos. To Trust or to Think: Cognitive Forcing Functions Can Reduce Overreliance on AI in AI-assisted Decision-making. Proc. ACM Hum.-Comput. Interact. 5, CSCW1, Article 188 (April 2021), 21 pages. doi:10.1145/3449287",
+    "verdict": "CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://www.eecs.harvard.edu/~kgajos/papers/2021/bucinca21trust.pdf",
+      "https://arxiv.org/abs/2102.09692"
+    ],
+    "paywall_urls": [
+      "https://dl.acm.org/doi/10.1145/3449287"
+    ],
+    "all_sources": [
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3449287",
+        "kind": "publisher",
+        "note": "PACM HCI 5/CSCW1 Article 188，DOI 解析正确"
+      },
+      {
+        "url": "https://www.eecs.harvard.edu/~kgajos/papers/2021/bucinca21trust.pdf",
+        "kind": "author_pdf",
+        "note": "作者 PDF：Table 1/Table 2 全部边际均值、d 值、p 值；Table 3 主观指标；图2 r 值"
+      },
+      {
+        "url": "https://arxiv.org/abs/2102.09692",
+        "kind": "author_pdf",
+        "note": "arXiv 版摘要：N=199、三 CFF 对两 SXAI 对无AI基线"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-BANSAL-2021-COMPLEMENTARY",
+    "citation": "Gagan Bansal, Tongshuang Wu, Joyce Zhou, Raymond Fok, Besmira Nushi, Ece Kamar, Marco Tulio Ribeiro, Daniel S. Weld. Does the Whole Exceed its Parts? The Effect of AI Explanations on Complementary Team Performance. CHI '21, Yokohama. doi:10.1145/3411764.3445717",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://idl.cs.washington.edu/files/2021-AIExplanationsTeamPerformance-CHI.pdf",
+      "https://arxiv.org/abs/2006.14779"
+    ],
+    "paywall_urls": [
+      "https://dl.acm.org/doi/10.1145/3411764.3445717"
+    ],
+    "all_sources": [
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3411764.3445717",
+        "kind": "publisher",
+        "note": "CHI'21 论文页"
+      },
+      {
+        "url": "https://idl.cs.washington.edu/files/2021-AIExplanationsTeamPerformance-CHI.pdf",
+        "kind": "author_pdf",
+        "note": "作者 PDF：566/552/508、0.89/0.84/0.82、0.88 vs 0.89 p=.24、阈值 89.2%/88.9%、Adaptive 全不显著、图5 一致率"
+      },
+      {
+        "url": "https://arxiv.org/abs/2006.14779",
+        "kind": "author_pdf",
+        "note": "arXiv 摘要佐证结论方向"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-VASCONCELOS-2023-COSTBENEFIT",
+    "citation": "Helena Vasconcelos, Matthew Jörke, Madeleine Grunde-McLaughlin, Tobias Gerstenberg, Michael S. Bernstein, Ranjay Krishna. Explanations Can Reduce Overreliance on AI Systems During Decision-Making. Proc. ACM Hum.-Comput. Interact. 7, CSCW1, Article 129 (April 2023), 38 pages. doi:10.1145/3579605",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://arxiv.org/pdf/2212.06823v2",
+      "https://cicl.stanford.edu/publication/vasconcelos2023explanations"
+    ],
+    "paywall_urls": [
+      "https://doi.org/10.1145/3579605"
+    ],
+    "all_sources": [
+      {
+        "url": "https://doi.org/10.1145/3579605",
+        "kind": "publisher",
+        "note": "PACM HCI 7/CSCW1 Article 129 真实题名"
+      },
+      {
+        "url": "https://arxiv.org/pdf/2212.06823v2",
+        "kind": "author_pdf",
+        "note": "全文：5 studies N=731、表1 的 1.74 [0.889,2.76]、表3 的 1.63、各研究 N 与预注册号、highlight/written 定义"
+      },
+      {
+        "url": "https://cicl.stanford.edu/publication/vasconcelos2023explanations",
+        "kind": "author_pdf",
+        "note": "Stanford 实验室出版页（作者列表佐证）"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-CVACH-2012-ALARM-FATIGUE",
+    "citation": "Maria Cvach, RN, MSN, DPN（Johns Hopkins Hospital）. Monitor Alarm Fatigue: An Integrative Review. Biomedical Instrumentation & Technology (BI&T/AAMI), 2012 Jul-Aug;46(4):268-277. doi:10.2345/0899-8205-46.4.268. PMID 22839984.",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13565736/"
+    ],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22839984",
+        "kind": "standard",
+        "note": "PubMed 官方记录：BI&T 46(4):268-77、DOI 10.2345/0899-8205-46.4.268、作者 Maria Cvach、72 篇文献、五主题"
+      },
+      {
+        "url": "https://doi.org/10.1097/01.NAJ.0000413931.05937.7d",
+        "kind": "doi",
+        "note": "KB 所引 AJN DOI：HTTP 404 死链"
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13565736/",
+        "kind": "pmc",
+        "note": "2026 整合综述引言：72%-99% 区间与 Cvach 2012 并引；参考文献[3]=Cvach 2012 BI&T"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK555522/",
+        "kind": "standard",
+        "note": "AHRQ Making Healthcare Safer III Ch.13：MAUDE 566 例死亡报告、告警疲劳为主要因素"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-SARIKAYA-2019-DASHBOARDS",
+    "citation": "Alper Sarikaya, Michael Correll, Lyn Bartram, Melanie Tory, Danyel Fisher. What Do We Talk About When We Talk About Dashboards? IEEE Transactions on Visualization and Computer Graphics 25(1), Jan 2019 (InfoVis 2018). doi:10.1109/TVCG.2018.2864903",
+    "verdict": "OVERSTATED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [],
+    "paywall_urls": [
+      "https://ieeexplore.ieee.org/document/8443395"
+    ],
+    "all_sources": [
+      {
+        "url": "https://alper.datav.is/assets/publications/dashboards/dashboards-preprint.pdf",
+        "kind": "author_pdf",
+        "note": "官方 preprint 全文：83 语料、κ=0.64、15 维度、7 聚类计数、§5.2.1 灵活性挑战、limitations 声明、全文无 museum"
+      },
+      {
+        "url": "https://ieeexplore.ieee.org/document/8443395",
+        "kind": "publisher",
+        "note": "TVCG 正式版记录"
+      },
+      {
+        "url": "https://www.tableau.com/research/publications/what-do-we-talk-about-when-we-talk-about-dashboards",
+        "kind": "publisher",
+        "note": "Tableau Research 页：作者与摘要佐证"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-BACH-2023-DASHPATTERNS",
+    "citation": "Benjamin Bach, Euan Freeman, Alfie Abdul-Rahman, Cagatay Turkay, Saiful Khan, Yulei Fan, Min Chen. Dashboard Design Patterns. IEEE TVCG 29(1):342-352, Jan 2023 (IEEE VIS 2022). doi:10.1109/TVCG.2022.3209448. arXiv:2205.00757",
+    "verdict": "OVERSTATED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://arxiv.org/abs/2205.00757"
+    ],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://arxiv.org/abs/2205.00757",
+        "kind": "author_pdf",
+        "note": "摘要：144 dashboards、8 组模式、23 人工作坊、genre 讨论"
+      },
+      {
+        "url": "https://dashboarddesignpatterns.github.io/patterns.html",
+        "kind": "author_pdf",
+        "note": "官方模式站：八组确切名称与全部模式定义（Stratified Layout/Screenfit/Detail-on-demand/Color 五类原文）"
+      },
+      {
+        "url": "https://www.computer.org/csdl/journal/tg/2023/01/09903550/1GZolSVvsPu",
+        "kind": "publisher",
+        "note": "TVCG 29(1):342-352, Jan 2023 卷期页码"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-GREEN-CHEN-2019-LOOP",
+    "citation": "Ben Green and Yiling Chen. 2019. The Principles and Limits of Algorithm-in-the-Loop Decision Making. Proc. ACM Hum.-Comput. Interact. 3, CSCW, Article 50 (November 2019), 24 pages. DOI: 10.1145/3359152.",
+    "verdict": "MISATTRIBUTED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://www.benzevgreen.com/wp-content/uploads/2019/09/19-cscw.pdf"
+    ],
+    "paywall_urls": [
+      "https://doi.org/10.1145/3359221",
+      "https://dl.acm.org/doi/10.1145/3359152"
+    ],
+    "all_sources": [
+      {
+        "url": "https://doi.org/10.1145/3359221",
+        "kind": "doi",
+        "note": "Crossref 解析结果为 Mulligan et al. This Thing Called Fairness (CSCW 2019)，证明原 DOI 挂错"
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3359152",
+        "kind": "publisher",
+        "note": "真实 DOI：PACM HCI Vol.3 No.CSCW Article 50，Ben Green & Yiling Chen"
+      },
+      {
+        "url": "https://www.benzevgreen.com/wp-content/uploads/2019/09/19-cscw.pdf",
+        "kind": "author_pdf",
+        "note": "作者官方 PDF 全文：摘要/方法/结果数字（AUC 0.66/0.71、N=1156/732、增益 0.464/0.682、三期望结果）逐项核对"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-GOVUK-ERR-CHK",
+    "citation": "GOV.UK Design System (Government Digital Service).『Error summary』组件页（design-system.service.gov.uk/components/error-summary/）；『Help users to Recover from validation errors』pattern（/patterns/validation/）；『Help users to Check answers』pattern（/patterns/check-answers/）；Error summary change history 页。Open Government Licence v3。无 DOI，来源 URL 于 2026-11-12 实测在线并全文核对；组件由 GOV.UK Frontend v6.x 实现。",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://design-system.service.gov.uk/components/error-summary/",
+        "kind": "standard",
+        "note": "官方组件页正文：must 条款（同时渲染/总是展示/焦点管理/链接/文案一致）逐字核对"
+      },
+      {
+        "url": "https://design-system.service.gov.uk/components/error-summary/history/",
+        "kind": "standard",
+        "note": "变更史：v4.0.1 tabindex 移入 JS、role=alert JAWS 修复、链接滚动行为演进——焦点管理为规范内置行为的实现证据"
+      },
+      {
+        "url": "https://design-system.service.gov.uk/patterns/validation/",
+        "kind": "standard",
+        "note": "Validation pattern：title 加 Error: 前缀、禁用 HTML5 校验、失焦校验禁令、证据自述（多服务长期使用）"
+      },
+      {
+        "url": "https://design-system.service.gov.uk/patterns/check-answers/",
+        "kind": "standard",
+        "note": "Check answers pattern：中小型交易提交前复核、Change 链接、定性收益表述（reduce error rates）与研究出处（DWP 博客）"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-LAI-2021-SCIENCE-HAI",
+    "citation": "Vivian Lai, Chacha Chen, Q. Vera Liao, Alison Smith-Renner, Chenhao Tan. Towards a Science of Human-AI Decision Making: A Survey of Empirical Studies. arXiv:2112.11471（2021-12-21，预印本，未刊于 CSCW）。正式发表版：Vivian Lai, Chacha Chen, Q. Vera Liao, Alison Smith-Renner, Chenhao Tan. 2023. Towards a Science of Human-AI Decision Making: An Overview of Design Space in Empirical Human-Subject Studies. In Proceedings of the 2023 ACM Conference on Fairness, Accountability, and Transparency (FAccT \"23), Chicago, IL, pp. 1369-1385. DOI: 10.1145/3593013.3594087.",
+    "verdict": "MISATTRIBUTED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://arxiv.org/abs/2112.11471",
+      "https://ar5iv.labs.arxiv.org/html/2112.11471"
+    ],
+    "paywall_urls": [
+      "https://doi.org/10.1145/3449212",
+      "https://dl.acm.org/doi/10.1145/3593013.3594087"
+    ],
+    "all_sources": [
+      {
+        "url": "https://doi.org/10.1145/3449212",
+        "kind": "doi",
+        "note": "Crossref 解析结果为 Murthy et al. Individually Vulnerable, Collectively Safe (CSCW 2021)，证明原 DOI 挂错"
+      },
+      {
+        "url": "https://arxiv.org/abs/2112.11471",
+        "kind": "publisher",
+        "note": "arXiv 预印本：真实作者列表（Lai, Chen, Liao, Smith-Renner, Tan）与摘要（三维度+recommendations 结构）"
+      },
+      {
+        "url": "https://ar5iv.labs.arxiv.org/html/2112.11471",
+        "kind": "publisher",
+        "note": "全文核对：3×3 recommendations + 3 条核心建议；无『五项元设计原则』；无『高估团队收益』结论"
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3593013.3594087",
+        "kind": "publisher",
+        "note": "正式发表版（FAccT 2023，改副题）；正文页 403，经检索索引与 NSF PAR 记录交叉证实元数据"
+      },
+      {
+        "url": "https://par.nsf.gov/biblio/10491345-towards-science-human-ai-decision-making-overview-design-space-empirical-human-subject-studies",
+        "kind": "publisher",
+        "note": "NSF PAR 记录：FAccT 2023-06-12，Chicago，pp.1369-1385，五位真实作者"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-LAI-TAN-2019-XAI-LIMITS",
+    "citation": "Vivian Lai and Chenhao Tan. 2019. On Human Predictions with Explanations and Predictions of Machine Learning Models: A Case Study on Deception Detection. In Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT* \"19), Atlanta, GA, USA, January 29-31, 2019. DOI: 10.1145/3287560.3287590. arXiv:1811.07901.",
+    "verdict": "MISATTRIBUTED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://arxiv.org/abs/1811.07901",
+      "https://arxiv.org/html/1811.07901v4"
+    ],
+    "paywall_urls": [
+      "https://doi.org/10.1145/3290605.3300559",
+      "https://dl.acm.org/doi/10.1145/3287560.3287590"
+    ],
+    "all_sources": [
+      {
+        "url": "https://doi.org/10.1145/3290605.3300559",
+        "kind": "doi",
+        "note": "Crossref 解析结果为 Laput & Harrison SurfaceSight (CHI 2019)，证明原 DOI 挂错"
+      },
+      {
+        "url": "https://arxiv.org/abs/1811.07901",
+        "kind": "publisher",
+        "note": "真实论文（FAT* \"19）：摘要含全部关键数字（解释小幅提升、+21%/>20% 相对提升）"
+      },
+      {
+        "url": "https://arxiv.org/html/1811.07901v4",
+        "kind": "publisher",
+        "note": "全文核对：页眉注明 FAT* \"19 与 DOI 10.1145/3287560.3287590；实验设置（每条件 80 人、320 测试评论、SVM 87%）、结果数字（61.9/74.6/72.5/69.7/51.1%）、信任分析（随机热图安慰剂、正确/错误信任差异 2 条件显著）、第 5 节数值不敏感发现"
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3287560.3287590",
+        "kind": "publisher",
+        "note": "ACM 正式版：FAT* \"19 proceedings，确认 venue 与 DOI"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-NIELSEN-2026-ARTICULATION-SLOWAI",
+    "citation": "Jakob Nielsen. 2026-08-12. Cognitive Load Is a Budget, Not an Enemy: Design for the Brain\"s 4 Chunks. UX Tigers (uxtigers.com/post/cognitive-load)，18 min read。无 DOI；来源 URL 于 2026-11-12 实测在线，页面 meta article:published_time = 2026-08-12T11:00:08Z，署名 Writer: Jakob Nielsen。",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://www.uxtigers.com/post/cognitive-load",
+        "kind": "publisher",
+        "note": "原文全文：作者署名、2026-08-12 发布时间（meta published_time）、Articulation load / Verification load / 三张账单（reminder/reinstatement/verification）逐段核对，OECD 半数低读写、18 秒衰减、 guidelines 18-24"
+      },
+      {
+        "url": "https://www.uxtigers.com/post/slow-ai",
+        "kind": "publisher",
+        "note": "文中引用的姊妹篇 Slow AI（2025-10-13，Updated Jul 29），重入/提醒账单的出处文章，检索确认真实存在"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-KANBAN-2026-WIP-SCAN",
+    "citation": "SaaSUI.Design (Rakesh Mondal 等), 'SaaS Kanban & Board View UX: Real Screenshots & UX Patterns (2026)', saasui.design 博客, 发布于 2026-07-12。无作者署名于该页（同博客其他文署名 Rakesh Mondal, 'Ai Native SaaS UX UI Product Designer'）。无 DOI，非学术出版物。",
+    "verdict": "OVERSTATED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://www.saasui.design/blog/saas-kanban-board-ux-patterns",
+        "kind": "vendor_doc",
+        "note": "原文全文经文本代理获取（直接访问 403）；发布 2026-07-12；纯定性模式指南，无量化数据，无 '≤4 组块' 表述，文末为设计服务营销 CTA"
+      },
+      {
+        "url": "https://www.saasui.design/blog/saas-drag-and-drop-reordering-ux-patterns",
+        "kind": "vendor_doc",
+        "note": "同站姊妹文，同为定性模式内容，佐证该博客性质"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-BAYMARD-2025-FIELDS",
+    "citation": "Baymard Institute. '40+ UX Statistics (from 200,000 hours of UX Research)', Christian Holst, 2022-03-09 发布、2026-06-08 更新（baymard.com/learn/ux-statistics）；'Ecommerce Checkout UX Guide'（baymard.com/learn/checkout-flow-ux-optimization，真实存在，2026-04-23 更新）；'5 Ways to Minimize Form Fields in Checkout'（2024-06-26）；'E-Commerce Checkouts Need to Mark Both Required Fields and Optional Fields Explicitly (Only 14% Do So)'；'Usability Testing of Inline Form Validation: 31% Don't Have It, 4% Get It Wrong'。",
+    "verdict": "CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://baymard.com/learn/ux-statistics",
+        "kind": "vendor_doc",
+        "note": "一手原文：23.48 default form elements、理想 12–14 form elements、70.22%（50 项研究聚合）、20%–60% 默认字段可缩减——逐字核实（经文本代理获取全文）"
+      },
+      {
+        "url": "https://baymard.com/learn/checkout-flow-ux-optimization",
+        "kind": "vendor_doc",
+        "note": "claim 的 source_url 真实存在（Ecommerce Checkout UX Guide，2026-04-23 更新）；含 70.22% 与内联校验指引"
+      },
+      {
+        "url": "https://baymard.com/research-articles/checkout-flow-average-form-fields",
+        "kind": "vendor_doc",
+        "note": "2024 官方文：步数影响小于字段总数（逐字确认）；5.1 步、11.3 字段均值、理想 8 字段、单 Name 89%、Address Line 2 75% 等新口径"
+      },
+      {
+        "url": "https://baymard.com/research-articles/required-optional-form-fields",
+        "kind": "vendor_doc",
+        "note": "标题即 '(Only 14% Do So)'；2012:9%→2016:14%→2021:14%"
+      },
+      {
+        "url": "https://baymard.com/blog/inline-form-validation",
+        "kind": "vendor_doc",
+        "note": "'Usability Testing of Inline Form Validation: 31% Don't Have It, 4% Get It Wrong'——31%/4% 出处（checkout 指南页引用其标题确认）"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-NNG-2024-TABS-MEMORY",
+    "citation": "Evan Sunwall, 'Tabs, Used Right', Nielsen Norman Group, 2024-08-02 发布、2026-09-02 last reviewed；文首注明 'This is an updated version of an article written by Jakob Nielsen in 2007'。官方指南，无 DOI。",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://www.nngroup.com/articles/tabs-used-right/",
+        "kind": "vendor_doc",
+        "note": "NN/g 官方原文全文读取：使用条件段、'Use at least two selection indicators'、'Use Only One Row of Tabs... destroys spatial memory' 均逐字核实；作者 Evan Sunwall 2024-08-02，last reviewed 2026-09-02，Nielsen 2007 更新版"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-WROBLEWSKI-2009-INLINE",
+    "citation": "Luke Wroblewski, 'Inline Validation in Web Forms', A List Apart, Issue No. 291, 2009-09-01（与伦敦可用性公司 Etre 合作，Aramys Miranda 开发被测表单）。无 DOI。",
+    "verdict": "CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://alistapart.com/article/inline-validation-in-web-forms/",
+        "kind": "author_pdf",
+        "note": "一手原文全文读取（作者本人撰文）：N=22、6 变体、五项百分比、7–10 秒差、30–50%/80–100% 注意率、持久消息结论均逐字核实；发布 2009-09-01，Issue 291"
+      },
+      {
+        "url": "https://baymard.com/guidelines/718-real-time-validation-of-user-input",
+        "kind": "vendor_doc",
+        "note": "Baymard Guideline #718 独立佐证：'flags errors after a user finishes a field, rather than while they are still typing'（checkout 指南页可见引用）"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-CXL-2016-SINGLE-COLUMN-FORM",
+    "citation": "Ben Labay, 'Should You Use Single or Multi-Column Forms? [Study]', Speero（原 CXL 机构，实验经 CXL Institute 田测），2016-10-17 发布（实验 2016-06 田测，2026 年更新并补发完整统计量）。作者为 Ben Labay（Speero CEO，前 UT Austin 研究科学家），非 Peep Laja。原 URL cxl.com/blog/single-vs-multi-column-forms/ 已 404，内容迁移至 speero.com。",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://speero.com/post/form-field-usability-should-you-use-single-or-multi-column-forms-original-research",
+        "kind": "vendor_doc",
+        "note": "一手全文读取：702 人（356/346）、102.338 vs 117.791s、15.453s、SE 5.369、p=0.00412、原始统计输出图转写；作者 Ben Labay 2016-10-17；明确无眼动/无错误测量；Baymard 16% 结账仍多列"
+      },
+      {
+        "url": "https://cxl.com/blog/single-vs-multi-column-forms/",
+        "kind": "vendor_doc",
+        "note": "KB 所引 URL 实测 HTTP 404——内容已迁移至 speero.com，引用需更新"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-DUAN-2024-UICRIT-RICO",
+    "citation": "Peitong Duan, Chin-Yi Cheng, Gang Li, Björn Hartmann, Yang Li. 'UICrit: Enhancing Automated Design Evaluation with a UI Critique Dataset.' Proceedings of the 37th Annual ACM Symposium on User Interface Software and Technology (UIST '24), ACM, 2024-10. DOI: 10.1145/3654777.3676381. arXiv:2407.08850。Rico: Deka et al., UIST 2017。",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [
+      "https://arxiv.org/html/2407.08850",
+      "http://people.eecs.berkeley.edu/~bjoern/papers/duan-uicrit-uist2024.pdf"
+    ],
+    "paywall_urls": [
+      "https://doi.org/10.1145/3654777.3676381"
+    ],
+    "all_sources": [
+      {
+        "url": "https://doi.org/10.1145/3654777.3676381",
+        "kind": "doi",
+        "note": "CrossRef 解析成功：UIST '24 论文集、作者五人、2024-10-11 出版"
+      },
+      {
+        "url": "https://arxiv.org/html/2407.08850",
+        "kind": "author_pdf",
+        "note": "论文全文：3,059 critiques/983 UIs（抽 1,000 干净 983）、7 名标注员表、13.1% LLM 注释有效率、55% few-shot 提升、专家用户研究确认、Rico '66k screens/view hierarchies from 9.3k apps' 原文"
+      },
+      {
+        "url": "http://people.eecs.berkeley.edu/~bjoern/papers/duan-uicrit-uist2024.pdf",
+        "kind": "author_pdf",
+        "note": "作者官方 PDF 摘要句：'3,059 design critiques... 983 distinct UI screens'"
+      },
+      {
+        "url": "https://github.com/google-research-datasets/uicrit",
+        "kind": "author_pdf",
+        "note": "官方数据集仓库：'1,000 mobile UIs from RICO'（公开版口径），含三标注员扩充版"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-ZEIGARNIK-1927-MASICAMPO-2011",
+    "citation": "Masicampo, E. J., & Baumeister, R. F. (2011). Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals. Journal of Personality and Social Psychology, 101(4), 667–683. https://doi.org/10.1037/a0024192 (PMID 21688924) // Zeigarnik, B. (1927). Das Behalten erledigter und unerledigter Handlungen. Psychologische Forschung, 9, 1–85.",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [
+      "https://gwern.net/doc/psychology/willpower/1927-zeigarnik.pdf",
+      "https://opis-cdn.tinkoffjournal.ru/mercury/MasicampoBaumeister2011JPSP.pdf"
+    ],
+    "paywall_urls": [
+      "https://psycnet.apa.org/doiLanding?doi=10.1037%2Fa0024192"
+    ],
+    "all_sources": [
+      {
+        "url": "https://gwern.net/doc/psychology/willpower/1927-zeigarnik.pdf",
+        "kind": "author_pdf",
+        "note": "Zeigarnik 1927 英译全文：N=164 个别 + 47/45 团体；IR/CR=1.9/2.0/1.9/2.1 及全部边界条件"
+      },
+      {
+        "url": "https://opis-cdn.tinkoffjournal.ru/mercury/MasicampoBaumeister2011JPSP.pdf",
+        "kind": "author_pdf",
+        "note": "Masicampo & Baumeister 2011 全文 PDF（作者版）：6 研究样本量、η²、中介与摘要原文"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21688924/",
+        "kind": "pmc",
+        "note": "PubMed 卷期页 101(4):667-683, doi 10.1037/a0024192"
+      },
+      {
+        "url": "https://psycnet.apa.org/doiLanding?doi=10.1037%2Fa0024192",
+        "kind": "doi",
+        "note": "APA DOI 解析确认"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-NIELSEN-1993-RESPONSE-TIMES",
+    "citation": "Nielsen, J. (1993). Usability Engineering. Boston: Academic Press, Chapter 5（NN/g 文章 'Response Times: The 3 Important Limits', 1993-01-01 即该书第 5 章节选）；其转引 Miller, R. B. (1968). Response time in man-computer conversational transactions. Proc. AFIPS Fall Joint Computer Conference, Vol. 33, 267–277；Card, S. K., Robertson, G. G., & Mackinlay, J. D. (1991). The information visualizer. Proc. CHI '91, 181–188.",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+        "kind": "vendor_doc",
+        "note": "Nielsen 本人一手文章（其书第 5 章节选），含三阈值原文与 2014 更新，及 Miller 1968/Card 1991 引文"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-MARK-2008-INTERRUPTION-COST",
+    "citation": "Mark, G., Gudith, D., & Klocke, U. (2008). The cost of interrupted work: more speed and stress. In Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '08). ACM. https://doi.org/10.1145/1357054.1357072",
+    "verdict": "CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [
+      "https://ics.uci.edu/~gmark/chi08-mark.pdf"
+    ],
+    "paywall_urls": [
+      "https://doi.org/10.1145/1357054.1357072"
+    ],
+    "all_sources": [
+      {
+        "url": "https://ics.uci.edu/~gmark/chi08-mark.pdf",
+        "kind": "author_pdf",
+        "note": "作者版全文：N=48、3×2 设计、全部 F/p 值与 Table 1/3"
+      },
+      {
+        "url": "https://doi.org/10.1145/1357054.1357072",
+        "kind": "doi",
+        "note": "ACM DL 解析确认标题与 venue（CHI '08）"
+      },
+      {
+        "url": "https://www.interruptions.net/literature/Mark-CHI08.pdf",
+        "kind": "author_pdf",
+        "note": "副本交叉验证"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-PIROLLI-CARD-1999-FORAGING",
+    "citation": "Pirolli, P., & Card, S. K. (1999). Information foraging. Psychological Review, 106(4), 643–675. https://doi.org/10.1037/0033-295X.106.4.643",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://act-r.psy.cmu.edu/wordpress/wp-content/uploads/2012/12/280uir-1999-05-pirolli.pdf"
+    ],
+    "paywall_urls": [
+      "https://psycnet.apa.org/record/1999-11924-001"
+    ],
+    "all_sources": [
+      {
+        "url": "https://act-r.psy.cmu.edu/wordpress/wp-content/uploads/2012/12/280uir-1999-05-pirolli.pdf",
+        "kind": "author_pdf",
+        "note": "作者版（UIR 技术报告，被 Psych Review 接受版）：摘要与理论构成原文"
+      },
+      {
+        "url": "https://psycnet.apa.org/record/1999-11924-001",
+        "kind": "publisher",
+        "note": "APA PsycNet 卷期页 106(4):643-675"
+      },
+      {
+        "url": "https://doi.org/10.1037/0033-295X.106.4.643",
+        "kind": "doi",
+        "note": "DOI 解析确认"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-CHI-PIROLLI-2001-SNIFACT",
+    "citation": "Chi, E. H., Pirolli, P., Chen, K., & Pitkow, J. (2001). Using Information Scent to Model User Information Needs and Actions on the Web. In Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '01, Seattle). ACM. https://doi.org/10.1145/365024.365325（ACM DL 元数据标题作 '…and the Web'）",
+    "verdict": "MISATTRIBUTED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://cs.fit.edu/~pkc/apweb/related/chi-chi01.pdf"
+    ],
+    "paywall_urls": [
+      "https://doi.org/10.1145/365024.365325"
+    ],
+    "all_sources": [
+      {
+        "url": "https://cs.fit.edu/~pkc/apweb/related/chi-chi01.pdf",
+        "kind": "author_pdf",
+        "note": "论文全文：WUFIS/IUNIS 算法定义与 19 站点盲评数据（表 1）"
+      },
+      {
+        "url": "https://doi.org/10.1145/365024.365325",
+        "kind": "doi",
+        "note": "ACM DL 解析确认 venue/年份"
+      },
+      {
+        "url": "https://www.peterpirolli.com/ewExternalFiles/Pirolli-Fu%20UM2003.pdf",
+        "kind": "author_pdf",
+        "note": "SNIF-ACT 真实出处（Pirolli & Fu, UM 2003）——纠正误挂"
+      },
+      {
+        "url": "https://www.scholar-inbox.com/paper/Chi2003_The_bloodhound_project_automating",
+        "kind": "publisher",
+        "note": "Bloodhound 项目真实出处（CHI '03, InfoScentπ）——纠正误挂"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-KIRSH-MAGLIO-1994-EPISTEMIC",
+    "citation": "Kirsh, D., & Maglio, P. (1994). On distinguishing epistemic from pragmatic action. Cognitive Science, 18(4), 513–549. https://doi.org/10.1207/s15516709cog1804_1",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://adrenaline.ucsd.edu/kirsh/Articles/Cogsci96/cogsci96.pdf"
+    ],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://philpapers.org/archive/KIRODE.pdf",
+        "kind": "author_pdf",
+        "note": "1994 期刊论文作者版扫描：定义、30+ 被试×6 局、识别期旋转直方图"
+      },
+      {
+        "url": "https://escholarship.org/content/qt6sh2w26v/qt6sh2w26v_noSplash_c3b200676ce5a9b6beab4ce6073dc9e3.pdf",
+        "kind": "author_pdf",
+        "note": "Kirsh & Maglio 1992 CogSci 会议论文（可全文提取）：'<100 ms' vs '800 to 1200 ms' 原文"
+      },
+      {
+        "url": "https://adrenaline.ucsd.edu/kirsh/Articles/Cogsci96/cogsci96.pdf",
+        "kind": "author_pdf",
+        "note": "1996 纵向研究：技能↑回溯式 epistemic 动作↑、练习幂律"
+      },
+      {
+        "url": "https://onlinelibrary.wiley.com/doi/10.1207/s15516709cog1804_1",
+        "kind": "publisher",
+        "note": "Wiley DOI 解析确认 18(4):513-549"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-CARD-1983-KLM-GOMS",
+    "citation": "Card, S. K., Moran, T. P., & Newell, A. (1980). The keystroke-level model for user performance time with interactive systems. Communications of the ACM, 23(7), 396–410. https://doi.org/10.1145/358886.358895 // Card, S. K., Moran, T. P., & Newell, A. (1983). The Psychology of Human-Computer Interaction. Hillsdale, NJ: Erlbaum（KLM 见第 8 章，算子表 p.264）// Raskin, J. (2000). The Humane Interface. Addison-Wesley（M 放置规则的现代整理）",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://web.eecs.umich.edu/~kieras/docs/GOMS/Compare-GOMS.pdf",
+      "https://www.cs.umd.edu/~golbeck/INST631/KSM.pdf",
+      "http://facweb.cs.depaul.edu/cmiller/eval/goms.html"
+    ],
+    "paywall_urls": [
+      "https://doi.org/10.1145/358886.358895"
+    ],
+    "all_sources": [
+      {
+        "url": "https://doi.org/10.1145/358886.358895",
+        "kind": "doi",
+        "note": "ACM DL 确认 CACM 23(7):396-410, 1980"
+      },
+      {
+        "url": "https://iihm.imag.fr/blanch/ens/2010-2011/M1/EIHM/cours/1980-Card-KLM.pdf",
+        "kind": "author_pdf",
+        "note": "CACM 1980 论文扫描：'RMS error is 21 percent of the average predicted execution time' 原文"
+      },
+      {
+        "url": "https://web.eecs.umich.edu/~kieras/docs/GOMS/Compare-GOMS.pdf",
+        "kind": "publisher",
+        "note": "John & Kieras 1996 ToCHI：K=0.20/P=1.10/M=1.35 逐项示例、CMN 5 条 M 规则、KLM 适用限制"
+      },
+      {
+        "url": "https://www.cs.umd.edu/~golbeck/INST631/KSM.pdf",
+        "kind": "standard",
+        "note": "Kieras 1993 KLM 教程：K 细分 0.12/0.20/0.28/1.2、P=1.1(0.8–1.5)、B=0.1、H=0.4、M 推荐 1.2s"
+      },
+      {
+        "url": "http://facweb.cs.depaul.edu/cmiller/eval/goms.html",
+        "kind": "vendor_doc",
+        "note": "我方 KB 现引来源（二手课程页，Raskin 整理的常数与 8 条 M 规则）"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-MACKENZIE-1992-FITTS-2D",
+    "citation": "MacKenzie, I. S., & Buxton, W. (1992). Extending Fitts' law to two-dimensional tasks. Proceedings of the ACM Conference on Human Factors in Computing Systems (CHI '92), 219–226. New York: ACM. https://doi.org/10.1145/142750.142794（原始出处：Fitts, P. M. (1954). Journal of Experimental Psychology, 47(6), 381–391；与 Accot & Zhai 2003 'Refining Fitts' law models for bivariate pointing' 为不同工作）",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "http://www.cs.ucf.edu/courses/cap4104/spr2013/FittModelExample.pdf"
+    ],
+    "paywall_urls": [
+      "https://doi.org/10.1145/142750.142794"
+    ],
+    "all_sources": [
+      {
+        "url": "https://www.yorku.ca/mack/CHI92.html",
+        "kind": "author_pdf",
+        "note": "作者官方引用页：CHI '92 pp.219-226, doi 10.1145/142750.142794（附论文 PDF 扫描）"
+      },
+      {
+        "url": "https://www.yorku.ca/mack/IWC.html",
+        "kind": "author_pdf",
+        "note": "MacKenzie & Buxton 1994 IWC（作者原文转述 1992 实验）：最佳模型 MT=230+166·log2(A/W+1), r=.950, SE=63ms；三模型定义与结论"
+      },
+      {
+        "url": "http://www.cs.ucf.edu/courses/cap4104/spr2013/FittModelExample.pdf",
+        "kind": "author_pdf",
+        "note": "MacKenzie 1992 章（作者重印）：Shannon 形式 ID=log2(A/W+1)、鼠标带宽跨研究 2.3–12 bits/s（表 2）"
+      },
+      {
+        "url": "https://doi.org/10.1145/142750.142794",
+        "kind": "doi",
+        "note": "ACM DL 解析确认"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-FIORI-FCL-VARIANT-DRAFT",
+    "citation": "SAP Fiori Design Guidelines. 'Flexible Column Layout' (sap.f.FlexibleColumnLayout), 'Views (Variant Management)' (sap.ui.comp.variants.VariantManagement), 'Draft Handling'. SAP Design System / Fiori for Web, 现行版 https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout 、 https://www.sap.com/design-system/fiori-design-web/ui-elements/variant-management 、 https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/draft-handling （旧域名 experience.sap.com 已迁移，源 URL 现返回 404）",
+    "verdict": "CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://www.sap.com/design-system/fiori-design-web/v1-108/page-types/page-layouts/flexible-column-layout",
+        "kind": "vendor_doc",
+        "note": "FCL 官方规范正文+meta-description 逐字核实（三列/扩展/全屏右列/响应式）"
+      },
+      {
+        "url": "https://www.sap.com/design-system/fiori-design-web/v1-136/ui-elements/variant-management",
+        "kind": "vendor_doc",
+        "note": "Variant Management 官方规范：'Variants store view settings, such as filter settings or control parameters'"
+      },
+      {
+        "url": "https://www.sap.com/design-system/fiori-design-web/v1-136/foundations/best-practices/global-patterns/object-handling/draft-handling",
+        "kind": "vendor_doc",
+        "note": "Draft Handling 全文核实：20s 自动保存、30min 锁过期、四态编辑状态、过期草稿报错文案"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-FIORI-SEMANTIC-COLORS",
+    "citation": "SAP Fiori Design Guidelines. 'Using Semantic and Industry-Specific Colors'. https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/how-to-use-semantic-colors （claim 的 v1-136 版本快照与现行版内容一致）+ 同库 'Chart Color Palettes' 使用规范 https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/charts-vizframe/color-palettes/usage",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://www.sap.com/design-system/fiori-design-web/v1-142/foundations/best-practices/ui-elements/how-to-use-semantic-colors",
+        "kind": "vendor_doc",
+        "note": "语义色官方规范全文核实（五档 value state、禁装饰 Don't-use、行业色 2×10+文字强制）"
+      },
+      {
+        "url": "https://www.sap.com/design-system/fiori-design-web/v1-148/foundations/best-practices/ui-elements/charts-vizframe/color-palettes/usage",
+        "kind": "vendor_doc",
+        "note": "图表色板官方规范：顺序色板 12 色×9 阶逐字、>6 阶不推荐逐字、定性/语义/顺序三池分离、每图一套色板"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-FIORI-MSG-HANDLING",
+    "citation": "SAP Fiori Design Guidelines. 'Message Handling – Overview'. https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/messaging/messaging （claim 引用的 v1-151 快照存在；本次以 v1-139 快照全文核实，内容一致）",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://www.sap.com/design-system/fiori-design-web/v1-139/foundations/best-practices/global-patterns/messaging/messaging",
+        "kind": "vendor_doc",
+        "note": "Message Handling – Overview 全文核实：五类消息语义逐字+八控件清单+各控件打断/持久语义逐字"
+      },
+      {
+        "url": "https://www.sap.com/design-system/fiori-design-web/v1-151/ui-elements/message-view/usage",
+        "kind": "vendor_doc",
+        "note": "message view 用法页（搜索快照）：非字段消息、可嵌入多控件"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-FIORI-KPI-SMARTBUSINESS",
+    "citation": "SAP Help Portal, SAP S/4HANA (Manage KPIs and Reports). 'Creating a KPI'. https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6b356c79dea443c4bbeeaf0865e04207/fd638ce2b59c4a1bba87750183e658cf.html + SAP Learning 'Creating KPIs and Reports'（S4H420 课程）https://learning.sap.com/courses/discovering-sap-s-4hana-embedded-analytics/creating-kpis-and-reports_e34092fc-ea11-48ac-b3e3-4813e159832f",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6b356c79dea443c4bbeeaf0865e04207/fd638ce2b59c4a1bba87750183e658cf.html",
+        "kind": "vendor_doc",
+        "note": "Creating a KPI 官方页（搜索快照确认正文：parameters, filters, thresholds, trends）"
+      },
+      {
+        "url": "https://learning.sap.com/courses/discovering-sap-s-4hana-embedded-analytics/creating-kpis-and-reports_e34092fc-ea11-48ac-b3e3-4813e159832f",
+        "kind": "vendor_doc",
+        "note": "SAP Learning 官方课程全文核实：Value Measure/Goal Type/optional target/Thresholds 着色/Value Type/trend tile 逐字"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-SALESFORCE-EINSTEIN-TRUST",
+    "citation": "Salesforce. 'Trust Layer', Agentforce Developer Guide. https://developer.salesforce.com/docs/ai/agentforce/guide/trust.html （2026-11-12 全文核实，现行版）",
+    "verdict": "CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://developer.salesforce.com/docs/ai/agentforce/guide/trust.html",
+        "kind": "vendor_doc",
+        "note": "Agentforce Developer Guide Trust Layer 全文逐字核实：五机制+五原则+责任条款+编辑重生成条款"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-SALESFORCE-KANBAN-TOAST",
+    "citation": "①Salesforce Trailhead（官方培训）. 'Visualize Success with Path and Kanban'. https://trailhead.salesforce.com/content/learn/modules/leads_opportunities_lightning_experience/visualize-success-with-path-and-kanban ；②Salesforce Help. 'Use Kanban to Work with Graphical Views of Your Records' (xcloud.kanban.htm)；③Salesforce Help 文章 000383749 实为 'Sort Order of Opportunity Open and Closed Stage Values in Kanban View'（仅讲列排序）；④Salesforce Lightning Design System. 'Toasts'. https://v1.lightningdesignsystem.com/guidelines/messaging/components/toasts/",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://trailhead.salesforce.com/content/learn/modules/leads_opportunities_lightning_experience/visualize-success-with-path-and-kanban",
+        "kind": "vendor_doc",
+        "note": "官方培训全文核实：列=Stage、拖拽=改阶段、Summarize By/Group By 可配置、Sum of Amount 聚合"
+      },
+      {
+        "url": "https://help.salesforce.com/s/articleView?id=000383749&language=en_US&type=1",
+        "kind": "vendor_doc",
+        "note": "claim 所引文章真实标题为 Sort Order of Stage Values（页面正文因 CSS Error 无法直读，标题经搜索快照确认），不含拖拽语义"
+      },
+      {
+        "url": "https://v1.lightningdesignsystem.com/guidelines/messaging/components/toasts",
+        "kind": "vendor_doc",
+        "note": "SLDS v1 Toasts 规范全文核实：粘滞至关闭、Success 3–5s 自动消失、四变体含 Error/Warning"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-TABLEAU-ACTIONS-LINKAGE",
+    "citation": "Tableau Official Help. 'Actions and Dashboards'. https://help.tableau.com/current/pro/desktop/en-us/actions_dashboards.htm （2026-11-12 全文核实，URL 现行有效）",
+    "verdict": "CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/actions_dashboards.htm",
+        "kind": "vendor_doc",
+        "note": "全文逐字核实五条机制（含 Ignore Actions 免疫规则、single-select 防误导航、<Country> 参数化）"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-TABLEAU-2024-DASH-BP",
+    "citation": "Tableau Official Help. 'Best Practices for Effective Dashboards'. https://help.tableau.com/current/pro/desktop/en-us/dashboards_best_practices.htm （2026-11-12 全文核实，URL 现行有效）",
+    "verdict": "CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/dashboards_best_practices.htm",
+        "kind": "vendor_doc",
+        "note": "全文逐字核实：most-viewed spot 左上、2–3 视图上限、final display size、purpose/audience"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-TUFTE-FEW-DATA-INK",
+    "citation": "Few, S. (2006–2013; 最后修订 2013-10-10). 'Bullet Graph Design Specification'. Perceptual Edge. https://www.perceptualedge.com/articles/misc/Bullet_Graph_Design_Spec.pdf （全文核实）+ Tufte, E. R. (1983). The Visual Display of Quantitative Information. Graphics Press（data-ink ratio 概念出处，书籍无 DOI）",
+    "verdict": "OVERSTATED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://www.perceptualedge.com/articles/misc/Bullet_Graph_Design_Spec.pdf",
+        "kind": "author_pdf",
+        "note": "Stephen Few 官方规范 PDF 全文核实（五组件、2–5 档区间、明度阶梯预设值、厚度 1/3）；全文无密度倍数"
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-FEW-2013-DASHBOARD",
+    "citation": "Few, S. (2006, February). 'Common Pitfalls in Dashboard Design'. Perceptual Edge whitepaper（ProClarity 特约附录版）. https://www.perceptualedge.com/articles/Whitepapers/Common_Pitfalls.pdf + Few, S. (2006; 2nd ed. 2013). Information Dashboard Design（第 3 章 'Thirteen Common Mistakes in Dashboard Design'）",
+    "verdict": "CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://www.perceptualedge.com/articles/Whitepapers/Common_Pitfalls.pdf",
+        "kind": "author_pdf",
+        "note": "原始 PDF（perceptualedge 直连三次网络失败，经 docs.itrsgroup.com 完整镜像逐字核实全部 13 条清单+目录+执行摘要；搜索索引确认原 URL 托管同一文件）"
+      },
+      {
+        "url": "https://docs.itrsgroup.com/docs/faq/faq/downloads/geneos/115004028649-115004392393-Common_Pitfalls.pdf",
+        "kind": "author_pdf",
+        "note": "同一白皮书完整镜像（Feb 2006，13 条编号清单逐字提取）"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-NNG-PROGRESSIVE-DISCLOSURE",
+    "citation": "Nielsen, J. (2006-12-03). 'Progressive Disclosure'. Nielsen Norman Group. https://www.nngroup.com/articles/progressive-disclosure/ （全文核实；作者年份应仅为 2006，无 1995/2024 版本）",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "MUST_GATE_OK",
+    "oa_urls": [],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://www.nngroup.com/articles/progressive-disclosure/",
+        "kind": "vendor_doc",
+        "note": "NN/g 原文全文核实：2 层规则与 3+ 层告诫逐字、信息气味要求、拆分方法论；确认全文无 80/20"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-LAM-2012-EMPIRICAL-EVAL",
+    "citation": "Lam, H., Bertini, E., Isenberg, P., Plaisant, C., & Carpendale, S. (2012, September). 'Empirical Studies in Information Visualization: Seven Scenarios'. IEEE Transactions on Visualization and Computer Graphics, 18(9), 1520–1536. DOI: 10.1109/TVCG.2011.279 (Epub 2011-12-06; PMID 22144529)。注意：claim 所引 DOI 10.1109/TVCG.2011.187 实际解析到 Bae, J. & Watson, B. (2011). 'Developing and Evaluating Quilts for the Depiction of Large Layered Graphs'（完全无关论文）；期刊为 IEEE TVCG 而非 'JVIS'",
+    "verdict": "MISATTRIBUTED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [],
+    "paywall_urls": [
+      "https://doi.org/10.1109/TVCG.2011.187"
+    ],
+    "all_sources": [
+      {
+        "url": "https://doi.org/10.1109/TVCG.2011.187",
+        "kind": "doi",
+        "note": "CrossRef 解析：该 DOI 实为 Bae & Watson 'Developing and Evaluating Quilts for the Depiction of Large Layered Graphs'（TVCG 2011-12）——挂错实证"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22144529",
+        "kind": "pmc",
+        "note": "PubMed 官方记录（PMID 22144529）：正确 DOI 10.1109/TVCG.2011.279、TVCG 18(9):1520-36、摘要含七场景全名与 'over 800 visualization publications' 逐字"
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-NOWELL-2001-CHANGE-BLINDNESS",
+    "citation": "Nowell, L. T., Hetzler, E. G., & Tanasse, T. E. (2001). Change blindness in information visualization: A case study. In Proceedings of the IEEE Symposium on Information Visualization 2001 (INFOVIS '01), San Diego, CA, USA, pp. 15-22. IEEE. DOI: 10.1109/INFVIS.2001.963274. [PNNL-SA-35126 / PNNL-SA-34673]",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://www.osti.gov/biblio/974524",
+      "https://www.osti.gov/biblio/979535",
+      "https://www.pnnl.gov/publications/change-blindness-information-visualization-case-study-0"
+    ],
+    "paywall_urls": [
+      "https://ieeexplore.ieee.org/document/963274",
+      "https://www.sciencedirect.com/science/article/pii/S1877042811013796/pdf"
+    ],
+    "all_sources": [
+      {
+        "url": "https://api.crossref.org/works/10.1109/INFVIS.2001.963274",
+        "kind": "Crossref DOI metadata",
+        "note": "DOI 解析正确：title=Change blindness in information visualization: a case study，IEEE proceedings-article，pp.15-22；作者 L. Nowell / E. Hetzler / T. Tanasse；参考文献表证实第 2 节为变化盲视文献综述（Rensink/Simons/O'Regan/Most 等）"
+      },
+      {
+        "url": "https://ieeexplore.ieee.org/document/963274",
+        "kind": "IEEE Xplore 官方论文页",
+        "note": "作者 L. Nowell; E. Hetzler; T. Tanasse；INFOVIS 2001，San Diego，2001-10-22/23；章节大纲 1.Background/2.Change Blindness/3.Portraying Document Age in Galaxies/4.Candidate Solutions for ThemeView/5.Related Work——无实验/评估章节"
+      },
+      {
+        "url": "https://www.osti.gov/biblio/974524",
+        "kind": "OSTI/DOE 官方书目记录（PNNL）",
+        "note": "全名 Lucy T. Nowell; Elizabeth G. Hetzler; Ted E. Tanasse；完整摘要：对比按时间戳划分的文档集合子集时无法识别 even very major changes；solutions developed for SPIRE Galaxies 与 ThemeView；PNNL-SA-34673"
+      },
+      {
+        "url": "https://www.osti.gov/biblio/979535",
+        "kind": "OSTI/DOE 书目记录 2",
+        "note": "Theodore E. Tanasse；摘要变体确认两工具方案表述与信息需求语境"
+      },
+      {
+        "url": "https://www.pnnl.gov/publications/change-blindness-information-visualization-case-study-0",
+        "kind": "作者机构官方出版物页（PNNL）",
+        "note": "官方引用格式 'Nowell L.T., E.G. Hetzler, and T.E. Tanasse. 2001. ... INFOVIS 2001, 15-22. IEEE. PNNL-SA-35126'"
+      },
+      {
+        "url": "https://www.vldb.org/dblp/db/conf/infovis/infovis2001.html",
+        "kind": "DBLP 会议目录（2001 镜像）",
+        "note": "Lucy T. Nowell, Elizabeth G. Hetzler, Ted Tanasse: Change Blindness in Information Visualization: A Case Study, 15-22；该文位于 'Papers 1: Time, Change, and Clustering' 会话（既非 Empirical Studies 也非 Case Studies 会话）"
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S1877042811013796/pdf",
+        "kind": "引用文献（Windhager et al. 2011, Procedia Technology）参考文献列表",
+        "note": "引用格式 'Nowell, L., Hetzler, E., & Tanasse, T. (2001)'——第三方引用亦为 Tanasse，无任何来源出现 Marquini"
+      }
+    ]
+  }
+]

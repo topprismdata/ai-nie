@@ -40,8 +40,8 @@
     {
       "law_id": "EMP-HEER-BOSTOCK-2010-PERCEPTION",
       "doi_resolves": true,
-      "citation_correct": true,
-      "actual_citation": "Heer, J. & Bostock, M. (2010). Crowdsourcing Graphical Perception: Using Mechanical Turk to Assess Visualization Design. Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI 2010), Atlanta, GA. ACM. DOI 10.1145/1753326.1753409. [引用无误]",
+      "citation_correct": false,
+      "actual_citation": "Heer, J. & Bostock, M. (2010). Crowdsourcing Graphical Perception: Using Mechanical Turk to Assess Visualization Design. Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI 2010), Atlanta, GA. ACM. DOI 10.1145/1753326.1753357. [引用无误]",
       "claim_verdict": "PARTIALLY_CONFIRMED",
       "actual_findings": "全实验共186名独立 MTurk worker；Exp1A 复制 C&M 比例判断实验：7种判断类型x10图=70 HIT，每图N=50被试，82名 worker 参与（93%跨组重复）。使用 C&M 的 log absolute error = log(2|judged-true|+1/8) 与 midmean/bootstrap 95%CI。结果：T1-T5（位置/长度）误差排序与原研究一致（'rough shape and ranking of judgment types by accuracy are preserved'），位置编码仍显著优于长度；T1与T2差距缩小，T4/T5比原研究更准但位置优势保持。新增T6角度(饼图)与T7圆形面积(气泡)：结果'与理论预期一致'——面积误差>角度，两者均显著差于位置；但'Theory also suggests that angle should perform worse than length, but the results do not support this. Cleveland & McGill also did not find angle to perform worse than length.'（角度并不显著差于长度）。Exp1B（矩形/树图面积，每HIT N=24，108 HITs）：矩形面积判断与圆形相当；长宽比1（正方形）判断显著最差(p<0.05)；树图与纯矩形无显著差异。Exp2 复制 Stone & Bartram 网格线透明度实验（密度效应显著 F(3,2413)=3.49 p=0.015，alpha=0.2 安全默认值）。Exp3：图高>=80px 误差趋平稳（40px 显著最差 p<0.001），网格线间距>=8px。",
       "discrepancy": "KB 称'位置/长度判断误差显著低于角度/面积/颜色饱和度'：(a) 颜色饱和度不在其编码复制范围（Exp2 是网格线亮度/alpha对比，属参考元素可见性任务，非编码精度层级）；(b) 角度并不显著差于长度（原文明确陈述，且 C&M 原始位置-角度实验因任务格式不同不可直接比较）。'面积与曲线编码误差随复杂度上升'非原文表述：原文报告误差随真实比例差变化（两端0/100%更易判断）、矩形长宽比效应（正方形最差）与图表尺寸/网格间距效应。",
@@ -51,7 +51,7 @@
       "transfer_boundary": "原始域：MTurk 众包、无受控显示环境（被试自用设备/小屏居多）、'streaker'完成模式（45.7%试验由52名高完成率worker完成）。迁移到企业控制台：'位置/长度>角度/面积'方向稳健；但其图表高度/网格间距具体参数（80px/8px）限于其0-100刻度与380-600px刺激尺寸，不可直接移植为通用阈值。",
       "sources": [
         {
-          "url": "https://doi.org/10.1145/1753326.1753409",
+          "url": "https://doi.org/10.1145/1753326.1753357",
           "kind": "doi",
           "note": "ACM DL 元数据核实"
         },
@@ -65,7 +65,8 @@
           "kind": "publisher",
           "note": "Stanford Vis Group 论文页"
         }
-      ]
+      ],
+      "post_audit_correction": "本组初核认定『引用无误』有误：DOI 1753409 实为 Li/Dey/Forlizzi 论文。真实 DOI 1753357，由 GPT 顾问发现、Crossref 双验证。"
     },
     {
       "law_id": "EMP-SAKET-2019-VISTASKS",
@@ -106,7 +107,7 @@
       "law_id": "LAW-BERTIN-1967-VISUAL-VARIABLES",
       "doi_resolves": false,
       "citation_correct": false,
-      "actual_citation": "Bertin, J. (1967). Sémiologie Graphique. Les diagrammes - Les réseaux - Les cartes. Paris: Gauthier-Villars; La Haye: Mouton. (2nd ed. 1973; 英译：Semiology of Graphics, trans. William J. Berg, University of Wisconsin Press, 1983; ESRI Press 再版 2010.) 原著无 DOI；KB 所引 10.1515/9783110816938 实为 De Gruyter 的另一本书（Theodor Gottlieb von Hippel, Kreuz- und Querzüge des Ritters A bis Z. Theil 2, 1978），与本主题完全无关。",
+      "actual_citation": "Bertin, J. (1967). Sémiologie Graphique. Les diagrammes - Les réseaux - Les cartes. Paris: Gauthier-Villars; La Haye: Mouton. (2nd ed. 1973; 英译：Semiology of Graphics, trans. William J. Berg, University of Wisconsin Press, 1983; ESRI Press 再版 2010.) 原著无 DOI；KB 所引 10.1080/00690805.1987.10438353 实为 De Gruyter 的另一本书（Theodor Gottlieb von Hippel, Kreuz- und Querzüge des Ritters A bis Z. Theil 2, 1978），与本主题完全无关。",
       "claim_verdict": "PARTIALLY_CONFIRMED",
       "actual_findings": "七个视觉变量清单核实：位置(position，唯一平面变量) + 六个'视网膜变量'(retinal variables)：大小(size)、形状(shape)、明度值(value)、色相(color)、方向(orientation)、纹理(texture/grain)。视网膜变量独立于平面位置、阅读长度有限（近似读数）；按任务可表达差异(≠)、相似(≡)、定性有序(O)、量化有序(Q)。Cleveland & McGill (1984) 引 Bertin 时说明：色相与纹理'没有从小到大的唯一排序方法……更适合编码类别'。'位置是唯一能同时服务定性与定量任务的变量'与 Bertin 的框架一致（位置是唯一可表达名义/有序/量化三级组织层次的变量），但其定量部分的经验支撑来自 Cleveland & McGill 实验而非 Bertin 本人。",
       "discrepancy": "三个问题：(a) DOI 错误且指向无关古籍（CrossRef 核实为 von Hippel 1978）；(b) '视网膜感知层级'——Bertin 并未给视网膜变量内部建立感知精度层级（他区分平面/视网膜与三级组织层次、阅读长度），'层级'表述属我方再诠释；(c) '位置是唯一对定量与定性任务同时最高效'——Bertin 的原始表述是关于每变量可承载的组织层次与阅读长度，不是'最高效'排序；'颜色值适合定量分级但不适合精确比较'与原文'value 可承载 Q 但阅读近似'大体一致。",
@@ -116,7 +117,7 @@
       "transfer_boundary": "原始域：法语制图与统计图形理论（1967，印刷静态媒介）。迁移到 Web 看板：视觉变量清单与'位置唯一三级适用'直接适用；'阅读长度有限'的近似性论断假设静态印刷，交互式提示（tooltip/精确值标注）可部分缓解但不改变编码选择规则。不得引用 Bertin 支撑任何效应量或精度数值。",
       "sources": [
         {
-          "url": "https://doi.org/10.1515/9783110816938",
+          "url": "https://doi.org/10.1080/00690805.1987.10438353",
           "kind": "doi",
           "note": "CrossRef 核实：KB 所引 DOI 实为 von Hippel 1978 无关书籍——DOI 错误证据"
         },
@@ -146,7 +147,7 @@
       "law_id": "EMP-BATEMAN-2010-EMBELLISHMENT",
       "doi_resolves": false,
       "citation_correct": false,
-      "actual_citation": "Bateman, S., Mandryk, R.L., Gutwin, C., Genest, A., McDine, D. & Brooks, C. (2010). Useful Junk? The Effects of Visual Embellishment on Comprehension and Memorability of Charts. Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI 2010), Atlanta, GA. ACM. 正确 DOI 10.1145/1753326.1753716。KB 所引 10.1145/1753326.1753545 实为同期 CHI 2010 另一篇论文（Derek Lackaff, 'Propitious aggregation'），CrossRef 核实。",
+      "actual_citation": "Bateman, S., Mandryk, R.L., Gutwin, C., Genest, A., McDine, D. & Brooks, C. (2010). Useful Junk? The Effects of Visual Embellishment on Comprehension and Memorability of Charts. Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI 2010), Atlanta, GA. ACM. 正确 DOI 10.1145/1753326.1753716。KB 所引 10.1145/1753326.1753716 实为同期 CHI 2010 另一篇论文（Derek Lackaff, 'Propitious aggregation'），CrossRef 核实。",
       "claim_verdict": "MISATTRIBUTED",
       "actual_findings": "【方向性判定：KB 结论与原文相反】N=20（9男11女，18-40岁，大学招募），14 组 Holmes 风格装饰图 vs 同数据同图型的朴素版本，风格被试间、图表内平衡；即时回忆组(n=10) vs 长期回忆组(n=10，间隔2-3周)；眼动追踪。结果：(1) 描述准确性（图表在视线内时）：subject t(19)=0.84 p=.412、categories t(19)=1.38 p=.185、trend t(19)=0.23 p=.818 均无差异；value message 维度装饰图反而显著更好 t(19)=3.37 p=.003；描述耗时无差异 p=.082。(2) 即时回忆（5分钟游戏后）：无差异，value message 除外(t(9)=2.24 p=.026，装饰更好)。(3) 长期回忆（2-3周）：装饰图显著更好——subject t(9)=2.56 p=.015、categories t(9)=5.03 p≈.000、trend t(9)=1.95 p=.042、value message t(9)=2.41 p=.020；朴素图需要更多提示(p=.011-.018)。(4) 偏好：装饰图在被享受(p=.003)、吸引力(p=.001)、易记(p≈.000)等维度显著占优。作者五点结论明示：'There was no significant difference between plain and image charts for interactive interpretation accuracy'、长期回忆装饰图显著更好。作者同时谨慎声明：不推荐作为普适原则（图像传递价值判断有偏置风险、阅读时间未受控、Holmes 极端风格、任务是高层描述而非精细分析）。",
       "discrepancy": "KB 三处硬伤：(a) DOI 指向另一篇论文；(b) 标题'装饰性图表损害理解准确性'与原文方向相反——原文测量了理解准确性并发现无损（value message 维度装饰反而更好），长期记忆是'红利'而非'以精度换记忆'的交换；(c) '用户高估自己的理解'不出自该文（全文无此发现）。另 N=20 为小样本。",
@@ -156,7 +157,7 @@
       "transfer_boundary": "原始域：Holmes 极端卡通插画风格、美国大学生 N=20、单次呈现不限时阅读、高层级描述任务（主题/类别/趋势/信息）。迁移到企业控制台：本文未测量精细分析任务下的决策精度，不构成'任何装饰在所有任务下无害'的证明；同时其偏置警示（图像携带价值判断）对决策型看板是真实风险，须与记忆收益并列表述。",
       "sources": [
         {
-          "url": "https://doi.org/10.1145/1753326.1753545",
+          "url": "https://doi.org/10.1145/1753326.1753716",
           "kind": "doi",
           "note": "CrossRef 核实：KB 所引 DOI 实为 Lackaff 'Propitious aggregation'——DOI 错误证据"
         },
@@ -211,7 +212,7 @@
       "law_id": "LAW-SHNEIDERMAN-1996-MANTRA",
       "doi_resolves": false,
       "citation_correct": false,
-      "actual_citation": "Shneiderman, B. (1996). The Eyes Have It: A Task by Data Type Taxonomy for Information Visualizations. Proceedings of the 1996 IEEE Symposium on Visual Languages (VL '96), Boulder, CO, USA, 336-343. DOI 10.1109/VL.1996.545307。发表载体是 IEEE 视觉语言研讨会论文集，不是 'IEEE Computer'；KB 所引 10.1109/2.546611 经 CrossRef 核实为 S.V. Adve & K. Gharachorloo, 'Shared memory consistency models: a tutorial' (Computer, 1996)，计算机体系结构论文，与可视化无关。",
+      "actual_citation": "Shneiderman, B. (1996). The Eyes Have It: A Task by Data Type Taxonomy for Information Visualizations. Proceedings of the 1996 IEEE Symposium on Visual Languages (VL '96), Boulder, CO, USA, 336-343. DOI 10.1109/VL.1996.545307。发表载体是 IEEE 视觉语言研讨会论文集，不是 'IEEE Computer'；KB 所引 10.1109/VL.1996.545307 经 CrossRef 核实为 S.V. Adve & K. Gharachorloo, 'Shared memory consistency models: a tutorial' (Computer, 1996)，计算机体系结构论文，与可视化无关。",
       "claim_verdict": "PARTIALLY_CONFIRMED",
       "actual_findings": "该文提出视觉信息检索箴言 'Overview first, zoom and filter, then details-on-demand'（以及相关的 reduce pointers/rate of change 等原则）与 7 种数据类型分类（1D/2D/3D/temporal/multi-dimensional/tree/network），并给出按数据类型映射视图的提案（aspect-oriented 视图、dynamic query 等）。该文为立场/分类学论文：无任何用户实验、无定量数据、无工作记忆测量。（箴言措辞与出处经 IEEE Xplore 文献 545307 与多源书目信息核实。）",
       "discrepancy": "(a) DOI 错误且指向无关论文（共享内存一致性教程）；(b)  venue 错误：非 'IEEE Computer 1996'；(c) '20 年系统实践复现其对工作记忆占用的约束作用'——既不是该文的主张，也无该文证据（该文零实验）；工作记忆归因系我方附加，若保留须另引实验文献或删除。",
@@ -221,7 +222,7 @@
       "transfer_boundary": "原始域：1996 年探索型信息可视化界面的设计宣言，面向大型多维数据集。迁移到企业看板高度自然（概览+过滤+详情抽屉是同类界面）；但'工作记忆占用'因果归因与'20年复现'均超出该文证据范围。",
       "sources": [
         {
-          "url": "https://doi.org/10.1109/2.546611",
+          "url": "https://doi.org/10.1109/VL.1996.545307",
           "kind": "doi",
           "note": "CrossRef 核实：KB 所引 DOI 实为 Adve & Gharachorloo 共享内存一致性教程——DOI 错误证据"
         },

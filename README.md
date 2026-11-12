@@ -2,7 +2,7 @@
 
 以业务任务语义与实证文献驱动的 AI 交互设计工程套件：**知识检索 → 义务感知 spec 编译 → 原型生成 → 分层验收 → 外部盲评**。
 
-**当前状态：RC3.2 / TRL 4-9 / SCIENTIFIC_NOT_ESTABLISHED**（尚无真人对照实验，详见 §6 诚实边界）。
+**当前状态：RC3.2 / TRL 4/9 / SCIENTIFIC_NOT_ESTABLISHED**（尚无真人对照实验，详见 §6 诚实边界）。
 
 ---
 
@@ -22,6 +22,8 @@ flowchart LR
     F -->|PASS| G[沉淀:案例卡+台账]
 ```
 
+![必要性分流管线](docs/design/diagrams/AINIE-F01-ROUTING.svg)
+
 **必要性分流**（本项目的核心架构裁定）：
 
 | 层级 | 位置 | 违反后果 |
@@ -37,7 +39,7 @@ flowchart LR
 |---|---|---|
 | 交互模式 | **59** | `kb/patterns/AI-NIE_pattern_catalog_v2_2.jsonl` |
 | 索引视图 | **236** | `kb/views/AI-NIE_v2_4_index_views_SEED.jsonl` |
-| 实证定律 | **66**（全部经一手核查） | `kb/evidence/AI-NIE_empirical_ux_laws.jsonl` |
+| 实证定律 | **66**（66/66 完成核查，其中仅 **18 条 CONFIRMED**） | `kb/evidence/AI-NIE_empirical_ux_laws.jsonl` |
 | 能力族 | **66** | `kb/capabilities/AI-NIE_required_capabilities.jsonl` |
 | 义务规则 | **47**（v2.2.3，MUST 39 / SHOULD 8） | `kb/rules/design_obligation_rules.json` |
 | 案例卡 | **253** | `kb/cases/AI-NIE_curated_ux_cases.jsonl` |
@@ -56,7 +58,7 @@ flowchart LR
 
 授权分布：`MUST_GATE_OK` 27 / `SHOULD_ONLY` 31 / `NOT_USABLE` 8（**全部已重引，0 遗留撤稿**）。
 
-**13 条 DOI/归属错误**，其中 9 条解析到完全无关论文；**2 条结论方向相反**（Bateman 2010 装饰图原文"理解无损"、Green-Chen 2019 原文"算法辅助显著提升准确率"）；1 条营销博客被引 9 次冒充实证。全部留痕重引，详见 `research/literature_audit/AUDIT_SUMMARY.md`。
+**18 条 DOI/归属错误**，其中 14 条解析到无关论文或不解析；**2 条结论方向相反**（Bateman 2010 装饰图原文"理解无损"、Green-Chen 2019 原文"算法辅助显著提升准确率"）；1 条营销博客被引 9 次冒充实证。全部留痕重引，详见 `research/literature_audit/AUDIT_SUMMARY.md`。
 
 ## 3. 组件
 
@@ -123,11 +125,18 @@ for t in tests/test_*.py; do python3 "$t"; done
 - 付费墙内无法逐字核验的数字标 `NOT_FOUND`，不猜测。
 - 已 CONSUMED 的评测集只作回归，不得重新包装为盲测。
 
-## 7. 关键文档
+## 7. 文档
+
+**按读者问题组织的完整导航：[docs/index.md](docs/index.md)**
 
 | 文档 | 内容 |
 |---|---|
-| `RELEASE_NOTES_RC1.md` | RC1.0 → RC3.2 全量演进与裁决记录 |
+| [docs/index.md](docs/index.md) | 四条阅读路径（业务 / 工程 / 理论 / 评审） |
+| [系统架构](docs/architecture/SYSTEM_ARCHITECTURE.md) | 从一张图追踪到代码、规则、探针、测试 |
+| [理论基座](docs/research/THEORY_FOUNDATIONS.md) | GPT 顾问主笔，52 节；每条定律的实验域→效应量→机制→迁移边界→规则地位 |
+| [证据与边界](docs/research/EVIDENCE_AND_LIMITS.md) | 核查方法、14 条归属错误类型学、为何不能声称节省 |
+| [文献库](references/BIBLIOGRAPHY.md) | 66 条核实引用与真实 DOI；获取政策见 [references/README.md](references/README.md) |
+| `RELEASE_NOTES_RC1.md` | RC1.0 → RC3.2 全量演进与裁决记录（历史，非当前规范） |
 | `research/literature_audit/AUDIT_SUMMARY.md` | 66 条文献核查总报告（12 节） |
 | `research/cases/CASE-STORE-CONSOLE-GOVERNANCE-R2.md` | 案例卡：从视觉合格到设计系统治理 |
 | `research/pilot/PILOT_RUN_R1.md` | P1 影子试点 B 路线运行记录 |

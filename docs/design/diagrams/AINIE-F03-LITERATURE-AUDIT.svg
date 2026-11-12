@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="100%" role="img" aria-labelledby="f03-title f03-desc" font-family="ui-sans-serif, -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif">
+  <title id="f03-title">AI-NIE 文献核查结果分布</title>
+  <desc id="f03-desc">66 条实证主张全部完成一手来源核查，但全覆盖不等于全部证实：仅 18 条 CONFIRMED，34 条部分确认，9 条归属错误，5 条夸大。授权层面 27 条可作编译期硬门，31 条仅作生成后目标，8 条不可用且已全部重引。</desc>
+
+  <style>
+    svg {
+      --surface: #FFFFFF; --surface-2: #EEF2F7; --fg: #152033; --muted: #596579;
+      --border: #D9E1EC; --grid: #E8EDF4;
+      --success: #16845B; --warning: #B76A00; --error: #C63E48;
+      --c1: #245BDB; --c2: #168A83; --c3: #6B59C7; --c4: #B36A16; --c5: #B84D77; --c6: #6B7C93;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --surface: #121F32; --surface-2: #192A40; --fg: #F1F5FA; --muted: #A7B4C6;
+        --border: #31445E; --grid: #263950;
+        --success: #56C59A; --warning: #F3B65C; --error: #F0787E;
+        --c1: #7EA8FF; --c2: #5DD1C0; --c3: #B4A0FF; --c4: #F0B56C; --c5: #F18AB5; --c6: #A5B2C5;
+      }
+    }
+    .bg { fill: var(--surface); }
+    .panel { fill: var(--surface-2); stroke: var(--border); stroke-width: 1.5; }
+    .hero { font-size: 32px; font-weight: 700; fill: var(--fg); }
+    .h2 { font-size: 19px; font-weight: 650; fill: var(--fg); }
+    .h3 { font-size: 16px; font-weight: 650; fill: var(--fg); }
+    .body { font-size: 14px; fill: var(--fg); }
+    .label { font-size: 13px; fill: var(--muted); }
+    .foot { font-size: 12px; fill: var(--muted); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .num { font-size: 26px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .seg-label { font-size: 14px; font-weight: 650; fill: #FFFFFF; }
+    .err { fill: var(--error); }
+    .warn { fill: var(--warning); }
+    .ok { fill: var(--success); }
+    .gridline { stroke: var(--grid); stroke-width: 1; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="1440" height="900"/>
+
+  <text class="label mono" x="64" y="52">AINIE-F03 · LITERATURE AUDIT</text>
+  <text class="hero" x="64" y="92">66/66 全覆盖 ≠ 66/66 已被证实</text>
+  <text class="body" x="64" y="122">每条主张核验 DOI 解析、作者年份、结论方向、效应量与研究类型；一手来源优先，付费墙内数字标 NOT_FOUND。</text>
+
+  <!-- Bar 1: verdict distribution -->
+  <text class="h2" x="64" y="176">① 核查判定分布</text>
+  <text class="foot mono" x="64" y="198">n = 66 · 单位：条 · 口径：一手来源核验结论</text>
+
+  <!-- scale: x from 64 to 1064 => 1000px for 66 items -->
+  <!-- CONFIRMED 18 => 272.7 ; PARTIAL 34 => 515.2 ; MISATTR 9 => 136.4 ; OVERSTATED 5 => 75.8 -->
+  <g>
+    <rect x="64" y="216" width="272.7" height="72" fill="var(--success)" rx="4"/>
+    <text class="seg-label" x="84" y="248">CONFIRMED</text>
+    <text class="seg-label mono" x="84" y="272">18 · 27.3%</text>
+
+    <rect x="336.7" y="216" width="515.2" height="72" fill="var(--c1)"/>
+    <text class="seg-label" x="356" y="248">PARTIALLY_CONFIRMED</text>
+    <text class="seg-label mono" x="356" y="272">34 · 51.5%</text>
+
+    <rect x="851.9" y="216" width="136.4" height="72" fill="var(--error)"/>
+    <text class="seg-label mono" x="866" y="248" font-size="13">MISATTRIBUTED</text>
+    <text class="seg-label mono" x="866" y="272">9 · 13.6%</text>
+
+    <rect x="988.3" y="216" width="75.7" height="72" fill="var(--warning)" rx="4"/>
+    <text class="seg-label mono" x="1006" y="258">5</text>
+    <path d="M 1026 216 L 1026 200" stroke="var(--warning)" stroke-width="1.5" fill="none"/>
+    <text class="label" x="1064" y="194" text-anchor="end" fill="var(--warning)">OVERSTATED 5 · 7.6%</text>
+  </g>
+  <text class="foot" x="64" y="310">仅 27.3% 完全确认；51.5% 引用真实但表述/数字/适用域有偏差，已给修正表述后才可使用。</text>
+
+  <!-- Bar 2: authorization distribution -->
+  <text class="h2" x="64" y="368">② 门控授权分布</text>
+  <text class="foot mono" x="64" y="390">n = 66 · 判据：一手确认 + 生成前可静态判定 + 迁移无失真（三者全满足才 MUST_GATE_OK）</text>
+
+  <!-- MUST 27 => 409.1 ; SHOULD 31 => 469.7 ; NOT_USABLE 8 => 121.2 -->
+  <g>
+    <rect x="64" y="408" width="409.1" height="72" fill="var(--c1)" rx="4"/>
+    <text class="seg-label" x="84" y="440">MUST_GATE_OK</text>
+    <text class="seg-label mono" x="84" y="464">27 · 40.9% · 编译期硬约束</text>
+
+    <rect x="473.1" y="408" width="469.7" height="72" fill="var(--c2)"/>
+    <text class="seg-label" x="493" y="440">SHOULD_ONLY</text>
+    <text class="seg-label mono" x="493" y="464">31 · 47.0% · 生成后精修目标</text>
+
+    <rect x="942.8" y="408" width="121.2" height="72" fill="var(--c6)" rx="4"/>
+    <text class="seg-label mono" x="958" y="440" font-size="13">NOT_USABLE</text>
+    <text class="seg-label mono" x="958" y="464">8 · 12.1%</text>
+  </g>
+  <text class="foot" x="64" y="502">两条为并列口径，<tspan class="warn">不可画成桑基图</tspan>：当前数据未提供逐条对应映射。</text>
+
+  <!-- Right column: audit facts -->
+  <rect class="panel" x="1096" y="176" width="280" height="326" rx="12"/>
+  <text class="h3" x="1120" y="208">审计事实</text>
+
+  <text class="num err" x="1120" y="252">18</text>
+  <text class="body" x="1176" y="244">DOI / 归属错误</text>
+  <text class="foot" x="1176" y="264">其中 14 条解析到无关论文或不解析</text>
+
+  <text class="num err" x="1120" y="312">2</text>
+  <text class="body" x="1176" y="304">结论方向反转</text>
+  <text class="foot" x="1176" y="324">比缺失引用更危险</text>
+
+  <text class="num warn" x="1120" y="372">9</text>
+  <text class="body" x="1176" y="364">次引用营销博客</text>
+  <text class="foot" x="1176" y="384">冒充实证；原文无该数字</text>
+
+  <text class="num warn" x="1120" y="432">7</text>
+  <text class="body" x="1176" y="424">条 MUST 规则</text>
+  <text class="foot" x="1176" y="444">曾伪造 RESEARCH_SUPPORTED</text>
+
+  <text class="foot" x="1120" y="480">以上问题数量存在交叉，不可相加。</text>
+
+  <!-- Direction reversal detail -->
+  <rect class="panel" x="64" y="536" width="640" height="196" rx="12"/>
+  <text class="h3 err" x="88" y="568">方向反转：反向引用会导出反向设计规则</text>
+
+  <text class="body" x="88" y="600">Bateman et al. 2010 · CHI · doi:10.1145/1753326.1753545</text>
+  <text class="foot" x="88" y="622">我方原写「装饰性图表损害理解准确性」</text>
+  <text class="foot ok" x="88" y="642">原文：理解无损（p=.412/.185/.818），价值维度反而更好（p=.003），长期记忆显著更好</text>
+
+  <text class="body" x="88" y="674">Green &amp; Chen 2019 · CSCW · doi:10.1145/3359152</text>
+  <text class="foot" x="88" y="696">我方原写「算法工具并未系统性提升决策质量」</text>
+  <text class="foot ok" x="88" y="716">原文：除 Feedback 外全部处理显著优于基线（增益 0.464 / 0.682），失败点在可靠性与公平性</text>
+
+  <!-- Recitation outcome -->
+  <rect class="panel" x="736" y="536" width="640" height="196" rx="12"/>
+  <text class="h3" x="760" y="568">处置：重引留痕，不静默删除</text>
+
+  <text class="num ok" x="760" y="612">14</text>
+  <text class="body" x="816" y="604">条完成重引</text>
+  <text class="foot" x="816" y="624">含 2 条方向反转；真实 DOI / venue / 作者已核实</text>
+
+  <text class="num ok" x="760" y="668">0</text>
+  <text class="body" x="816" y="660">条遗留撤稿</text>
+  <text class="foot" x="816" y="680">污染扩散检查：撤稿条目在规则/能力/门控中零引用</text>
+
+  <text class="foot" x="760" y="712">顾问主笔 + Crossref 全库机器复验，又抓出 4 条（含重引时写错的）</text>
+
+  <!-- Honest limits on canvas -->
+  <rect class="panel" x="64" y="756" width="1312" height="88" rx="12"/>
+  <text class="h3 warn" x="88" y="786">这张图证明的是「我们主动纠正过知识错误」，不是「知识库已被科学证实」</text>
+  <text class="foot" x="88" y="810">核查完成 ≠ 科学确立。文献支持机制方向，不支持本项目的具体阈值；工程启发值已降 SHOULD 或标注 provenance。</text>
+  <text class="foot mono" x="88" y="830">TRL 4/9 · SCIENTIFIC_NOT_ESTABLISHED · 数据源 research/literature_audit/ · commit 21bad41</text>
+</svg>

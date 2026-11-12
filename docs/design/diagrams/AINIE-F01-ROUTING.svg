@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" width="100%" role="img" aria-labelledby="f01-title f01-desc" font-family="ui-sans-serif, -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif">
+  <title id="f01-title">AI-NIE 必要性分流管线</title>
+  <desc id="f01-desc">MUST 级设计约束在编译期决定可行性，违反即拒绝生成且不产出任何文件；SHOULD 级知识在生成后作为精修目标，不阻塞交付。运行时探针对 MUST 的实现一致性仍具阻断作用，对 SHOULD 仅记录质量缺口。</desc>
+
+  <style>
+    svg {
+      --bg: #F6F8FB; --surface: #FFFFFF; --surface-2: #EEF2F7;
+      --fg: #152033; --muted: #596579; --border: #D9E1EC; --grid: #E8EDF4;
+      --accent: #245BDB; --success: #16845B; --warning: #B76A00; --error: #C63E48; --info: #2573A7;
+      --c1: #245BDB; --c2: #168A83; --c3: #6B59C7; --c4: #B36A16; --c5: #B84D77; --c6: #6B7C93;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --bg: #0D1524; --surface: #121F32; --surface-2: #192A40;
+        --fg: #F1F5FA; --muted: #A7B4C6; --border: #31445E; --grid: #263950;
+        --accent: #7EA8FF; --success: #56C59A; --warning: #F3B65C; --error: #F0787E; --info: #76B8E5;
+        --c1: #7EA8FF; --c2: #5DD1C0; --c3: #B4A0FF; --c4: #F0B56C; --c5: #F18AB5; --c6: #A5B2C5;
+      }
+    }
+    .bg { fill: var(--surface, #FFFFFF); }
+    .panel { fill: var(--surface-2, #EEF2F7); stroke: var(--border, #D9E1EC); stroke-width: 1.5; }
+    .node { fill: var(--surface, #FFFFFF); stroke: var(--border, #D9E1EC); stroke-width: 1.5; }
+    .must-node { fill: var(--surface, #FFFFFF); stroke: var(--c1, #245BDB); stroke-width: 2; }
+    .should-node { fill: var(--surface, #FFFFFF); stroke: var(--c2, #168A83); stroke-width: 2; }
+    .refuse { fill: var(--surface, #FFFFFF); stroke: var(--error, #C63E48); stroke-width: 2; }
+    .hero { font-size: 32px; line-height: 40px; font-weight: 700; fill: var(--fg, #152033); }
+    .h1 { font-size: 26px; font-weight: 700; fill: var(--fg, #152033); }
+    .h2 { font-size: 19px; font-weight: 650; fill: var(--fg, #152033); }
+    .h3 { font-size: 16px; font-weight: 650; fill: var(--fg, #152033); }
+    .body { font-size: 14px; fill: var(--fg, #152033); }
+    .label { font-size: 13px; fill: var(--muted, #596579); }
+    .foot { font-size: 12px; fill: var(--muted, #596579); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .accent { fill: var(--c1, #245BDB); }
+    .teal { fill: var(--c2, #168A83); }
+    .err { fill: var(--error, #C63E48); }
+    .warn { fill: var(--warning, #B76A00); }
+    .flow { stroke: var(--muted, #596579); stroke-width: 1.5; fill: none; }
+    .flow-must { stroke: var(--c1, #245BDB); stroke-width: 2; fill: none; }
+    .flow-should { stroke: var(--c2, #168A83); stroke-width: 2; fill: none; }
+    .flow-block { stroke: var(--error, #C63E48); stroke-width: 2; fill: none; }
+    .dash { stroke-dasharray: 5 4; }
+  </style>
+
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--muted, #596579)"/>
+    </marker>
+    <marker id="ah-must" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--c1, #245BDB)"/>
+    </marker>
+    <marker id="ah-should" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--c2, #168A83)"/>
+    </marker>
+    <marker id="ah-block" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--error, #C63E48)"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1440" height="810"/>
+
+  <!-- Header -->
+  <text class="label mono" x="64" y="52">AINIE-F01 · NECESSITY ROUTING</text>
+  <text class="hero" x="64" y="92">MUST 在生成前决定可行性，SHOULD 在生成后改善质量</text>
+  <text class="body" x="64" y="122">显著性零和、布局属于信息架构：违反 MUST 的草稿无法被“打磨”进可行域，因此不生成。</text>
+
+  <!-- Shared trunk -->
+  <g>
+    <rect class="node" x="64" y="160" width="200" height="52" rx="10"/>
+    <text class="h3" x="84" y="182">任务输入</text>
+    <text class="foot mono" x="84" y="200">facts + query</text>
+
+    <path class="flow" d="M 264 186 L 300 186" marker-end="url(#ah)"/>
+
+    <rect class="node" x="300" y="160" width="200" height="52" rx="10"/>
+    <text class="h3" x="320" y="182">条件识别与检索</text>
+    <text class="foot mono" x="320" y="200">59 模式 · 236 视图</text>
+
+    <path class="flow" d="M 500 186 L 536 186" marker-end="url(#ah)"/>
+
+    <rect class="node" x="536" y="160" width="220" height="52" rx="10"/>
+    <text class="h3" x="556" y="182">证据与授权判定</text>
+    <text class="foot mono" x="556" y="200">3 类授权 · 66 定律核查</text>
+
+    <path class="flow" d="M 756 186 L 792 186" marker-end="url(#ah)"/>
+
+    <rect class="panel" x="792" y="152" width="212" height="68" rx="10"/>
+    <text class="h2" x="812" y="180">必要性分流</text>
+    <text class="foot mono" x="812" y="200">necessity: MUST | SHOULD</text>
+  </g>
+
+  <!-- MUST lane -->
+  <rect class="panel" x="64" y="264" width="640" height="416" rx="12"/>
+  <text class="h2 accent" x="88" y="298">MUST · 编译期约束</text>
+  <text class="foot" x="88" y="320">剪枝设计空间；违反即拒绝，不产出任何文件</text>
+  <text class="foot mono" x="560" y="298">9 gates</text>
+  <text class="foot" x="88" y="336">仅 PASS 路径继续；FAIL 路径终止于左侧</text>
+
+  <path class="flow-must" d="M 860 220 L 860 244 L 384 244 L 384 344" marker-end="url(#ah-must)"/>
+
+  <rect class="must-node" x="88" y="344" width="272" height="60" rx="10"/>
+  <text class="h3" x="108" y="368">编译期不变量校验</text>
+  <text class="foot mono" x="108" y="388">ainie_attn_gate.evaluate_must_gates()</text>
+
+  <!-- refuse branch -->
+  <path class="flow-block" d="M 224 404 L 224 440" marker-end="url(#ah-block)"/>
+  <text class="foot err mono" x="236" y="428">FAIL</text>
+  <rect class="refuse" x="88" y="440" width="272" height="88" rx="10"/>
+  <text class="h3 err" x="108" y="466">拒绝生成 · 流程终止</text>
+  <text class="body" x="108" y="488">exit 1 · 不落任何产物</text>
+  <text class="foot mono" x="108" y="508">ATTENTION_MUST_GATE_FAILED</text>
+  <path class="flow-block" d="M 224 528 L 224 546"/>
+  <path class="flow-block" d="M 210 546 L 238 546" stroke-width="3"/>
+
+  <!-- pass branch -->
+  <path class="flow-must" d="M 360 374 L 404 374" marker-end="url(#ah-must)"/>
+  <text class="foot accent mono" x="366" y="364">PASS</text>
+  <rect class="must-node" x="404" y="344" width="272" height="60" rx="10"/>
+  <text class="h3" x="424" y="368">允许进入生成</text>
+  <text class="foot mono" x="424" y="388">spec.sections + attention_contract</text>
+
+  <path class="flow-must" d="M 540 404 L 540 440" marker-end="url(#ah-must)"/>
+  <rect class="must-node" x="404" y="440" width="272" height="88" rx="10"/>
+  <text class="h3" x="424" y="466">Runtime Probe（MUST）</text>
+  <text class="body" x="424" y="488">实现一致性仍具阻断作用</text>
+  <text class="foot mono" x="424" y="508">静态 PASS ≠ 渲染达标</text>
+
+  <rect class="node" x="88" y="560" width="588" height="96" rx="10"/>
+  <text class="h3" x="108" y="586">授权前提：三类来源不得互相冒充</text>
+  <text class="foot" x="108" y="608">LITERATURE_VERIFIED（核查 MUST_GATE_OK）· NORMATIVE_STANDARD（标准条款）</text>
+  <text class="foot" x="108" y="628">OWNER_MANDATE_MEASURED（业主要求＋项目实测，<tspan class="warn">不是实证定律</tspan>）</text>
+  <text class="foot mono" x="108" y="648">audit_gate_authorization() → CLEAN</text>
+
+  <!-- SHOULD lane -->
+  <rect class="panel" x="736" y="264" width="640" height="416" rx="12"/>
+  <text class="h2 teal" x="760" y="298">SHOULD · 生成后目标</text>
+  <text class="foot" x="760" y="320">排序与精修；不阻塞生成，进入盲评检查</text>
+  <text class="foot mono" x="1240" y="298">7 targets</text>
+
+  <path class="flow-should" d="M 940 220 L 940 244 L 1056 244 L 1056 344" marker-end="url(#ah-should)"/>
+
+  <rect class="should-node" x="760" y="344" width="272" height="60" rx="10"/>
+  <text class="h3" x="780" y="368">候选产物生成</text>
+  <text class="foot mono" x="780" y="388">prototype.html + SPEC_CONFIG</text>
+
+  <path class="flow-should" d="M 1032 374 L 1076 374" marker-end="url(#ah-should)"/>
+  <rect class="should-node" x="1076" y="344" width="276" height="60" rx="10"/>
+  <text class="h3" x="1096" y="368">精修计划下发</text>
+  <text class="foot mono" x="1096" y="388">attention_refinement_plan</text>
+
+  <path class="flow-should" d="M 1214 404 L 1214 440" marker-end="url(#ah-should)"/>
+  <rect class="should-node" x="1076" y="440" width="276" height="88" rx="10"/>
+  <text class="h3" x="1096" y="466">Runtime Probe（SHOULD）</text>
+  <text class="body" x="1096" y="488">失败仅记录质量缺口</text>
+  <text class="foot mono" x="1096" y="508">不自动转为拒绝生成</text>
+
+  <path class="flow-should" d="M 1076 484 L 1032 484" marker-end="url(#ah-should)"/>
+  <rect class="should-node" x="760" y="440" width="272" height="88" rx="10"/>
+  <text class="h3" x="780" y="466">质量精修与复测</text>
+  <text class="body" x="780" y="488">权重 / 密度 / 行长</text>
+  <text class="foot mono" x="780" y="508">实测几何，不靠目测</text>
+
+  <rect class="node" x="760" y="560" width="592" height="96" rx="10"/>
+  <text class="h3" x="780" y="586">降级来源：无一手阈值依据的启发值</text>
+  <text class="foot" x="780" y="608">6 色上限 · 0.18 色距 · 15% 高饱和面积 · 28–32 字行长</text>
+  <text class="foot" x="780" y="628">Rosenholtz r=.83 是 25 张地图排序预测相关，<tspan class="warn">不是性能阈值</tspan></text>
+  <text class="foot mono" x="780" y="648">demoted_from: ATTN-M02 / ATTN-M07</text>
+
+  <!-- Convergence -->
+  <path class="flow-must" d="M 540 528 L 540 700 L 700 700" marker-end="url(#ah-must)"/>
+  <path class="flow-should" d="M 896 528 L 896 700 L 740 700" marker-end="url(#ah-should)"/>
+  <rect class="node" x="700" y="676" width="40" height="48" rx="8" opacity="0"/>
+  <rect class="panel" x="560" y="700" width="320" height="56" rx="10"/>
+  <text class="h3" x="580" y="724">产物 + 证据链</text>
+  <text class="foot mono" x="580" y="744">AttentionGateReport.json · 探针实测</text>
+
+  <path class="flow" d="M 880 728 L 924 728" marker-end="url(#ah)"/>
+  <rect class="panel" x="924" y="700" width="288" height="56" rx="10"/>
+  <text class="h3" x="944" y="724">外部盲评门禁</text>
+  <text class="foot mono" x="944" y="744">实例：R1 91 FAIL → R2 95 PASS</text>
+
+  <!-- Honest limits, on-canvas -->
+  <rect class="panel" x="64" y="700" width="464" height="56" rx="10"/>
+  <text class="foot warn" x="84" y="722">TRL 4/9 · SCIENTIFIC_NOT_ESTABLISHED</text>
+  <text class="foot" x="84" y="742">机器验收与 LLM 盲评是代理指标，尚无真人对照实验</text>
+
+  <text class="foot mono" x="1240" y="722">commit 21bad41</text>
+  <text class="foot" x="1240" y="742">数据源：仓库实测</text>
+</svg>

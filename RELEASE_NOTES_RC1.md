@@ -562,3 +562,44 @@ RC2.3 修复（模板代理，379/379 断言 + DOM-stub 冒烟 41 项）：
 n=2 任务、单执行者+单接受者 → **案例研究不是实验**；产品所有人是业务接受者不充当独立 UX 专家；agent 自记时间与人工口径不同不可直接相减；**E 路线未启动**仍待排期；SCIENTIFIC_NOT_ESTABLISHED 不变。
 
 全套 **14/14 套件 PASS**。
+
+## RC3.3（2026-11-12）：文档产品化 + 说明图 + 参考目录 + 三层 DOI 复核
+
+产品所有人指令：提交到 github.com/topprismdata → 让 GPT 设计文档与说明图（好看精致）→ 理论资料由 GPT 主笔 → 原始论文放参考目录。
+
+### 仓库公开
+`github.com/topprismdata/ai-nie`（PUBLIC，与账号下同类研究项目一致）。首个提交 `21bad41`，395 文件。推送前扫密钥/个人信息（0 命中；11 位数字匹配经核实为时间戳与门店 ID 子串）；派生索引（13MB SVD+SQLite）排除并说明重建命令；可复现资产的硬编码绝对路径改为仓库相对。
+
+### GPT 顾问设计委托（9 项）
+GPT 读取真实仓库后给出四域文档架构（业务/工程/理论/治理）、8 张图规格（Technical Editorial 风格）、双主题令牌、字号阶梯、8px 网格、诚实性设计五规则。**并指出我方 README 两处真实错误**：`TRL 4-9` 应为 `TRL 4/9`；"66 条全部经一手核查"易被读成全部确认（实际仅 18 CONFIRMED）——均已修。
+
+### 三张核心说明图（手绘 SVG，非截图）
+- `AINIE-F01-ROUTING.svg` 必要性分流双泳道：MUST 编译期拒绝 / SHOULD 生成后精修，拒绝路径明确终止不汇入产物
+- `AINIE-F03-LITERATURE-AUDIT.svg` 两条并列 100% 堆叠条（**不画桑基图**：无逐条映射数据）+ 审计事实 + 方向反转详情
+- `AINIE-F04-GATE-PROBE.svg` 9 门 ↔ 9 探针对应矩阵，用仓库真实 ID，授权类别颜色+文字双标注
+
+自包含明暗令牌（`prefers-color-scheme`），`<title>/<desc>/aria-labelledby`，真实文字可搜索。**浏览器实测：3 图 × 2 主题 = 0 溢出 0 重叠，脚注对比度 5.24:1**。修过的真实缺陷：SVG 光栅化器不解析 `<style>`（改用浏览器验收）、窄段标签溢出色块（改外部引线）、拒绝路径语义误导。
+
+### 理论基座（GPT 主笔，52 节 / 38 表 / 29 条文献）
+`docs/research/THEORY_FOUNDATIONS.md`：每条定律写原始实验域与样本 → 真实效应量 → 机制解释 → 迁移边界 → 落成 MUST 还是 SHOULD 及为什么；含七类误引辨析、五类证据语言学、"尚未证明什么"。GPT 自设 0.1 数值使用纪律与 0.2 书目纠错记录。
+
+### 参考目录（版权纪律）
+`references/README.md` + `BIBLIOGRAPHY.md`（66 条全覆盖）+ `fetch_references.py`。**公开仓库不转发第三方 PDF**——作者自存档不自动授予第三方再分发权；本地缓存 gitignore；只访问公开 URL，不绕付费墙。工具支持 `--list / --fetch / --verify-doi / --verify-all`，实跑通过。
+
+### 三层 DOI 复核：机器复验抓到最多错误
+| 层 | 新增发现 |
+|---|---|
+| 分组人工核查（9 组 scout） | 13 条 |
+| GPT 顾问主笔理论时交叉复核 | **+1**（Heer & Bostock `1753409`→`1753357`，scout 曾判"引用无误"） |
+| Crossref 全库机器复验（54 DOI，约 3 分钟） | **+4** |
+
+机器复验新发现：Bateman `1753545`→**`1753716`**（**我"重引"时写错的，指向 Lackaff 论文**）；Shneiderman `10.1109/2.546611`→`10.1109/VL.1996.545307`（原指向共享内存一致性教程）；Bertin 德语文学 DOI→英译本书评 DOI；Palmer 共同区域不解析→`10.1016/0010-0285(92)90014-S`（**报告早已写对、source_url 未同步**）。
+
+**两条元教训**：重引本身必须机器复验；报告与数据必须双向校验。
+
+最终：DOI/归属错误 **18 条**，重引 **14 条**，0 遗留撤稿。
+
+### 新增测试与文档
+- `tests/test_reference_integrity.py` **15/15**：已知坏 DOI 黑名单回归守卫、正确 DOI 就位、重引留痕、DOI 提取全角标点（`(80)` 这类 ASCII 括号必须保留）、付费墙拒绝、缓存 gitignore、文献库覆盖
+- `docs/index.md` 四条阅读路径导航；`docs/architecture/SYSTEM_ARCHITECTURE.md`；`docs/research/EVIDENCE_AND_LIMITS.md`（含"不证明什么"列）
+- 全套 **15/15 套件 PASS**；文档内链 **0 死链**

@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="100%" role="img" aria-labelledby="f04-title f04-desc" font-family="ui-sans-serif, -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif">
+  <title id="f04-title">AI-NIE 静态门与运行时探针对应矩阵</title>
+  <desc id="f04-desc">九个 MUST 门各自声明一个可执行的 runtime_probe，左侧为编译期不变量，右侧为真实渲染面的检测对象。授权类别以颜色与文字双重标注：文献验证、规范条款、业主强制加实测。九探针乘五视口主题配置全部通过，属工程实现验证，不是真人认知效果验证。</desc>
+
+  <style>
+    svg {
+      --surface: #FFFFFF; --surface-2: #EEF2F7; --fg: #152033; --muted: #596579;
+      --border: #D9E1EC; --grid: #E8EDF4;
+      --success: #16845B; --warning: #B76A00; --error: #C63E48;
+      --c1: #245BDB; --c2: #168A83; --c3: #6B59C7; --c6: #6B7C93;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --surface: #121F32; --surface-2: #192A40; --fg: #F1F5FA; --muted: #A7B4C6;
+        --border: #31445E; --grid: #263950;
+        --success: #56C59A; --warning: #F3B65C; --error: #F0787E;
+        --c1: #7EA8FF; --c2: #5DD1C0; --c3: #B4A0FF; --c6: #A5B2C5;
+      }
+    }
+    .bg { fill: var(--surface); }
+    .panel { fill: var(--surface-2); stroke: var(--border); stroke-width: 1.5; }
+    .row-alt { fill: var(--surface-2); opacity: .55; }
+    .hero { font-size: 32px; font-weight: 700; fill: var(--fg); }
+    .h2 { font-size: 19px; font-weight: 650; fill: var(--fg); }
+    .h3 { font-size: 16px; font-weight: 650; fill: var(--fg); }
+    .body { font-size: 14px; fill: var(--fg); }
+    .label { font-size: 13px; fill: var(--muted); }
+    .foot { font-size: 12px; fill: var(--muted); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .id { font-size: 13px; font-weight: 650; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fill: var(--fg); }
+    .num { font-size: 26px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .lit { fill: var(--c1); }
+    .norm { fill: var(--c2); }
+    .owner { fill: var(--c3); }
+    .ok { fill: var(--success); }
+    .warn { fill: var(--warning); }
+    .rule { stroke: var(--grid); stroke-width: 1; }
+    .link { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  </style>
+
+  <defs>
+    <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--muted)"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1600" height="1000"/>
+
+  <text class="label mono" x="64" y="52">AINIE-F04 · GATE ↔ PROBE</text>
+  <text class="hero" x="64" y="92">每个 MUST 门都有可执行探针，而不是文档承诺</text>
+  <text class="body" x="64" y="122">静态门保证 spec 无法表达违规；运行时探针证明产物没有呈现违规。两者缺一即为自证。</text>
+
+  <!-- Column headers -->
+  <text class="h2" x="64" y="176">编译期不变量</text>
+  <text class="foot mono" x="64" y="196">ainie_attn_gate.py</text>
+  <text class="h2" x="820" y="176">运行时检测对象</text>
+  <text class="foot mono" x="820" y="196">tests/attention_probes_src.js</text>
+  <text class="h2" x="1330" y="176">授权来源</text>
+
+  <line class="rule" x1="64" y1="210" x2="1536" y2="210"/>
+
+  <!-- Rows: 9 gates, 68px pitch starting y=222 -->
+  <!-- M01 -->
+  <g>
+    <rect class="row-alt" x="64" y="218" width="1472" height="64" rx="6"/>
+    <text class="id lit" x="80" y="244">ATTN-M01-CHANNEL-DISJOINT</text>
+    <text class="foot" x="80" y="266">一个颜色通道只承载一个语义；类别交文字标签</text>
+    <path class="link" d="M 700 250 L 800 250" marker-end="url(#a4)"/>
+    <text class="id" x="820" y="244">attn.channel_disjoint</text>
+    <text class="foot" x="820" y="266">同一 SVG 内 distinct fill 数 vs 文字标签存在性</text>
+    <rect x="1330" y="232" width="12" height="12" fill="var(--c1)" rx="2"/>
+    <text class="label" x="1350" y="243">LITERATURE</text>
+    <text class="foot mono" x="1350" y="263">Treisman 1980</text>
+  </g>
+
+  <!-- M03 -->
+  <g>
+    <text class="id norm" x="80" y="312">ATTN-M03-CONTRAST-FLOOR</text>
+    <text class="foot" x="80" y="334">正文 ≥4.5:1 / 大文本 ≥3:1；阈值独立于项目令牌</text>
+    <path class="link" d="M 700 318 L 800 318" marker-end="url(#a4)"/>
+    <text class="id" x="820" y="312">attn.contrast_floor</text>
+    <text class="foot" x="820" y="334">全量可见文本 α 合成后逐元素计算 ratio</text>
+    <rect x="1330" y="300" width="12" height="12" fill="var(--c2)" rx="2"/>
+    <text class="label" x="1350" y="311">NORMATIVE</text>
+    <text class="foot mono" x="1350" y="331">WCAG 2.2</text>
+  </g>
+
+  <!-- M04 -->
+  <g>
+    <rect class="row-alt" x="64" y="354" width="1472" height="64" rx="6"/>
+    <text class="id owner" x="80" y="380">ATTN-M04-PRIMARY-TASK-IN-FOLD</text>
+    <text class="foot" x="80" y="402">主任务在最小支持视口内完整可见；禁整页滚动</text>
+    <path class="link" d="M 700 386 L 800 386" marker-end="url(#a4)"/>
+    <text class="id" x="820" y="380">attn.primary_task_in_fold</text>
+    <text class="foot" x="820" y="402">容器 rect 完整落在视口内 + 页面无滚动</text>
+    <rect x="1330" y="368" width="12" height="12" fill="var(--c3)" rx="2"/>
+    <text class="label" x="1350" y="379">OWNER + 实测</text>
+    <text class="foot mono" x="1350" y="399">1666px 缺陷</text>
+  </g>
+
+  <!-- M05 -->
+  <g>
+    <text class="id owner" x="80" y="448">ATTN-M05-CONCLUSION-FIRST</text>
+    <text class="foot" x="80" y="470">首屏有结论容器；结论句不复述数值</text>
+    <path class="link" d="M 700 454 L 800 454" marker-end="url(#a4)"/>
+    <text class="id" x="820" y="448">attn.conclusion_first</text>
+    <text class="foot" x="820" y="470">容器在折叠线内 + 数值正则；区分 kpi_primary 模式</text>
+    <rect x="1330" y="436" width="12" height="12" fill="var(--c3)" rx="2"/>
+    <text class="label" x="1350" y="447">OWNER + 实测</text>
+    <text class="foot mono" x="1350" y="467">GPT R3 P1</text>
+  </g>
+
+  <!-- M06 -->
+  <g>
+    <rect class="row-alt" x="64" y="490" width="1472" height="64" rx="6"/>
+    <text class="id owner" x="80" y="516">ATTN-M06-CHROME-NOT-FIRST</text>
+    <text class="foot" x="80" y="538">治理/测试/审计信息不得占据首屏</text>
+    <path class="link" d="M 700 522 L 800 522" marker-end="url(#a4)"/>
+    <text class="id" x="820" y="516">attn.chrome_not_first</text>
+    <text class="foot" x="820" y="538">治理选择器命中元素的 rect 是否与首屏相交</text>
+    <rect x="1330" y="504" width="12" height="12" fill="var(--c3)" rx="2"/>
+    <text class="label" x="1350" y="515">OWNER + 实测</text>
+    <text class="foot mono" x="1350" y="535">治理纪律</text>
+  </g>
+
+  <!-- M08 -->
+  <g>
+    <text class="id norm" x="80" y="584">ATTN-M08-FOCUS-VISIBLE</text>
+    <text class="foot" x="80" y="606">焦点指示器 ≥2px 且对比 ≥3:1</text>
+    <path class="link" d="M 700 590 L 800 590" marker-end="url(#a4)"/>
+    <text class="id" x="820" y="584">attn.focus_visible</text>
+    <text class="foot" x="820" y="606">:focus-visible 声明规则 + 键盘 modality 实测</text>
+    <rect x="1330" y="572" width="12" height="12" fill="var(--c2)" rx="2"/>
+    <text class="label" x="1350" y="583">NORMATIVE</text>
+    <text class="foot mono" x="1350" y="603">WCAG 2.4.7/11</text>
+  </g>
+
+  <!-- M09 -->
+  <g>
+    <rect class="row-alt" x="64" y="626" width="1472" height="64" rx="6"/>
+    <text class="id lit" x="80" y="652">ATTN-M09-WORKING-MEMORY-LOAD</text>
+    <text class="foot" x="80" y="674">脑内同时保持单元 ≤4；<tspan class="warn">屏幕可见元素数不计入</tspan></text>
+    <path class="link" d="M 700 658 L 800 658" marker-end="url(#a4)"/>
+    <text class="id" x="820" y="652">attn.working_memory_load</text>
+    <text class="foot" x="820" y="674">声明单元数 + 超限时缓解容器真实可见</text>
+    <rect x="1330" y="640" width="12" height="12" fill="var(--c1)" rx="2"/>
+    <text class="label" x="1350" y="651">LITERATURE</text>
+    <text class="foot mono" x="1350" y="671">Cowan 2001</text>
+  </g>
+
+  <!-- M10 -->
+  <g>
+    <text class="id lit" x="80" y="720">ATTN-M10-SPLIT-ATTENTION-INTEGRATION</text>
+    <text class="foot" x="80" y="742">互赖信息源同视区整合；自足冗余走删减分支</text>
+    <path class="link" d="M 700 726 L 800 726" marker-end="url(#a4)"/>
+    <text class="id" x="820" y="720">attn.split_attention_integration</text>
+    <text class="foot" x="820" y="742">证据容器与决策操作是否共可见</text>
+    <rect x="1330" y="708" width="12" height="12" fill="var(--c1)" rx="2"/>
+    <text class="label" x="1350" y="719">LITERATURE</text>
+    <text class="foot mono" x="1350" y="739">Chandler 1992</text>
+  </g>
+
+  <!-- M11 -->
+  <g>
+    <rect class="row-alt" x="64" y="762" width="1472" height="64" rx="6"/>
+    <text class="id lit" x="80" y="788">ATTN-M11-QUANTITATIVE-ENCODING</text>
+    <text class="foot" x="80" y="810">精确比较用对齐位置/长度；粗粒度占比豁免</text>
+    <path class="link" d="M 700 794 L 800 794" marker-end="url(#a4)"/>
+    <text class="id" x="820" y="788">attn.quantitative_encoding</text>
+    <text class="foot" x="820" y="810">声明图表形式 + 弧线路径存在性交叉核验</text>
+    <rect x="1330" y="776" width="12" height="12" fill="var(--c1)" rx="2"/>
+    <text class="label" x="1350" y="787">LITERATURE</text>
+    <text class="foot mono" x="1350" y="807">C&amp;M 1984</text>
+  </g>
+
+  <line class="rule" x1="64" y1="842" x2="1536" y2="842"/>
+
+  <!-- Result strip -->
+  <rect class="panel" x="64" y="862" width="460" height="88" rx="12"/>
+  <text class="num ok" x="88" y="906">9 × 5</text>
+  <text class="h3" x="196" y="898">全部 PASS</text>
+  <text class="foot" x="196" y="920">9 探针 × 5 视口/主题配置</text>
+  <text class="foot mono" x="88" y="936">1366 浅/深 · 1440 · 1280 · 1920</text>
+
+  <rect class="panel" x="548" y="862" width="460" height="88" rx="12"/>
+  <text class="h3" x="572" y="890">双向完整性测试</text>
+  <text class="foot" x="572" y="912">无门缺探针，无探针缺门；正则转义往返可验证</text>
+  <text class="foot mono" x="572" y="932">tests/test_attention_probes.py · 14/14</text>
+
+  <rect class="panel" x="1032" y="862" width="504" height="88" rx="12"/>
+  <text class="h3 warn" x="1056" y="890">这是工程实现验证，不是真人认知效果验证</text>
+  <text class="foot" x="1056" y="912">探针测量 DOM 几何与计算样式，不测量注意分配或记忆负荷</text>
+  <text class="foot mono" x="1056" y="932">TRL 4/9 · SCIENTIFIC_NOT_ESTABLISHED · commit 21bad41</text>
+</svg>

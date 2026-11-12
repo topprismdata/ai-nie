@@ -57,7 +57,8 @@
     "gate_eligibility": "MUST_GATE_OK",
     "claim_verdict": "PARTIALLY_CONFIRMED",
     "report": "report_B_encoding_perception.json",
-    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实",
+    "doi_corrected": "10.1145/1753326.1753357"
   },
   "EMP-SAKET-2019-VISTASKS": {
     "gate_eligibility": "SHOULD_ONLY",
