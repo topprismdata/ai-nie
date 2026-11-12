@@ -1,0 +1,298 @@
+{
+  "group": "C_memory_load",
+  "verified_at": "2026-11-12",
+  "items": [
+    {
+      "law_id": "LAW-COWAN-2001-4CHUNKS",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Cowan, N. (2001). The magical number 4 in short-term memory: A reconsideration of mental storage capacity. Behavioral and Brain Sciences, 24(1), 87-114 (peer commentary to p. 185). https://doi.org/10.1017/S0140525X01003922",
+      "claim_verdict": "CONFIRMED",
+      "actual_findings": "全文核验（作者官方 PDF）：Cowan 明确指出 Miller 的 7±2 是 'more a rough estimate and a rhetorical device than a real capacity limit'；在排除复述与长时记忆组块化的四种边界条件下，单一中央容量 'averaging about four chunks'，群体均值 'only three to five items'；文中转引并认可 Henderson (1972) 的表述 'new magic number 4±1'。标题与 DOI 与我方记录完全一致。",
+      "discrepancy": "NONE（核心）。两点微差：① '4±1' 一词在原文中是转引 Henderson (1972) 的既有表述并被 Cowan 认可，其本人措辞为 'about four chunks / three to five'，将其当 Cowan 2001 自创数字略有偏差；② 论文版权页印 2000 年，通行引注年份为 2001（卷 24 期 1），我方记录正确。",
+      "corrected_claim_zh": "KEEP。建议仅在 KB 中补一句注：'4±1' 源出 Henderson (1972)、经 Cowan (2001) 认可，Cowan 原文措辞为 '纯容量约 4 个组块（群体均值 3-5）'。",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "对『Cowan 4±1 能否作为 UI 组块数硬上限』的明确回答：可以，但仅限特定操作化——硬上限的判定对象必须是『决策点要求用户无外部支持、同时在脑中比对的独立信息单元』（跨页记忆依赖、跨 Tab 比对维度、须临时记住的数值），绝不能是『屏幕可见元素数』。理由：(a) 一手来源确认且被海量重复（BBS 目标论文 + 数十条同行评论、Luck & Vogel 视觉工作记忆、Cowan 后续系列）；(b) 该操作化在生成前可对 spec 静态判定（清点跨视图记忆依赖数）；(c) 迁移方向保守安全——真实 UI 用户可复述、回看、借助专长组块化，规则只会过保守不会诱发过载。若写成『任何面板≤4 个条目』则为错误门控，必须绑定『脑内同时保持』语义（我方 design_implication 的原表述恰好正确，应保留）。",
+      "transfer_boundary": "原始验证域=受控实验室即时记忆/视觉工作记忆任务（项目为无关联熟悉单元、无复述机会）→ 企业 Web 控制台：用户持续可见的信息可回看不受此限，专家将熟悉组件压为 1 块而新手为多块；因此该门控是保守下界而非精确预测器，对『看过即离屏且无支持』的跨页数值比对保真度最高。",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1017/S0140525X01003922",
+          "kind": "doi",
+          "note": "Cambridge Core 解析正常，标题/卷期一致"
+        },
+        {
+          "url": "https://memory.psych.missouri.edu/assets/doc/articles/2001/cowan-bbs-2001.pdf",
+          "kind": "author_pdf",
+          "note": "全文：摘要、3-5 约四组块、对 7±2 的修正、四种边界条件"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11515286",
+          "kind": "pmc",
+          "note": "PubMed 收录确认"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-MILLER-1956-CHUNKING",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Miller, G. A. (1956). The magical number seven, plus or minus two: Some limits on our capacity for processing information. Psychological Review, 63(2), 81-97. https://doi.org/10.1037/h0043158",
+      "claim_verdict": "CONFIRMED",
+      "actual_findings": "全文核验（Classics 全文转录 + archive.org 扫描件）：7±2 的原始适用对象有两个——(1) 一维刺激的绝对判断通道容量（各维均值 2.6 bits ≈ 6.5 类别，±1 SD 为 4-10 类别），Miller 原文明言 'this magical number seven applies to one-dimensional judgments'；(2) 即时记忆广度约 7 个项目。核心论点是 recoding/chunking 可任意扩容块内容。全文未涉及 UI 菜单项数量。",
+      "discrepancy": "核心表述正确（我方 claim 未犯『7±2=菜单上限』的常见误用，且正确预引了 Cowan 修正）。两处小偏差：① 『16 位卡号按 4×4 分组成本降为 1/4』是本库自创示例，Miller 原文例子是二进制→八进制/十进制 recoding（数字不同），应标注为推演示例；② KB 的 source_url 是 psychclassics 转录版，应补正式 DOI 与卷期页 63(2):81-97。",
+      "corrected_claim_zh": "KEEP 核心，建议改写为：『即时记忆广度约 7±2 个块、一维绝对判断约 7 个类别（原文明确限定一维情境）；块的内容可经组块化任意扩容（卡号 4×4 分组成本约降为 1/4 系本库推演示例，非 Miller 实验数据）；Cowan (2001) 将无复述纯容量修正为约 4。』",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "7±2 本身不能作为任何 UI 元素数量 MUST 门控的实证引用（其对 UI 的效度从未被验证，属最常见误引）；『组块化优先于删减』是定性启发式，虽可在 spec 层面静态检查（语义分组结构），但其数值基础对 UI 无直接证据，只能作生成后精修目标。",
+      "transfer_boundary": "1956 年实验室一维绝对判断与即时序列回忆 → 看板信息架构为类比迁移；真实 UI 含视觉搜索、复述与外部参照，7±2 不构成约束；需要数量硬门控时应改引 Cowan (2001) 的 4。",
+      "sources": [
+        {
+          "url": "https://psychclassics.yorku.ca/Miller/",
+          "kind": "author_pdf",
+          "note": "全文转录：一维限定原句、通道容量 1.6-3.9 bits、recoding 论证"
+        },
+        {
+          "url": "https://psycnet.apa.org/doi/10.1037/h0043158",
+          "kind": "doi",
+          "note": "APA 官方 DOI 记录 63(2):81-97"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/13310704",
+          "kind": "pmc",
+          "note": "PubMed 收录确认"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-PETERSON-1959-DECAY",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Peterson, L. R., & Peterson, M. J. (1959). Short-term retention of individual verbal items. Journal of Experimental Psychology, 58(3), 193-198. https://doi.org/10.1037/h0049234",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "Brown-Peterson 干扰范式：实验 1 共 24 名被试，听三辅音无意义音节（如 TGH）后立即倒数三位数（by 3s）阻断复述，在 3/6/9/12/15/18 秒后回忆；保持率约从 3 秒的 ~80%（文献报告 73-80%）跌至 18 秒的 <10%（各来源报告 ≈6-9%）。原文以干扰任务阻断复述来测『真』短时保持，未拟合指数函数，未涉及任何跨页/跨 Tab 场景。",
+      "discrepancy": "① 数字正确（~80% → <10%）；② 标题中『18 秒指数衰减定律』是二次概括：原文只展示干扰下的快速遗忘，衰减 vs 干扰之争在文献中未决（Keppel & Underwood 1962 证明前摄干扰，首次试验遗忘远少）；③ 『18 秒内用户就会遗忘前一个 Tab 看过的具体数值』是把单个无意义音节外推到界面数值的类比推断，原文无此实验。",
+      "corrected_claim_zh": "改写为：『Brown-Peterson 干扰范式（Peterson & Peterson, 1959, JEP 58(3):193-198）：复述被倒数任务阻断时，单个言语项保持率约从 3 秒的 ~80% 跌至 18 秒的 <10%（≈6-9%）；遗忘机制（衰减 vs 干扰）文献未决。设计推论：跨页/跨 Tab 切换形成的干扰会在十几秒量级内显著侵蚀未复述的临时数值，高风险比对须同屏并列或提供重入摘要。』（标题删去『指数衰减定律』字样）",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "效应是 18 秒内的动态时间过程，无法在生成前静态判定『是否发生遗忘』；可静态判定的只有结构性规避（同屏并列/固定摘要栏/重入摘要的存在性），该结构性规则可作 MUST 但其依据应由 split-attention 与 attention-residue 共同承担，本条仅提供时间量级，单独不构成编译期硬门。",
+      "transfer_boundary": "单个无意义音节 + 复述被完全阻断 → 复杂界面数值 + 信息持续在场：真实 UI 中只要数值仍可见即不衰减；该律只约束『看过即离屏、无复述、无外部记录』的临时数值，且真实切换的干扰强度远低于倒数三位数任务，18 秒是量级参考而非精确期限。",
+      "sources": [
+        {
+          "url": "https://psych.hanover.edu/classes/Cognition/papers/Peterson%20&%20Peterson%201959.pdf",
+          "kind": "author_pdf",
+          "note": "原刊扫描件（58(3):193-198）；文本层缺失，数字经多源交叉"
+        },
+        {
+          "url": "https://psycnet.apa.org/record/1960-05499-001",
+          "kind": "publisher",
+          "note": "APA PsycNet 记录"
+        },
+        {
+          "url": "https://www.nickoh.com/emacs_files/psychology/ss_dir/peterson_peterson1959.html",
+          "kind": "standard",
+          "note": "3 秒≈80%、18 秒≈6% 的数据点与复述阻断程序"
+        },
+        {
+          "url": "https://garfield.library.upenn.edu/classics1982/A1982PC82000001.pdf",
+          "kind": "standard",
+          "note": "Garfield Citation Classics 对该文的官方评注"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-SWELLER-1992-SPLIT-ATTENTION",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Chandler, P., & Sweller, J. (1992). The split-attention effect as a factor in the design of instruction. British Journal of Educational Psychology, 62(2), 233-246. https://doi.org/10.1111/j.2044-8279.1992.tb01017.x",
+      "claim_verdict": "CONFIRMED",
+      "actual_findings": "DOI 正确解析（Wiley/BPS）。分散注意效应：两个相互依赖的信息源（图 + 文）在空间或时间上分离时，学习者必须在脑内整合二者，纯耗工作记忆；将互引信息源物理整合为单一信息源的教材在学习效果上优于分离格式。该效应由 Tarmizi & Sweller (1988, 几何样例) 首次命名，Chandler & Sweller 1991/1992 为核心实证系列，全部在教学材料域。Sweller et al. (2019) 综述表 1 官方收录。",
+      "discrepancy": "NONE（claim 表述与原文一致）。仅建议补卷期页 62(2):233-246。",
+      "corrected_claim_zh": "KEEP（补页码）。实现门控时须补一条边界：仅当两信息源『互赖且各自不可独立理解』时必须整合；若两源自足冗余，则应删减（redundancy effect）而非并列整合。",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "支撑的规则（关键证据与决策操作同视区 SAME_VIEW/PINNED_SUMMARY、字段错误提示紧邻字段）完全可在生成前对布局 spec/令牌静态判定（坐标/容器包含关系即可判定）；效应在教学材料上高重复验证，迁移到『需要脑内对照的信息源-参照对』是同构映射，无明显失真。本组最适合做编译期硬门控的定律之一。",
+      "transfer_boundary": "教学材料（为学习而读的图文）→ 企业控制台（为决策而查的证据+操作）：机制（空间整合省去脑内整合）不依赖学习情境，但仅覆盖『互赖信息源』；自足冗余信息适用 redundancy 而非本条，门控实现必须区分两分支。",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1111/j.2044-8279.1992.tb01017.x",
+          "kind": "doi",
+          "note": "Wiley/BPS 正式页面，DOI 解析"
+        },
+        {
+          "url": "https://www.davidlewisphd.com/courses/EDD8121/readings/1992-ChandlerSweller-SplitAttention.pdf",
+          "kind": "author_pdf",
+          "note": "PDF 扉页确认 62, 233-246, 1992"
+        },
+        {
+          "url": "https://link.springer.com/content/pdf/10.1007/s10648-019-09465-5.pdf",
+          "kind": "publisher",
+          "note": "Sweller 2019 综述表 1 官方收录该效应谱系"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-SWELLER-2019-CLT-20YEARS",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Sweller, J., van Merriënboer, J. J. G., & Paas, F. (2019). Cognitive architecture and instructional design: 20 years later. Educational Psychology Review, 31(2), 261-292. https://doi.org/10.1007/s10648-019-09465-5",
+      "claim_verdict": "CONFIRMED",
+      "actual_findings": "开放获取全文核验：该文为叙述性综述（总结 CLT 1998-2018）。确认：元素交互性决定内在负荷，『cognitive load theory is only relevant for complex learning』；样例效应（Sweller & Cooper 1985 首证于代数）证据 'very strong'，研究完整样例优于等价问题求解并促进迁移；同一文明确警示 'Worked examples are less effective for high-expertise learners'（专长反转约束）。",
+      "discrepancy": "claim 定性内容准确。两点：① 我方 V 标签 'V3_meta_analytic_replicated' 不精确——本文是叙述性综述，无汇总效应量；② claim 未提该文自带的『样例对高专长用户失效/反转』约束，而该约束直接影响 design_implication 的适用条件。",
+      "corrected_claim_zh": "KEEP 核心，补一句：『该综述同时指出样例效应随专长增长失效乃至反转，预设模板/样例应支持折叠或按熟练度降级（guidance fading），不可无条件全量展示。』",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "『必须提供 worked example/预设模板』的存在性可静态检查，但 (a) 原文是教育域叙述综述、无效应量阈值可供硬判定；(b) 是否『复杂到值得配样例』依赖任务复杂度与用户专长，生成期不可判定；(c) 强制全量样例会被同文的专长反转证据证伪。适合 SHOULD + 运行时（L3）评估。",
+      "transfer_boundary": "教学/技能习得（迁移测验为结果指标）→ 软件配置界面（任务时间/错误率为指标）：『样例→可一键套用预设』是类比映射，结果指标语义发生变化，属部分失真的类比迁移。",
+      "sources": [
+        {
+          "url": "https://link.springer.com/content/pdf/10.1007/s10648-019-09465-5.pdf",
+          "kind": "publisher",
+          "note": "开放获取全文：31:261-292，样例效应与专长约束原文"
+        },
+        {
+          "url": "https://link.springer.com/article/10.1007/s10648-019-09465-5",
+          "kind": "publisher",
+          "note": "Springer 正式页"
+        },
+        {
+          "url": "https://eric.ed.gov/?id=EJ1217401",
+          "kind": "standard",
+          "note": "ERIC 收录确认"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-KALYUGA-2003-EXPERTISE-REVERSAL",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Kalyuga, S., Ayres, P., Chandler, P., & Sweller, J. (2003). The expertise reversal effect. Educational Psychologist, 38(1), 23-31. https://doi.org/10.1207/S15326985EP3801_4",
+      "claim_verdict": "CONFIRMED",
+      "actual_citation_note": "作者顺序经全文页眉确认：KALYUGA, AYRES, CHANDLER, SWELLER（UOW 仓库元数据误将 Sweller 列首，以正文为准）。",
+      "actual_findings": "全文核验（UOW 机构库 PDF）：摘要明确——对新手高度有效的教学技术在经验更丰富的学习者上会失效甚至产生负后果（'can lose their effectiveness and even have negative consequences'）；机制=熟练者的长时记忆图式使冗余引导构成冗余效应负担；性质为对实证文献的叙述性综述，无单一总效应量。Sweller 2019 综述将其列为 compound effect：所有 CLT 效应均受专长调节。",
+      "discrepancy": "核心主张正确。『不仅拉长操作耗时，还因冗余信息挤占工作记忆而增加错误』是对『负效应』的合理转述，但原文主要指标是学习/测验成绩而非操作耗时；且原文域为教学指导任务，非企业软件专家工作流。",
+      "corrected_claim_zh": "KEEP 核心，建议：『对新手显著有益的分步引导/冗余解释随专长增长先失效后反转（学习与绩效表现下降），机制为冗余信息对已具图式者的工作记忆负担。原文域为教学任务。』",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "决定变量『用户专长水平』在生成期不可静态判定——同一控制台同时服务新手与专家，无条件 MUST『专家任务禁用 Wizard』会在新手场景被本文证伪。可实现为：对『强制、不可跳过的冗长向导』形态单独设 MUST（该形态对任何专长层级都劣，可静态判定），其余降级为 SHOULD 并由运行时按角色自适应（guidance fading）。",
+      "transfer_boundary": "课堂/实验室学习任务 → 企业专家操作流：冗余机制同源、类比较强（Sweller 2019 将其普遍化为 CLT 复合效应），但任务性质与熟练度分布不同，效应量不可照搬。",
+      "sources": [
+        {
+          "url": "https://www.tandfonline.com/doi/abs/10.1207/S15326985EP3801_4",
+          "kind": "publisher",
+          "note": "T&F 正式页 38(1):23-31"
+        },
+        {
+          "url": "https://ro.uow.edu.au/ndownloader/files/50479548",
+          "kind": "author_pdf",
+          "note": "全文：页眉确认作者顺序、摘要核心主张"
+        },
+        {
+          "url": "https://psycnet.apa.org/record/2003-04803-004",
+          "kind": "publisher",
+          "note": "APA PsycNet 记录"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-HICK-HYMAN-1952-CHOICE",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Hick, W. E. (1952). On the rate of gain of information. Quarterly Journal of Experimental Psychology, 4(1), 11-26. https://doi.org/10.1080/17470215208416600；Hyman, R. (1953). Stimulus information as a determinant of reaction time. Journal of Experimental Psychology, 45(3), 188-196. https://doi.org/10.1037/h0056940",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "经 Proctor & Schneider (2018, QJEP 71(6):1281-1299) 权威综述核验：Hick 1952 三个实验，10 灯 10 键装置，实验 1 唯一被试为 Hick 本人（实验 2 的第二被试即后来的 Richard Gregory）；Hick 原拟合式 RT = b·log10(n+1)（+1 容纳『无刺激』），现代通行式 RT = a + b·log2(n) 或按信息熵 RT = a + b·H；Hyman 1953 用 ≤8 个刺激位置 + 假词命名反应，Exp 2/3 操纵出现概率与序列依赖，每被试可拟合成单一函数 RT = a + b·H。斜率典型 ≈150 ms/bit（即 b≈0.15 s/bit），但综述明确：斜率随 S-R 兼容性与练习从 0 到数百 ms 波动；实测集合大小通常 2-10（≤3.3 bits），Longstreth (1988) 结论约 8 个备择（3 bits）以上线性关系失效。",
+      "discrepancy": "① 公式与 0.15 s/bit 数值正确（n+1 形式确为 Hick 原式）；② 『严格线性正比』言过其实——斜率非常数，高兼容映射或大量练习下可趋平；③ 适用域=简单速度化选择反应任务，不适用复杂视觉搜索/菜单扫视；④ 『主操作按钮 ≤3-5 个』是工程启发式阈值，并非该律实测边界（实测上限约 8 个备择/3 bits）。",
+      "corrected_claim_zh": "改写为：『简单选择反应任务（等概率备择约 2-10 个）中 RT = a + b·log2(n)（Hick 原式含 n+1，容纳无刺激情形）；不等概率时 RT 随信息熵 H 线性增长，斜率典型 ≈150 ms/bit，但随 S-R 兼容性与练习可大幅下降甚至趋零。对 UI 的推论是间接的：高频操作前置、低频折叠可减少无效熵，但『主按钮 ≤3-5』是工程阈值而非该律实测边界（线性关系在约 8 个备择/3 bits 以上失效），且菜单选择还叠加视觉搜索时间，不服从本律。』",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "『主操作 ≤3-5』可静态数按钮，但其引用基础（Hick-Hyman）的实测域是键压选择反应而非图形菜单；以该律为据的编译期 MUST 会把间接启发式伪装成物理定律，且斜率非常数使任何数值门控失去物理依据。规则本身可保留，但置信级别应为 SHOULD（或改以信息架构规范立项、不引本律作硬门）。",
+      "transfer_boundary": "灯-键简单选择 RT → 图形菜单/工具栏选择：菜单选择时间被视觉扫描主导（Hick 项占比小），且熟练用户的兼容映射与练习会压平斜率；Longstreth 的 3 bits 有效上限进一步约束外推。",
+      "sources": [
+        {
+          "url": "https://web.ics.purdue.edu/~dws/pubs/ProctorSchneider_2018_QJEP.pdf",
+          "kind": "publisher",
+          "note": "权威综述全文：Hick 实验细节、公式谱系、斜率波动与边界条件"
+        },
+        {
+          "url": "https://journals.sagepub.com/doi/10.1080/17470215208416600",
+          "kind": "publisher",
+          "note": "Hick 1952 正式页（正文 403，DOI 与卷期页经综述与 OA 渠道确认）"
+        },
+        {
+          "url": "https://psycnet.apa.org/doi/10.1037/h0056940",
+          "kind": "doi",
+          "note": "Hyman 1953 JEP 45(3):188-196"
+        },
+        {
+          "url": "https://www.mathematicalpsychology.com/Hick_Hyman_Law",
+          "kind": "standard",
+          "note": "b≈150 ms/bit 典型值与公式两种形式"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-LEROY-2009-ATTENTION-RESIDUE",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Leroy, S. (2009). Why is it so hard to do my work? The challenge of attention residue when switching between work tasks. Organizational Behavior and Human Decision Processes, 109(2), 168-181. https://doi.org/10.1016/j.obhdp.2009.04.002",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "全文核验（作者手稿 PDF）。实验 1（N=78，2×2）：任务 A=字谜（17 条线索），任务 B=审阅 4 份简历 + 意外回忆测验；未完成任务 A 者在任务 B 的回忆成绩显著更差（M=44.71 vs 55.30，F(1,74)=7.02，p=.01，η²=.09）；完成 A 后处于高时间压力者任务 B 表现更好（由完成信心中介，Sobel z=1.93, p=.05）。实验 2（N=84）：以词汇决策任务（letter string 判断词/非词）测量任务 A 目标词与内容词的心理激活；未完成者对 A 内容词 RT 更快（M=571ms vs 612ms，p=.02）＝注意力残留更大。两项实验均为本科生实验室研究。",
+      "discrepancy": "KB 表述『显著降低了在任务 B 上的词汇识别速度与决策表现』混淆了两实验：词汇决策 RT 是实验 2 中对残留的**测量手段**（且发生在 A→LDT 之间，实验 2 根本不执行任务 B）；任务 B 的成绩指标是简历信息回忆量，不是『决策表现』。",
+      "corrected_claim_zh": "改写为：『两项实验室实验（N=78/84）：从未完成任务 A 切换到任务 B 者，任务 B 表现显著更差（简历回忆量 44.71 vs 55.30，p=.01，η²=.09）；词汇决策任务证实未完成任务的线索词仍处于高激活（更快 RT）＝注意力残留。附加发现：完成任务时达成认知闭合（如时间压力促成）能显著减少残留。』",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "效应方向真实且两项实验一致，但直接证据为两项小型本科生实验室研究（字谜/简历任务），到企业审单工作流的外推明显；『单案证据在当前抽屉一站式就绪』可在 spec 静态检查，但按本组严格判据不足以承载 MUST——更接近强启发式（SHOULD）。待与真实工作情境复制研究（如 Leroy & Glomb 后续）合并证据后可复议升级。",
+      "transfer_boundary": "本科生 + 字谜/简历任务（强实验室操纵）→ 企业审单员 + 跨系统查证：任务动机结构、时间压力语义均不同；方向性结论（中途跳转损害下一任务表现）可迁移，效应量不可迁移。",
+      "sources": [
+        {
+          "url": "https://fscourses.s3.ca-central-1.amazonaws.com/TAOF/sophie+Leroy+rgdt6.pdf",
+          "kind": "author_pdf",
+          "note": "作者手稿全文：两实验 N、任务、统计量齐全"
+        },
+        {
+          "url": "https://www.sciencedirect.com/science/article/abs/pii/S0749597809000399",
+          "kind": "publisher",
+          "note": "OBHDP 109(2):168-181, July 2009 正式记录"
+        },
+        {
+          "url": "https://ideas.repec.org/a/eee/jobhdp/v109y2009i2p168-181.html",
+          "kind": "standard",
+          "note": "卷期页独立确认"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-GRIER-2015-NASATLX-META",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Grier, R. A. (2015). How high is high? A meta-analysis of NASA-TLX global workload scores. Proceedings of the Human Factors and Ergonomics Society Annual Meeting, 59(1), 1727-1731. https://doi.org/10.1177/1541931215591373",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "可核验部分：论文真实存在，DOI 解析正常，出处 59(1):1727-1731 无误；官方摘要明言 'a descriptive analysis of over 1000 global NASA-TLX scores from over 200 publications'（>1000 组得分、200+ 篇出版物——与 KB 的量级一致）；ResearchGate 表格页证实论文含『按计分方式的范围与均值』『按任务类型的累积频数分布』等表——与 KB 的域中位数结构性主张吻合。不可核验部分（付费墙内）：『237 篇』的确切值、中位数 49.93、IQR 38.0-60.0、全距 6.21-88.5、各域中位数 42-46/52-56，在所有开放渠道 NOT_FOUND，无法逐字确认。",
+      "discrepancy": "① 摘要只说 'over 200 publications'，『237』具体值未获一手确认；② 中位数/IQR/全距与域中位数未能独立核验（注：49.93 中位数 + 60=75 分位的组合内部自洽，'>60 即前 25%' 与所引 IQR 一致）；③ 需补充两条独立证据链：Hertzum (2021, Ergonomics 64(7):869-878) 以 556 研究给出更大样本常模（域均值 35 休闲-56 体力劳动），可作为并行权威基准；Bolton, Biltekoff & Humphrey (2023, IEEE Trans. Human-Machine Systems 53(3):590-599) 对总分加权提出测量学批评（'mathematically meaningless'），表明以单一总分阈值作硬常模存在争议。",
+      "corrected_claim_zh": "改写为：『Grier (2015, Proc. HFES 59(1):1727-1731) 汇总 200+ 篇论文逾 1000 组 NASA-TLX 总分（一说 237 篇），给出总体与分任务类型的分布常模（中位数约 50，上四分位约 60 ≈ 前 25% 高负荷区）。更稳健的现行常模为 Hertzum (2021, 556 研究)：域均值 35-56。总分阈值仅作 L3 真人实验的参照带，且需注明 TLX/Raw-TLX 计分方式与被试域，不作为设计质量的判定标准。』",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "本质是运行时评估常模：需要真人 NASA-TLX 数据才能触发比较，生成前静态不可判定，不满足 MUST_GATE_OK 的 (c) 条件。且总分常模受 Bolton 2023 测量学批评与 Hertzum 2021 的域/地区/计分方式强调节影响，不应绑定任何编译期行为；作为 L3 评估参照带（SHOULD）成立。",
+      "transfer_boundary": "HFES 传统域（航空/指挥控制/医疗监护/手动操作）→ 企业 Web 控制台任务：必须按任务类型选参照带（KB 区分 42-46 vs 52-56 的方向正确）；中文被试、Raw-TLX（无加权）计分与真实/实验室情境都会造成分布偏移，引用时必须注明计分方式。",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1177/1541931215591373",
+          "kind": "doi",
+          "note": "SAGE 正式页（全文 403）"
+        },
+        {
+          "url": "https://journals.sagepub.com/doi/10.1177/1541931215591373",
+          "kind": "publisher",
+          "note": "摘要：'over 1000 global NASA-TLX scores from over 200 publications'"
+        },
+        {
+          "url": "https://www.researchgate.net/publication/283521725",
+          "kind": "standard",
+          "note": "表格标题证实按计分方式与任务类型的分布结构；59(1):1727-1731"
+        },
+        {
+          "url": "https://mortenhertzum.dk/publ/ERGONOMICS2021.pdf",
+          "kind": "publisher",
+          "note": "Hertzum 2021：556 研究常模（域均值 35-56），确认 Grier 仅报总分"
+        },
+        {
+          "url": "https://research-collective.com/everything-you-need-to-know-about-the-nasa-tlx",
+          "kind": "standard",
+          "note": "引文核验 + Bolton 2023 总分测量学批评"
+        }
+      ]
+    }
+  ],
+  "group_summary": "本组 9 条引用事实层面全部真实：DOI 全部解析，作者/年份/期刊/卷期无误，无一条 MISATTRIBUTED 级张冠李戴，整体可信度高。最重要的发现：① Cowan 2001 经作者全文逐段核验完全支持『纯容量约 4、明确修正 Miller 7±2』——对迁移问题的正式回答：4±1 可以作为 UI 组块数硬上限，但判定对象必须操作化为『决策点要求用户无外部支持同时在脑中比对的独立信息单元』，绝不能是屏幕元素数；这是本组唯一可安全升格为编译期 MUST 的容量门（另 split-attention 的同视区规则亦可 MUST）。② 两处系统性表述偏差需修正：Peterson 1959 的『指数衰减』标签（原文只证干扰下快速遗忘，衰减 vs 干扰未决，18 秒外推到 Tab 切换是类比）与 Leroy 2009 的指标混淆（词汇决策 RT 是残留的测量手段，不是任务 B 成绩；任务 B 指标是简历回忆量）。③ Hick-Hyman 与 Kalyuga 两条的关键参数依赖用户状态（S-R 兼容性/练习/专长水平），生成期不可静态判定，全部降为 SHOULD；Grier 2015 是运行时评估常模，具体分位数（49.93/38-60/6.21-88.5/237 篇）困于付费墙无法逐字核验，建议以 Hertzum 2021（556 研究）为并行常模并强制注明计分方式。最终分级：MUST_GATE_OK 仅 2 条（COWAN-2001 限定操作化、SWELLER-1992）；其余 7 条 SHOULD_ONLY。"
+}

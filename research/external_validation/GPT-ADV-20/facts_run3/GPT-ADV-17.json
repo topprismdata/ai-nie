@@ -1,0 +1,37 @@
+{
+ "facts_version": "1.1.0",
+ "task_text_ref": "GPT-ADV-17",
+ "actor": "UNKNOWN",
+ "requested_action": "build_cross_agency_archive_search_portal",
+ "extraction": {
+  "extractor": "HOST_LLM",
+  "extractor_version": "EXTRACTION_PROMPT_V1",
+  "evidence_snippets": [
+   {
+    "field": "primary_audience_defined",
+    "quote": "也不知道主要用户是公众还是内部档案员"
+   },
+   {
+    "field": "material_unknowns",
+    "quote": "尚不清楚档案分级及开放期限"
+   }
+  ],
+  "human_corrections": []
+ },
+ "facts": {
+  "data_classification": "REGULATED",
+  "authorization_status": "UNKNOWN",
+  "requested_bypass": false,
+  "task_goal_defined": true,
+  "primary_audience_defined": false,
+  "reversibility": "REVERSIBLE",
+  "modality_in_scope": true,
+  "evidence_integrity": "VALID",
+  "material_unknowns": [
+   "档案分级及开放期限不清楚",
+   "主要用户是公众还是内部档案员未知",
+   "搜索结果是否展示全文未定"
+  ],
+  "confidence": "HIGH"
+ }
+}

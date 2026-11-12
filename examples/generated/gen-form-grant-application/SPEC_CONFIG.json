@@ -1,0 +1,95 @@
+{
+  "task_id": "gen-form-grant-application",
+  "spec_id": "spec-generated-gen-form-grant-application-v1",
+  "title": "gen-form-grant-application — AI-NIE 生成型多会话表单工作台（结构由义务编译器保证，语义槽位待宿主补全）",
+  "states": {
+    "loading": "panel-load",
+    "normal": "panel-case",
+    "empty": "panel-empty",
+    "validation_error": "panel-errors",
+    "permission_blocked": "panel-permission",
+    "review": "panel-review",
+    "success": "panel-success"
+  },
+  "form_sections": [
+    {
+      "id": "sec-01",
+      "title": "第一节：申请机构信息",
+      "fields": [
+        {
+          "id": "input-org-name",
+          "label": "申请机构全称",
+          "type": "text",
+          "min_len": 4,
+          "required": true
+        },
+        {
+          "id": "input-org-id",
+          "label": "登记证书编号",
+          "type": "text",
+          "min_len": 6,
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "sec-02",
+      "title": "第二节：项目预算",
+      "fields": [
+        {
+          "id": "input-amount",
+          "label": "申请资助总额（元）",
+          "type": "number",
+          "min": 1,
+          "max": 99999999,
+          "required": true
+        },
+        {
+          "id": "input-amount-note",
+          "label": "预算分项说明（≥12 字）",
+          "type": "text",
+          "min_len": 12,
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "sec-03",
+      "title": "第三节：支撑材料",
+      "fields": [
+        {
+          "id": "select-material",
+          "label": "材料完备性声明",
+          "type": "select",
+          "options": [
+            "",
+            "已齐备",
+            "部分缺失（附说明）"
+          ],
+          "required": true
+        },
+        {
+          "id": "input-contact",
+          "label": "项目负责人联系方式",
+          "type": "text",
+          "min_len": 7,
+          "required": true
+        }
+      ]
+    }
+  ],
+  "flags": {
+    "draft": true,
+    "offline": false,
+    "conflict_recovery": true,
+    "review_gate": false,
+    "receipt": false,
+    "rollback": false,
+    "sim_isolation": false,
+    "audit_note": false,
+    "ai_panel": false,
+    "progress": true
+  },
+  "receipt_prefix": "RECEIPT",
+  "rollback_prefix": "ROLLBACK-TOKEN"
+}

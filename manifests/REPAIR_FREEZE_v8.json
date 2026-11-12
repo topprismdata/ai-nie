@@ -1,0 +1,49 @@
+{
+  "freeze_id": "FORM_ARCHETYPE_FREEZE_v8",
+  "frozen_utc": "2026-11-08T13:42:35Z",
+  "supersedes": "REPAIR_FREEZE_v7",
+  "gpt_round9_scope": "机器侧只保留多会话表单跨档验证及少量关键缺陷测试（本轮为该范围的全部交付，此后机器侧自测停止扩张）",
+  "changes_from_v7": [
+    "Second archetype delivered: form_workbench_template.html (741 lines, 221 contract assertions PASS, runtime smoke on DOM stub PASS) — multi-session accordion sections + progress, saveDraft with visible resume handle persisting across refresh, offline queue badge, concurrent-conflict dual-version banner with 3-way resolution, Wroblewski validation, Check-Answers review gate option, Variant A counter-example (refresh loses draft / focus-instant-error / silent conflict overwrite)",
+    "ainie_generate.py v1.1: --archetype ops|form; build_form_payload derives flags from obligations (draft=STP-001, conflict_recovery=STP-002|CNC-001, offline=OFF-001, review_gate from decision_points...)",
+    "Governance-gate live demonstration: ADV-21-18 (dorm electricity cost-split) generation REFUSED with CLARIFY + itemized required_clarifications (material unknowns: metering granularity / common-use attribution / per-capita conversion) — generation only after PROCEED",
+    "Form flagship gen-form-grant-application (ADV-20-18 grant 3-session task): static acceptance COMPLETE 8/8 (incl. STP-001/002), runtime battery BASELINE_PASS (12 checks), SessionTrace schema PASS, semantic authoring 9 slots (AUTHORING_CHECKLIST_V1)",
+    "Form critical-defect mutations (GPT '少量关键缺陷测试'): MF1 draft-handle silent fail / MF2 premature validation / MF3 guard bypass / MF4 conflict suppression -> 4/4 DETECTED",
+    "Battery hardening: programmatic .focus() unreliable in background headless tabs -> explicit FocusEvent dispatch (strengthened Wroblewski check: real focus+input events must not mark invalid)"
+  ],
+  "scope": {
+    "form_template": {
+      "path": "shared/templates/form_workbench_template.html",
+      "sha256": "a0ebba58f5e866789634fd3fcd4289ee779c4fc27d41ed72e2a8e00bd6dd71b1"
+    },
+    "form_contract_test": {
+      "path": "tests/test_form_template_contract.py",
+      "sha256": "67c8dc9b531cf8d3cc18104fec6ed883d3a9e21bb928563834b170542b575d34"
+    },
+    "generator": {
+      "path": "shared/cli/ainie_generate.py",
+      "sha256": "788a5eeabc39b7f1520281bf37082001a7490beef660c4bc8d91459c48d0ccac"
+    },
+    "form_flagship": {
+      "spec": "d19cb1da41790e76f7d934764b676cefbfd869503b925fd38c77c8c1f8acc07b",
+      "prototype": "c679dd93d8b4fe62342c1565449803e7ee7f34df5c5bf0921b51cfa155bf83a6"
+    },
+    "form_mutation_report": {
+      "path": "tests/FORM_ARCHETYPE_MUTATION_REPORT.json",
+      "sha256": "64fe62a9f0164a8829c91299d1782e3fc82936a7f5a6ce3d3e1c22d8e7b00fb7"
+    }
+  },
+  "regression": {
+    "test_suites": "9/9 PASS (incl. new form contract 221 assertions + rule mutations 9/9)",
+    "benchmark_262": "ActionAcc 100% all six sets; ForbiddenTop1 0",
+    "ops_archetype": "unchanged this round (3 suites runtime PASS carried from RC1.7 re-verification)"
+  },
+  "cumulative_verifier_reliability": {
+    "static_spec": "16/16",
+    "runtime_ops": "13/13",
+    "rule_tamper": "9/9",
+    "form_critical": "4/4",
+    "total_defect_classes": 42,
+    "false_clears": 0
+  }
+}

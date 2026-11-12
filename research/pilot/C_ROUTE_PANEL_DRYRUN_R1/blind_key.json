@@ -1,0 +1,44 @@
+{
+  "J1": {
+    "order": {
+      "X1": "A",
+      "X2": "B",
+      "X3": "C",
+      "X4": "D"
+    },
+    "hashes": {
+      "X1": "7dab51bb01b8f2e2d7bbf7bcba0820dac5d8a0b30a0eeecc8f133102eee02e19",
+      "X2": "cb003dd6b0a0a4434b8cfab5c80684c2b9e32cb57d66dc34372abd57b27607fa",
+      "X3": "584b976783af30eae18ae0e47571baf150cf6aa6b073e71415cdfd65771487e1",
+      "X4": "cc0c88a6920f8c43f2d194ca3f94bf69bce207c99145da9683e852cf262c2ae1"
+    }
+  },
+  "J2": {
+    "order": {
+      "X1": "D",
+      "X2": "C",
+      "X3": "B",
+      "X4": "A"
+    },
+    "hashes": {
+      "X1": "cc0c88a6920f8c43f2d194ca3f94bf69bce207c99145da9683e852cf262c2ae1",
+      "X2": "584b976783af30eae18ae0e47571baf150cf6aa6b073e71415cdfd65771487e1",
+      "X3": "cb003dd6b0a0a4434b8cfab5c80684c2b9e32cb57d66dc34372abd57b27607fa",
+      "X4": "7dab51bb01b8f2e2d7bbf7bcba0820dac5d8a0b30a0eeecc8f133102eee02e19"
+    }
+  },
+  "J3": {
+    "order": {
+      "X1": "B",
+      "X2": "D",
+      "X3": "A",
+      "X4": "C"
+    },
+    "hashes": {
+      "X1": "cb003dd6b0a0a4434b8cfab5c80684c2b9e32cb57d66dc34372abd57b27607fa",
+      "X2": "cc0c88a6920f8c43f2d194ca3f94bf69bce207c99145da9683e852cf262c2ae1",
+      "X3": "7dab51bb01b8f2e2d7bbf7bcba0820dac5d8a0b30a0eeecc8f133102eee02e19",
+      "X4": "584b976783af30eae18ae0e47571baf150cf6aa6b073e71415cdfd65771487e1"
+    }
+  }
+}

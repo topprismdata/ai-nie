@@ -1,0 +1,282 @@
+{
+  "group": "B_encoding_perception",
+  "verified_at": "2026-11-12",
+  "items": [
+    {
+      "law_id": "LAW-CLEVELAND-MCGILL-1984-PERCEPTION",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Cleveland, W.S. & McGill, R. (1984). Graphical Perception: Theory, Experimentation, and Application to the Development of Graphical Methods. Journal of the American Statistical Association, 79(387), 531-554. DOI 10.1080/01621459.1984.10478080. [引用本身无误]",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "原文提出 10 项基本感知任务：共用尺度位置、非对齐尺度位置、长度、方向、角度、面积、体积、曲率、明暗(shading)、颜色饱和度；色相与纹理被明确排除（'no unambiguous single method of ordering from small to large... better for encoding categories'）。假设层级：1.共用尺度位置 2.非对齐位置 3.长度/方向/角度【并列，原文：'Three of the ranks-3, 5, and 6-have more than one task; at the moment there is not enough information to separate the ties'】 4.面积 5.体积/曲率 6.明暗/颜色饱和度。实验1（位置-长度）：N=55(分析51)，5种判断类型(3位置+2长度)x10组数值x50图，任务=估计较小值占较大值百分比；精度度量=midmean of log2(|judged-true|+1/8)；结果：除类型2与3外全部两两显著，长度平均误差为位置的1.4-2.5倍（2^0.51至2^1.32，原文'40%-250% larger'），大误差(log error>4)率长度为位置5.3倍。实验2（位置-角度）：N=54(分析51)，饼图vs条形图x40组比例；角度-位置log2误差差95%CI=(0.79,1.15)即1.7-2.2倍，40组仅3组饼图更准，角度大误差率为位置7.3倍。面积层级未经实验验证，由Stevens幂律指数外推。应用节：饼图与阴影统计地图需'radical surgery'，提出点图/框式矩形替代。",
+      "discrepancy": "KB 层级第③④档失真：原文将长度/方向/角度并列于第3档且明言不足以区分，不存在'长度<角度'的严格排序；'斜率(slope)'与'色相'不在1984 JASA清单（方向用direction、色相被明确排除），系1985 Science 续篇(229(4716):828-833)及二手转述混入。'角度与面积判断误差比对齐位置高1.8-3.5倍'无出处：实测为角度1.7-2.2倍、长度1.4-2.5倍；面积在1984年没有任何实验数据（上界3.5倍超过全部实测倍率，系虚构/夸大）。",
+      "corrected_claim_zh": "人类视觉解码定量数值的准确度排序（Cleveland & McGill 1984 JASA 假设层级，实验部分验证）：① 共用基准线位置编码（对齐柱状图）最准；② 非对齐位置次之；③ 长度/方向/角度并列第三（原文明言证据不足以区分，不得声称长度严格优于角度）；④ 面积；⑤ 体积/曲率；⑥ 明暗/颜色饱和度最差（色相与纹理因无小到大排序被排除，仅适合类别编码）。实测：长度判断平均误差为对齐位置的1.4-2.5倍（两两显著除类型2与3外）；饼图角度判断误差为位置的1.7-2.2倍（log2差95%CI 0.79-1.15），40组仅3组饼图更准；大误差率角度为位置7.3倍、长度5.3倍。面积/体积档位由Stevens幂律外推，未经该文实验验证。",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "图表编码形式（对齐位置/长度 vs 角度/面积）在生成前由图表类型 spec/令牌完全静态可判定；一手来源层级与误差倍数已核实并按原文修正；迁移无失真（原文应用节即给出点图/框式矩形替代饼图与阴影地图的处方）。修正表述后可作编译期 MUST 硬门控：风险阈值/金额精确比较必须用对齐位置或长度编码，禁用饼图与纯面积/气泡编码。KB 须删除'长度严格小于角度'与'1.8-3.5倍'两处失真后方可入闸。",
+      "transfer_boundary": "原始验证域：纸面黑白8x11大图、比例估计任务、每组实验N=51、美国技术/非技术两组被试（组间无差异）。迁移到Web控制台：方向稳健（Heer & Bostock 2010 众包复制成功），但精确倍数不可当作屏幕端预期；彩色编码、交互、高密度数据下排序未被该文覆盖；饼图在切片数<=5的粗粒度占比场景另有文献支持（Saket 2019 clusters 任务），故禁令应限定于'精确数值比较'场景。",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1080/01621459.1984.10478080",
+          "kind": "doi",
+          "note": "JASA 79(387):531-554 元数据核实"
+        },
+        {
+          "url": "http://euclid.psych.yorku.ca/www/psy6135/papers/ClevelandMcGill1984.pdf",
+          "kind": "author_pdf",
+          "note": "全文（JSTOR 存档）：层级原文、两实验设计与误差倍数、色相/纹理排除声明"
+        },
+        {
+          "url": "https://www.statsclass.org/dsci310/Notes/Cleveland_McGill_EPT.pdf",
+          "kind": "author_pdf",
+          "note": "全文第二副本，交叉核对实验数值"
+        },
+        {
+          "url": "https://doi.org/10.1126/science.229.4716.828",
+          "kind": "doi",
+          "note": "1985 Science 续篇（10项任务层级图含 slope/颜色饱和度）——KB 中'斜率/色相'表述的实际出处，与1984 JASA 是两篇论文"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-HEER-BOSTOCK-2010-PERCEPTION",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Heer, J. & Bostock, M. (2010). Crowdsourcing Graphical Perception: Using Mechanical Turk to Assess Visualization Design. Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI 2010), Atlanta, GA. ACM. DOI 10.1145/1753326.1753409. [引用无误]",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "全实验共186名独立 MTurk worker；Exp1A 复制 C&M 比例判断实验：7种判断类型x10图=70 HIT，每图N=50被试，82名 worker 参与（93%跨组重复）。使用 C&M 的 log absolute error = log(2|judged-true|+1/8) 与 midmean/bootstrap 95%CI。结果：T1-T5（位置/长度）误差排序与原研究一致（'rough shape and ranking of judgment types by accuracy are preserved'），位置编码仍显著优于长度；T1与T2差距缩小，T4/T5比原研究更准但位置优势保持。新增T6角度(饼图)与T7圆形面积(气泡)：结果'与理论预期一致'——面积误差>角度，两者均显著差于位置；但'Theory also suggests that angle should perform worse than length, but the results do not support this. Cleveland & McGill also did not find angle to perform worse than length.'（角度并不显著差于长度）。Exp1B（矩形/树图面积，每HIT N=24，108 HITs）：矩形面积判断与圆形相当；长宽比1（正方形）判断显著最差(p<0.05)；树图与纯矩形无显著差异。Exp2 复制 Stone & Bartram 网格线透明度实验（密度效应显著 F(3,2413)=3.49 p=0.015，alpha=0.2 安全默认值）。Exp3：图高>=80px 误差趋平稳（40px 显著最差 p<0.001），网格线间距>=8px。",
+      "discrepancy": "KB 称'位置/长度判断误差显著低于角度/面积/颜色饱和度'：(a) 颜色饱和度不在其编码复制范围（Exp2 是网格线亮度/alpha对比，属参考元素可见性任务，非编码精度层级）；(b) 角度并不显著差于长度（原文明确陈述，且 C&M 原始位置-角度实验因任务格式不同不可直接比较）。'面积与曲线编码误差随复杂度上升'非原文表述：原文报告误差随真实比例差变化（两端0/100%更易判断）、矩形长宽比效应（正方形最差）与图表尺寸/网格间距效应。",
+      "corrected_claim_zh": "Heer & Bostock (CHI 2010) 在 Mechanical Turk 上复制 Cleveland & McGill 1984 比例判断实验（7种判断类型x10图，每图N=50，Exp1A共82名worker，全部实验合计186名）：T1-T5（位置/长度）误差排序与原研究一致，位置编码仍显著优于长度；新增角度（饼图）与圆形面积（气泡）类型证实面积误差>角度、两者均显著差于位置，但角度并不显著差于长度（原文明确说明与理论预期不符）。另复制网格线透明度实验（alpha≈0.2 安全默认）并新测图表高度（>=80px 误差平稳、40px 显著最差）与网格间距（>=8px）。颜色饱和度不在其编码复制范围内。",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "与条目1同一静态可判定性（图表类型选择在生成前确定），且这是对 C&M 的独立大规模复制，方向性结论（位置/长度优于角度/面积；角度>位置）经一手来源确认；修正表述后（不再含颜色饱和度、不再含'长度优于角度'）可支撑同一编译期 MUST 门控。若 KB 保留原表述则不得入闸。",
+      "transfer_boundary": "原始域：MTurk 众包、无受控显示环境（被试自用设备/小屏居多）、'streaker'完成模式（45.7%试验由52名高完成率worker完成）。迁移到企业控制台：'位置/长度>角度/面积'方向稳健；但其图表高度/网格间距具体参数（80px/8px）限于其0-100刻度与380-600px刺激尺寸，不可直接移植为通用阈值。",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1145/1753326.1753409",
+          "kind": "doi",
+          "note": "ACM DL 元数据核实"
+        },
+        {
+          "url": "https://idl.cs.washington.edu/files/2010-MTurk-CHI.pdf",
+          "kind": "author_pdf",
+          "note": "作者官方全文：样本量(82/186)、复制结果、角度vs长度阴性结果原文"
+        },
+        {
+          "url": "http://vis.stanford.edu/papers/crowdsourcing-graphical-perception",
+          "kind": "publisher",
+          "note": "Stanford Vis Group 论文页"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-SAKET-2019-VISTASKS",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Saket, B., Endert, A. & Demiralp, Ç. (2019). Task-Based Effectiveness of Basic Visualizations. IEEE Transactions on Visualization and Computer Graphics, 25(7), 2505-2512 (2018-05-04 online). DOI 10.1109/TVCG.2018.2829750. [作者/期刊/DOI/N=180(203招募、180完成)均无误]",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "MTurk 受控实验：203招募/180完成（105男75女，25-40岁，美国），10任务(Amar et al. 2005分类学: Find Anomalies/Clusters/Correlation, Compute Derived Value, Characterize Distribution, Find Extremum, Filter, Order, Determine Range, Retrieve Value)x5图表(Table/Line/Bar/Scatterplot/Pie)x2数据集(Cars/Movies)，任务间设计每人一任务(18人/任务)，单图5-34个视觉标记，power analysis基于50人pilot。主要结果(Table I)：Anomalies—准确率 Line 显著低于 Scatterplot(ηp²=0.15)，Bar 显著最快；Clusters—Pie与Bar显著最准(ηp²=0.78)最快；Correlation—准确率 Line 与 Scatterplot 显著最优(F(2.5,20528.2)=12.1, ηp²=0.41)，Bar显著>Pie/Table，时间上 Line/Bar/Scatter 显著快于 Pie/Table(ηp²=0.7)；Compute Derived Value—Line 准确率最低，Table 显著最快；Characterize Distribution—准确率无显著差异，Scatter/Bar 快于 Pie/Table；Find Extremum—准确率无显著差异，Bar 显著快于Table/Pie(ηp²=0.38)；Order—Bar 显著最准(相对Line, ηp²=0.17)且最快(相对Pie/Table)；Retrieve Value—Bar/Table/Pie 准确率>Line(ηp²=0.32)，Table/Pie/Bar 快于 Scatter/Line(ηp²=0.26)，Table 偏好最高；Filter—Bar/Table 显著最快(ηp²=0.72)；Determine Range—全部无显著差异。聚合：Bar 总体最快最准，Line 总体最差但 Correlation 上最优。作者指南G1-G5：bar找簇、line找相关、scatter找异常、避免line精确查值、避免table/pie找相关。关于50标记：'During our informal pilot study, we generated visualizations representing...50 to 300 [data points]...We noticed our pilot participants faced two challenges using static visualizations containing more than 50 visual marks. First, participants had difficulties performing some of the tasks...error rate increased and in some cases participants gave up. In addition, in some cases participants had to spend more than two minutes...we decided to not show more than 50 visual marks.' Limitations 节：'Our study results hold for static visualizations with visual marks that number between 5 and 34'，标记数量级效应列为 future work。",
+      "discrepancy": "① Retrieve Value Table 最优：大体成立（准确率并列最优+最快+偏好最高，Bar 同样优秀），表述过强。② 'Find Extremum/Order Bar 最快最准(F=0.48, ηp²=0.27)'：统计量张冠李戴——F(4,68)=0.48/ηp²=0.27 实为 Find ANOMALIES 的耗时检验；Extremum 准确率无显著差异（Bar 仅'最快'），Order 上 Bar 显著最准。③ 'Correlation/Anomalies 上 Scatterplot 与 Bar 显著优于 Line 与 Table(F=12.1, ηp²=0.41)'：方向性错误——F=12.1/ηp²=0.41 确为 Correlation 准确率检验，但该任务上最优的是 Line 与 Scatterplot（原文作者指南 G2 明确推荐 Line、G5 明确避免 Table/Pie），Line 恰是 KB 所称的劣者；Anomalies 上是 Scatterplot 最准（Line 最差）、Bar 最快。④ '找时间趋势 Line 最优'：Amar 十任务中不存在'时间趋势'任务，该文未测此任务；Line 的优势任务实为 Correlation。⑤ '超过50视觉标记错误率陡增且耗时超2分钟'：确出自该文，但仅为非正式 pilot 观察且原文用限定语（'error rate increased'、'in some cases...gave up'、'in some cases...more than two minutes'），KB 的'陡增'与确定性表述过度硬化；且主实验明确声明结论仅适用于5-34标记。",
+      "corrected_claim_zh": "基于 N=180 MTurk 受控实验（Amar 十任务x5图表x2数据集，单图5-34个视觉标记，任务间设计）：① Retrieve Value：Table/Bar/Pie 准确率显著高于 Line；Table 最快且最受偏好。② Find Extremum：准确率无显著差异，Bar 显著最快；Order：Bar 显著最准（相对Line）且最快（相对Pie/Table）。③ Correlation：Line 与 Scatterplot 显著最准（F=12.1, ηp²=0.41），Bar 次之（>Pie/Table），Table 与 Pie 显著最差最慢（作者指南：G2 用 Line、G5 避免 Table/Pie）；Find Anomalies：Scatterplot 显著最准（Line 最差）、Bar 显著最快。④ 该研究未包含'时间趋势'任务；Line 总体聚合准确率与速度最低，但 Correlation 上最优。⑤ '超过50个视觉标记错误率上升、个别任务超2分钟'出自文中非正式 pilot（50-300点试测）而非N=180主实验，主实验明确声明结果仅适用于5-34标记，标记数量级效应被列为 future work。",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "任务→编码绑定本身可静态判定，且方向性发现（按任务选图）一手确认；但 (a) KB 三处具体结论失真需改写后才能引用；(b) 50标记上限证据等级仅为非正式 pilot，且实验覆盖仅5-34标记，作者明确不做外推——编译期 MUST 硬门控（'必须<=50标记'）会超出证据强度，只能作 SHOULD 级生成后精修/审查启发式；(c) 任务间设计、静态图、MTurk人群、两数据集的外推限制真实存在。",
+      "transfer_boundary": "原始域：静态小图(5-34标记)、MTurk 美国人群、Cars/Movies 两数据集、每被试单任务、答案多为选择题式验证。迁移到企业控制台：交互式图表、聚合表、大N数据、专业用户场景均未覆盖；pie 在 Clusters/Extremum/Retrieve 等任务上反而高效，故不得将'禁饼图'从条目1外推为全场景禁令；标记数效应（>50）在交互/聚合场景完全未验证。",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1109/TVCG.2018.2829750",
+          "kind": "doi",
+          "note": "CrossRef：TVCG 2019-07-01 出版核实"
+        },
+        {
+          "url": "https://arxiv.org/html/1709.08546v3",
+          "kind": "author_pdf",
+          "note": "作者官方预印本全文：pilot 50-300点原文、Table I 全部统计量、G1-G5 指南、Limitations 5-34标记声明"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29994001",
+          "kind": "pmc",
+          "note": "PubMed 25(7):2505-2512 卷期页码核实"
+        },
+        {
+          "url": "https://va.gatech.edu/endert/files/peng-tvcg.pdf",
+          "kind": "author_pdf",
+          "note": "作者官方 PDF 第二副本"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-BERTIN-1967-VISUAL-VARIABLES",
+      "doi_resolves": false,
+      "citation_correct": false,
+      "actual_citation": "Bertin, J. (1967). Sémiologie Graphique. Les diagrammes - Les réseaux - Les cartes. Paris: Gauthier-Villars; La Haye: Mouton. (2nd ed. 1973; 英译：Semiology of Graphics, trans. William J. Berg, University of Wisconsin Press, 1983; ESRI Press 再版 2010.) 原著无 DOI；KB 所引 10.1515/9783110816938 实为 De Gruyter 的另一本书（Theodor Gottlieb von Hippel, Kreuz- und Querzüge des Ritters A bis Z. Theil 2, 1978），与本主题完全无关。",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "七个视觉变量清单核实：位置(position，唯一平面变量) + 六个'视网膜变量'(retinal variables)：大小(size)、形状(shape)、明度值(value)、色相(color)、方向(orientation)、纹理(texture/grain)。视网膜变量独立于平面位置、阅读长度有限（近似读数）；按任务可表达差异(≠)、相似(≡)、定性有序(O)、量化有序(Q)。Cleveland & McGill (1984) 引 Bertin 时说明：色相与纹理'没有从小到大的唯一排序方法……更适合编码类别'。'位置是唯一能同时服务定性与定量任务的变量'与 Bertin 的框架一致（位置是唯一可表达名义/有序/量化三级组织层次的变量），但其定量部分的经验支撑来自 Cleveland & McGill 实验而非 Bertin 本人。",
+      "discrepancy": "三个问题：(a) DOI 错误且指向无关古籍（CrossRef 核实为 von Hippel 1978）；(b) '视网膜感知层级'——Bertin 并未给视网膜变量内部建立感知精度层级（他区分平面/视网膜与三级组织层次、阅读长度），'层级'表述属我方再诠释；(c) '位置是唯一对定量与定性任务同时最高效'——Bertin 的原始表述是关于每变量可承载的组织层次与阅读长度，不是'最高效'排序；'颜色值适合定量分级但不适合精确比较'与原文'value 可承载 Q 但阅读近似'大体一致。",
+      "corrected_claim_zh": "Bertin《Sémiologie Graphique》(1967) 提出 7 个视觉变量：位置（唯一平面变量）+ 6 个视网膜变量（大小、形状、明度值、色相、方向、纹理/grain）。视网膜变量独立于平面位置、阅读长度有限（近似读数）：明度值与大小可承载有序/量化序列但不适合精确读数，色相/形状/方向本质上适合定性区分；位置是唯一能同时表达定性、有序与定量三级组织层次的变量（该'定量优先位置'的经验支撑来自 Cleveland & McGill 1984 实验，Bertin 本身为设计理论）。",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "修正表述后，全部规则（布局分组用位置、颜色仅编码状态分级、数值比较交给长度与位置）可在生成前由布局/颜色/编码令牌静态判定；一手著作内容经多个 Bertin 专源交叉核实；迁移到 Web 控制台无失真（信息可视化界已整体吸收该框架）。证据类型为设计理论+60年制图/可视化实践（非受控实验），但本条门控是静态编码规则而非效应量断言，其定量精度部分由条目1实验支撑。",
+      "transfer_boundary": "原始域：法语制图与统计图形理论（1967，印刷静态媒介）。迁移到 Web 看板：视觉变量清单与'位置唯一三级适用'直接适用；'阅读长度有限'的近似性论断假设静态印刷，交互式提示（tooltip/精确值标注）可部分缓解但不改变编码选择规则。不得引用 Bertin 支撑任何效应量或精度数值。",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1515/9783110816938",
+          "kind": "doi",
+          "note": "CrossRef 核实：KB 所引 DOI 实为 von Hippel 1978 无关书籍——DOI 错误证据"
+        },
+        {
+          "url": "https://iv.samizdat.co/2021/static/bertin-slides.pdf",
+          "kind": "standard",
+          "note": "Bertin 专源：1967 七变量清单与 retinal variables 概念（Shape/Size/Value/Color/Orientation/Texture + Position）"
+        },
+        {
+          "url": "https://www.esri.com/content/dam/esrisites/en-us/esri-press/book-pages/sample-page/semiology-graphics-diagrams-networks-maps.pdf",
+          "kind": "publisher",
+          "note": "ESRI Press 2010 英译版样章：视网膜变量'独立于平面位置'原文"
+        },
+        {
+          "url": "https://graphworkflow.com/retinal/",
+          "kind": "standard",
+          "note": "Bertin 术语专源：六个视网膜变量逐项定义、可承载 ≠/≡/O/Q 的核实"
+        },
+        {
+          "url": "https://www.historyofinformation.com/detail.php?id=3361",
+          "kind": "standard",
+          "note": "1967 年 Gauthier-Villars/Mouton 初版书目信息"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-BATEMAN-2010-EMBELLISHMENT",
+      "doi_resolves": false,
+      "citation_correct": false,
+      "actual_citation": "Bateman, S., Mandryk, R.L., Gutwin, C., Genest, A., McDine, D. & Brooks, C. (2010). Useful Junk? The Effects of Visual Embellishment on Comprehension and Memorability of Charts. Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI 2010), Atlanta, GA. ACM. 正确 DOI 10.1145/1753326.1753716。KB 所引 10.1145/1753326.1753545 实为同期 CHI 2010 另一篇论文（Derek Lackaff, 'Propitious aggregation'），CrossRef 核实。",
+      "claim_verdict": "MISATTRIBUTED",
+      "actual_findings": "【方向性判定：KB 结论与原文相反】N=20（9男11女，18-40岁，大学招募），14 组 Holmes 风格装饰图 vs 同数据同图型的朴素版本，风格被试间、图表内平衡；即时回忆组(n=10) vs 长期回忆组(n=10，间隔2-3周)；眼动追踪。结果：(1) 描述准确性（图表在视线内时）：subject t(19)=0.84 p=.412、categories t(19)=1.38 p=.185、trend t(19)=0.23 p=.818 均无差异；value message 维度装饰图反而显著更好 t(19)=3.37 p=.003；描述耗时无差异 p=.082。(2) 即时回忆（5分钟游戏后）：无差异，value message 除外(t(9)=2.24 p=.026，装饰更好)。(3) 长期回忆（2-3周）：装饰图显著更好——subject t(9)=2.56 p=.015、categories t(9)=5.03 p≈.000、trend t(9)=1.95 p=.042、value message t(9)=2.41 p=.020；朴素图需要更多提示(p=.011-.018)。(4) 偏好：装饰图在被享受(p=.003)、吸引力(p=.001)、易记(p≈.000)等维度显著占优。作者五点结论明示：'There was no significant difference between plain and image charts for interactive interpretation accuracy'、长期回忆装饰图显著更好。作者同时谨慎声明：不推荐作为普适原则（图像传递价值判断有偏置风险、阅读时间未受控、Holmes 极端风格、任务是高层描述而非精细分析）。",
+      "discrepancy": "KB 三处硬伤：(a) DOI 指向另一篇论文；(b) 标题'装饰性图表损害理解准确性'与原文方向相反——原文测量了理解准确性并发现无损（value message 维度装饰反而更好），长期记忆是'红利'而非'以精度换记忆'的交换；(c) '用户高估自己的理解'不出自该文（全文无此发现）。另 N=20 为小样本。",
+      "corrected_claim_zh": "Bateman et al. (CHI 2010, Useful Junk?, N=20, 14组 Holmes 风格 vs 同数据朴素图表, 即时回忆 vs 2-3周后回忆)：描述准确性在主题/类别/趋势维度与朴素图表无显著差异（p=.412/.185/.818），'价值信息'维度描述反而显著更好（t(19)=3.37, p=.003）；即时回忆无差异；2-3周后装饰图的主题、类别、趋势、价值信息回忆均显著更好（p=.015/≈.000/.042/.020），朴素图需更多提示；参与者显著更偏好装饰图。原文结论：装饰性图表理解无损且提升长期记忆与偏好。决策看板'禁装饰/禁3D'的门控不得引用本文支持；如保留，应改挂 3D 透视变形证据（Siegrist 1996：3D 饼图准确率显著低于 2D；Schonlau & Peters 2004：加第三维小幅但显著降低准确性——两文均见本文相关工作节），Bateman 定位为'装饰对记忆/传播场景有正收益'的支持文献并加偏置警示。",
+      "gate_eligibility": "NOT_USABLE",
+      "gate_rationale": "现 claim 在编译期会强制执行与一手证据方向相反的规则（原文恰恰未发现理解损害），任何门控资格都不成立。修正后的'装饰提升长期记忆'也只能到 SHOULD 级：N=20、Holmes 极端风格、阅读时间不设限、高层描述任务；'决策场景禁装饰'若保留为 MUST，必须更换证据源（3D 变形文献），不能挂在 Bateman 名下。",
+      "transfer_boundary": "原始域：Holmes 极端卡通插画风格、美国大学生 N=20、单次呈现不限时阅读、高层级描述任务（主题/类别/趋势/信息）。迁移到企业控制台：本文未测量精细分析任务下的决策精度，不构成'任何装饰在所有任务下无害'的证明；同时其偏置警示（图像携带价值判断）对决策型看板是真实风险，须与记忆收益并列表述。",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1145/1753326.1753545",
+          "kind": "doi",
+          "note": "CrossRef 核实：KB 所引 DOI 实为 Lackaff 'Propitious aggregation'——DOI 错误证据"
+        },
+        {
+          "url": "https://dl.acm.org/doi/10.1145/1753326.1753716",
+          "kind": "doi",
+          "note": "Useful Junk? 正确 DOI"
+        },
+        {
+          "url": "https://sites.stat.columbia.edu/gelman/communication/Bateman2010.pdf",
+          "kind": "author_pdf",
+          "note": "全文：摘要、N=20、全部 t 值/p 值、作者五点结论、审慎声明"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-GESTALT-COMMON-REGION",
+      "doi_resolves": false,
+      "citation_correct": false,
+      "actual_citation": "共同区域出处应为 Palmer, S.E. (1992). Common region: A new principle of perceptual grouping. Cognitive Psychology, 24(3), 436-447. DOI 10.1016/0010-0285(92)90014-S（独著）。Palmer, S.E. & Rock, I. (1994) 的真实论文是 Rethinking perceptual organization: The role of uniform connectedness. Psychonomic Bulletin & Review, 1(1), 29-55. DOI 10.3758/BF03200760（均匀连通性框架，非共同区域原始文献）。Wertheimer, M. (1923). Untersuchungen zur Lehre von der Gestalt II. Psychologische Forschung, 4, 301-350（邻近/相似经典出处，归属无误）。KB 所引 10.1111/1467-9280.1994.tb00384.x 不存在（doi.org 404，含 j. 前缀变体同样 404）。",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "Palmer (1992) 摘要（PubMed 核实）：'A new principle of grouping is proposed that is based on elements being located within a common region of space. Demonstrations analogous to Wertheimer's original displays show that this factor strongly influences perceived grouping and is capable of overcoming the effects of other powerful grouping factors such as proximity and similarity.'（该因素强影响知觉分组，且能够克服邻近性与相似性等其他强分组因素的作用）；并受最小背景区域支配、依赖知觉深度关系、可层级嵌套、不能还原为邻近/闭合，构成真正的新分组原则。Palmer & Rock (1994) 摘要核实：提出均匀连通性(UC)为入口级单元形成原则，'even when opposed by powerful grouping principles such as proximity and similarity'，经典分组原则在 UC 之后运作。",
+      "discrepancy": "(a) DOI 不存在（404）；(b) 归属错误：共同区域是 Palmer 1992 独著（Cognitive Psychology），Palmer & Rock 1994 是均匀连通性论文（Psychon Bull Rev），两者常被混引；(c) '分组强度超过邻近性与相似性'是对原文'capable of overcoming（能够克服）'的无条件化——原文是'能够克服'的演示性结论，非全称支配排序；(d) '被同一容器包围的元素……在注意与记忆中捆绑处理'不出自该来源（原文无注意/记忆捆绑表述）。",
+      "corrected_claim_zh": "共同区域（common region）由 Palmer (1992, Cognitive Psychology 24(3):436-447) 提出：被同一封闭区域包围的元素被感知为一组；类 Wertheimer 展示实验证明该因素强影响分组且能够克服邻近性与相似性等其他强分组因素的作用；受最小背景区域支配、依赖知觉深度、可层级嵌套，不能还原为邻近/闭合。Palmer & Rock (1994, Psychon Bull Rev 1(1):29-55) 的贡献是均匀连通性框架：经典分组原则在 UC 单元形成之后运作。Wertheimer (1923) 为邻近/相似定律的原始出处。",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "修正归属与表述后，规则完全静态可判定：看板组件逻辑分组必须由显式容器表达（卡片/面板+共享背景或边框的存在性检查，可令牌化为 spacing vs container 断言）；一手摘要确认；迁移无失真（UI 卡片分组是共同区域的标准应用场景）。唯一保留意见：KB 文本须从'无条件强于邻近与相似'改为'能够克服邻近与相似'，并删除注意/记忆捆绑句。",
+      "transfer_boundary": "原始域：简单点阵展示的知觉分组演示实验（1992）与 UC 理论（1994）；效应无定量估计。迁移到 Web 控制台卡片/面板分组为方向一致的标准实践外推；在复杂 UI 中相对其他线索（如标题、图标）的强度未量化，不得声称量化优势或注意/记忆效应。",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1111/1467-9280.1994.tb00384.x",
+          "kind": "doi",
+          "note": "KB 所引 DOI 返回 404（j. 前缀变体亦 404）——DOI 不存在证据"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1516361",
+          "kind": "pmc",
+          "note": "Palmer 1992 摘要：'capable of overcoming...proximity and similarity' 原文"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24203413",
+          "kind": "pmc",
+          "note": "Palmer & Rock 1994 真实论文（Psychon Bull Rev 1(1):29-55, DOI 10.3758/BF03200760）：UC 框架摘要"
+        },
+        {
+          "url": "https://e-edu.nbu.bg/pluginfile.php/951829/mod_resource/content/1/Stephen-Palmer%20-%20Common%20region%20-%20A%20new%20principle%20of%20perceptual%20grouping%201992.pdf",
+          "kind": "author_pdf",
+          "note": "Palmer 1992 全文扫描件（文本抽取失败，摘要经 PubMed 交叉核实）"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-SHNEIDERMAN-1996-MANTRA",
+      "doi_resolves": false,
+      "citation_correct": false,
+      "actual_citation": "Shneiderman, B. (1996). The Eyes Have It: A Task by Data Type Taxonomy for Information Visualizations. Proceedings of the 1996 IEEE Symposium on Visual Languages (VL '96), Boulder, CO, USA, 336-343. DOI 10.1109/VL.1996.545307。发表载体是 IEEE 视觉语言研讨会论文集，不是 'IEEE Computer'；KB 所引 10.1109/2.546611 经 CrossRef 核实为 S.V. Adve & K. Gharachorloo, 'Shared memory consistency models: a tutorial' (Computer, 1996)，计算机体系结构论文，与可视化无关。",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "该文提出视觉信息检索箴言 'Overview first, zoom and filter, then details-on-demand'（以及相关的 reduce pointers/rate of change 等原则）与 7 种数据类型分类（1D/2D/3D/temporal/multi-dimensional/tree/network），并给出按数据类型映射视图的提案（aspect-oriented 视图、dynamic query 等）。该文为立场/分类学论文：无任何用户实验、无定量数据、无工作记忆测量。（箴言措辞与出处经 IEEE Xplore 文献 545307 与多源书目信息核实。）",
+      "discrepancy": "(a) DOI 错误且指向无关论文（共享内存一致性教程）；(b)  venue 错误：非 'IEEE Computer 1996'；(c) '20 年系统实践复现其对工作记忆占用的约束作用'——既不是该文的主张，也无该文证据（该文零实验）；工作记忆归因系我方附加，若保留须另引实验文献或删除。",
+      "corrected_claim_zh": "Shneiderman (1996, VL'96, DOI 10.1109/VL.1996.545307) 提出视觉信息检索箴言 'Overview first, zoom and filter, then details-on-demand' 与 7 种数据类型的任务分类学；该文为立场/分类学论文，无用户实验与定量数据，亦未提出或验证工作记忆约束——'20年实践复现工作记忆占用约束'不应归于该文。",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "三级结构（概览->过滤/缩放->详情+路径保留）可在 spec 静态检查，且箴言一手确认、迁移无失真；但一手来源是零实验的设计宣言，作为'实证定律'不满足编译期 MUST 硬门控的证据要求——MUST 门控的权威性在此体系内须由实证承担。降为 SHOULD 级生成后精修目标；如产品坚持 MUST，应明示依据是产品约定（设计模式 PAT-DASH-MANTRA-046）而非该文的实验证据，并另行补充 overview+detail 的实证文献。",
+      "transfer_boundary": "原始域：1996 年探索型信息可视化界面的设计宣言，面向大型多维数据集。迁移到企业看板高度自然（概览+过滤+详情抽屉是同类界面）；但'工作记忆占用'因果归因与'20年复现'均超出该文证据范围。",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1109/2.546611",
+          "kind": "doi",
+          "note": "CrossRef 核实：KB 所引 DOI 实为 Adve & Gharachorloo 共享内存一致性教程——DOI 错误证据"
+        },
+        {
+          "url": "https://ieeexplore.ieee.org/document/545307",
+          "kind": "publisher",
+          "note": "IEEE Xplore：The Eyes Have It 正确条目（VL 1996, pp.336-343）"
+        },
+        {
+          "url": "https://www.semanticscholar.org/paper/1ca641a3ec2cb3445fd62a4350a73401485603fb",
+          "kind": "standard",
+          "note": "Semantic Scholar：正确 DOI 10.1109/VL.1996.545307 核实"
+        },
+        {
+          "url": "https://dl.acm.org/doi/10.5555/832277.834354",
+          "kind": "publisher",
+          "note": "ACM DL：Proceedings of the 1996 IEEE Symposium on Visual Languages 书目核实"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-OULASVIRTA-2018-AIM-METRICS",
+      "doi_resolves": false,
+      "citation_correct": false,
+      "actual_citation": "Oulasvirta, A., De Pascale, S., Koch, J., Langerak, T., Jokinen, J., Todi, K., Laine, M., Kristhombuge, M., Zhu, Y., Miniukovich, A., Palmas, G. & Weinkauf, T. (2018). Aalto Interface Metrics (AIM): A Service and Codebase for Computational GUI Evaluation. Adjunct Proceedings of the 31st Annual ACM Symposium on User Interface Software and Technology (UIST '18 Adjunct), Berlin, Germany. DOI 10.1145/3266037.3266087。发表载体是 UIST 2018 Adjunct，不是 CHI 2018；未找到 AIM 的 TOCHI 2020 期刊版。KB 所引 10.1145/3173574.3173698 经 CrossRef 核实为 Ghosh et al., 'Safety vs. Surveillance' (CHI 2018)，无关论文。",
+      "claim_verdict": "OVERSTATED",
+      "actual_findings": "AIM = 在线 GUI 计算评估服务 + 开源代码库（interfacemetrics.aalto.fi）。原文：'we selected 17 metrics and models...and implemented these in AIM'，四大类：Color Perception / Perceptual Fluency / Visual Guidance / Accessibility。17 项实际清单（Table 1）：文件大小、色彩可变性(RGB/HSV/LAB)、静态色簇、动态色簇、色彩度(colorfulness)、亮度(luminance)、色彩和谐(color harmony)、边缘密度、轮廓拥挤(contour congestion，视觉拥挤)、图底对比、对称性、视觉复杂度(quadtree)、网格质量(grid quality)、留白(white space)、Itti-Koch 显著性、视觉搜索表现(visual search performance，基于 Jokinen et al. 2017 键盘布局学习模型)、色盲模拟。每项附科学文献引用与'empirical evidence'指示；附录给出在 Alexa Top 500 前10站点截图上的平均计算耗时。该文定位为评估基础设施：'pools several previously published metrics and models, which have been empirically shown to be predictive of how users perceive, search, and aesthetically experience a design'。文中不存在任何组合优化实验，也不存在'降低18%-32%视觉搜索与指向耗时'的数字（NOT_FOUND）；17 项中无 Fitts 指向模型。",
+      "discrepancy": "(a) DOI 错误且指向无关论文（Ghosh et al. 'Safety vs. Surveillance'）；(b) venue 错误：非 CHI 2018，实为 UIST '18 Adjunct；'TOCHI 2020'期刊版未找到；(c) '17 项'计数正确，但示例指标四项中三项不存在：无 Fitts 指向、无'分组显著性'、无'首屏密度'；(d) '证明通过组合优化……可降低18%-32%的视觉搜索与指向耗时'——该效应量在原文完全不存在，系虚构（AIM 是评估服务论文，非优化收益证明）。",
+      "corrected_claim_zh": "AIM (UIST '18 Adjunct, DOI 10.1145/3266037.3266087) 是在线 GUI 计算评估服务与开源代码库，整合 17 项已发表的计算指标/模型（四大类：色彩感知、知觉流畅性、视觉引导、可及性），实测清单包括文件大小、色彩可变性、静态/动态色簇、色彩度、亮度、色彩和谐、边缘密度、轮廓拥挤（视觉拥挤）、图底对比、对称性、视觉复杂度、网格质量、留白、Itti-Koch 显著性、视觉搜索表现、色盲模拟；其中无 Fitts 指向模型、无'分组显著性'与'首屏密度'指标。该文是评估基础设施论文，不含组合优化降低视觉搜索/指向耗时的实验；'18%-32% 耗时降低'在原文中不存在（NOT_FOUND），不得引用。",
+      "gate_eligibility": "NOT_USABLE",
+      "gate_rationale": "现 claim 含虚构效应量（18%-32% 在原文 NOT_FOUND）与错误指标清单，任何以此为据的编译期门控都不成立。修正后的可用部分仅到 SHOULD 级：AIM 确实存在且 17 项指标与 ainie-kb audit 的 GEOMETRY 静态检查（对齐/网格质量/留白/边缘密度/对称性）有直接对应，可作为 audit 代理工具引用；但各指标'经验校准'的强度逐项不同（各附各自领域的研究），对企业控制台决策速度收益无任何证据。",
+      "transfer_boundary": "原始域：对整页网页截图（Alexa Top 500 等）计算图像统计与感知指标。迁移到看板 audit：图像统计类指标（拥挤/对称/网格质量/留白）可直接迁移为静态代理；但'经心理学实证校准'的强度逐指标不同，且指标预测力多针对网页美学/知觉经验而非决策任务耗时；Fitts/运动预测需另引真实运动模型文献（AIM 不含）。",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1145/3173574.3173698",
+          "kind": "doi",
+          "note": "CrossRef 核实：KB 所引 DOI 实为 Ghosh et al. 'Safety vs. Surveillance'——DOI 错误证据"
+        },
+        {
+          "url": "https://dl.acm.org/doi/10.1145/3266037.3266087",
+          "kind": "doi",
+          "note": "AIM 正确 DOI（UIST '18 Adjunct）"
+        },
+        {
+          "url": "https://interfacemetrics.aalto.fi/static/publications/oulasvirta_et_al_2018.pdf",
+          "kind": "author_pdf",
+          "note": "作者官方全文：'17 metrics and models' 原文、Table 1 完整指标清单、四大类、无 Fitts/无优化实验/无18-32%的证据"
+        },
+        {
+          "url": "https://github.com/aalto-ui/aim",
+          "kind": "standard",
+          "note": "官方代码库（MIT），佐证服务真实存在"
+        }
+      ]
+    }
+  ],
+  "group_summary": "总体可信度：低-中。8 条中仅 3 条（Cleveland & McGill 1984、Heer & Bostock 2010、Saket 2019）DOI 正确且引用无误；其余 5 条 DOI 全部失效或指向无关论文——Bateman→Lackaff 'Propitious aggregation'、Shneiderman→Adve & Gharachorloo 共享内存一致性教程、Oulasvirta→Ghosh 'Safety vs. Surveillance'、Bertin→1978 年德文古籍、Palmer & Rock DOI 404 不存在。三个最重要发现：① Bateman 2010 是方向性反向误引——原文恰恰证明装饰性图表理解无损（价值信息描述反而更好，p=.003）且 2-3 周长期回忆显著更好（类别 p≈.000），我方'装饰损害理解准确性/记忆换精度'的表述必须删除，'决策看板禁装饰'门控若保留须改挂 3D 变形证据（Siegrist 1996；Schonlau & Peters 2004）；② Saket 2019 的'50 视觉标记上限'确实出自该文，但仅为非正式 pilot 观察（50-300 点试测、限定语'some cases'），主实验 N=180 只覆盖 5-34 标记且作者明确列为 future work——只能作 SHOULD 级；其 Correlation 结论被我方写反（实际 Line+Scatterplot 最准，F=12.1/ηp²=0.41 为真值但挂在错误方向上），且 Amar 十任务中不存在'时间趋势'任务；③ Cleveland & McGill 1984 的层级第三档是'长度/方向/角度并列'（原文明言不足以区分），面积档未经实验验证，'1.8-3.5 倍'数字不存在——实测为角度 1.7-2.2 倍、长度 1.4-2.5 倍（相对对齐位置）。修正后可保 MUST 门控：Cleveland-McGill、Heer-Bostock（编码选择静态可判定）、Bertin（修正表述）、Gestalt 共同区域（修正归属为 Palmer 1992）；应降 SHOULD：Saket、Shneiderman（零实验宣言）、AIM（修正后作 audit 代理）、Bateman（修正后仅记忆/传播场景）。"
+}

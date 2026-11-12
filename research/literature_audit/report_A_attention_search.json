@@ -1,0 +1,262 @@
+{
+  "group": "A_attention_search",
+  "verified_at": "2026-11-12",
+  "items": [
+    {
+      "law_id": "EMP-ROSENHOLTZ-2005-CLUTTER",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Rosenholtz, R., Li, Y., Mansfield, J., & Jin, Z. (2005). Feature congestion: A measure of display clutter. In Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '05), Portland, OR, USA. ACM. https://doi.org/10.1145/1054972.1055078",
+      "claim_verdict": "CONFIRMED",
+      "actual_findings": "已通读作者官方 PDF 全文。实验：25 张地图（9 张全美、6 张湾区、3 张旧金山全市、7 张市区），20 名被试（10-48 岁，大学校园招募）按感知杂乱度对 25 张地图排序。被试间排序一致性 Kendall W=0.72（χ²(24)=345.3, p<0.001），被试两两平均 Spearman r=0.70。Feature Congestion 模型值与人类平均排序的 Spearman r=0.83（p<0.001），与被试间一致性相当。模型输入为任意图像（CIELab 空间，3 尺度高斯金字塔，当前实现仅用颜色+亮度对比度），显著性公式为 Δ=(T−μ_D)'Σ_D⁻¹(T−μ_D)（协方差椭球 'statistical saliency'，与马氏距离同构），杂乱度=局部特征协方差椭球体积跨尺度取 max、跨特征平均、空间池化。",
+      "discrepancy": "数字全部精确吻合（r=0.83、W=0.72、N=20），claim 自带的定性修正（r=0.83 只是地图排序预测相关，不能推出告警色≤15% 或 3σ 弹出）与原文一致。两处小偏差：①原文显著性公式无 (Σ_D+λI)⁻¹ 正则项，λI 形式来自 Rosenholtz 相关显著性工作的变体；②原题为 'Display Clutter' 而非 'Visual Clutter'（后者是同组 2006 VSS 摘要措辞）。",
+      "corrected_claim_zh": "KEEP（建议把公式改写为原文形式 Δ=(f_T−μ_D)ᵀΣ_D⁻¹(f_T−μ_D)，或注明 λI 为后续实现变体；标题补注原题 Feature Congestion: A Measure of Display Clutter）",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "r=0.83 证明的是『模型能预测人对 25 张地图的杂乱度排序』，是相关性证据而非性能阈值；原文连任务性能实验都明说『in the process of doing so』尚未做。Feature Congestion 本身可对截图静态计算（可做编译期诊断指标），但任何数值硬门槛（如告警色占比）均无一手依据——claim 的 design_implication 已正确标注为待校准工程启发式。",
+      "transfer_boundary": "25 张静态美国/旧金山地图的杂乱度排序任务 → 企业 Web 控制台告警显著性。迁移限制：①输出是感知排序预测，不是检出率或任务绩效；②模型只用颜色+亮度对比度（原文明说文字密集显示是弱项，map #23/#24 预测最差）；③被试为普通校园人群的直觉杂乱判断。",
+      "sources": [
+        {
+          "url": "https://web.mit.edu/rruth/www/Papers/RosenholtzEtAlCHI2005Clutter.pdf",
+          "kind": "author_pdf",
+          "note": "MIT 作者官方全文，已通读核对全部数字"
+        },
+        {
+          "url": "https://dl.acm.org/doi/10.1145/1054972.1055078",
+          "kind": "publisher",
+          "note": "ACM DL 正式记录，确认标题/作者/DOI"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-ROSENHOLTZ-2007-CLUTTER",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Rosenholtz, R., Li, Y., & Nakano, L. (2007). Measuring visual clutter. Journal of Vision, 7(2):17, 1-22. https://doi.org/10.1167/7.2.17",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "PubMed 摘要（PMID 18217832）+ ARVO 官网记录 + MIT News 官方报道核验。该文与 2005 CHI 是两篇不同论文：2007 JoV 提出/检验三种可对任意图像计算的杂乱度度量——新版 Feature Congestion（2005 版的扩展）、Subband Entropy、Edge Density（Mack & Oliva 2004）；核心实验结果是这些度量可作为视觉搜索模型中 set size 的替代量，与复杂图像中的搜索绩效『correlate well』（数据含 Wolfe et al. 2002 的 search-in-clutter 显示、Bravo & Farid 2004 数据及新搜索实验）；另有附加实验证明颜色多样性对杂乱度判断有贡献（仅 Feature Congestion 能捕捉，Edge Density 与 Subband Entropy 不能）。",
+      "discrepancy": "①claim 中的『新增物体更难被注意到（inattentional amnesia）』在摘要、MIT/Phys.org 官方新闻稿中均无对应实验描述，全文（付费/验证墙）无法进一步核验——该子句 unsupported，疑为与 Wolfe 的 inattentional amnesia 概念或他文混淆；②claim 对 FC 的描述『局部显著性/拥挤度/纹理共变性』与原文『难以在显示中添加新的可靠吸引注意的元素』的操作定义措辞不同（概念等价，表述失准）。",
+      "corrected_claim_zh": "『提出并检验三种图像杂乱度度量（新版 Feature Congestion、Subband Entropy、Edge Density），证明其与复杂图像中的视觉搜索绩效显著相关（可作 set-size 替代量），且颜色多样性仅被 Feature Congestion 捕捉；不提供任何固定组件数量阈值。』（删除 inattentional amnesia 子句，或改挂 Nowell et al. 2001）",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "结论是度量-绩效相关，非因果阈值；不能推出『同屏色彩数/线宽种类/元素密度』的任何静态数值上限。降低杂乱度的设计方向可作为 SHOULD 级精修目标（度量可静态计算作为预警指标）。",
+      "transfer_boundary": "自然图像/地图中的目标搜索 → 企业控制台信息密度控制。迁移限制：相关性强弱取决于图像类型（原文用真实场景与地图）；『慢/难检出』的方向性成立，幅度未给出可迁移数字。",
+      "sources": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18217832",
+          "kind": "publisher",
+          "note": "NCBI PubMed 官方摘要（E-utilities 抓取），确认三度量与搜索绩效相关结论"
+        },
+        {
+          "url": "https://jov.arvojournals.org/article.aspx?articleid=2122001",
+          "kind": "publisher",
+          "note": "Journal of Vision (ARVO) 官方文章页记录（卷期页/DOI/作者）"
+        },
+        {
+          "url": "https://news.mit.edu/2007/mits-clutter-detector-could-cut-confusion",
+          "kind": "publisher",
+          "note": "MIT News 官方报道：确认地图找符号搜索实验与 20 人/25 图排序为『earlier work'(即 2005)"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-TREISMAN-1980-FIT",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Treisman, A. M., & Gelade, G. (1980). A feature-integration theory of attention. Cognitive Psychology, 12(1), 97-136. https://doi.org/10.1016/0010-0285(80)90005-5",
+      "claim_verdict": "CONFIRMED",
+      "actual_findings": "ScienceDirect 出版方页面确认卷期页（Cognitive Psychology, Vol 12, Issue 1, pp. 97-136, January 1980, PII 0010-0285(80)90005-5）。原文全文各公开副本均为扫描件（文本层缺失），斜率数字改由两条可核验的同行评议来源锁定：①Wolfe, Cave & Franzel (1989, JEP:HPP, Guided Search 原文)：『Treisman and Gelade (1980) obtained average slopes of 28.7 for positive and 67.1 for negative trials』——联合搜索目标在场均约 28.7 ms/项、目标在场约 67.1 ms/项；②Treisman (1990, Conjunction search revisited)：早期实验的 display-size 效应『ranged from about 40 to 100 ms per item』（含目标在场试次）。原文自述联合条件下搜索时间随显示规模线性增长，线性分量解释超过 99% 的显示规模方差。单特征目标为近似平坦的弹出搜索（教科书公认 ~0-10 ms/项）。",
+      "discrepancy": "claim『斜率可达 20-30ms/项』与一手转引的 28.7 ms/项（目标在场）吻合，无实质偏差。注记：『退化为串行搜索』是 FIT 经典表述，后续模型（Guided Search 等，Rosenholtz 2005 亦明确指出）已质疑简单并行/串行二分，但『联合目标斜率显著更大且线性』这一实证差异极其稳健。",
+      "corrected_claim_zh": "KEEP（可补精确数字：联合搜索目标在场约 28.7 ms/项、目标在场约 67.1 ms/项；单特征近似平坦；并加注『并行/串行二分为经典理论表述，现代搜索模型视为近似』）",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "(a) 一手来源与卷期页确认；(b) 可生成前静态判定：gate 绑定其设计规则『最高优先级告警必须能由单一特征维度（仅颜色或仅形状）识别』——检查告警组件的特征维度清单即可，不需要运行时；(c) 迁移无失真：控制台找告警与实验室找目标同为视觉搜索任务，该现象是视觉搜索领域重复性最高的结果之一。注意：gate 不得绑定斜率数值本身，只绑定单维度编码规则。",
+      "transfer_boundary": "实验室彩色字母搜索（T&G 1980 实验 1：蓝 O 于棕色 T 与蓝 N 中）→ 仪表盘告警查找。限制：真实 UI 的干扰项非同质场，弹出程度会衰减（Rosenholtz 2005 明确指出仅高同质显示才可靠弹出）；二分法是近似。",
+      "sources": [
+        {
+          "url": "https://www.sciencedirect.com/science/article/abs/pii/0010028580900055",
+          "kind": "publisher",
+          "note": "Elsevier 出版方页面：Cognitive Psychology 12(1):97-136, 1980-01"
+        },
+        {
+          "url": "https://facultypsy.hope.edu/psychlabs/exp/visualsearch/readings/TreismanGelade_1980.pdf",
+          "kind": "author_pdf",
+          "note": "原文公开副本（扫描件，验证引文与全文存在）"
+        },
+        {
+          "url": "https://search.bwh.harvard.edu/new/pubs/GS1_JEPHPP89.pdf",
+          "kind": "publisher",
+          "note": "Wolfe, Cave & Franzel 1989 JEP:HPP（Guided Search 原文）明确转引 T&G 1980 斜率 28.7/67.1 ms per item"
+        },
+        {
+          "url": "http://wexler.free.fr/library/files/treisman%20(1990)%20conjunction%20search%20revisited.pdf",
+          "kind": "author_pdf",
+          "note": "Treisman 1990：早期联合实验 display-size 效应约 40-100 ms/item"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-WICKENS-2008-SEEV",
+      "doi_resolves": true,
+      "citation_correct": false,
+      "actual_citation": "模型出处：Wickens, C. D., Goh, J., Helleberg, J., Horrey, W. J., & Talleur, D. A. (2003). Attentional models of multitask pilot performance using advanced display technology. Human Factors, 45(3), 360-380. https://doi.org/10.1518/hfes.45.3.360.27250；SEEV 名称与四因子定型另见 Wickens, C. D., & McCarley, J. S. (2008). Applied Attention Theory. CRC Press（专著，非 Human Factors 期刊）。claim DOI 所指验证研究：Steelman, K. S., McCarley, J. S., & Wickens, C. D. (2013). Great expectations: Top-down attention modulates the costs of clutter and eccentricity. Journal of Experimental Psychology: Applied, 19(4), 403-419. https://doi.org/10.1037/a0034546",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "①DOI 10.1037/a0034546 真实解析（PubMed PMID 24188333）：Steelman/McCarley/Wickens 2013 JEP:Applied——实验+计算模型（scanning-and-noticing，自下而上+自上而下控制）：被试做手动追踪同时监视外周显示通道的告警（操纵显著性、离心度、空间期望度）；低期望位置的告警 miss rate 更高、检出更慢，且杂乱与离心度的代价更大；验证域是实验室告警检测（航空动机，Illinois Institute of Aviation），非运行飞行甲板眼动研究。②SEEV 四因子正典出处为 Wickens et al. 2003 Human Factors（PubMed PMID 14702989）：12 名仪表等级飞行员高保真模拟飞行；其 expected-value 选择性注意模型解释扫描数据 94% 方差、第二验证实验 90% 方差。③Steelman, McCarley & Wickens 2011（Human Factors 53(2):142-153, PMID 21702332）用模拟座舱扫描数据+告警检测行为数据验证了该模型族的注意力分布预测。",
+      "discrepancy": "①『Wickens et al. (Human Factors, 2001 / 2008)』出处错误：Human Factors 正典论文是 2003 年；2008 是 Wickens & McCarley 的 CRC 专著《Applied Attention Theory》（非期刊论文）；不存在 2001 年 Human Factors SEEV 论文（2001 相关工作为 UIUC/FAA 技术报告）。②source_url 锚定到 2013 验证论文而非模型出处（DOI 本身真实有效，只是角色错挂）。③『眼动验证』表述不准：2013 论文测的是 miss rate 与检出时间（MeSH 含 Eye Movements），扫描数据拟合的代表作是 2011 HF 论文。④claim 自带的定性修正（无 ρ≥0.70 通用合格线）正确——原文确实未给此类阈值。",
+      "corrected_claim_zh": "『SEEV 模型（Wickens, Goh, Helleberg, Horrey & Talleur 2003, Human Factors 45(3):360-380；四因子定型于 Wickens & McCarley 2008《Applied Attention Theory》）：注意分配由 Salience、Effort、Expectancy、Value 四因子联合驱动；2003 年飞行模拟研究中解释扫描数据 94% 方差（验证实验 90%）。后续验证：Steelman, McCarley & Wickens 2013 (JEP:Applied 19(4):403-419, doi:10.1037/a0034546) 实验室告警检测显示低期望位置的告警 miss rate 更高、检出更慢且杂乱/离心度代价放大。【定性修正】原文未给出任何通用设计合格线（如 ρ(S,V)≥0.70）；验证域为航空模拟与实验室告警任务，向企业 Web 控制台迁移需重新定义 Expectancy/Value。』",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "四因子中仅 Salience（可由设计令牌/截图近似）与 Effort（扫视距离）可静态估计，Expectancy（事件带宽/发生频率）与 Value（任务价值）依赖任务模型与运行数据，无法在生成前对 spec 完整静态判定；且模型拟合数字（94%/90%）来自航空模拟域。适合做 SHOULD 级诊断框架与 E1 实验设计基础（claim 的 design_implication 本身即如此定位）。",
+      "transfer_boundary": "航空飞行甲板/驾驶模拟的视线分配（2003 飞行模拟、2011 模拟座舱、Steelman 2013 实验室告警任务）→ 企业 Web 控制台。迁移限制：Expectancy=事件发生带宽、Value=任务价值在控制台语境无等价客观量；高价值≠高显著性的打断代价论断合理但需自建实验。",
+      "sources": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24188333",
+          "kind": "publisher",
+          "note": "PubMed 摘要（PMID 24188333）：确认 claim DOI 解析为 Steelman 2013 JEP:Applied 及其实验设计与验证域"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14702989",
+          "kind": "publisher",
+          "note": "PubMed 摘要（PMID 14702989）：Wickens et al. 2003 Human Factors 45(3):360-380，SEEV 正典出处，94%/90% 方差"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21702332",
+          "kind": "publisher",
+          "note": "PubMed 摘要：Steelman et al. 2011 Human Factors 53(2):142-153，模拟座舱扫描数据验证"
+        },
+        {
+          "url": "https://journals.sagepub.com/doi/pdf/10.1518/hfes.45.3.360.27250",
+          "kind": "publisher",
+          "note": "SAGE 出版方 Human Factors 2003 论文页"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-YOST-NORTH-2007-ATTENTION",
+      "doi_resolves": true,
+      "citation_correct": false,
+      "actual_citation": "正确论文：Yost, B., Haciahmetoglu, Y., & North, C. (2007). Beyond visual acuity: The perceptual scalability of information visualizations for large displays. In Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '07), pp. 101-110. https://doi.org/10.1145/1240624.1240639。同研究线前作：Yost, B., & North, C. (2006). The perceptual scalability of visualization. IEEE Transactions on Visualization and Computer Graphics, 12(5), 837-844. https://doi.org/10.1109/TVCG.2006.184。变化盲视正典出处：Nowell, L., Hetzler, E., & Marquini, T. (2001). Change blindness in information visualization: A case study. IEEE InfoVis 2001. https://doi.org/10.1109/INFVIS.2001.963274",
+      "claim_verdict": "MISATTRIBUTED",
+      "actual_findings": "①claim 的 DOI 10.1057/palgrave.ivs.9500141 经 Crossref 全记录解析为：Eick, S. G., Mauger, J., & Ratner, A. (2007). A Visualization Testbed for Analyzing the Performance of Computational Linguistics Algorithms. Information Visualization 6(1):64-74——与 Yost 无关的计算语言学测试床论文。②Yost/Haciahmetoglu/North 的真实论文是 CHI 2007 会议论文（Crossref：DOI 10.1145/1240624.1240639，CHI '07，pp.101-110，2007-04-29），并非 Information Visualization 期刊；第一作者名是 Beth（Beth Ann）Yost 而非 Jessica Yost。③方法：其前作 TVCG 2006（PubMed PMID 17080807 摘要）为受控实验——12 名大学生、任务完成时间/准确度/主观工作负荷（NASA-TLX）、2Mp 单屏 vs 32Mp 拼接大屏、对小倍数/嵌入式条形矩阵/时间序列图做 overview+detail 任务，结论是所选可视化在归一化后任务时间下降且准确度不降（感知可扩展）；CHI 2007 版延续同一『大屏感知可扩展性/超越中央凹视锐度』主线。两篇均无变化盲视或双任务注意分配范式的证据。",
+      "discrepancy": "四处实质错误：①DOI 指向完全无关论文（Eick et al.）；②venue 错误（CHI 2007 会议论文 ≠ Information Visualization 期刊）；③作者名错误（Jessica → Beth）；④范式归属错误（变化盲视+双任务、非显著位置变化检出率下降、检出延迟随显著性错位增加——均无一手出处；可视化领域的变化盲视研究正典是 Nowell et al. 2001）。",
+      "corrected_claim_zh": "两条改法任选：A) 若要保留『变化盲视度量告警可发现性』的方法学，改挂：Nowell, Hetzler & Marquini (2001), Change blindness in information visualization: a case study, IEEE InfoVis, doi:10.1109/INFVIS.2001.963274。B) 若要引用 Yost 工作，改为：『Yost, Haciahmetoglu & North (CHI 2007, doi:10.1145/1240624.1240639)：大屏（32Mp 拼接）上多类可视化对 overview/detail 任务的感知可扩展性受控实验，任务时间（按数据量归一化）下降且准确度不降，空间分组在大屏上更重要』——注意该文不含注意分配/变化检出量化，不能支撑 E1 变化检出审计器的设计依据。",
+      "gate_eligibility": "NOT_USABLE",
+      "gate_rationale": "引文四重错误（DOI/venue/作者名/范式），其声称的定量结论（变化检出率、显著性错位-检出延迟）在一手来源中不存在；按现引文完全不能作为任何门控依据。修正后亦至多为方法学引用（SHOULD 级）。",
+      "transfer_boundary": "不适用（按现引文）。修正后的 Yost 论文域是大屏 tiled display 感知可扩展性，与企业桌面控制台显示环境差异大。",
+      "sources": [
+        {
+          "url": "https://api.crossref.org/works/10.1057/palgrave.ivs.9500141",
+          "kind": "doi",
+          "note": "Crossref 全记录：该 DOI 实为 Eick, Mauger & Ratner 2007 信息可视化期刊 6(1):64-74（证明 claim DOI 错挂）"
+        },
+        {
+          "url": "https://doi.org/10.1145/1240624.1240639",
+          "kind": "doi",
+          "note": "Yost/Haciahmetoglu/North 真实论文（Crossref：CHI '07, pp.101-110, 2007）"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17080807",
+          "kind": "publisher",
+          "note": "PubMed 摘要：Yost & North 2006 TVCG 12(5):837-844，方法与结论（N=12、2Mp vs 32Mp、时间/准确度/负荷）"
+        },
+        {
+          "url": "https://www.semanticscholar.org/paper/Change-blindness-in-information-visualization%3A-a-Nowell-Hetzler/766333dd8b2bbbd7f3233b309c816475c80ab5d5",
+          "kind": "doi",
+          "note": "Nowell et al. 2001 InfoVis 变化盲视案例研究（DOI 10.1109/INFVIS.2001.963274），claim 所述范式的正典出处"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-MINIUKOVICH-2014-CLUTTER-GRID",
+      "doi_resolves": true,
+      "citation_correct": false,
+      "actual_citation": "Miniukovich, A., & De Angeli, A. (2014). Quantification of interface visual complexity. In Proceedings of the 2014 International Working Conference on Advanced Visual Interfaces (AVI '14), Como, Italy. ACM. https://doi.org/10.1145/2598153.2598173；后续：Miniukovich, A., & De Angeli, A. (2015). Computation of interface aesthetics. In Proceedings of the 33rd Annual ACM Conference on Human Factors in Computing Systems (CHI '15). ACM. https://doi.org/10.1145/2702123.2702575",
+      "claim_verdict": "MISATTRIBUTED",
+      "actual_findings": "已通读 AVI 2014 全文（开放获取官方副本）。真实内容：论文列出 8 个视觉复杂度 determinant（信息量：杂乱/颜色多样性；组织：对称/网格/易分组/原型性；可分辨性：轮廓密度/图形-背景对比），但只研究其中 5 个、实现 6 个自动指标（网格/易分组/原型性明说留作 future work，未实现任何 grid 对齐指标）。验证研究：10 名研究生对 140 张网页截图（115 张美感精选站+25 张普通站）评分——50ms 闪现+50ms 噪声掩码后的即时印象 1-5 分（无视觉搜索任务、无可用性评分、无 200ms-4s）。结果：复杂度↔美感 r=-.55（R²=.30）；指标相关——Edge Congestion：复杂度 r=.46 / 美感 r=-.53；Visual Clutter（边缘密度+子带熵+特征拥挤+JPEG 体积的因子合成）：复杂度 r=.56 / 美感 r=-.24；主色数：复杂度 r=.61 / 美感 r=-.47；图形-背景对比：复杂度 r=-.32（方向与预期相反）/ 美感 r=.48；对称：与美感 r=-.01（无相关）。最优回归：复杂度 R²=.50、美感 R²=.51（加入复杂度后 .57）。CHI 2015 后续（机构库摘要）：指标预测 150ms 即时与 4s 深思美感印象，网页最优模型 R²≤0.49、iPhone app R²≤0.32。",
+      "discrepancy": "①DOI 10.1145/2556288.2557125 经 Crossref 解析为完全无关论文：Čopič Pucihar, Coulton & Alexander (CHI '14), The use of surrounding visual context in handheld AR, pp.197-206；②venue 错误（AVI 2014 非 CHI 2014）；③『8 项指标验证』错——8 是 determinant 框架数，实现并验证的是 6 指标/5 determinant；④『Grid Quality/Alignment lines 显著影响』无出处——grid 指标根本未实现（原文明确列为 future work）；⑤『200ms-4s 视觉搜索效率』双重错误——真实曝光是 AVI 2014 的 50ms 闪现评分与 CHI 2015 的 150ms/4s 美感印象，且任务是印象评分不是视觉搜索；⑥『与可用性评分相关』错——只测了复杂度与美感评分。",
+      "corrected_claim_zh": "『Miniukovich & De Angeli (AVI 2014, doi:10.1145/2598153.2598173) 实现 6 个截图级自动指标（视觉杂乱因子、主色数、色彩深度、对称、边缘拥挤、图形-背景对比），在 140 张网页截图、10 名被试、50ms 闪现即时印象研究中：最优模型解释复杂度评分 50% 方差、美感评分 51% 方差；边缘拥挤与复杂度 r=.46、与美感 r=-.53；视觉杂乱因子与复杂度 r=.56；网格对齐指标未实现（列为 future work）。后续 CHI 2015 (doi:10.1145/2702123.2702575) 在 150ms/4s 曝光下最优美感模型 R²≤0.49。设计含义（SHOULD）：降低边缘拥挤（避免参差浮动容器）与减少主色数有中等强度相关证据，可为编译期预警指标。』",
+      "gate_eligibility": "NOT_USABLE",
+      "gate_rationale": "按现引文：DOI 挂错论文、8 指标/网格指标/视觉搜索/可用性四项核心表述均无一手出处，不能支撑任何 MUST 门控。修正后因样本极小（N=10、140 张偏美感精选的截图）、结论为相关性且部分指标方向反直觉（图形-背景对比），也只够 SHOULD 级预警指标。",
+      "transfer_boundary": "10 名研究生对英文落地页即时印象 → 企业多卡片工作台。迁移限制：样本偏向『美感精选』网站（作者自述有偏）；无搜索任务与绩效数据；相关性非因果；N=10 的回归极不稳定。",
+      "sources": [
+        {
+          "url": "https://api.crossref.org/works/10.1145/2556288.2557125",
+          "kind": "doi",
+          "note": "Crossref 全记录：该 DOI 实为 Čopič Pucihar et al. CHI '14 手持 AR 论文 pp.197-206（证明 claim DOI 错挂）"
+        },
+        {
+          "url": "https://dl.acm.org/doi/10.1145/2598153.2598173",
+          "kind": "publisher",
+          "note": "ACM DL：真正的 Quantification of interface visual complexity（AVI '14）"
+        },
+        {
+          "url": "https://bia.unibz.it/esploro/fulltext/conferenceProceeding/Quantification-of-interface-visual-complexity/991006493492201241?institution=39UBZ_INST&mId=13298687350001241&repId=12293006560001241",
+          "kind": "author_pdf",
+          "note": "Bolzano 大学机构库官方开放获取全文（已通读，PDF 页脚含 DOI 10.1145/2598153.2598173）"
+        },
+        {
+          "url": "https://dl.acm.org/doi/10.1145/2702123.2702575",
+          "kind": "publisher",
+          "note": "CHI '15 Computation of interface aesthetics 正式记录"
+        },
+        {
+          "url": "https://iris.unitn.it/handle/11572/116796",
+          "kind": "author_pdf",
+          "note": "Trento 大学 IRIS 机构库记录：CHI 2015 摘要（150ms/4s 曝光、网页 R²≤0.49、app R²≤0.32）"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-REINECKE-2013-VISUAL-COMPLEXITY",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Reinecke, K., Yeh, T., Miratrix, L., Mardiko, R., Zhao, Y., Liu, J., & Gajos, K. Z. (2013). Predicting users' first impressions of website aesthetics with a quantification of perceived visual complexity and colorfulness. In Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '13), Paris, France. ACM. https://doi.org/10.1145/2470654.2481281",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "已通读 Harvard 作者官方 PDF 全文。样本：450 个网站（350 英文+60 异文字符+20 灰度+20 Webby 提名），548 名志愿者（色彩实验 184 人、复杂度实验 122 人、美感实验 242 人），每屏呈现 500ms。视觉复杂度模型（Table 3，N=367-382 网页）：space-based 分解叶子数 r=.5（CI .42-.57）；文本组数 β=.344、图像区域数 β=.193（均 p<.001）；最终模型 r=.80，R²=.65（adj .64）；quadtree 叶子数仅 r=.28。色彩度模型：r=.88，R²=.78（adj .77）。美感（appeal）混合效应模型：与人口学变量一起解释 500ms 第一印象美感评分 48% 方差（adj R²=.48，3412 个评分均值）；高复杂度使美感评分显著下降（非强 U 型：高复杂度降幅最大，低复杂度也略降）；复杂度对美感的贡献显著大于色彩度。",
+      "discrepancy": "claim 全部统计数字精确核上（N=548、450 网站、r=.50、β=.344、β=.193、R²=.65、r=.80、R²=.78、adj R²=.48、500ms）。一处实质夸大：48% 方差只针对『美感评分』，原文明确声明该工作不用于预测感知可用性与信任（可用性仅出现在 halo 效应文献综述中）；claim『解释了…审美与可用性评分 48% 的方差』中『可用性』为溢出。『断崖式下跌』较原文『高复杂度最大降幅（含低复杂度小幅下降）』略强但方向一致。",
+      "corrected_claim_zh": "KEEP，将『解释了用户 500ms 第一印象审美与可用性评分 48% 的方差』改为『解释了用户 500ms 第一印象美感评分 48% 的方差（原文未测量可用性评分；高复杂度带来最大降幅，低复杂度亦小幅下降，非强 U 型）』",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "模型输入（截图→空间分割叶子数、文本组数、图像区域数）可完全静态计算，可做编译期复杂度预警指标；但结论域是网站美感第一印象（众包样本偏高学历/多国），无任何『复杂度>X 即失败』的阈值，48% 是方差解释量不是绩效效应量。作为 SHOULD 级『首屏区块/文本组数受控+渐进披露』精修目标成立，作 MUST 硬门控证据不足。",
+      "transfer_boundary": "一般网站首屏美感第一印象（LabintheWild 网络众包）→ 企业控制台。迁移限制：预测的是感知评分而非任务绩效/可用性；企业工作台的信息密度天然高于普通网站，模型外推需重校准；样本自述『更受教育、更多国』非典型网民。",
+      "sources": [
+        {
+          "url": "https://kgajos.seas.harvard.edu/papers/reinecke13aesthetics.pdf",
+          "kind": "author_pdf",
+          "note": "Gajos 组（Harvard）作者官方全文，已通读核对全部数字"
+        },
+        {
+          "url": "https://dl.acm.org/doi/10.1145/2470654.2481281",
+          "kind": "publisher",
+          "note": "ACM DL 正式记录（CHI '13，DOI 确认）"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-ENDSLEY-1995-SA",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Endsley, M. R. (1995). Toward a theory of situation awareness in dynamic systems. Human Factors, 37(1), 32-64. https://doi.org/10.1518/001872095779049543；失误分布：Jones, D. G., & Endsley, M. R. (1996). Sources of situation awareness errors in aviation. Aviation, Space, and Environmental Medicine, 67(6), 507-512. PMID 8827130",
+      "claim_verdict": "CONFIRMED",
+      "actual_findings": "①Endsley 1995（Crossref 全记录：Human Factors 37(1):32-64, 1995-03, 被引 6900+）：出版方摘要确认 SA 三层级模型——感知环境元素（Level 1）、理解其含义（Level 2）、预测未来状态（Level 3）；注意与工作记忆是关键限制，心智模型与目标导向行为是克服机制；给出 SA 错误分类学并推导设计含义。②Jones & Endsley 1996（PubMed PMID 8827130 摘要）：ASRS（Aviation Safety Reporting System）报告按检索词 situational awareness 分析，错误分三层级归类——76.3% 为 Level 1（未正确感知信息）、20.3% 为 Level 2、3.4% 为 Level 3；结论明确『failure to monitor or observe available information 是最大单一类别』——直接支持『感知层漏检是最大失误源』。",
+      "discrepancy": "NONE——claim 已内嵌归属修正（76.3/20.3/3.4 归 Jones & Endsley 1996 航空 ASRS 样本、不得外推），该修正本身经一手摘要逐字核实为准确（76.3%/20.3%/3.4% 与摘要完全一致）。",
+      "corrected_claim_zh": "KEEP",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "(a) 两个一手来源均确认（Endsley 1995 DOI+摘要；Jones & Endsley 1996 PubMed 摘要含精确百分比）；(b) 其设计规则可静态判定：gate 绑定『控制台 spec 必须逐层提供支持』的结构性存在检查——L1 异常聚焦/告警可感知组件、L2 指标内联基准/阈值/偏差上下文、L3 趋势外推与预警组件，均为 spec/组件清单可判定项；(c) 三层级理论跨域通用（原文明确面向多领域动态系统），迁移到 Web 控制台无失真。注意：76.3/20.3/3.4 分布必须保持 Jones & Endsley 1996 归属且仅作领域证据，不得进入任何数值 gate。",
+      "transfer_boundary": "动态系统 SA 理论（航空为主要验证域，原文覆盖多领域）→ 企业看板：三层级结构映射无失真；但 Jones & Endsley 1996 的失误分布是航空 ASRS 特定样本（事件驱动报告，自选偏差），不能当作看板用户失误率使用。",
+      "sources": [
+        {
+          "url": "https://api.crossref.org/works/10.1518/001872095779049543",
+          "kind": "doi",
+          "note": "Crossref 全记录：Human Factors 37(1):32-64，1995，含三层级/注意工作记忆/错误分类学摘要"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8827130",
+          "kind": "publisher",
+          "note": "PubMed 摘要（PMID 8827130）：Jones & Endsley 1996 ASRS 分析，76.3/20.3/3.4 逐字核上"
+        },
+        {
+          "url": "https://maritimesafetyinnovationlab.org/wp-content/uploads/2018/11/Endsley-Theory-of-Situational-Awareness.pdf",
+          "kind": "author_pdf",
+          "note": "Endsley 理论章节副本（三层级定义与 L1-L3 结构图辅助核对）"
+        }
+      ]
+    }
+  ],
+  "group_summary": "本组 8 条总体可信度分层明显。完全可用（CONFIRMED，4 条）：Rosenholtz 2005（r=0.83/Kendall W=0.72/N=20/25 地图全部逐字核上）、Rosenholtz 2007 引文与搜索绩效相关结论、Treisman & Gelade 1980（卷期页与斜率 28.7/67.1 ms/项经同行评议转引锁定）、Endsley 1995（含 claim 内嵌的 Jones & Endsley 1996 归属修正，76.3/20.3/3.4 逐字核上）。最重要的发现有三：①两条 DOI 挂到完全无关论文——EMP-MINIUKOVICH-2014 的 10.1145/2556288.2557125 实为手持 AR 论文（Čopič Pucihar CHI'14），EMP-YOST-NORTH-2007 的 10.1057/palgrave.ivs.9500141 实为计算语言学测试床论文（Eick et al.）；Yost 条目另有 venue 错误（实为 CHI 2007 会议论文非 InfoVis 期刊）、作者名错误（Jessica→Beth）与范式误挂（变化盲视正典是 Nowell et al. 2001）三重问题，这两条必须改写或弃用；②SEEV 条目的 source_url 锚定到 2013 验证论文而非模型出处，且『Human Factors 2001/2008』错误——正典是 Wickens et al. 2003 HF 45(3):360-380（94%/90% 方差）+ Wickens & McCarley 2008 专著；③数字级夸大一处：Reinecke 2013 的 48% 方差只针对美感评分，原文明确不预测可用性评分，claim 的『审美与可用性』表述需修正。另注意 Rosenholtz 2007 的『inattentional amnesia』子句在可及一手来源中无对应实验（全文付费墙，标记 unsupported）。门控建议：本组仅 Treisman 的『单特征维度编码最高优先级告警』与 Endsley 的『三层级结构存在性检查』够 MUST_GATE_OK（两者均可 spec 静态判定），其余 6 条全部 SHOULD_ONLY 或 NOT_USABLE——它们的效应量均为相关性/感知评分，无一支持数值硬阈值。"
+}

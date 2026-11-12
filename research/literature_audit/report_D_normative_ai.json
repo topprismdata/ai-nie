@@ -1,0 +1,287 @@
+{
+  "group": "D_normative_ai",
+  "verified_at": "2026-11-12",
+  "items": [
+    {
+      "law_id": "LAW-WCAG22-2023-TARGET-REDUNDANT",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "W3C. Web Content Accessibility Guidelines (WCAG) 2.2. W3C Recommendation, 2023-10-05（现行版 2024-12-12）. SC 2.5.8 Target Size (Minimum) (Level AA)；SC 2.4.11 Focus Not Obscured (Minimum) (Level AA)；SC 3.3.7 Redundant Entry (Level A). https://www.w3.org/TR/WCAG22/",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "已核验 W3C 正规正文（TR + Understanding 页）。SC 2.5.8（AA）：指针输入目标 ≥24×24 CSS px，【五项例外逐条】(1) Spacing：过小目标以 bounding box 中心画 24px 直径圆，圆不与任何其他目标或其他过小目标的圆相交；(2) Equivalent：同页存在另一满足本条的控件可实现同功能；(3) Inline：目标处于句子中或尺寸受非目标文本 line-height 约束；(4) User Agent Control：尺寸由 UA 决定且作者未修改；(5) Essential：该呈现对信息传递 essential 或法律要求。附注：按空间位置取值的目标（滑杆/取色器）算一个 target；被用户交互/脚本弹出的内容（下拉、模态、cookie 条）临时遮挡时不适用，但新弹出层内目标适用。SC 2.4.11（AA）：『UI 组件获得键盘焦点时，组件不因作者创建的内容而完全隐藏』——仅约束键盘焦点；部分遮挡即通过（完全不可遮挡是 AAA 2.4.12）；用户可移动内容只评初始位置、用户主动打开的内容另有豁免注。SC 3.3.7（Level A）：『用户先前输入的或提供给用户的信息』在同一 process 中需再次录入时，必须自动带出（auto-populated）或可供选择（available for the user to select，如勾选框『同收货地址』）；例外：重录 essential、安全需要（如密码不可回显）、先前信息已失效；范围限同一 process（可跨域如第三方支付），不跨会话。",
+      "discrepancy": "① KB 只列了 3 项例外（间距圆/行内/UA 控件），漏了 Equivalent 与 Essential 两项；② KB 的『系统已知的信息必须带出』不准确——3.3.7 规范范围是『用户已输入或提供给用户的信息』，非任意系统已知信息；③ 2.4.11 KB 表述『不得被固定头部/浮层完全遮挡』缺两点限定：仅键盘焦点、仅『完全隐藏』才判失败（部分遮挡 AA 过，属 AAA 范畴）；④ 3.3.7 的例外（essential/安全/失效）未列出。",
+      "corrected_claim_zh": "WCAG 2.2（REC 2023-10）：SC 2.5.8 Target Size (Minimum)（AA）要求所有指针目标 ≥24×24 CSS px，例外五项：间距圆（24px 直径圆互不相交）、同页等效控件、行内文本、UA 原生未改控件、essential/法定呈现；滑杆类按位置取值的控件算单一目标，被交互弹出内容临时遮挡时不适用。SC 2.4.11 Focus Not Obscured (Minimum)（AA）：获得【键盘】焦点的组件不得因作者内容【完全】隐藏（部分遮挡 AA 通过，AAA 2.4.12 才要求零遮挡）。SC 3.3.7 Redundant Entry（A）：用户先前【输入或被提供】的信息在同一流程中需再录时必须自动带出或可选（例外：essential、安全、已失效；仅限同流程不跨会话）。",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "三条 SC 均为规范性标准文本，全部可在生成前对 spec/令牌静态判定（按钮/输入框尺寸与间距圆可用几何计算、冗余字段清单可在表单 spec 检查、焦点遮挡可由 GEOMETRY 通道实测）；WCAG 即 Web 域本身，无迁移失真。前提：门控实现必须内置全部五项例外，否则对行内链接、地图、日历等合法豁免场景会大量误报。",
+      "transfer_boundary": "无迁移问题（Web 标准即目标域）；唯一限制是例外条款的判定需要页面语义信息（是否行内、是否 essential），纯几何审计只能报告疑似违规。",
+      "sources": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+          "kind": "standard",
+          "note": "SC 2.5.8 全文：AA 级、24×24、五项例外逐条原文"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html",
+          "kind": "standard",
+          "note": "SC 3.3.7 Level A + 三项例外"
+        },
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html",
+          "kind": "standard",
+          "note": "SC 2.4.11 AA + 部分遮挡通过/用户打开内容豁免"
+        },
+        {
+          "url": "https://www.w3.org/TR/WCAG22/",
+          "kind": "standard",
+          "note": "规范正文，最新 REC 2024-12-12"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-COOPER-UNDO-VS-CONFIRM",
+      "doi_resolves": true,
+      "citation_correct": false,
+      "actual_citation": "① W3C WCAG 2.2 SC 3.3.4 Error Prevention (Legal, Financial, Data)（Level AA）：对法律承诺/金融交易/用户可控数据修改删除/测试提交，Reversible | Checked | Confirmed 三者至少其一。https://www.w3.org/TR/WCAG22/#error-prevention-legal-financial-data ② Aza Raskin. \"Never Use a Warning When you Mean Undo.\" A List Apart, Issue No. 241, 2007-07-21（网络杂志文章，非 CHI 论文）. https://alistapart.com/article/neveruseawarning ③ Alan Cooper et al., About Face（Wiley）——执业者设计主张（本轮未逐页核验书中原文）",
+      "claim_verdict": "MISATTRIBUTED",
+      "actual_findings": "W3C 正文核验结论：SC 3.3.4 只规定『高风险提交必须提供【三选一】机制』——可撤销（Reversible）、输入校验（Checked）、提交前复核确认（Confirmed）是并列选项，正文与 Understanding 页均无任何『可撤销优先于确认弹窗』的排序或倾向；Understanding 页明确『不意图要求对每次保存命令都确认』。『确认弹窗导致习惯化盲点、可逆操作应即时执行+Undo』出自 Cooper《About Face》与 Aza Raskin 2007 年文章，属执业者设计主张/观点文献，两处均无对照实验数据（Raskin 文为论述性随笔；已核验其真实出处为 A List Apart 2007-07-21，年份对、venue 错）。",
+      "discrepancy": "【支持等级误标确认】① S3_international_standard 错误：W3C 仅规范『不可逆高风险提交三选一』，不支持『undo 优于确认』作为普适排序——把 Cooper/Raskin 的设计主张挂到 W3C 页面上升格为标准是误用；② 『Aza Raskin (CHI 2007)』venue 错误，实为 A List Apart 网络文章（2007-07-21）；③ 所引 source_url 是 Understanding 解读页而非规范条文，且未标注 SC 3.3.4 级别为 AA 及其适用范围（仅法律/金融/数据删除/测试提交）。",
+      "corrected_claim_zh": "拆分为两层。【标准层（可 MUST）】WCAG 2.2 SC 3.3.4（AA）：导致法律承诺、金融交易、用户数据修改/删除或测试提交的页面，必须提供 Reversible / Checked / Confirmed 至少其一；不意图对常规保存逐次确认。【主张层（只能 SHOULD）】对可逆/常规操作频繁弹出『你确定吗』会引发习惯化盲点，即时执行+Undo 的非阻断反馈优于事前确认（Cooper《About Face》、Raskin 2007，执业者观点，无实验证据）；仅不可逆高风险操作启用强制复核（Check Answers）。",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "整条 law 的标题主张（undo 优先于 confirm）无法作为 MUST 门控：其唯一『标准』出处 W3C 并不规定该排序，属观点文献。拆分后，标准层（不可逆高风险提交必须三选一）可静态判定且来源为国际标准，可作为独立 MUST 条目纳入；主张层（可逆操作禁止确认弹窗、一律 Undo）保持 SHOULD/REVIEW_FLAG。",
+      "transfer_boundary": "设计观点文献（桌面/消费软件时代经验）→ 企业控制台：『Undo 反馈条恢复更快、不打断心流』从未被实验测量（本条引用链内无任何量化研究）；迁移时只能作为默认偏好，不可硬门控。",
+      "sources": [
+        {
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html",
+          "kind": "standard",
+          "note": "SC 3.3.4 AA 全文：Reversible/Checked/Confirmed 三选一，并列无排序；'不意图对每次保存要求确认'原文"
+        },
+        {
+          "url": "https://alistapart.com/article/neveruseawarning",
+          "kind": "author_pdf",
+          "note": "Aza Raskin 文章真实出处：A List Apart Issue 241, 2007-07-21（非 CHI 2007）"
+        },
+        {
+          "url": "https://www.w3.org/TR/WCAG22/#error-prevention-legal-financial-data",
+          "kind": "standard",
+          "note": "规范条文位置"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-AMERSHI-2019-HAI18",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Saleema Amershi, Dan Weld, Mihaela Vorvoreanu, Adam Fourney, Besmira Nushi, Penny Collisson, Jina Suh, Shamsi Iqbal, Paul N. Bennett, Kori Inkpen, Jaime Teevan, Ruth Kikin-Gil, Eric Horvitz. Guidelines for Human-AI Interaction. CHI 2019, Glasgow. doi:10.1145/3290605.3300233（Honorable Mention）",
+      "claim_verdict": "CONFIRMED",
+      "actual_findings": "作者 PDF 全文核验。18 条准则编号、措辞与四分组与 KB 完全一致：Initially G1（说明系统能做什么）/G2（说明做得有多好）；During interaction G3（按情境把握时机）/G4（展示与当前任务相关的信息）/G5（符合相关社会规范）/G6（缓解社会偏见）；When wrong G7（高效唤起）/G8（高效忽略 dismissal）/G9（高效纠偏）/G10（存疑时收敛范围）/G11（说明系统为何如此）；Over time G12（记住近期交互）/G13（从用户行为学习）/G14（谨慎更新适应）/G15（鼓励细粒度反馈）/G16（传达用户行为的后果）/G17（提供全局控制）/G18（变更通知）。来源与验证：从学术+产业+公开文章收集 168 条建议（论文表述 'more than 150'）→ 亲和图聚类为 20 条 → Phase2 内部修改式启发式评估（11 名团队成员×13 款产品）删并至 18 条 → Phase3 用户研究：49 名 HCI/设计从业者（29F/18M/2 未披露）对 20 款主流 AI 产品（10 类×2 款，含 2 款微软产品）做启发式评估，编码 785 个示例（313 应用/277 违反/89 中性/106 不适用）→ Phase4 专家评审（11 人）修订措辞为终版。",
+      "discrepancy": "数字细节为拼合而非原文：①『4 轮』实为 4 阶段流程（Phase1 收敛不是评估轮，评估轮为 3 轮）；②『共 60 名评估者』=49（Phase3）+11（Phase4）的加总，原文未给出该数字，且未计 Phase2 的 11 名内部评估者（全计 71）；③『150+条』实为收集 168 条。以上不影响 18 条准则与四分组的准确性。",
+      "corrected_claim_zh": "KEEP（建议把验证描述改为：『经 4 阶段流程验证：168 条建议收敛为 20 条，内部启发式评估（11 人×13 产品）定为 18 条，49 名设计从业者×20 款主流 AI 产品用户研究验证相关性，11 名专家复核终版措辞』；18 条编号与四分组无需改动）。",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "一手来源逐条确认；作为检查清单可在生成前对 spec/AI_BEHAVIOR 层静态判定（是否存在能力说明、置信度呈现、一键忽略/纠偏、澄清、解释入口、适配克制等）；准则自我定位为 generally applicable，迁移到企业控制台无原则性失真。注意：该论文验证的是准则的『相关性/清晰度』而非因果效力，门控语义应为合规检查而非效果承诺。",
+      "transfer_boundary": "验证域为消费级 AI 产品（电商/导航/音乐/活动追踪/自动补全/社交/邮件/语音助手/相册/搜索 10 类）→ 企业 AI 控制台：交互模式同构，可迁移；但论文数据显示 G3/G5/G6 在不少产品类别中『不适用』率最高，门控须允许按场景豁免，不得对不适用条款强制扣分。",
+      "sources": [
+        {
+          "url": "https://dl.acm.org/doi/10.1145/3290605.3300233",
+          "kind": "publisher",
+          "note": "CHI'19 论文页（Free access），摘要含 49 设计从业者/20 产品"
+        },
+        {
+          "url": "https://hci.stanford.edu/courses/cs194h/2024/wi/readings/restricted/Saleema_AI_UX_Guidelines.pdf",
+          "kind": "author_pdf",
+          "note": "作者 PDF 全文：Table 1 十八条原文、Phase1-4 流程、168 条建议、49 参与者、11 专家"
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2019/01/HAI.Guidelines.CHI2019.v10.share_.pdf",
+          "kind": "author_pdf",
+          "note": "微软官方 slides：'150+ recommendations, 4 rounds of iteration and validation'"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-BUCINCA-2021-CFF",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Zana Buçinca, Maja Barbara Malaya, Krzysztof Z. Gajos. To Trust or to Think: Cognitive Forcing Functions Can Reduce Overreliance on AI in AI-assisted Decision-making. Proc. ACM Hum.-Comput. Interact. 5, CSCW1, Article 188 (April 2021), 21 pages. doi:10.1145/3449287",
+      "claim_verdict": "CONFIRMED",
+      "actual_findings": "作者 PDF 全文核验，KB 全部统计数字与原文逐项一致。实验：MTurk 营养任务，模拟 AI（75% 识别准确率），260 人招募、49 人过滤+12 人只分到未报告的探索条件，保留 N=199；混合（组间条件×组内两条件）设计。AI 错误时的结果：总体决策准确率 SXAI 0.03 → CFF 0.09（无AI基线 0.18；F=8.95, p=.003, d=.37，恰为 3 倍）；糖源识别准确率 SXAI 0.08 → CFF 0.27（无AI 0.49；p<.0001, d=.66）；过度依赖率（糖源识别维度）SXAI 0.64 → CFF 0.48（F=9.24, p=.003, d=.36）。相关：信任 r=-.24（p=.0003）、偏好 r=-.16（p=.0002）与错误AI下的表现显著负相关（论文图2 中印作 r=-16 系排版脱字）。三种 CFF 确认：update（先自判再看AI）、on demand（点击展开）、wait（30 秒延迟）。补充边界：CFF 组错误AI下总体表现 0.09 仍显著低于无AI 0.18（减少而非消除过度依赖）；总体决策维度的过度依赖 0.68→0.64 不显著（d=.07）；CFF 条件主观信任/偏好更差、系统复杂度更高；NFC 审计显示高认知需求者获益更大。",
+      "discrepancy": "NONE（数字全对）。建议补注两条边界：48% 是糖源识别维度的过度依赖（总体决策维度 68%→64% n.s.）；CFF 未完全恢复无AI表现。",
+      "corrected_claim_zh": "KEEP（建议在 quantitative_findings 末尾补：『注：0.64→0.48 为糖源识别维度的过度依赖，总体决策维度 0.68→0.64 未达显著；CFF 条件在 AI 出错时准确率 0.09 仍低于无辅助 0.18，且用户主观信任/偏好更差、高 NFC 者获益更多』）。",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "数字全部核实、界面形态（默认直接展示 vs CFF）可在生成前静态判定，但证据域是 MTurk 普通人的低风险营养任务+模拟AI；KB 把它升格为『高风险 AI 辅助决策严禁默认直接展示』的硬门控存在域失真（高风险企业决策无该实验直接证据），且论文自身记录了可接受性代价与 NFC 不平等。作为 SHOULD + 高风险场景 REVIEW_FLAG 稳健。",
+      "transfer_boundary": "营养识别任务（MTurk 外行、模拟AI、N=199）→ 企业高风险决策控制台：机制方向可迁移（亦有 Buçinca 2024/医学域后续与 Vasconcelos 成本侧佐证），但效应量不可照搬；专家用户与真实训练分布不同，建议上线时 A/B 实测。",
+      "sources": [
+        {
+          "url": "https://dl.acm.org/doi/10.1145/3449287",
+          "kind": "publisher",
+          "note": "PACM HCI 5/CSCW1 Article 188，DOI 解析正确"
+        },
+        {
+          "url": "https://www.eecs.harvard.edu/~kgajos/papers/2021/bucinca21trust.pdf",
+          "kind": "author_pdf",
+          "note": "作者 PDF：Table 1/Table 2 全部边际均值、d 值、p 值；Table 3 主观指标；图2 r 值"
+        },
+        {
+          "url": "https://arxiv.org/abs/2102.09692",
+          "kind": "author_pdf",
+          "note": "arXiv 版摘要：N=199、三 CFF 对两 SXAI 对无AI基线"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-BANSAL-2021-COMPLEMENTARY",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Gagan Bansal, Tongshuang Wu, Joyce Zhou, Raymond Fok, Besmira Nushi, Ece Kamar, Marco Tulio Ribeiro, Daniel S. Weld. Does the Whole Exceed its Parts? The Effect of AI Explanations on Complementary Team Performance. CHI '21, Yokohama. doi:10.1145/3411764.3445717",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "CHI 版 PDF 全文核验。规模确认：三任务共 1,626 名 MTurk 工人（Beer 566 / Amzbook 552 / LSAT 508），过滤后每条件约 100 人。AI 准确率刻意匹配人类：Beer/Amzbook 84%（试点人类 87%/85%；正式研究中无辅助人类 Beer 0.82±0.09），LSAT AI 65% vs 人类 67%。Beer 上 Team(Conf) 0.89±0.05 > AI 0.84 > 人类 0.82 —— 三任务全部实现互补。单向解释：Team(Explain-Top-1,AI) vs Team(Conf) 在 Beer 0.88±0.06 vs 0.89±0.05（z=-1.18, p=.24；Amzbook p=.22；LSAT p=.64 均不显著）；Explain-Top-1 在 AI 正确时提升、在 AI 出错时拉低准确率。Adaptive 阈值=分类器中位置信度：Beer 89.2%、Amzbook 88.9%。Adaptive 对最终团队准确率【全部不显著】（Beer z=-1.02 p=.31；Amzbook z=1.08 p=.28；LSAT z=0.16 p=.87）；在低置信度样例上 Adaptive 相对 Explain-Top-1 降低了人机一致率（图5，描述性结果），作者称此为 'suggestive evidence'。",
+      "discrepancy": "① KB『Adaptive Explain-Top-2 能显著降低盲从率』高估：一致率下降是图5 的描述性比较，无显著性检验；对最终准确率的提升三任务全不显著；②『当 AI 犯错时反而拉低准确率』成立且是论文核心发现之一；③ KB 标题『双刃剑』与『0.89>0.84 & 0.82』『0.88 vs 0.89, p=.24』『~89% 阈值』『~84%/~65%』全部与原文一致；④ KB 作者串跳过了 Fok/Nushi/Kamar（有 et al.，可接受）。",
+      "corrected_claim_zh": "『Beer/Amzbook/LSAT 三任务共 1,626 人：仅展示校准置信度即可实现人机互补（Beer 0.89 > AI 0.84 & 人类 0.82）；单向 Explain-Top-1 解释不优于仅置信度（0.88 vs 0.89, p=.24），且在 AI 出错时拉低准确率。低置信度（<中位阈值 89.2%/88.9%）时切换为正反双向 Adaptive 解释，在描述性分析中降低了人类对低置信度 AI 的一致跟随率（图5），但对最终团队准确率的增益未达显著（LSAT z=0.16, p=.87），作者定性为 suggestive evidence——正反并列是方向正确但证据未固化的设计。』",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "数字真实且可静态判定（展示单向 vs 双向解释是 spec 决策），但『必须同时展示正反依据』的关键证据是描述性/suggestive 而非显著效应，作为 L0 MUST 超出证据强度；单向解释『AI 出错时更糟』部分相对稳健（试点+三主任务方向一致），可作 SHOULD 默认并 REVIEW_FLAG。",
+      "transfer_boundary": "众包文本任务（评论情感分类、LSAT 逻辑题；RoBERTa+LIME 高亮/专家文字解释）→ 企业控制台数值/表格决策：任务与解释形态差异大；『单向理由放大盲从』方向可迁移，『双向并列』的收益未固化，不得按 MUST 强制。",
+      "sources": [
+        {
+          "url": "https://dl.acm.org/doi/10.1145/3411764.3445717",
+          "kind": "publisher",
+          "note": "CHI'21 论文页"
+        },
+        {
+          "url": "https://idl.cs.washington.edu/files/2021-AIExplanationsTeamPerformance-CHI.pdf",
+          "kind": "author_pdf",
+          "note": "作者 PDF：566/552/508、0.89/0.84/0.82、0.88 vs 0.89 p=.24、阈值 89.2%/88.9%、Adaptive 全不显著、图5 一致率"
+        },
+        {
+          "url": "https://arxiv.org/abs/2006.14779",
+          "kind": "author_pdf",
+          "note": "arXiv 摘要佐证结论方向"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-VASCONCELOS-2023-COSTBENEFIT",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Helena Vasconcelos, Matthew Jörke, Madeleine Grunde-McLaughlin, Tobias Gerstenberg, Michael S. Bernstein, Ranjay Krishna. Explanations Can Reduce Overreliance on AI Systems During Decision-Making. Proc. ACM Hum.-Comput. Interact. 7, CSCW1, Article 129 (April 2023), 38 pages. doi:10.1145/3579605",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "arXiv 全文核验。规模确认：5 项研究、731 名【去重后】Prolific 参与者（Study1 N=340 预注册 osf.io/vp749 与 g6tjh；Study2 新增 170、连同复用 Study1 的 170 组内合计 340，预注册 osf.io/4dbqp；Study3 新增 31+复用合计 286，探索性；Study4 N=114；Study5 N=76 COG-ED）。任务：迷宫找出口（10×10/25×25/50×50 = 易/中/难），模拟 AI（80% 准确率），解释两种：highlight（直接在迷宫上高亮 AI 所走路径=视觉内联）与 written（文字逐步路径，需解码映射）。Study1 表1 原文：Hard Pred−Hard XAI 过度依赖差 mean 1.74，95% CrI [0.889, 2.76]（notable，H1D 确认）；易/中任务差均不显著。Study2 表3：Highlight−Written = −1.63 [−2.78, −0.559]（中）/ −1.632 [−2.570, −0.694]（难），均 notable（H2a/H2b 确认）。Study3：salient 解释（穿墙段蓝色高亮）过度依赖最低，验证解释显著性与过度依赖负相关、无 floor 效应。Study4：Low−High 奖金 0.93 [0.414,1.46]；Pred−Highlight 2.47 [1.72,3.36]。Study5：难任务/高亮解释的主观效用更高。",
+      "discrepancy": "① 论文真实标题是 'Explanations Can Reduce Overreliance on AI Systems During Decision-Making'（cost-benefit framework 是论文提出的框架名，KB 用作标题可，但引用时应写真实题名）；② KB 把 1.74 [0.889,2.76] 直接挂在高亮 vs 文字的对比上——该数字实为 Study1 难任务【仅预测 vs 高亮解释】之差；高亮 vs 文字之差是 Study2 的 1.63（两个独立对比）。",
+      "corrected_claim_zh": "『5 项研究（去重 N=731，Study1 预注册 osf.io/vp749）在迷宫任务+模拟AI上验证成本-收益框架：任务难时高亮内联解释显著降低过度依赖（Hard Pred vs Hard XAI 后验均值差 1.74, 95%CrI [0.889,2.76]）；控制解释形式时，直接在原证据上高亮路径的解释比需费力解码的纯文字推理过度依赖更低（差 1.63，中/难任务均显著）；解释显著性越高（穿墙处蓝色标出）过度依赖越低；提高正确回答的收益（奖金）也降低过度依赖。结论：过度依赖是对核验成本-收益的理性权衡，可被设计改变。』",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "结论与全部数字核实无误（含预注册与贝叶斯 CrI）；『解释必须内联锚定证据』可在生成期静态判定且三项研究（1/2/3）方向收敛，机制（核验成本）有理论普适性；但全部证据来自迷宫游戏任务+模拟AI，与业务单据/看板的解释形态差异大，作 L0 MUST 属外推；SHOULD + 高风险流程 REVIEW_FLAG 合适。",
+      "transfer_boundary": "迷宫视觉搜索（Prolific、模拟AI）→ 企业控制台：『内联高亮优于离散文字』与 Buçinca 的解码成本结论互证，方向可信；但真实业务解释（表格数值/规则引用）的核验成本结构与迷宫路径不同，量化差值不可照搬。",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1145/3579605",
+          "kind": "publisher",
+          "note": "PACM HCI 7/CSCW1 Article 129 真实题名"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2212.06823v2",
+          "kind": "author_pdf",
+          "note": "全文：5 studies N=731、表1 的 1.74 [0.889,2.76]、表3 的 1.63、各研究 N 与预注册号、highlight/written 定义"
+        },
+        {
+          "url": "https://cicl.stanford.edu/publication/vasconcelos2023explanations",
+          "kind": "author_pdf",
+          "note": "Stanford 实验室出版页（作者列表佐证）"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-CVACH-2012-ALARM-FATIGUE",
+      "doi_resolves": false,
+      "citation_correct": false,
+      "actual_citation": "Maria Cvach, RN, MSN, DPN（Johns Hopkins Hospital）. Monitor Alarm Fatigue: An Integrative Review. Biomedical Instrumentation & Technology (BI&T/AAMI), 2012 Jul-Aug;46(4):268-277. doi:10.2345/0899-8205-46.4.268. PMID 22839984.",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "PubMed 官方记录核验：该综述确为 Cvach M. 所作，但发表在 Biomedical Instrumentation & Technology 而非 American Journal of Nursing；作者名为 Maria（KB 写 Monica，错）。摘要核验：告警疲劳是全国性问题、2012 年第一大医疗设备技术危害；脱敏与高假警率、低阳性预测值、缺乏标准化、设备数量激增相关；综述收录 2000-01-01~2011-10-01 共 72 篇文献，按 Johns Hopkins 循证护理模型组织为 5 个研究主题（过量告警及对员工的影响/护士响应/告警声音与可闻性/减少假警的技术/告警通知系统）+2 个非研究主题。72%–99% 区间：出版方全文被 CAPTCHA 拦截，无法逐字核验原句；多个后续同行评审文献将该区间与本文并引（如 Ferreira et al. 2026, Healthcare 14(17):2720, PMC13565736：『earlier observational studies...approximately 72% to 99%』引 Cvach 2012 + Drew 2014 + Huo 2023），方向获多源佐证。死亡关联：AHRQ《Making Healthcare Safer III》(2020) Ch.13 记录 FDA MAUDE 收到 566 份与监护设备告警相关的患者死亡报告，告警疲劳为主要因素；Joint Commission 2013 年将告警安全纳入 NPSG——『多起死亡与告警被忽略/静音相关』在更广文献中成立，属该综述所综述的非研究证据范畴。",
+      "discrepancy": "引用三处硬伤：① 作者名 Monica→Maria；② 期刊 AJN→Biomed Instrum Technol 46(4):268-77；③ KB 的 DOI 10.1097/01.NAJ.0000413931.05937.7d 为死链（HTTP 404，疑为编造/混淆），真实 DOI 10.2345/0899-8205-46.4.268。72–99% 数字方向有多源佐证但原句因全文不可达未逐字核实。",
+      "corrected_claim_zh": "『临床监护观察性研究报告约 72%–99% 的告警为假阳性或无需处置（Cvach 2012 BI&T 综述，72 篇文献整合；区间亦见于 Drew 2014 等研究）；重复暴露导致脱敏（alarm fatigue），美国 FDA MAUDE 系统曾收到 566 份与监护告警相关的死亡报告，告警疲劳为主要因素；该问题促使 Joint Commission 2013 年将临床告警安全纳入国家患者安全目标。』",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "叙述性综述+观察性数据（非受控实验），且临床监护域与 BI 告警流域不同；『去重合并/分级限流/静默需理由与到期』可在 spec 静态判定，是合理的工程转译，但证据强度不足以作 L0 MUST；『严禁自动消除危急告警』属安全工程底线，应由产品安全规范自设，而非引用本文背书。",
+      "transfer_boundary": "医院床旁生理监护（ICU 护士、高频告警流）→ 企业 BI 告警流：脱敏心理学机制可迁移；但 72–99% 假警率是临床阈值工程的产物，不可作为业务告警的目标区间，仅作量级警示。",
+      "sources": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22839984",
+          "kind": "standard",
+          "note": "PubMed 官方记录：BI&T 46(4):268-77、DOI 10.2345/0899-8205-46.4.268、作者 Maria Cvach、72 篇文献、五主题"
+        },
+        {
+          "url": "https://doi.org/10.1097/01.NAJ.0000413931.05937.7d",
+          "kind": "doi",
+          "note": "KB 所引 AJN DOI：HTTP 404 死链"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13565736/",
+          "kind": "pmc",
+          "note": "2026 整合综述引言：72%-99% 区间与 Cvach 2012 并引；参考文献[3]=Cvach 2012 BI&T"
+        },
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555522/",
+          "kind": "standard",
+          "note": "AHRQ Making Healthcare Safer III Ch.13：MAUDE 566 例死亡报告、告警疲劳为主要因素"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-SARIKAYA-2019-DASHBOARDS",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Alper Sarikaya, Michael Correll, Lyn Bartram, Melanie Tory, Danyel Fisher. What Do We Talk About When We Talk About Dashboards? IEEE Transactions on Visualization and Computer Graphics 25(1), Jan 2019 (InfoVis 2018). doi:10.1109/TVCG.2018.2864903",
+      "claim_verdict": "OVERSTATED",
+      "actual_findings": "官方 preprint 全文核验。真实贡献：83 个『野生』仪表盘语料的开放编码（Cohen's κ=0.64，86.5% 一致）→ 15 个设计维度（目的：战略/战术/运营决策支持+沟通学习；受众：流通范围、可视化素养、领域专长；视觉与交互：构建组合、多页、交互界面、高亮标注、回写数据/世界；数据语义：告警通知、基准、可更新）→ Hamming 距离层次聚类得 7 类（战略决策 16、运营决策 14、静态运营 10、静态组织 8、量化自我 7、沟通 13、进化型 15）；平行做多领域文献综述（BI/教育/智慧城市/社会组织/健康/个人分析），记录的挑战包括：用户渴望下钻、细节层级、搜索、对比、自定义（§5.2.1）；仪表盘『只承载数据而非数据语义、也不承载人们据此做了什么』不足以支撑沟通，用户常截图贴进幻灯片补上下文；数据驱动表述限制解释与决策范围。论文【明确声明】未直接访谈用户/设计师（limitations）。全文无『博物馆（museum）』隐喻，无『15–30 个图表』数字，无『最普遍的设计失败』排序论断。",
+      "discrepancy": "① 83 语料、作者、venue、DOI 全部正确；② KB 的『最普遍设计失败=战略大屏与运营工作台混淆』『堆砌 15–30 个只读聚合图表』『只看不动博物馆反模式』均非论文表述（数字 NOT_FOUND、隐喻 NOT_FOUND）——这是把论文的『静态组织型仪表盘 cluster 4』+『灵活性挑战清单』改写成了夸大的反模式叙事；③ 『发现异常后切去其他系统重新搜索』与文献综述的 flexibility/annotation 挑战部分对应但无量化。",
+      "corrected_claim_zh": "『对 83 个真实使用中的仪表盘编码（15 维度设计空间、7 聚类）+ 多领域文献综述：存在只读静态型仪表盘（cluster 3/4，共 18 例）与交互式运营/战略型并存；文献一致记录用户需要下钻、筛选、对比、自定义与上下文标注能力，纯只读聚合视图在异常处置场景不足，常被截图带出系统补充语境。设计上应区分战略展示型与运营分诊型，并为运营型提供异常过滤与下钻。』（『每个异常卡片必须绑定处置入口』表述为本项目规范，不应归于本文结论。）",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "描述性语料研究，不建立因果或失败频率排序；『异常优先+原位可行动』作为生成规范可静态判定且方向与论文的灵活性挑战一致，但作为『论文表明』的 MUST 依据是夸大引用；应改写为项目内约定+本文作背景支撑。",
+      "transfer_boundary": "混合来源公共语料（Tableau Public/工具文档/公共部门/个人量化）→ 企业运营控制台：聚类类型学与挑战清单可迁移；无效应量可搬。",
+      "sources": [
+        {
+          "url": "https://alper.datav.is/assets/publications/dashboards/dashboards-preprint.pdf",
+          "kind": "author_pdf",
+          "note": "官方 preprint 全文：83 语料、κ=0.64、15 维度、7 聚类计数、§5.2.1 灵活性挑战、limitations 声明、全文无 museum"
+        },
+        {
+          "url": "https://ieeexplore.ieee.org/document/8443395",
+          "kind": "publisher",
+          "note": "TVCG 正式版记录"
+        },
+        {
+          "url": "https://www.tableau.com/research/publications/what-do-we-talk-about-when-we-talk-about-dashboards",
+          "kind": "publisher",
+          "note": "Tableau Research 页：作者与摘要佐证"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-BACH-2023-DASHPATTERNS",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Benjamin Bach, Euan Freeman, Alfie Abdul-Rahman, Cagatay Turkay, Saiful Khan, Yulei Fan, Min Chen. Dashboard Design Patterns. IEEE TVCG 29(1):342-352, Jan 2023 (IEEE VIS 2022). doi:10.1109/TVCG.2022.3209448. arXiv:2205.00757",
+      "claim_verdict": "OVERSTATED",
+      "actual_findings": "arXiv 摘要 + 官方 pattern 站点全文核验。真实贡献：144 个仪表盘的系统综述 → 8 组设计模式（【组名】1 Data Information：Individual/Derived/Filtered/Thresholds/Aggregated/Detailed datasets；2 Meta Information：source/disclaimer/description/update/annotations；3 Visual Representations：Numbers/Trend-arrows/Pictograms/Gauges/Signature Charts/Detailed Charts/Tables/Text Lists；4 Interactions：Exploration/Navigation/Personalization/Filter&Focus；5 Screenspace：Screenfit/Overflow/Detail-on-demand/Parameterized/Multiple page；6 Structure：Single/Hierarchical/Parallel/Open/Semantic 页结构；7 Page Layout：Open/Table/Stratified/Grouped/Schematic；8 Color：Distinct/Shared/Data-Encoding/Semantic/Emotive），并讨论 narrative/analytical/embedded 等仪表盘 genre；通过 23 名参与者的 2 周设计工作坊验证可用性。『Stratified Layout』确为真实模式：自上而下的信息排序（高层信息在上、细节在下）。论文是模式目录+设计权衡讨论，无注意力实验、无效率证明、无色彩数量规则。",
+      "discrepancy": "① 八组【存在】但名称不符：实际为 Data Information / Meta Information / Visual Representations / Interactions / Screenspace / Structure / Page Layout / Color；KB 的 'Content' 实为 Data Information，'Text' 不是组名（Text Lists 只是模式之一），漏了 Screenspace；② 『证明……是控制注意力耗散的核心结构』原文不存在——无任何注意力/耗散实验；③ 『语义一致色彩编码（全屏高饱和色 ≤3 种）』的 ≤3 规则原文不存在（Color 组只定义五类配色 scheme，无数量阈值）；④ 『单屏无滚动摘要+详情抽屉』是 Screenfit + Detail-on-demand + Stratified Layout 三个独立模式的拼合，论文中 Stratified Layout 的定义仅是自上而下排序。",
+      "corrected_claim_zh": "『Bach 等 2023 对 144 个仪表盘系统综述，提炼 8 组设计模式：Data Information / Meta Information / Visual Representations / Interactions / Screenspace / Structure / Page Layout / Color。其中 Stratified Layout（自上而下：高层摘要在上、细节在下）、Screenfit（单屏无滚动）与 Detail-on-demand（按需展开详情）是控制高密度看板信息过载的常用结构模式；Color 组区分 Distinct/Shared/Data-Encoding/Semantic/Emotive 五类配色方案。经 23 人设计工作坊验证模式可用。』（三级空间结构与 ≤3 高饱和色为本项目规范，需另行依 WCAG 对比度与 UI 基线自证，不可归于本文。）",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "模式词汇表本身来源可靠、可直接用于生成期规范命名与评审（静态可判）；但 KB 声称的『证明/核心结构/≤3 色』是夸大，三级空间结构属项目约定而非论文结论；作 MUST 会把项目偏好伪装成文献结论。",
+      "transfer_boundary": "144 个公开仪表盘（多为 COVID/公共数据/BI 案例）→ 企业控制台：模式词汇与权衡讨论直接可用；任何量化规定（色彩数、空间比例）需在项目 UI 基线内另行论证。",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2205.00757",
+          "kind": "author_pdf",
+          "note": "摘要：144 dashboards、8 组模式、23 人工作坊、genre 讨论"
+        },
+        {
+          "url": "https://dashboarddesignpatterns.github.io/patterns.html",
+          "kind": "author_pdf",
+          "note": "官方模式站：八组确切名称与全部模式定义（Stratified Layout/Screenfit/Detail-on-demand/Color 五类原文）"
+        },
+        {
+          "url": "https://www.computer.org/csdl/journal/tg/2023/01/09903550/1GZolSVvsPu",
+          "kind": "publisher",
+          "note": "TVCG 29(1):342-352, Jan 2023 卷期页码"
+        }
+      ]
+    }
+  ],
+  "group_summary": "本组 9 条：2 条完全核实（LAW-AMERSHI-2019-HAI18 的 18 条准则编号/四分组/验证规模逐项吻合原文；EMP-BUCINCA-2021-CFF 的全部统计数字 0.03→0.09/d=.37/p=.003、0.08→0.27/d=.66、64%→48%/d=.36、r=-.24/-.16 与原文一致）；4 条主体成立但有边界或措辞偏差（WCAG 例外清单不全且 2.4.11 缺限定、Bansal 的 adaptive『显著降低盲从』实为描述性证据、Vasconcelos 把两个独立对比合并、Cvach 内容方向成立但引用硬伤）；3 条存在夸大或误标（Cooper 支持等级误标、两个 dashboard 论文的反模式数字为自有综合）。最重要的 3 个发现：① LAW-COOPER-UNDO-VS-CONFIRM 确认为支持等级误标——W3C SC 3.3.4 (AA) 只规定不可逆高风险提交『可逆/校验/确认』三选一且并列无排序，'undo 优于确认'仅是 Cooper/Raskin 的执业者主张（Raskin 出处应为 A List Apart 2007-07-21，非 CHI 2007）；② LAW-WCAG22 的 2.5.8 必须补全五项例外（Spacing/Equivalent/Inline/User Agent Control/Essential）才能做硬门控，否则 GEOMETRY 审计会对合法豁免场景大量误报，且 2.4.11 仅限键盘焦点、仅『完全隐藏』判失败；③ AI 交互三条实证（Buçinca/Bansal/Vasconcelos）统计数字可信度高、可静态判定，但全部证据来自众包低风险任务+模拟AI，按本组判据统一给 SHOULD_ONLY（建议：默认 SHOULD + 高风险场景 REVIEW_FLAG，Cvach/Cooper 两条的引用串必须先修正再入库）。"
+}

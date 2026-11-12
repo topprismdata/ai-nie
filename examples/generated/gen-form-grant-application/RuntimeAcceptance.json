@@ -1,0 +1,68 @@
+{
+  "slug": "gen-form-grant-application",
+  "archetype": "form",
+  "verdict": "PASS",
+  "checks": [
+    {
+      "detail": "{\"loading\":true,\"normal\":true,\"empty\":true,\"validation_error\":true,\"permission_b",
+      "id": "F1-FSM",
+      "status": "PASS"
+    },
+    {
+      "detail": "第 1/3 节 · 已完成 0/3",
+      "id": "F2-PROGRESS",
+      "status": "PASS"
+    },
+    {
+      "detail": "fi",
+      "id": "F4-NO-PREMATURE",
+      "status": "PASS"
+    },
+    {
+      "detail": "saved=true kept=true focusStable=true ds=草稿已保存 21:40:40 ｜恢复句柄 #D-6C0C",
+      "id": "F-DRAFT",
+      "status": "PASS"
+    },
+    {
+      "detail": "shown=true btns=3",
+      "id": "F-CONFLICT",
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "id": "F-CONFLICT-RESOLVE",
+      "status": "PASS"
+    },
+    {
+      "detail": "blocked=true focus=true errs=6",
+      "id": "F-GUARD",
+      "status": "PASS"
+    },
+    {
+      "detail": "input-org-name",
+      "id": "F-ERR-JUMP",
+      "status": "PASS"
+    },
+    {
+      "detail": "gate=false state=success",
+      "id": "F5-PATH",
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "id": "F5b-SUCCESS",
+      "status": "PASS"
+    },
+    {
+      "detail": "draftLost=true premature=true silent=true",
+      "id": "F6-VARIANT-A-CONTRAST",
+      "status": "PASS"
+    },
+    {
+      "detail": "n=4",
+      "id": "F7-TRACE",
+      "status": "PASS"
+    }
+  ],
+  "timestamp_utc": "2026-11-08T13:40:40.072Z"
+}

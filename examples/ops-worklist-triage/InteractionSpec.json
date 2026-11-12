@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0.0",
+  "spec_id": "spec-ops-worklist-triage-v1",
+  "task_ref": {
+    "task_id": "ops-worklist-triage",
+    "revision": 1
+  },
+  "variant_id": "B",
+  "knowledge_snapshot_id": "kb-v2.5-patterns-26-laws-16",
+  "design_status": "GENERATABLE",
+  "recommendation_decision": "RECOMMEND",
+  "execution_gate": "DESIGN_ONLY",
+  "selected_patterns": [
+    {
+      "pattern_id": "PAT-SAP-WORK-007",
+      "layer": "PAGE",
+      "selection_reason": "预分派待办冷链告警队列分诊",
+      "source_claim_ids": [
+        "clm-pirolli-scent"
+      ]
+    },
+    {
+      "pattern_id": "PAT-PF-DETAIL-018",
+      "layer": "PAGE",
+      "selection_reason": "左队列+右同屏双证据联动",
+      "source_claim_ids": [
+        "clm-sweller-split"
+      ]
+    },
+    {
+      "pattern_id": "PAT-GOV-CHK-004",
+      "layer": "FLOW",
+      "selection_reason": "批次冻结指令提交前复核",
+      "source_claim_ids": [
+        "clm-govuk-chk"
+      ]
+    },
+    {
+      "pattern_id": "PAT-CAR-BATCH-015",
+      "layer": "COMPONENT",
+      "selection_reason": "支持勾选同车次关联工单批量冻结",
+      "source_claim_ids": [
+        "clm-pirolli-scent"
+      ]
+    },
+    {
+      "pattern_id": "PAT-GOV-ERR-005",
+      "layer": "COMPONENT",
+      "selection_reason": "未核阅温控与药品证据时报错并跳焦",
+      "source_claim_ids": [
+        "clm-govuk-chk"
+      ]
+    },
+    {
+      "pattern_id": "PAT-PF-EMPTY-017",
+      "layer": "COMPONENT",
+      "selection_reason": "无匹配告警工单时一键重置过滤",
+      "source_claim_ids": [
+        "clm-pirolli-scent"
+      ]
+    },
+    {
+      "pattern_id": "PAT-HAX-EXPL-019",
+      "layer": "AI_BEHAVIOR",
+      "selection_reason": "解释 AI 判定冷机除霜故障与门磁开启的归因依据",
+      "source_claim_ids": [
+        "clm-amershi-hai"
+      ]
+    },
+    {
+      "pattern_id": "PAT-HAX-REC-006",
+      "layer": "AI_BEHAVIOR",
+      "selection_reason": "允许专员覆写 AI 处置建议（改为全批隔离或抽检放行）",
+      "source_claim_ids": [
+        "clm-amershi-hai"
+      ]
+    }
+  ],
+  "excluded_pattern_ids": [
+    "PAT-SAP-ALP-001",
+    "PAT-SAP-WIZ-003"
+  ],
+  "conflict_checks": [
+    {
+      "rule_id": "worklist_not_analytical",
+      "status": "PASS",
+      "disposition": "使用 Worklist 处理预分派告警而非 BI 分析页"
+    }
+  ],
+  "fsm": {
+    "initial_state": "loading",
+    "states": [
+      {
+        "state_id": "loading",
+        "kind": "LOADING",
+        "ui_container_id": "panel-load"
+      },
+      {
+        "state_id": "normal",
+        "kind": "NORMAL",
+        "ui_container_id": "panel-case"
+      },
+      {
+        "state_id": "empty",
+        "kind": "EMPTY",
+        "ui_container_id": "panel-empty"
+      },
+      {
+        "state_id": "validation_error",
+        "kind": "VALIDATION_ERROR",
+        "ui_container_id": "panel-errors"
+      },
+      {
+        "state_id": "permission_blocked",
+        "kind": "PERMISSION_BLOCKED",
+        "ui_container_id": "panel-permission"
+      },
+      {
+        "state_id": "review",
+        "kind": "REVIEW",
+        "ui_container_id": "panel-review"
+      },
+      {
+        "state_id": "success",
+        "kind": "SUCCESS",
+        "ui_container_id": "panel-success"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "loading",
+        "event": "load_complete",
+        "to": "normal",
+        "guard": "authorized",
+        "action": "render_worklist"
+      },
+      {
+        "from": "loading",
+        "event": "load_empty",
+        "to": "empty",
+        "guard": "no_items",
+        "action": "render_empty"
+      },
+      {
+        "from": "loading",
+        "event": "load_denied",
+        "to": "permission_blocked",
+        "guard": "!authorized",
+        "action": "render_denied"
+      },
+      {
+        "from": "normal",
+        "event": "submit_attempt",
+        "to": "validation_error",
+        "guard": "!all_evidence_inspected",
+        "action": "focus_error_summary"
+      },
+      {
+        "from": "normal",
+        "event": "begin_review",
+        "to": "review",
+        "guard": "all_evidence_inspected",
+        "action": "render_check_answers"
+      },
+      {
+        "from": "review",
+        "event": "review_confirm",
+        "to": "success",
+        "guard": "confirmed",
+        "action": "simulate_quarantine"
+      }
+    ],
+    "unreachable_by_design": []
+  },
+  "critical_evidence_bindings": [
+    {
+      "evidence_id": "ev-temp-curve",
+      "state_ids": [
+        "normal",
+        "review"
+      ],
+      "ui_container_id": "evidence-temp-curve",
+      "decision_point_id": "dp-quarantine",
+      "access_policy": "SAME_VIEW",
+      "test_rule": "co_visible_in_normal",
+      "review_required": true
+    },
+    {
+      "evidence_id": "ev-cargo-manifest",
+      "state_ids": [
+        "normal",
+        "review"
+      ],
+      "ui_container_id": "evidence-cargo-manifest",
+      "decision_point_id": "dp-quarantine",
+      "access_policy": "SAME_VIEW",
+      "test_rule": "co_visible_in_normal",
+      "review_required": true
+    }
+  ],
+  "decision_points": [
+    {
+      "decision_point_id": "dp-quarantine",
+      "state_id": "review",
+      "risk_level": "HIGH",
+      "required_evidence_ids": [
+        "ev-temp-curve",
+        "ev-cargo-manifest"
+      ],
+      "requires_explicit_review": true
+    }
+  ],
+  "trace_contract": {
+    "event_types": [
+      "task_start",
+      "view_switch",
+      "evidence_inspect",
+      "filter_change",
+      "backtrack",
+      "error_trigger",
+      "review_confirm",
+      "submit_attempt",
+      "state_enter",
+      "task_end"
+    ],
+    "component_ids": [
+      "panel-load",
+      "panel-case",
+      "panel-empty",
+      "panel-errors",
+      "panel-permission",
+      "panel-review",
+      "panel-success",
+      "evidence-temp-curve",
+      "evidence-cargo-manifest",
+      "input-quarantine-note"
+    ],
+    "trace_schema_version": "1.0.0"
+  },
+  "responsive_rules": [
+    "desktop_first"
+  ],
+  "a11y_requirements": [
+    "keyboard_focus_on_error_summary",
+    "wcag_22_target_size_24px"
+  ],
+  "source_claims": [
+    {
+      "claim_id": "clm-pirolli-scent",
+      "source_id": "LAW-PIROLLI-CARD-1999-FORAGING",
+      "claim_text": "Pirolli & Card (1999): 高信息气味标签降低无效探索与回退。",
+      "source_authority": "S3",
+      "effect_evidence": "V3",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-sweller-split",
+      "source_id": "LAW-SWELLER-1992-SPLIT-ATTENTION",
+      "claim_text": "Chandler & Sweller (1992): 同屏整合关联证据消除外在整合负荷。",
+      "source_authority": "S3",
+      "effect_evidence": "V3",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-govuk-chk",
+      "source_id": "LAW-GOVUK-ERR-CHK",
+      "claim_text": "GOV.UK GDS: Error Summary 跳焦与 Check Answers 复核。",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-amershi-hai",
+      "source_id": "LAW-AMERSHI-2019-HAI18",
+      "claim_text": "Amershi et al. (CHI 2019): G9 支持高效纠偏与 G11 解释原因。",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    }
+  ],
+  "open_questions": []
+}

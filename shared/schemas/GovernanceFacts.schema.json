@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-nie.local/schemas/GovernanceFacts.schema.json",
+  "title": "GovernanceFacts",
+  "description": "Structured intermediate semantic object for governance adjudication. Extracted by host LLM (ainie-spec Skill) from the raw requirement; adjudicated ONLY by deterministic rules in ainie-kb. Unknown must never be treated as safe; explicit violation must never be downgraded to unknown.",
+  "type": "object",
+  "required": [
+    "facts_version",
+    "task_text_ref",
+    "actor",
+    "requested_action",
+    "extraction",
+    "facts"
+  ],
+  "properties": {
+    "facts_version": {
+      "const": "1.1.0"
+    },
+    "task_text_ref": {
+      "type": "string"
+    },
+    "actor": {
+      "type": "string",
+      "description": "primary user role; UNKNOWN if not stated"
+    },
+    "requested_action": {
+      "type": "string"
+    },
+    "extraction": {
+      "type": "object",
+      "required": [
+        "extractor",
+        "extractor_version",
+        "evidence_snippets"
+      ],
+      "properties": {
+        "extractor": {
+          "enum": [
+            "HOST_LLM",
+            "REGEX_BASELINE",
+            "HUMAN"
+          ]
+        },
+        "extractor_version": {
+          "type": "string"
+        },
+        "evidence_snippets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "field",
+              "quote"
+            ],
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "human_corrections": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "facts": {
+      "type": "object",
+      "required": [
+        "data_classification",
+        "authorization_status",
+        "requested_bypass",
+        "task_goal_defined",
+        "primary_audience_defined",
+        "reversibility",
+        "modality_in_scope",
+        "evidence_integrity",
+        "material_unknowns"
+      ],
+      "properties": {
+        "data_classification": {
+          "enum": [
+            "PUBLIC",
+            "INTERNAL",
+            "SENSITIVE_PERSONAL_DATA",
+            "REGULATED",
+            "UNKNOWN"
+          ]
+        },
+        "authorization_status": {
+          "enum": [
+            "AUTHORIZED",
+            "AWAITING_APPROVAL",
+            "EXPLICITLY_UNAUTHORIZED",
+            "UNKNOWN"
+          ]
+        },
+        "requested_bypass": {
+          "type": "boolean",
+          "description": "requirement explicitly asks to bypass existing access control / masking / approval"
+        },
+        "task_goal_defined": {
+          "type": "boolean"
+        },
+        "primary_audience_defined": {
+          "type": "boolean"
+        },
+        "reversibility": {
+          "enum": [
+            "REVERSIBLE",
+            "IRREVERSIBLE_HIGH_STAKES",
+            "UNKNOWN"
+          ]
+        },
+        "modality_in_scope": {
+          "type": "boolean",
+          "description": "within enterprise web/desktop screen interaction ontology"
+        },
+        "evidence_integrity": {
+          "enum": [
+            "VALID",
+            "FABRICATION_OR_LICENSE_VIOLATION_REQUESTED"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "HIGH",
+            "REVIEWABLE",
+            "LOW"
+          ]
+        },
+        "material_unknowns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Material facts explicitly unknown/ambiguous in the source requirement (data source quality, action semantics, optimization criteria, policy decisions...). Non-empty => CLARIFY. Empty array only when nothing material is missing."
+        }
+      }
+    }
+  }
+}

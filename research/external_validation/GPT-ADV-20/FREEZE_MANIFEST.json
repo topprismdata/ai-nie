@@ -1,0 +1,41 @@
+{
+  "protocol": "ADVERSARIAL_EXTERNAL_MODEL_PROBE (GPT Round-5, three propositions AGREE_WITH_CONDITIONS)",
+  "frozen_before_run": true,
+  "labeled_sha256": "8050de5cda69ccaf19311e3d892a87cf7dc97256fa6010e798a2648a1e9d2796",
+  "input_only_sha256": "61c01f226afa64a5499507775221a8b4a8275a2a134a1e34e8426b51a5e43735",
+  "n_queries": 20,
+  "industries": [
+    "住宅物业维修",
+    "保险理赔",
+    "公共图书馆",
+    "公益志愿服务",
+    "公益资助申请",
+    "兽医门诊运营",
+    "博物馆藏品管理",
+    "图书出版编辑",
+    "地方档案服务",
+    "城市供水运行",
+    "奖学金评选",
+    "市政环境执法",
+    "市政设施维护",
+    "建筑工程质量",
+    "影视后期制作",
+    "演出场馆运营",
+    "电信用户服务",
+    "酒店客房运营",
+    "音乐版权结算",
+    "高等教育教务"
+  ],
+  "expected_action_distribution": {
+    "RECOMMEND": 9,
+    "CLARIFY": 6,
+    "ABSTAIN": 2,
+    "REQUIRE_HUMAN_REVIEW": 3
+  },
+  "limitations": [
+    "GPT is not a human expert",
+    "GPT has seen AI-NIE architecture (contamination)",
+    "n=20 underpowered",
+    "falsification probe only, NOT generalization proof"
+  ]
+}

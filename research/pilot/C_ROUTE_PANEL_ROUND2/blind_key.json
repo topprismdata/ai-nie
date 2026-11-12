@@ -1,0 +1,38 @@
+{
+  "J1": {
+    "order": {
+      "X1": "C2",
+      "X2": "B",
+      "X3": "D"
+    },
+    "hashes": {
+      "X1": "7e6b8f8be616758ec1c03ef561975c36c2b7bec324ab84501f19f5122fe4a01f",
+      "X2": "cb003dd6b0a0a4434b8cfab5c80684c2b9e32cb57d66dc34372abd57b27607fa",
+      "X3": "cc0c88a6920f8c43f2d194ca3f94bf69bce207c99145da9683e852cf262c2ae1"
+    }
+  },
+  "J2": {
+    "order": {
+      "X1": "D",
+      "X2": "C2",
+      "X3": "B"
+    },
+    "hashes": {
+      "X1": "cc0c88a6920f8c43f2d194ca3f94bf69bce207c99145da9683e852cf262c2ae1",
+      "X2": "7e6b8f8be616758ec1c03ef561975c36c2b7bec324ab84501f19f5122fe4a01f",
+      "X3": "cb003dd6b0a0a4434b8cfab5c80684c2b9e32cb57d66dc34372abd57b27607fa"
+    }
+  },
+  "J3": {
+    "order": {
+      "X1": "B",
+      "X2": "D",
+      "X3": "C2"
+    },
+    "hashes": {
+      "X1": "cb003dd6b0a0a4434b8cfab5c80684c2b9e32cb57d66dc34372abd57b27607fa",
+      "X2": "cc0c88a6920f8c43f2d194ca3f94bf69bce207c99145da9683e852cf262c2ae1",
+      "X3": "7e6b8f8be616758ec1c03ef561975c36c2b7bec324ab84501f19f5122fe4a01f"
+    }
+  }
+}

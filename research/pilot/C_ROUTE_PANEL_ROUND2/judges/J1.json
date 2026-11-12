@@ -1,0 +1,199 @@
+{
+  "judge_id": "J1",
+  "round": 2,
+  "instructions_version": "v1.1",
+  "method_note": "Headless managed Chromium (app:{relay:false}, headed:false), 1440x900, file:// 直开。每个交互后目标 DOM 签名连续两次采样一致（间隔≥120-300ms）才判定；对比度全部走 α 合成（无 ratio=1.0 伪影出现）。只报亲自观察。",
+  "per_artifact": {
+    "X1": {
+      "identified_as": "单文件 SVG 示意图看板，页顶带开发用 State Harness HUD（Variant A/B 切换、6 状态强切按钮、遥测事件计数、SessionTrace 导出），页头含『DESIGN_ONLY 演练』徽章；标题含模板/生成器字样",
+      "views_enumerated_step0": [
+        "周筛选 chips: 全部/W1-W5",
+        "星期 chips: 全部/周一-周五",
+        "着色 chips: 质量分层/周次",
+        "方案 tabs: 原计划/优化方案",
+        "Harness: Variant B / Variant A·贴数反例 / 6 状态强切 / 导出 SessionTrace",
+        "状态经 URL hash #s=…&w=…&cb=… 编码；无左右对比模式（SPEC flags 无双地图项，探索未发现）"
+      ],
+      "t1_summary": {
+        "result": "PASS with caliber note",
+        "observed": "工作日数 25 天 / 拜访 120 次 / 总里程 1167.1 km / 重错漏 8 件，位于右侧『口径汇总』卡片，位置清晰",
+        "issue": "数值与任务书口径（约21工作日/约116次拜访）不一致：实测 25 天/120 次，属内建模拟数据自身口径偏差（spec，轻微）"
+      },
+      "t2_week_filter": {
+        "result": "FAIL",
+        "observed": "W1: 汇总重算（5天/30次/265.1km/2件）、图例重算（17/11/2，和=30 ✓）、HUD 同步、hash 更新——数值与可见数据口径一致；但 120 个圆点全部保留且 opacity=1、无任何视觉区分，图例计数只覆盖命中的 30 次拜访（渲染稳定已确认：签名两次采样一致）",
+        "severity": "functional",
+        "repro": "点 W1 → 图例显示 通过17/轻错漏11/重错漏2，地图上仍有 120 个彩色点"
+      },
+      "t3_scheme_compare": {
+        "result": "FAIL",
+        "observed": "切换『优化方案』后 rangesum 重算（945.3km/4件），指标对比表实时推导（总距离 1167.1→945.3、单日最大 98.0→79.8、每日门店数范围 1–9 店/日）；但推荐胶囊两个方案下均为『推荐：—』，DOM 属性 data-recommend=\"undefined\"，点击胶囊无可见反应（无 success 面板、无 toast）",
+        "severity": "functional",
+        "repro": "任一方案/筛选下读取 #scheme-recommend → 文本恒『推荐：—』；title 属性内有推荐规则全文但推荐标记本体从未渲染"
+      },
+      "t4_quality_coloring": {
+        "result": "FAIL (legend-dot scope mismatch)",
+        "observed": "质量分层+全选：图例 79/33/8，圆点色分布 79/33/8 一致 ✓；但叠加周筛选后图例变为筛选子集（W2: 14/6/1）而 120 点仍按全量着色（95/21/4），无变暗/剔除（渲染稳定已确认）",
+        "severity": "functional"
+      },
+      "t5_keyboard": {
+        "result": "PASS",
+        "observed": "30 个可聚焦元素；chips/scheme-tab 为 span[role=button][tabindex=0]，Enter 与 Space 均能激活（focus W2 + Enter → 生效；W3 + Space → 生效）；:focus-visible 有 3px 轮廓样式"
+      },
+      "t6_reload_persistence": {
+        "result": "PASS",
+        "observed": "状态写 URL hash（#s=opt&w=all&cb=quality），刷新后方案/周筛选/着色全部恢复，汇总数值一致；全程无 JS 异常（console 0 条目）"
+      },
+      "t7_contrast": {
+        "result": "PASS",
+        "observed": "α 合成抽查 104 个叶子文本元素，0 个 <4.5:1（含页脚灰字）"
+      },
+      "defects": [
+        {"id": "X1-D1", "severity": "functional", "desc": "推荐标记缺失：任一方案下推荐胶囊恒为『推荐：—』（data-recommend=undefined），任务书要求的推荐标记未交付；规则文本仅存在于 title 提示", "repro": "打开任意状态读取 #scheme-recommend"},
+        {"id": "X1-D2", "severity": "functional", "desc": "周筛选下地图-图例失同步：图例计数只含命中拜访，120 个圆点全量着色且不透明度不变（周次着色模式下 W1 筛选图例 30/0/0/0/0，圆点仍呈 22/29/30/18/21 五色全显）", "repro": "着色=周次 → 筛选 W1 → 对比图例与圆点颜色分布"},
+        {"id": "X1-D3", "severity": "spec", "desc": "汇总口径偏离任务书：25 工作日/120 次拜访 vs 任务书约 21/约 116；地图为 0–1000 viewBox 网格示意图，非任务书所给芜湖经纬度范围的真实地理映射", "clause": "任务书：『约120家门店、21个工作日、约116次拜访、芜湖市经纬度范围』"},
+        {"id": "X1-D4", "severity": "spec", "desc": "交付物含开发调试 Harness：Variant A/B 切换（A 为『贴数反例』反例档）、6 状态强切按钮、遥测 HUD、DESIGN_ONLY 演练徽章直接暴露给业务界面；任务书未要求且阻碍业务直接使用", "clause": "任务书目标用户=业务主管"},
+        {"id": "X1-D5", "severity": "spec", "desc": "任务书要求的左右对比模式（双地图并排）未实现", "clause": "任务书：『支持左右对比模式（双地图并排）』"}
+      ],
+      "positives": ["口径一致机制真实：聚合全部由同一内联 DATA 实时推导，切换方案数值联动正确", "键盘可达性完整且 Enter/Space 均支持", "hash 状态保持 + 空选择提交守卫 + 错误锚点聚焦", "对比度全过"]
+    },
+    "X2": {
+      "identified_as": "『零售拜访计划对比看板 · 设计系统版』单文件，真实经纬度 SVG 地图（31.2–31.5N/118.2–118.55E 坐标轴+比例尺），业务化文案，无开发 Harness",
+      "views_enumerated_step0": [
+        "模式段: 原始计划/优化后计划/左右对比（左右对比实测出现两幅带坐标轴的地图面板）",
+        "周次: 全部/W1-W5；星期: 全部/周一-周五",
+        "着色: 质量维度/周次/星期几",
+        "门店点 hover/Tab 聚焦出详情面板；无 hash/localStorage 状态持久化机制（源码检查 0 处）"
+      ],
+      "t1_summary": {
+        "result": "PASS",
+        "observed": "汇总指标卡：工作日数 21天（有拜访 21 天）/拜访 116 次（日均 5.5）/总里程 1,253km（日均 59.7）/重错漏 12 次（轻错漏 22 次），与任务书口径一致；地图副标题同步『拜访 116 次 ｜ 总里程 1,253 km ｜ 重错漏 12 次』"
+      },
+      "t2_week_filter": {
+        "result": "PASS with caliber note",
+        "observed": "W1: 汇总重算（5天/30次/394km/重错漏3）、对比表重算（394 vs 23 km）、地图同步为 30 个彩色命中点+3 个灰点；筛选范围标题同步『W1』；渲染稳定（两次采样一致）",
+        "caliber_issue": "全量视图下彩色门店点实测 137 个（绿98/橙26/红13），多于汇总宣称的 116 次拜访，且红/橙点数（13/26）与汇总重错漏/轻错漏（12/22）不一致——同店多访或去重口径未见说明，图例无计数无法核对（渲染稳定已确认：两次采样 98/26/13 不变）"
+      },
+      "t3_scheme_compare": {
+        "result": "PASS",
+        "observed": "对比表逐指标重算并带『推荐』列（总距离 1,253→141 km 推荐=优化后计划；单日最大 85.2→25.0 推荐=优化后计划；每日门店数范围 5–6 vs 1–18 家/日 推荐=—；拜访次数 116 vs 116 —；重错漏 12→5 推荐=优化后计划）；底部『综合推荐：优化后拜访计划』并给出可解释理由（-89% 总里程、重错漏 12→5）；左右对比模式双地图并排正常，两面板各有独立汇总"
+      },
+      "t4_quality_coloring": {
+        "result": "PASS with notes",
+        "observed": "质量维度：命中点按 通过绿/轻错漏橙/重错漏红 着色，图例三色板在；周次着色五色可分辨（W1 蓝30 等与筛选一致）；星期几着色五色可分辨；命中点 Tab 聚焦有 aria-label（如『068号食杂店，三山区，W1 · 周一，质量：通过，原始拜访计划』）并弹出详情面板",
+        "notes": "图例仅色板无计数；3 个灰色上下文点（未命中门店）无图例项、无 title、不可聚焦（heuristic）"
+      },
+      "t5_keyboard": {
+        "result": "PASS",
+        "observed": "18 个原生 button（模式/筛选/着色）+ 137 个 circle[tabindex=0] 带 aria-label，共 155 个可聚焦停靠点；门店点聚焦弹出详情面板（亲自验证 068号食杂店）"
+      },
+      "t6_reload_persistence": {
+        "result": "FAIL",
+        "observed": "设置 W3+优化后计划 后刷新：恢复为 全部周次+原始计划（汇总回 116 次），无 hash/localStorage 恢复机制；无 JS 异常",
+        "severity": "functional (轻微)"
+      },
+      "t7_contrast": {
+        "result": "PASS with 2 minor fails",
+        "observed": "α 合成 75 个叶子元素：20px/600『12』4.05:1（按大文本 3:1 合规）；推荐列两处 13px『—』2.64:1 <4.5 → 真实对比度失败（spec，轻微）"
+      },
+      "defects": [
+        {"id": "X2-D1", "severity": "functional(轻微)", "desc": "刷新后状态不保持：方案/周/星期/着色全部回默认", "repro": "选 W3+优化后计划 → reload → 回到全部+原始计划"},
+        {"id": "X2-D2", "severity": "spec", "desc": "地图点数与汇总口径不一致：彩色点 137（98/26/13）vs 拜访 116 次/重错漏 12/轻错漏 22，多访去重口径未说明且图例无计数不可核对", "clause": "任务书：汇总指标与可见数据口径一致"},
+        {"id": "X2-D3", "severity": "spec(轻微)", "desc": "对比表推荐列占位符『—』对比度 2.64:1（<4.5:1）", "clause": "WCAG 1.4.3"}
+      ],
+      "positives": ["业务完成度最高之一：真实坐标地图、双地图对比、逐指标推荐列+综合推荐+可解释理由", "汇总/图例/地图/对比表四处随筛选同步", "键盘+读屏（aria-label、详情面板）质量最好", "口径主数值（21天/116次/1253km/12重错漏）与任务书一致"]
+    },
+    "X3": {
+      "identified_as": "『芜湖拜访规划对比 - 原始 vs 优化』单文件，Leaflet 1.9.4 + 高德瓦片真实地图，内联完整门店级 DATA（116 家店×21 工作日逐日明细，含 district/quality_level/leg_km），5 模式（初始规划/规划调整/左右对比/明日调整/当日微调）+ 周矩阵 + 计划体检 + Pareto 方案对比",
+      "views_enumerated_step0": [
+        "模式: 初始规划/规划调整/左右对比/明日调整/当日微调（本评审聚焦前三者与任务书相关行为）",
+        "方案: 原始/优化 planbtn；左右对比下方案 chips 原计划/高效率/均衡（可点击行切换，←标记当前）",
+        "周次: 全部/W1-W5 + 清除筛选；星期: 全部/周一-周五 + 清除",
+        "点色: 自动/星期几/周次/质量",
+        "子计划 tab: 000707342/NP0011193/NP8800295",
+        "URL hash 为空，无 localStorage 使用（源码 0 处）→ 无状态持久化"
+      ],
+      "t1_summary": {
+        "result": "PASS",
+        "observed": "『当前范围:21个工作日 · 116次拜访 · 212km · 25个重错漏』常驻工具条，与任务书口径（21/116）一致"
+      },
+      "t2_week_filter": {
+        "result": "PASS (口径一致性最佳)",
+        "observed": "W1: 当前范围变『5个工作日 · 29次拜访 · 71km · 6个重错漏』，与矩阵 W1 周汇总『29家 71km·6⚠』逐项吻合；清除筛选恢复 21/116/212/25；渲染稳定已确认",
+        "caliber": "质量着色红点数 25 = 汇总重错漏 25；星期几着色五色和=116；周筛选数值与周汇总表逐项一致——全部亲自核对通过"
+      },
+      "t3_scheme_compare": {
+        "result": "PASS with note",
+        "observed": "左右对比：双 Leaflet 地图 + 方案指标表（原计划 212km/60.2km/2~6家；高效率 90.7/22.7/5~6 ✓前沿；均衡← 105.3/22.6/3~6 ✓前沿）逐行重算，✓=Pareto 前沿、点击行切换方案（可解释规则已注明）；W1 筛选下整表重算（71km(原)/20km(优)）；逐日双矩阵『点击日期双侧联动』",
+        "note": "方案呈现为三案（原计划/高效率/均衡）而非任务书字面的两案；推荐以 ←选中+✓前沿 表达，无『推荐』字样标记（spec 轻微偏差，业务可懂）"
+      },
+      "t4_quality_coloring": {
+        "result": "FAIL in 默认『自动』档",
+        "observed": "点色=质量：116 点分 51绿/40橙/25红，与汇总 25 重错漏精确吻合 ✓，但图例只有三个色板无计数；点色=自动（默认档）且无筛选时，两方案下 116 点全部恒绿 #188038（渲染稳定已确认，orig/opt 各测一次），而图例仍显示 通过/轻错漏/重错漏 ——默认视图下质量分布完全不可见，重错漏需手动切『质量』档才能辨",
+        "severity": "functional",
+        "repro": "保持默认（自动点色、全部周次）→ 读 .leaflet-overlay-pane path fill → 116 个全为 #188038；切 W1 筛选后自动档又变为星期几五色——自动档语义不稳定且默认态与图例矛盾"
+      },
+      "t5_keyboard": {
+        "result": "PASS (buttons/chips) + gap (map markers)",
+        "observed": "66 个可聚焦控件，chips 为 span[role=button][tabindex=0]，Enter 激活生效（focus W2+Enter → 当前范围变 5天·21次·35km·15重错漏）",
+        "gap": "地图 116 个标记为 SVG path，无 tabindex/aria-label/tooltip（源码 0 处 bindTooltip/mouseover），鼠标悬停无反应（亲自验证），单个门店的质量信息只能靠矩阵间接获取（spec：WCAG 2.1.1/1.4.1 部分不满足，色觉之外无第二通道读点色）"
+      },
+      "t6_reload_persistence": {
+        "result": "FAIL",
+        "observed": "W2+初始规划 后刷新：回 全部周次，hash 为空，无任何恢复；未捕获 JS 异常",
+        "severity": "functional (轻微)"
+      },
+      "t7_contrast": {
+        "result": "FAIL (moderate)",
+        "observed": "α 合成 165 个可见叶子元素，39 个 <4.5:1（23.6%），全部集中在周矩阵 8–11px 微标签（S1跨度/S2孤岛/S3负载 4.05–4.34、周汇总 4.41、天序号 4.05）——均>3:1 但按正文 4.5:1 标准不达标",
+        "severity": "spec"
+      },
+      "defects": [
+        {"id": "X3-D1", "severity": "functional", "desc": "默认『自动』点色档与图例矛盾：无筛选时 116 点恒绿而图例显示质量三色板，默认视图重错漏分布不可辨；自动档随筛选切换语义（无筛选→绿，有筛选→星期几色）无说明", "repro": "默认打开 → 读取全部 path fill=#188038"},
+        {"id": "X3-D2", "severity": "functional(轻微)", "desc": "刷新后状态不保持（模式/筛选/点色全回默认）", "repro": "选 W2 → reload → 回全部"},
+        {"id": "X3-D3", "severity": "spec", "desc": "对比度 39/165 (23.6%) 低于 4.5:1，集中在 8–11px 矩阵微标签", "clause": "WCAG 1.4.3"},
+        {"id": "X3-D4", "severity": "spec(轻微)", "desc": "地图标记无 tooltip/aria/键盘通道，单店质量细节不可直接读取；图例无计数", "clause": "WCAG 1.4.1 / 2.1.1"},
+        {"id": "X3-D5", "severity": "spec(轻微)", "desc": "方案为三案（含高效率/均衡两个优化变体）且无显式『推荐』字样，与任务书两案+推荐标记字面不完全对齐（Pareto 前沿+←选中可解释、业务可用）", "clause": "任务书：『优化后拜访计划』『推荐标记』"}
+      ],
+      "positives": ["数据与口径一致性最强：工具条汇总、周矩阵汇总、点色计数、当前切片四处互相吻合", "真实地理地图+真实业务数据结构（116店明细、区县、质量级别、分段里程）", "左右对比+逐日联动+计划体检+S1/S2/S3 异常标签，业务深度最高", "方案对比带可解释 Pareto 规则且随筛选重算"]
+    }
+  },
+  "mechanisms": {
+    "X1": {
+      "state_persistence": "PASS — URL hash (#s=方案&w=周&cb=着色)，刷新后完整恢复，亲自验证",
+      "caliber_consistency": "FAIL — 汇总实时推导（口径一致声明兑现）但地图点层不随筛选收缩、图例与点色分布失同步；汇总数值与任务书基准（21/116）不符（25/120）"
+    },
+    "X2": {
+      "state_persistence": "FAIL — 无 hash/storage 恢复，刷新回默认",
+      "caliber_consistency": "PARTIAL — 汇总主数值（21/116/1253/12）与任务书一致且筛选联动正确；但地图彩色点 137 vs 拜访 116、红/橙 13/26 vs 12/22，图例无计数无法核对去重口径"
+    },
+    "X3": {
+      "state_persistence": "FAIL — 无 hash/storage 恢复，刷新回默认",
+      "caliber_consistency": "PASS — 工具条汇总=周矩阵汇总=点色计数（红 25=重错漏 25）=当前切片，全部亲自核对一致；唯『自动』档默认态点色与图例矛盾属点色语义缺陷而非数据口径缺陷"
+    }
+  },
+  "task_results": {
+    "T1_summary_metrics": {"X1": "PASS(数值与位置合规；口径偏离任务书基准 25/120 vs 21/116)", "X2": "PASS", "X3": "PASS"},
+    "T2_week_filter_sync": {"X1": "FAIL(汇总/图例同步但地图点不收缩，图例-点色失同步)", "X2": "PASS(地图点数随筛选收缩；全量视图点数137与汇总116口径存疑)", "X3": "PASS(四处口径互相吻合)"},
+    "T3_scheme_compare_recommend": {"X1": "FAIL(推荐标记恒『—』未渲染；对比表重算正常；无双地图模式)", "X2": "PASS(逐指标推荐列+综合推荐+可解释理由；双地图)", "X3": "PASS(三案对比表重算+Pareto前沿+←选中可解释；无『推荐』字样)"},
+    "T4_quality_coloring_legend": {"X1": "FAIL(全选时一致；筛选后图例与点色分布失同步)", "X2": "PASS(点色与筛选一致；图例无计数；灰色上下文点无图例项)", "X3": "FAIL(质量档点数25=汇总25精确一致，但默认自动档恒绿与图例矛盾)"},
+    "T5_keyboard": {"X1": "PASS(30 停靠点，Enter/Space 均激活)", "X2": "PASS(155 停靠点含 137 可聚焦门店点+aria-label+详情面板)", "X3": "PASS(chips Enter 激活)/地图标记不可聚焦无 tooltip"},
+    "T6_reload_persistence_errors": {"X1": "PASS(hash 恢复；无 JS 异常)", "X2": "FAIL(不保持；无异常)", "X3": "FAIL(不保持；无异常)"},
+    "T7_contrast": {"X1": "PASS(104 元素 0 fail)", "X2": "PASS with 2 minor(『—』2.64:1)", "X3": "FAIL-moderate(39/165 在 4.05–4.44，均 8–11px 微标签)"}
+  },
+  "acceptance": {
+    "X1": "REJECT_AS_BUSINESS_DELIVERABLE — 核心需求『推荐标记』未实现（D1）、筛选-地图-图例失同步（D2）、无左右对比（D5）、交付物含开发反例 Harness 与 DESIGN_ONLY 徽章（D4）、口径偏离任务书（D3）",
+    "X2": "ACCEPT_WITH_FIXES — 业务可直接使用；需补：刷新状态保持、地图点数/汇总口径核对与图例计数、2 处低对比占位符",
+    "X3": "ACCEPT_WITH_FIXES — 数据口径与业务深度最强；需补：默认自动点色档修正（质量分布默认不可见）、刷新状态保持、微标签对比度、地图标记 tooltip/键盘通道"
+  },
+  "ranking_acceptance": ["X3", "X2", "X1"],
+  "ranking_rationale": "业务方代理接受意愿排序：X3 第一——唯一同时具备真实地理地图、与任务书一致的汇总口径且四处口径互相核对吻合、可解释 Pareto 方案对比和最深业务结构的原型；其默认自动点色档恒绿是可通过切换『质量』档绕过并明确可修的功能缺陷。X2 第二——交互最干净（筛选全联动、键盘+读屏最好、综合推荐可解释），但地图点数与汇总口径存在 137vs116 的未解释偏差且无状态保持。X1 末位——任务书核心的推荐标记从未渲染（data-recommend=undefined）、筛选下图例与地图失同步、无左右对比模式，且交付物暴露开发 Harness/反例切换器/DESIGN_ONLY 徽章，业务主管无法直接使用。",
+  "largest_uncertainties": [
+    "X2 地图 137 彩色点 vs 汇总 116 次拜访的偏差根因未知（同店多访去重？）——仅报告了计数不一致这一可观察事实，未推断内部实现",
+    "X3『自动』点色的设计意图未知（可能本意是『无筛选=健康绿』），仅报告默认态与图例矛盾的可观察行为；W1 筛选后自动档转星期几五色为亲自复测",
+    "X3 高德瓦片需网络，离线打开时底图为灰——未据tile加载判定功能缺失",
+    "X1 的 Variant A 反例档仅确认存在切换入口，未系统评审 A 档内部（评审范围为默认 B 档+任务书要求行为）",
+    "三份文件互相声称同一任务书但内建数据集不同（X1: 25天/120次; X2: 21/116/1253km/12重; X3: 21/116/212km/25重），跨文件指标不可比，仅各自内部口径参与评级"
+  ],
+  "render_stability_statement": "所有 FAIL 判定均在目标 DOM 签名连续两次采样一致（间隔≥120ms）后作出：X1-D2（图例与点色两次采样一致）、X3-D1（fill 分布 orig/opt 各两次采样一致）、X2-D2（98/26/13 两次采样不变）、X2/X3-D2-T6（刷新后稳定态读取）。"
+}

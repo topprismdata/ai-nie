@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>区域运营指挥中心 Dashboard — AI-NIE T5 (Software Dashboard & Kanban Flagship)</title>
+<style>
+:root{--bg:#f4f6f9;--surface:#fff;--muted:#f8fafc;--border:#cbd5e1;--text:#0f172a;--sub:#475569;--primary:#1d4ed8;--danger:#b91c1c;--danger-bg:#fef2f2;--ok:#15803d;--ok-bg:#f0fdf4;--warn:#b45309;--warn-bg:#fffbeb;--focus:#ffdd00}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.45;font-size:13px}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.hidden{display:none!important}
+#state-harness{background:#0f172a;color:#f8fafc;padding:8px 14px;font-size:12px;border-bottom:2px solid #334155}
+.hrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.hgroup{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.hbtn{background:#1e293b;color:#f8fafc;border:1px solid #64748b;padding:3px 9px;border-radius:4px;cursor:pointer;font-size:11px;font-weight:600;min-height:26px;min-width:26px}
+.hbtn.active{background:#2563eb;border-color:#60a5fa}
+.hbtn.va.active{background:#b45309;border-color:#fbbf24}
+.hbadge{background:#1e293b;border:1px solid #475569;padding:2px 7px;border-radius:4px;font-family:ui-monospace,Menlo,monospace;font-size:11px}
+main{max-width:1440px;margin:0 auto;padding:8px 12px 16px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-bottom:8px}
+/* Alert strip */
+#alert-strip{display:flex;gap:8px;align-items:stretch;margin-bottom:8px}
+.alert-card{border-radius:6px;padding:6px 10px;border:2px solid var(--border);background:var(--muted);flex:0 0 auto}
+.alert-card.critical{border-color:#dc2626;background:#fef2f2}
+.alert-card .t{font-weight:800;font-size:12px}
+.alert-card .m{font-size:11px;color:var(--sub)}
+.kpi{flex:1;border-radius:6px;padding:6px 10px;border:1px solid var(--border);background:var(--muted)}
+.kpi .lb{font-size:11px;color:var(--sub)}
+.kpi .v{font-size:15px;font-weight:800}
+.kpi .th{font-size:10px;color:var(--sub)}
+/* 3-zone grid */
+#zones{display:grid;grid-template-columns:400px 1fr 400px;gap:8px;align-items:start}
+.zone{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px}
+.zone h2{margin:0 0 6px;font-size:13px}
+/* Kanban */
+.lane-hd{font-size:11px;font-weight:800;color:#1e40af;background:#eff6ff;border:1px solid #bfdbfe;border-radius:4px;padding:2px 8px;margin:6px 0 4px;display:flex;justify-content:space-between}
+.kcols{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.kcol{background:var(--muted);border:1px solid var(--border);border-radius:6px;padding:5px;min-height:120px}
+.kcol-hd{font-size:11px;font-weight:700;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:3px;margin-bottom:5px}
+.wip{font-family:ui-monospace,Menlo,monospace;font-size:10px;background:#e2e8f0;border-radius:8px;padding:1px 6px}
+.wip.over{background:#fee2e2;color:#b91c1c;font-weight:800;border:1px solid #fca5a5}
+.kcard{background:#fff;border:1px solid var(--border);border-left:3px solid #94a3b8;border-radius:5px;padding:5px 7px;margin-bottom:5px;font-size:11px}
+.kcard.crit{border-left-color:#dc2626}
+.kcard .ct{font-weight:700;display:flex;justify-content:space-between;gap:4px}
+.kcard .cm{color:var(--sub);font-size:10px}
+.chunk{display:inline-block}
+.age{font-size:10px;font-weight:700;color:#b45309;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:0 5px}
+.mvbtn{font-size:10px;min-height:24px;min-width:24px;padding:1px 6px;border:1px solid #94a3b8;border-radius:4px;background:#fff;cursor:pointer}
+/* Charts */
+.chartbox{border:1px solid var(--border);border-radius:6px;padding:6px;margin-bottom:6px;background:#fff}
+.chartbox h3{margin:0 0 4px;font-size:12px}
+.bar{cursor:pointer}
+.bar.dim{opacity:.25}
+table.dt{width:100%;border-collapse:collapse;font-size:11px}
+table.dt th{position:sticky;top:0;background:#e2e8f0;text-align:left;padding:3px 6px;font-size:11px}
+table.dt td{border-bottom:1px solid #e2e8f0;padding:3px 6px;font-variant-numeric:tabular-nums;text-align:right}
+table.dt td:first-child,table.dt th:first-child{text-align:left}
+.bullet{position:relative;height:14px;background:linear-gradient(90deg,#fee2e2 0 40%,#fef9c3 40% 75%,#dcfce7 75% 100%);border-radius:3px}
+.bullet .act{position:absolute;left:0;top:3px;height:8px;background:#0f172a;border-radius:2px}
+.bullet .tgt{position:absolute;top:0;height:14px;width:2px;background:#dc2626}
+/* Drawer */
+.evbox{border:2px solid var(--border);border-radius:6px;padding:7px 9px;margin-bottom:6px;background:var(--muted)}
+.evbox.inspected{border-color:var(--ok);background:var(--ok-bg)}
+.evbox h3{margin:0 0 3px;font-size:12px;display:flex;justify-content:space-between}
+.evm{font-size:14px;font-weight:800}
+.evd{font-size:11px;color:var(--sub)}
+.pill{display:inline-flex;padding:1px 8px;border-radius:999px;font-size:10px;font-weight:700}
+.pill-h{background:var(--danger-bg);color:var(--danger);border:1px solid #fca5a5}
+.pill-o{background:var(--ok-bg);color:var(--ok);border:1px solid #86efac}
+.pill-w{background:var(--warn-bg);color:var(--warn);border:1px solid #fcd34d}
+.cff-lock{background:var(--warn-bg);border:1px solid #f59e0b;border-radius:6px;padding:8px;font-size:11px;margin-bottom:6px}
+.btn{min-height:30px;min-width:30px;padding:5px 11px;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid transparent}
+.btn-p{background:var(--primary);color:#fff}
+.btn-s{background:#e2e8f0;color:var(--text);border-color:#94a3b8}
+.btn-ok{background:var(--ok);color:#fff}
+.fi{padding:5px 8px;border:2px solid #64748b;border-radius:4px;font-size:12px;width:170px;min-height:30px}
+.fi.invalid{border-color:var(--danger);background:var(--danger-bg)}
+.fi.valid{border-color:var(--ok)}
+.imsg{font-size:11px;font-weight:700}
+.imsg.err{color:var(--danger)}.imsg.okk{color:var(--ok)}
+#panel-errors{background:var(--danger-bg);border:3px solid var(--danger);border-radius:6px;padding:12px 16px;margin-bottom:8px}
+#panel-errors:focus{outline:3px solid var(--focus);box-shadow:0 0 0 4px var(--danger)}
+#panel-errors h2{margin:0 0 6px;font-size:15px;color:var(--danger)}
+#panel-errors a{color:var(--danger);font-weight:700}
+table.sum{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+table.sum th,table.sum td{border-bottom:1px solid var(--border);padding:6px 8px;text-align:left}
+table.sum th{width:220px;color:var(--sub)}
+/* Variant A rainbow */
+body.variant-a .kpi{background:#fef08a;border-color:#eab308}
+body.variant-a .kpi:nth-child(3){background:#bbf7d0;border-color:#22c55e}
+body.variant-a .kpi:nth-child(4){background:#bfdbfe;border-color:#3b82f6}
+body.variant-a .kpi:nth-child(5){background:#fbcfe8;border-color:#ec4899}
+body.variant-a .alert-card.critical{background:#dc2626;color:#fff}
+body.variant-a .kcard{background:#fef9c3;border:2px solid #f59e0b}
+body.variant-a .chartbox{background:#ede9fe;border-color:#8b5cf6}
+.gauge{width:86px;height:46px;position:relative;background:conic-gradient(from 270deg,#22c55e 0 33%,#eab308 33% 66%,#ef4444 66% 100%);border-radius:86px 86px 0 0;overflow:hidden}
+.gauge::after{content:"";position:absolute;left:18px;top:10px;width:50px;height:36px;background:#fff;border-radius:50px 50px 0 0}
+.gauge .needle{position:absolute;left:41px;top:8px;width:3px;height:34px;background:#0f172a;transform-origin:bottom;transform:rotate(38deg)}
+</style>
+</head>
+<body>
+<section id="state-harness" aria-label="AI-NIE State Harness & Telemetry HUD">
+ <div class="hrow">
+  <div class="hgroup"><strong>AI-NIE T5 Harness</strong>
+   <button type="button" id="btn-variant-b" class="hbtn active" onclick="AINIE.setVariant('B')">Variant B · 注意力工程版</button>
+   <button type="button" id="btn-variant-a" class="hbtn va" onclick="AINIE.setVariant('A')">Variant A · 彩虹博物馆反例</button>
+   <span>状态:</span>
+   <button type="button" class="hbtn" data-sb="loading" onclick="AINIE.forceState('loading')">loading</button>
+   <button type="button" class="hbtn active" data-sb="normal" onclick="AINIE.forceState('normal')">normal</button>
+   <button type="button" class="hbtn" data-sb="empty" onclick="AINIE.forceState('empty')">empty</button>
+   <button type="button" class="hbtn" data-sb="validation_error" onclick="AINIE.forceState('validation_error')">validation_error</button>
+   <button type="button" class="hbtn" data-sb="permission_blocked" onclick="AINIE.forceState('permission_blocked')">permission_blocked</button>
+   <button type="button" class="hbtn" data-sb="review" onclick="AINIE.forceState('review')">review</button>
+   <button type="button" class="hbtn" data-sb="success" onclick="AINIE.forceState('success')">success</button>
+  </div>
+  <div class="hgroup">
+   <span class="hbadge" id="hud-cov">证据覆盖 0/3</span>
+   <span class="hbadge" id="hud-pp">Ping-Pong 0</span>
+   <span class="hbadge" id="hud-pre">抢提 0</span>
+   <span class="hbadge" id="hud-fric">摩擦指数 —</span>
+   <button type="button" class="hbtn" onclick="AINIE.downloadTrace()">导出 SessionTrace</button>
+  </div>
+ </div>
+</section>
+<main>
+ <header style="display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin-bottom:8px">
+  <div><strong style="font-size:15px">区域运营指挥中心（软件 Dashboard + 状态流转看板）</strong>
+   <div style="font-size:11px;color:var(--sub)">任务契约 <code>dashboard-command-center (v1)</code>｜方案 <strong id="lb-variant">Variant B</strong>｜状态 <strong id="lb-state">normal</strong>｜spec <code>spec-dashboard-command-center-v1</code></div></div>
+  <span class="pill pill-h">HIGH RISK · DESIGN_ONLY 演练</span>
+ </header>
+
+ <section id="panel-load" class="panel hidden" role="status"><h2>正在加载指挥中心实时流…</h2><p>同步告警流（去重引擎）、看板状态与 15 分钟粒度指标。</p><button type="button" class="btn btn-p" onclick="AINIE.transition('load_complete')">完成加载</button></section>
+ <section id="panel-empty" class="panel hidden"><h2>当前过滤条件下无匹配事件</h2><p>共享过滤上下文未命中任何告警、工单或指标序列。</p><button type="button" id="btn-reset-filter" class="btn btn-p" onclick="AINIE.resetFilter()">清除全部过滤并恢复</button></section>
+ <section id="panel-permission" class="panel hidden" role="alert"><h2>权限拦截</h2><p>切流指令需要 <code>sre_duty_commander</code> 角色；当前会话为只读分析员。</p><button type="button" class="btn btn-s" onclick="AINIE.forceState('normal')">返回</button></section>
+
+ <section id="panel-errors" class="hidden" tabindex="-1" role="alert" aria-labelledby="err-title">
+  <h2 id="err-title">提交被阻断：请先处理以下问题</h2><ul id="err-list"></ul>
+ </section>
+
+ <section id="panel-case" aria-label="指挥中心工作区">
+  <!-- 数据新鲜度 + 暂停控件 (WCAG 2.2.2) + 跨图共享过滤 -->
+  <div style="display:flex;gap:8px;align-items:center;background:#f1f5f9;border:1px solid var(--border);border-radius:6px;padding:4px 10px;margin-bottom:6px;font-size:11px;flex-wrap:wrap">
+   <span id="data-freshness" data-age-seconds="28">数据更新于 <strong>28 秒前</strong>（事件时间口径）</span>
+   <span class="pill pill-w">迟到回填 2</span><span class="pill" style="background:#eff6ff;color:#1e40af;border:1px solid #93c5fd">去重合并 ×7</span><span class="pill pill-o">乱序丢弃 0</span>
+   <button type="button" id="btn-sim-refresh" class="btn btn-s" style="min-height:24px;padding:1px 8px;font-size:11px" onclick="AINIE.simulateRefresh()">模拟刷新</button>
+   <button type="button" id="btn-pause" class="btn btn-s" aria-pressed="false" style="min-height:24px;padding:1px 8px;font-size:11px" onclick="AINIE.togglePause(this)">⏸ 暂停自动更新</button>
+   <label for="input-cross-filter" style="font-weight:700">共享过滤:</label>
+   <input id="input-cross-filter" class="fi" style="width:130px;min-height:24px;padding:1px 6px" type="text" placeholder="区域/服务" aria-describedby="live-status"/>
+   <button type="button" id="btn-cross-filter" class="btn btn-s" style="min-height:24px;padding:1px 8px;font-size:11px" onclick="AINIE.applyCrossFilter()">应用(全视图同步)</button>
+   <button type="button" id="btn-lens" class="btn btn-s" style="min-height:24px;padding:1px 8px;font-size:11px" onclick="AINIE.toggleLens()">看板⇄列表透镜</button>
+   <span id="live-status" role="status" aria-live="polite" style="color:var(--sub)"></span>
+  </div>
+
+  <!-- 全局告警区 C⊆A + SA Level 1-2-3 + 低饱和 KPI (SEEV) -->
+  <div id="alert-strip" role="region" aria-label="全局告警区与核心KPI">
+   <div class="alert-card critical" data-severity="critical" data-key="华东 支付" aria-label="严重：华东支付网关P99违约预警">
+    <div class="t">⚠ 严重 CRITICAL｜华东支付网关 P99=1,840ms</div>
+    <div class="m">阈值≤300ms (SA2)｜SLA 违约倒计时 <strong id="sla-cd">11:20</strong> (SA3)｜去重合并×7｜范围:华东·支付网关｜T-28s｜<a href="#" id="lnk-alert-detail" onclick="AINIE.inspectEvidence('ev-alert-context');return false;">查看告警上下文</a></div>
+   </div>
+   <div class="kpi" data-severity="normal" data-key="全网 可用率" data-task-value="3" data-salience="2"><div class="lb">全网可用率</div><div class="v">99.98%</div><div class="th">目标≥99.95% ✓</div></div>
+   <div class="kpi" data-severity="normal" data-key="华北 灾备" data-task-value="2" data-salience="2"><div class="lb">华北灾备余量</div><div class="v">62%</div><div class="th">切流线≥40% ✓</div></div>
+   <div class="kpi" data-severity="normal" data-key="全网 工单" data-task-value="1" data-salience="1"><div class="lb">在办事件</div><div class="v">17</div><div class="th">WIP 总览 →</div></div>
+  </div>
+
+  <div id="zones">
+   <!-- Zone 1: WIP Kanban -->
+   <div class="zone" id="zone-board" aria-label="事件流转看板">
+    <h2>事件流转看板 <span style="font-weight:400;color:var(--sub)">(列头=当前数/WIP上限)</span></h2>
+    <div class="lane-hd"><span>🔥 加急泳道（Class of Service: Expedite）</span><button type="button" class="mvbtn" onclick="AINIE.collapseLane('exp',this)" aria-expanded="true">折叠</button></div>
+    <div id="lane-exp">
+     <div class="kcols">
+      <div class="kcol" data-col="triage"><div class="kcol-hd"><span>待分诊</span><span class="wip" data-wip>1 / 4</span></div>
+       <div class="kcard" data-card="INC-9071" data-key="华南 物流"><div class="ct"><span class="chunk">INC-9071 物流回调超时</span><span class="chunk pill pill-w">▲ 警告</span></div><div class="cm"><span class="chunk">华南·物流网关</span> · <span class="chunk age">滞留 12m</span></div><button type="button" class="mvbtn" onclick="AINIE.moveCard('INC-9071',this)" aria-label="键盘移动 INC-9071 至下一列">移动至▸</button></div>
+      </div>
+      <div class="kcol" data-col="investigating"><div class="kcol-hd"><span>排查中</span><span class="wip over" data-wip>4 / 3 ⚠超限</span></div>
+       <div class="kcard crit" data-card="INC-9042" data-key="华东 支付"><div class="ct"><span class="chunk">INC-9042 支付网关延迟</span><span class="chunk pill pill-h">⚠ 严重</span></div><div class="cm"><span class="chunk">华东·支付网关</span> · <span class="chunk age" id="aging-9042">滞留 68m ⏰SLA 11:20</span></div><button type="button" class="mvbtn" onclick="AINIE.openDrawer('INC-9042')">处置▸</button> <button type="button" class="mvbtn" onclick="AINIE.moveCard('INC-9042',this)" aria-label="键盘移动 INC-9042 至下一列">移动至▸</button></div>
+       <div class="kcard" data-card="INC-9043" data-key="华东 账务"><div class="ct"><span class="chunk">INC-9043 账务对账差异</span><span class="chunk pill pill-w">▲ 警告</span></div><div class="cm"><span class="chunk">华东·账务</span> · <span class="chunk age">滞留 31m</span></div><button type="button" class="mvbtn" onclick="AINIE.moveCard('INC-9043',this)" aria-label="键盘移动 INC-9043 至下一列">移动至▸</button></div>
+       <div class="kcard" data-card="INC-9050" data-key="华北 订单"><div class="ct"><span class="chunk">INC-9050 订单错误率</span><span class="chunk pill pill-w">▲ 警告</span></div><div class="cm"><span class="chunk">华北·订单</span> · <span class="chunk age">滞留 22m</span></div><button type="button" class="mvbtn" onclick="AINIE.moveCard('INC-9050',this)" aria-label="键盘移动 INC-9050 至下一列">移动至▸</button></div>
+       <div class="kcard" data-card="INC-9055" data-key="西南 网关"><div class="ct"><span class="chunk">INC-9055 网关注册抖动</span><span class="chunk" style="font-size:10px;color:var(--sub)">● 观察</span></div><div class="cm"><span class="chunk">西南·网关</span> · <span class="chunk age">滞留 9m</span></div><button type="button" class="mvbtn" onclick="AINIE.moveCard('INC-9055',this)" aria-label="键盘移动 INC-9055 至下一列">移动至▸</button></div>
+      </div>
+      <div class="kcol" data-col="review"><div class="kcol-hd"><span>待复核</span><span class="wip" data-wip>1 / 3</span></div>
+       <div class="kcard" data-card="INC-9031" data-key="华东 缓存"><div class="ct"><span class="chunk">INC-9031 缓存雪崩复盘</span><span class="chunk pill pill-w">▲ 警告</span></div><div class="cm"><span class="chunk">华东·缓存</span> · <span class="chunk age">滞留 4h</span></div><button type="button" class="mvbtn" onclick="AINIE.moveCard('INC-9031',this)" aria-label="键盘移动 INC-9031 至下一列">移动至▸</button></div>
+      </div>
+      <div class="kcol" data-col="done"><div class="kcol-hd"><span>已处置</span><span class="wip" data-wip>6 / —</span></div>
+       <div class="kcard" data-card="INC-9002" data-key="全网 DNS"><div class="ct"><span class="chunk">INC-9002 DNS 抖动</span><span class="chunk pill pill-o">✓ 已闭环</span></div><div class="cm"><span class="chunk">全网·DNS</span> · <span class="chunk">MTTR 41m</span></div></div>
+      </div>
+     </div>
+    </div>
+    <div class="lane-hd"><span>常规泳道（Standard）</span><button type="button" class="mvbtn" onclick="AINIE.collapseLane('std',this)" aria-expanded="true">折叠</button></div>
+    <div id="lane-std"><div style="font-size:11px;color:var(--sub);padding:4px">常规事件 11 张（4 组块卡片解剖：标题｜编号·服务｜严重度信号｜滞留时长）· 完整字段在侧边抽屉 · 支持拖拽与键盘等价移动 · CFD 累积流图见列表透镜</div></div>
+    <!-- 列表透镜（同源过滤） -->
+    <div id="list-view" class="hidden" style="margin-top:6px">
+     <table class="dt" aria-label="看板同源列表透镜">
+      <thead><tr><th>事件</th><th>区域·服务</th><th>严重度(双编码)</th><th>阶段</th><th>滞留</th></tr></thead>
+      <tbody>
+       <tr class="trow" data-key="华东 支付"><td>INC-9042</td><td>华东·支付网关</td><td>⚠ 严重</td><td>排查中</td><td>68m</td></tr>
+       <tr class="trow" data-key="华东 账务"><td>INC-9043</td><td>华东·账务</td><td>▲ 警告</td><td>排查中</td><td>31m</td></tr>
+       <tr class="trow" data-key="华北 订单"><td>INC-9050</td><td>华北·订单</td><td>▲ 警告</td><td>排查中</td><td>22m</td></tr>
+       <tr class="trow" data-key="华南 物流"><td>INC-9071</td><td>华南·物流网关</td><td>▲ 警告</td><td>待分诊</td><td>12m</td></tr>
+      </tbody>
+     </table>
+    </div>
+   </div>
+
+   <!-- Zone 2: Coordinated analytical views -->
+   <div class="zone" id="zone-charts" aria-label="联动分析视图">
+    <h2>区域错误率排名（点击柱条=跨视图联动过滤） <span id="filter-badge" class="pill pill-w hidden">共享过滤: —</span></h2>
+    <div class="chartbox" id="evidence-trend-signal" data-ev="ev-trend-signal">
+     <h3>① 对齐基线柱状图 · 各区域错误率 %（阈值线 2.0%）｜含 14:00–14:35 异常段标注 (SA2)</h3>
+     <svg width="100%" height="120" viewBox="0 0 420 120" role="img" aria-label="各区域错误率柱状图，华东 4.8% 超阈值">
+      <line x1="30" y1="100" x2="410" y2="100" stroke="#64748b"/>
+      <line x1="30" y1="52" x2="410" y2="52" stroke="#dc2626" stroke-dasharray="4 3"/><text x="330" y="48" font-size="9" fill="#dc2626">阈值 2.0%</text>
+      <rect class="bar" data-key="华东" x="45"  y="20" width="34" height="80" fill="#dc2626" tabindex="0" role="button" aria-label="华东 4.8% 超阈值，点击联动过滤"><title>华东 4.8%</title></rect>
+      <rect class="bar" data-key="华北" x="105" y="66" width="34" height="34" fill="#94a3b8" tabindex="0" role="button" aria-label="华北 1.4%"><title>华北 1.4%</title></rect>
+      <rect class="bar" data-key="华南" x="165" y="58" width="34" height="42" fill="#94a3b8" tabindex="0" role="button" aria-label="华南 1.7%"><title>华南 1.7%</title></rect>
+      <rect class="bar" data-key="西南" x="225" y="82" width="34" height="18" fill="#94a3b8" tabindex="0" role="button" aria-label="西南 0.7%"><title>西南 0.7%</title></rect>
+      <rect class="bar" data-key="西北" x="285" y="88" width="34" height="12" fill="#94a3b8" tabindex="0" role="button" aria-label="西北 0.5%"><title>西北 0.5%</title></rect>
+      <text x="52" y="112" font-size="9">华东4.8</text><text x="112" y="112" font-size="9">华北1.4</text><text x="172" y="112" font-size="9">华南1.7</text><text x="232" y="112" font-size="9">西南0.7</text><text x="292" y="112" font-size="9">西北0.5</text>
+     </svg>
+     <button type="button" class="mvbtn" id="btn-inspect-ev-trend-signal" onclick="AINIE.inspectEvidence('ev-trend-signal')">标记「趋势异常段证据」已核阅</button>
+    </div>
+    <div class="chartbox">
+     <h3>② 散点：P99延迟×错误率（刷选联动）＋ ③ 子弹图：SLA 达成（实际▮对比目标┃）</h3>
+     <svg width="56%" height="96" viewBox="0 0 220 96" style="vertical-align:top" role="img" aria-label="延迟与错误率散点图">
+      <line x1="24" y1="80" x2="210" y2="80" stroke="#64748b"/><line x1="24" y1="8" x2="24" y2="80" stroke="#64748b"/>
+      <circle class="pt" data-key="华东" cx="178" cy="20" r="6" fill="#dc2626" tabindex="0" role="button" aria-label="华东支付网关 P99 1840ms 错误率4.8%"><title>华东·支付网关 P99=1840ms</title></circle>
+      <circle class="pt" data-key="华北" cx="70" cy="58" r="5" fill="#94a3b8"><title>华北·订单 P99=420ms</title></circle>
+      <circle class="pt" data-key="华南" cx="92" cy="52" r="5" fill="#94a3b8"><title>华南·物流 P99=510ms</title></circle>
+      <circle class="pt" data-key="西南" cx="48" cy="70" r="5" fill="#94a3b8"><title>西南·网关 P99=210ms</title></circle>
+      <text x="150" y="14" font-size="9" fill="#dc2626">华东·支付 ⚠离群</text>
+     </svg>
+     <div style="display:inline-block;width:40%;vertical-align:top">
+      <div style="font-size:10px;color:var(--sub)">支付网关 SLA 达成率（目标 99.9%）</div>
+      <div class="bullet" role="img" aria-label="SLA达成率实际97.2%，目标99.9%，处于红色区间"><div class="act" style="width:62%"></div><div class="tgt" style="left:92%"></div></div>
+      <div style="font-size:10px;margin-top:2px">实际 <strong>97.2%</strong> ┃ 目标 99.9%（子弹图替代仪表盘）</div>
+      <div style="font-size:10px;color:var(--sub);margin-top:4px">近7日趋势 <svg width="90" height="20" aria-label="近7日SLA微趋势"><polyline points="2,6 16,7 30,6 44,9 58,12 72,15 86,17" fill="none" stroke="#dc2626" stroke-width="1.5"/></svg></div>
+     </div>
+    </div>
+    <div class="chartbox">
+     <h3>④ 联动明细表（固定表头·等宽数字·统一量纲 ms/%）</h3>
+     <div style="max-height:110px;overflow:auto">
+     <table class="dt" id="detail-table" aria-label="区域服务明细表">
+      <thead><tr><th>区域·服务</th><th>P99 (ms)</th><th>错误率 (%)</th><th>QPS (千)</th></tr></thead>
+      <tbody>
+       <tr class="trow" data-key="华东 支付"><td>华东·支付网关</td><td>1840</td><td>4.8</td><td>12.4</td></tr>
+       <tr class="trow" data-key="华东 账务"><td>华东·账务核心</td><td>380</td><td>1.9</td><td>8.1</td></tr>
+       <tr class="trow" data-key="华北 订单"><td>华北·订单服务</td><td>420</td><td>1.4</td><td>15.2</td></tr>
+       <tr class="trow" data-key="华南 物流"><td>华南·物流网关</td><td>510</td><td>1.7</td><td>6.7</td></tr>
+       <tr class="trow" data-key="西南 网关"><td>西南·API网关</td><td>210</td><td>0.7</td><td>9.3</td></tr>
+      </tbody>
+     </table></div>
+    </div>
+    <div class="chartbox" id="board-load-box" data-ev="ev-board-load">
+     <h3>⑤ 看板负荷证据（WIP 瓶颈 + CFD 摘要）</h3>
+     <div style="font-size:11px">「排查中」列 <strong>4 / 3 超限 (+1)</strong>｜INC-9042 滞留 <strong>68m</strong>（SLA 90m）｜CFD 近 8 周「排查中」带宽持续变宽 → 瓶颈假设：支付链路诊断依赖跨区日志权限。累积流图趋势：<svg width="140" height="26" aria-label="累积流图带宽趋势"><polygon points="2,24 30,22 60,19 90,15 120,10 138,6 138,24" fill="#fecaca"/><polygon points="2,24 30,23 60,22 90,21 120,20 138,19 138,24" fill="#e2e8f0"/></svg></div>
+     <button type="button" class="mvbtn" id="btn-inspect-ev-board-load" onclick="AINIE.inspectEvidence('ev-board-load')">标记「看板负荷证据」已核阅</button>
+    </div>
+   </div>
+
+   <!-- Zone 3: Disposition drawer -->
+   <div class="zone" id="zone-drawer" aria-label="事件处置抽屉">
+    <h2>处置抽屉 · INC-9042（与看板/图表同屏联动，PAT-PF-DETAIL-018）</h2>
+    <div class="evbox" id="evidence-alert-context" data-ev="ev-alert-context">
+     <h3><span>关键证据 1/3 · 告警上下文 (ev-alert-context)</span><span class="pill pill-h" id="st-ev-alert-context">待核阅</span></h3>
+     <div class="evm">P99 1,840ms｜错误率 4.8%</div>
+     <div class="evd">14:02 起持续上升；去重合并 ×7 条同源告警；影响下游 14 个商户结算流；最近部署：14:00 支付网关 v2.31.4（时间吻合，SA2 归因线索）。</div>
+     <button type="button" class="mvbtn" id="btn-inspect-ev-alert-context" onclick="AINIE.inspectEvidence('ev-alert-context')">标记已核阅</button>
+    </div>
+    <div id="cff-panel" style="border:1px solid #93c5fd;background:var(--muted);border-radius:6px;padding:8px;margin-bottom:6px">
+     <strong style="font-size:12px">AI 处置建议（PAT-CFF-FORCE-024 认知强制门禁）</strong>
+     <div id="cff-lock" class="cff-lock">防自动化偏见门禁（Buçinca CSCW 2021）：请先核阅 3 项关键证据，或先给出独立初判，再解锁 AI 建议：
+      <div style="display:flex;gap:6px;margin-top:5px;flex-wrap:wrap">
+       <button type="button" class="btn btn-s" style="min-height:26px;font-size:11px" onclick="AINIE.unlockAI('初判:疑似v2.31.4发布回归,建议切流')">初判：疑似发布回归，倾向切流</button>
+       <button type="button" class="btn btn-s" style="min-height:26px;font-size:11px" onclick="AINIE.unlockAI('初判:先扩容观察')">初判：先扩容观察</button>
+      </div>
+     </div>
+     <div id="ai-content" class="hidden">
+      <div style="font-size:11px"><strong>AI 建议：切流 30% 至华北灾备</strong>（置信度 74%）｜正因子：部署时间吻合(+0.38)、灾备余量 62%(+0.21)｜<strong style="color:var(--danger)">反方论据（Adaptive Explain-Top-2）：14:05 上游 DNS 抖动亦可解释 22% 延迟涨幅，建议先排除 (-0.17)</strong>｜解释≠正确性证明 (PAT-HAX-EXPL-019)</div>
+      <div style="display:flex;gap:6px;margin-top:5px;flex-wrap:wrap">
+       <button type="button" class="btn btn-s" style="min-height:26px;font-size:11px" onclick="AINIE.preset(30,'采纳AI:切流30%至华北灾备,保留DNS排查并行任务')">采纳 AI（切流30%）</button>
+       <button type="button" class="btn btn-p" style="min-height:26px;font-size:11px" onclick="AINIE.preset(15,'人工覆写:先切流15%灰度并同步排查14:05 DNS抖动,30分钟复评')">人工覆写：灰度15%+排查DNS (PAT-HAX-REC-006)</button>
+      </div>
+     </div>
+    </div>
+    <div class="form-row" style="margin-bottom:6px">
+     <label for="input-limit" style="font-weight:700;font-size:12px">切流比例 %（10–50，必填）</label>
+     <div style="display:flex;gap:8px;align-items:center"><input id="input-limit" class="fi" type="number" min="10" max="50" placeholder="如 15" aria-describedby="msg-limit"/><span id="msg-limit" class="imsg" aria-live="polite"></span></div>
+     <div style="font-size:10px;color:var(--sub)">失焦校验（Wroblewski 2009）：离开输入框后校验；修复态实时消错；聚焦空框不提前报错。</div>
+    </div>
+    <div class="form-row" style="margin-bottom:8px">
+     <label for="input-why" style="font-weight:700;font-size:12px">处置理由（≥12字，必填）</label>
+     <textarea id="input-why" class="fi" style="width:100%;min-height:44px" placeholder="说明证据链与回退条件…" aria-describedby="msg-why"></textarea>
+     <div id="msg-why" class="imsg" aria-live="polite"></div>
+    </div>
+    <button type="button" id="btn-submit" class="btn btn-p" onclick="AINIE.attemptSubmit()">进入提交前复核 (Check Answers)</button>
+    <div style="font-size:10px;color:var(--sub);margin-top:4px">保护性门禁：3 项关键证据全部核阅 + 表单有效 → 方可进入复核态。</div>
+   </div>
+  </div>
+ </section>
+
+ <section id="panel-review" class="panel hidden" aria-labelledby="rev-title">
+  <h2 id="rev-title">提交前复核（PAT-GOV-CHK-004）— 切流指令</h2>
+  <table class="sum"><tbody>
+   <tr><th>事件</th><td>INC-9042 华东·支付网关 P99 违约（SLA 倒计时 <span id="rev-cd">11:20</span>）</td></tr>
+   <tr><th>证据1 告警上下文</th><td id="rev-ev1">P99 1,840ms·去重×7·14:00 部署吻合 — 已核阅 ✓</td></tr>
+   <tr><th>证据2 看板负荷</th><td id="rev-ev2">排查中列 4/3 超限·INC-9042 滞留 68m — 已核阅 ✓</td></tr>
+   <tr><th>证据3 趋势异常段</th><td id="rev-ev3">14:00–14:35 错误率拐点与部署事件对齐 — 已核阅 ✓</td></tr>
+   <tr><th>AI 建议 vs 最终决策</th><td id="rev-decision">AI: 切流30% ｜ 最终: —</td></tr>
+   <tr><th>回退预案</th><td>切流后 10 分钟观察窗，P99 未回落 ≤300ms 即执行回滚令牌回退</td></tr>
+  </tbody></table>
+  <label style="display:flex;gap:6px;align-items:center;font-weight:700"><input type="checkbox" id="chk-confirm" checked/>本人已核对三项证据与回退预案（DESIGN_ONLY 演练）</label>
+  <div style="display:flex;gap:8px;margin-top:8px">
+   <button type="button" id="btn-review-confirm" class="btn btn-ok" onclick="AINIE.confirmReview()">确认并模拟下发切流</button>
+   <button type="button" class="btn btn-s" onclick="AINIE.backToEdit()">返回调整</button>
+  </div>
+ </section>
+
+ <section id="panel-success" class="panel hidden" role="status" aria-live="polite">
+  <h2 style="color:var(--ok)">模拟切流指令已下发（DESIGN_ONLY 演练回执）</h2>
+  <p>回执 <strong>SIM-OPS-20261108-9042</strong>｜权限 <code>sre_duty_commander</code> 已校验｜回滚令牌 <strong id="rollback-token">ROLLBACK-TOKEN-9C21（10 分钟观察窗内一键回退）</strong>｜INC-9042 看板卡已自动移至「待复核」列（状态同步）｜3 项证据核阅轨迹已封存。</p>
+  <button type="button" class="btn btn-p" onclick="AINIE.downloadTrace()">下载 SessionTrace.json</button>
+  <button type="button" class="btn btn-s" onclick="AINIE.resetSession()">重置演示</button>
+ </section>
+</main>
+<script>
+(function(){
+ var params=new URLSearchParams(location.search);
+ var mode=(params.get("mode")||"DEMO").toUpperCase();
+ var initVariant=(params.get("variant")||"B").toUpperCase();
+ var initState=params.get("state")||"normal";
+ if(mode==="STUDY")document.getElementById("state-harness").classList.add("hidden");
+
+ /* SPEC_CONFIG: declarative, single source of truth synced from InteractionSpec.json (prevents cross-template guard residue) */
+ var SPEC_CONFIG={
+  task_id:"dashboard-command-center",
+  spec_id:"spec-dashboard-command-center-v1",
+  required_evidence:["ev-alert-context","ev-board-load","ev-trend-signal"],
+  evidence_containers:{"ev-alert-context":"evidence-alert-context","ev-board-load":"board-load-box","ev-trend-signal":"evidence-trend-signal"},
+  states:{loading:"panel-load",normal:"panel-case",empty:"panel-empty",validation_error:"panel-errors",permission_blocked:"panel-permission",review:"panel-review",success:"panel-success"}
+ };
+
+ var S={mode:mode,variant:initVariant==="A"?"A":"B",state:"normal",inspected:{},aiUnlocked:false,filter:"",lens:"board",seq:0,events:[],limitTouchedInvalid:false,whyTouchedInvalid:false};
+ SPEC_CONFIG.required_evidence.forEach(function(id){S.inspected[id]=false;});
+ var t0=performance.now(),startUtc=new Date().toISOString();
+
+ function rec(type,comp,status,extra){
+  S.seq+=1;
+  var e={seq:S.seq,event_id:"ev-"+String(S.seq).padStart(4,"0"),event_type:type,event_source:(extra&&extra.source)||"USER",t_rel_ms:Math.max(0,Math.round(performance.now()-t0)),state_id:S.state,component_id:comp,result_status:status||"OBSERVED"};
+  if(extra){if(extra.previous_state_id)e.previous_state_id=extra.previous_state_id;if(extra.evidence_id)e.evidence_id=extra.evidence_id;}
+  S.events.push(e);hud();return e;
+ }
+ function hud(){
+  var vs=[],ins=new Set(),pre=0,sw=0,fi=0,ei=0,bt=0;
+  S.events.forEach(function(e){
+   if(e.event_type==="view_switch"){sw++;vs.push(e.component_id);}
+   else if(e.event_type==="filter_change")fi++;
+   else if(e.event_type==="backtrack")bt++;
+   else if(e.event_type==="evidence_inspect"){ei++;ins.add(e.evidence_id||e.component_id);}
+   else if(e.event_type==="submit_attempt"){if(!SPEC_CONFIG.required_evidence.every(function(x){return ins.has(x);}))pre++;}
+  });
+  var pp=0;for(var i=0;i<vs.length-2;i++){if(vs[i]===vs[i+2]&&vs[i]!==vs[i+1])pp++;}
+  var cov=ins.size/SPEC_CONFIG.required_evidence.length;
+  var fe=ei/Math.max(1,sw+fi+ei);
+  var fr=(2.5*pp+3*pre+1.5*bt+2*(1-cov)+1*(1-fe)).toFixed(2);
+  var g=function(id){return document.getElementById(id);};
+  if(g("hud-cov"))g("hud-cov").textContent="证据覆盖 "+ins.size+"/"+SPEC_CONFIG.required_evidence.length;
+  if(g("hud-pp"))g("hud-pp").textContent="Ping-Pong "+pp;
+  if(g("hud-pre"))g("hud-pre").textContent="抢提 "+pre;
+  if(g("hud-fric"))g("hud-fric").textContent="摩擦指数 "+fr;
+ }
+ function valLimit(blur){
+  var i=document.getElementById("input-limit"),m=document.getElementById("msg-limit");
+  var raw=(i.value||"").trim(),v=Number(raw);
+  var ok=raw!==""&&!isNaN(v)&&v>=10&&v<=50;
+  if(!ok){if(blur||S.limitTouchedInvalid){S.limitTouchedInvalid=true;i.classList.add("invalid");i.classList.remove("valid");m.className="imsg err";m.textContent="请输入 10–50 之间的切流比例";}return false;}
+  i.classList.remove("invalid");i.classList.add("valid");m.className="imsg okk";m.textContent="有效: "+v+"%";return true;
+ }
+ function valWhy(blur){
+  var i=document.getElementById("input-why"),m=document.getElementById("msg-why");
+  var raw=(i.value||"").trim(),ok=raw.length>=12;
+  if(!ok){if(blur||S.whyTouchedInvalid){S.whyTouchedInvalid=true;i.classList.add("invalid");i.classList.remove("valid");m.className="imsg err";m.textContent="至少 12 字（当前 "+raw.length+"）";}return false;}
+  i.classList.remove("invalid");i.classList.add("valid");m.className="imsg okk";m.textContent="已填写（"+raw.length+" 字）";return true;
+ }
+ document.getElementById("input-limit").addEventListener("blur",function(){valLimit(true);});
+ document.getElementById("input-limit").addEventListener("input",function(){if(S.limitTouchedInvalid)valLimit(false);});
+ document.getElementById("input-why").addEventListener("blur",function(){valWhy(true);});
+ document.getElementById("input-why").addEventListener("input",function(){if(S.whyTouchedInvalid)valWhy(false);});
+ document.querySelectorAll(".bar,.pt").forEach(function(el){
+  el.addEventListener("click",function(){AINIE.brushFilter(el.getAttribute("data-key"));});
+  el.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();AINIE.brushFilter(el.getAttribute("data-key"));}});
+ });
+
+ function renderVariant(){
+  var isA=S.variant==="A";
+  document.body.classList.toggle("variant-a",isA);
+  document.getElementById("btn-variant-b").classList.toggle("active",!isA);
+  document.getElementById("btn-variant-a").classList.toggle("active",isA);
+  document.getElementById("lb-variant").textContent=isA?"Variant A (彩虹博物馆反例)":"Variant B (注意力工程版)";
+  // Variant A: gauges replace bullets, WIP headers hidden, cards show 9 chunks, views unlinked
+  document.querySelectorAll(".kcol-hd .wip").forEach(function(w){w.classList.toggle("hidden",isA);});
+  document.querySelectorAll(".age").forEach(function(a){a.classList.toggle("hidden",isA);});
+  document.querySelector(".bullet").parentElement.classList.toggle("hidden",isA);
+  var gEl=document.getElementById("variant-a-gauge");
+  if(isA&&!gEl){
+   gEl=document.createElement("div");gEl.id="variant-a-gauge";
+   gEl.innerHTML='<div style="font-size:10px;color:var(--sub)">SLA 达成率（3D 仪表盘反例）</div><div class="gauge"><div class="needle"></div></div>';
+   document.querySelector("#zone-charts .chartbox:nth-of-type(2) div:last-child").appendChild(gEl);
+  }
+  if(gEl)gEl.classList.toggle("hidden",!isA);
+  document.querySelectorAll(".kcard .cm .chunk-extra").forEach(function(c){c.classList.toggle("hidden",!isA);});
+  if(isA){document.querySelectorAll(".kcard").forEach(function(c){
+    if(!c.querySelector(".chunk-extra")){var s=document.createElement("span");s.className="chunk chunk-extra";s.style.cssText="font-size:10px;color:#7c2d12";s.textContent=" · 负责人:王工 · 优先级:P1 · 来源:监控 · 版本:v2.31.4 · 关联CMDB:SVR-221";c.querySelector(".cm").appendChild(s);}
+  });}
+  // CFF gate only enforced in B; A shows AI upfront (anti-pattern)
+  var allIn=SPEC_CONFIG.required_evidence.every(function(id){return S.inspected[id];});
+  if(isA){document.getElementById("cff-lock").classList.add("hidden");document.getElementById("ai-content").classList.remove("hidden");}
+  else if(S.aiUnlocked||allIn){document.getElementById("cff-lock").classList.add("hidden");document.getElementById("ai-content").classList.remove("hidden");}
+  else{document.getElementById("cff-lock").classList.remove("hidden");document.getElementById("ai-content").classList.add("hidden");}
+ }
+ function renderState(st,src){
+  var prev=S.state;S.state=st;
+  document.getElementById("lb-state").textContent=st;
+  document.querySelectorAll("[data-sb]").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-sb")===st);});
+  Object.keys(SPEC_CONFIG.states).forEach(function(k){
+   var el=document.getElementById(SPEC_CONFIG.states[k]);if(!el)return;
+   var show=(k===st)||(k==="normal"&&st==="validation_error");
+   el.classList.toggle("hidden",!show);
+  });
+  rec("state_enter",SPEC_CONFIG.states[st]||"panel-case","OBSERVED",{source:src||"USER",previous_state_id:prev});
+ }
+ function errSummary(list){
+  var ul=document.getElementById("err-list");ul.innerHTML="";
+  list.forEach(function(e){
+   var li=document.createElement("li");var a=document.createElement("a");a.href="#"+e.t;a.textContent=e.m;
+   a.addEventListener("click",function(ev){ev.preventDefault();var el=document.getElementById(e.t);if(el){el.focus();el.scrollIntoView({behavior:"smooth",block:"center"});}});
+   li.appendChild(a);ul.appendChild(li);
+  });
+ }
+
+ window.AINIE={
+  _cfg:SPEC_CONFIG,
+  setVariant:function(v){S.variant=v==="A"?"A":"B";rec("view_switch","panel-case","OBSERVED",{source:"HARNESS"});renderVariant();},
+  forceState:function(st){
+   if(st==="validation_error"){errSummary([{t:"btn-inspect-ev-alert-context",m:"关键证据 1 未核阅：告警上下文 (ev-alert-context)"},{t:"input-limit",m:"切流比例无效：请输入 10–50"}]);}
+   renderState(st,"HARNESS");
+   if(st==="validation_error")document.getElementById("panel-errors").focus();
+  },
+  transition:function(ev){if(ev==="load_complete")renderState("normal","USER");},
+  inspectEvidence:function(eid){
+   if(SPEC_CONFIG.required_evidence.indexOf(eid)<0)return;
+   S.inspected[eid]=true;
+   var c=document.getElementById(SPEC_CONFIG.evidence_containers[eid]);
+   if(c){c.classList.add("inspected");}
+   var badge=document.getElementById("st-"+eid);
+   if(badge){badge.className="pill pill-o";badge.textContent="已核阅";}
+   var btn=document.getElementById("btn-inspect-"+eid);
+   if(btn)btn.textContent="✓ 已核阅";
+   rec("evidence_inspect",SPEC_CONFIG.evidence_containers[eid]||"zone-drawer","OBSERVED",{evidence_id:eid});
+   renderVariant();
+  },
+  unlockAI:function(j){S.aiUnlocked=true;rec("evidence_inspect","cff-panel","OBSERVED");renderVariant();},
+  preset:function(v,txt){document.getElementById("input-limit").value=String(v);document.getElementById("input-why").value=txt;valLimit(true);valWhy(true);},
+  brushFilter:function(key){
+   S.filter=key;
+   document.getElementById("filter-badge").classList.remove("hidden");
+   document.getElementById("filter-badge").textContent="共享过滤: "+key+"（柱/散点/表/看板同步）";
+   document.querySelectorAll(".bar,.pt").forEach(function(el){el.classList.toggle("dim",el.getAttribute("data-key")!==key);});
+   var n=0;
+   document.querySelectorAll(".trow").forEach(function(r){var hit=(r.getAttribute("data-key")||"").indexOf(key)>=0;r.classList.toggle("hidden",!hit);if(hit)n++;});
+   document.querySelectorAll(".kcard").forEach(function(c){var hit=(c.getAttribute("data-key")||"").indexOf(key)>=0;c.style.opacity=hit?"1":"0.35";});
+   document.getElementById("live-status").textContent="刷选『"+key+"』已联动 4 个视图（明细 "+n+" 行）";
+   rec("filter_change","zone-charts","OBSERVED");
+  },
+  applyCrossFilter:function(){
+   var kw=(document.getElementById("input-cross-filter").value||"").trim();
+   if(!kw){AINIE.brushFilter("");document.getElementById("filter-badge").classList.add("hidden");document.querySelectorAll(".bar,.pt").forEach(function(el){el.classList.remove("dim");});document.querySelectorAll(".kcard").forEach(function(c){c.style.opacity="1";});document.getElementById("live-status").textContent="已清除共享过滤";return;}
+   AINIE.brushFilter(kw);
+  },
+  resetFilter:function(){document.getElementById("input-cross-filter").value="";AINIE.applyCrossFilter();renderState("normal","USER");},
+  toggleLens:function(){
+   var lv=document.getElementById("list-view");var willShowList=lv.classList.contains("hidden");
+   lv.classList.toggle("hidden",!willShowList);
+   document.getElementById("lane-exp").classList.toggle("hidden",willShowList);
+   S.lens=willShowList?"list":"board";
+   document.getElementById("live-status").textContent=(willShowList?"列表透镜":"看板透镜")+"｜共享过滤『"+(S.filter||"全部")+"』保持同源";
+   rec("view_switch","zone-board","OBSERVED");
+  },
+  collapseLane:function(lane,btn){
+   var el=document.getElementById("lane-"+lane);var hide=!el.classList.contains("hidden");
+   if(hide&&lane==="exp"){document.getElementById("live-status").textContent="加急泳道含阻塞事件 INC-9042，折叠不隐藏其告警徽章（全局告警区仍常驻）";}
+   el.classList.toggle("hidden",hide);btn.setAttribute("aria-expanded",hide?"false":"true");btn.textContent=hide?"展开":"折叠";
+  },
+  moveCard:function(cid,btn){
+   var card=document.querySelector('[data-card="'+cid+'"]');
+   var cols=["triage","investigating","review","done"];
+   var cur=card.closest(".kcol").getAttribute("data-col");
+   var nxt=cols[Math.min(cols.indexOf(cur)+1,cols.length-1)];
+   if(nxt===cur)return;
+   var from=card.closest(".kcol");
+   document.querySelector('.kcol[data-col="'+nxt+'"]').appendChild(card);
+   AINIE._recount(from);AINIE._recount(document.querySelector('.kcol[data-col="'+nxt+'"]'));
+   document.getElementById("live-status").textContent="键盘移动 "+cid+"：『"+cur+"』→『"+nxt+"』（状态已变更，非排序）";
+   rec("view_switch","zone-board","OBSERVED");
+  },
+  _recount:function(col){
+   var n=col.querySelectorAll(".kcard").length;
+   var w=col.querySelector("[data-wip]");
+   if(!w)return;
+   if(!w.getAttribute("data-limit")){w.setAttribute("data-limit",w.textContent.split("/")[1].trim().split(" ")[0]);}
+   var lim=w.getAttribute("data-limit");
+   if(lim==="—"){w.textContent=n+" / —";return;}
+   var over=n>parseInt(lim,10);
+   w.textContent=n+" / "+lim+(over?" ⚠超限":"");
+   w.classList.toggle("over",over);
+  },
+  simulateRefresh:function(){
+   var fb=document.activeElement?document.activeElement.id||document.activeElement.tagName:"";
+   var age=Math.floor(Math.random()*10)+1;
+   var b=document.getElementById("data-freshness");b.setAttribute("data-age-seconds",String(age));
+   b.innerHTML="数据更新于 <strong>"+age+" 秒前</strong>（事件时间口径）";
+   var fa=document.activeElement?document.activeElement.id||document.activeElement.tagName:"";
+   var stable=fb===fa;
+   var cd=document.getElementById("sla-cd");var sec=680-age*20;if(sec<0)sec=0;
+   cd.textContent=Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");
+   document.getElementById("live-status").textContent="自动刷新完成：年龄"+age+"s｜焦点"+(stable?"未跳动 ✓":"跳动 ✗")+"｜危急告警未被消音";
+   return stable;
+  },
+  togglePause:function(btn){
+   var p=btn.getAttribute("aria-pressed")==="true";
+   btn.setAttribute("aria-pressed",p?"false":"true");
+   btn.textContent=p?"⏸ 暂停自动更新":"▶ 恢复自动更新";
+   document.getElementById("live-status").textContent=p?"自动更新已恢复":"自动更新已暂停（WCAG 2.2.2 用户可控）";
+  },
+  attemptSubmit:function(){
+   rec("submit_attempt","zone-drawer","OBSERVED");
+   var errs=[];
+   SPEC_CONFIG.required_evidence.forEach(function(eid,i){
+    if(!S.inspected[eid])errs.push({t:"btn-inspect-"+eid,m:"关键证据 "+(i+1)+" 未核阅 ("+eid+")"});
+   });
+   if(!valLimit(true))errs.push({t:"input-limit",m:"切流比例无效（10–50）"});
+   if(!valWhy(true))errs.push({t:"input-why",m:"处置理由不足 12 字"});
+   if(errs.length){errSummary(errs);rec("error_trigger","panel-errors","FAILURE");renderState("validation_error","USER");document.getElementById("panel-errors").focus();return;}
+   var lim=Number(document.getElementById("input-limit").value);
+   document.getElementById("rev-decision").textContent="AI: 切流30% ｜ 最终: 切流"+lim+"%（"+(lim===30?"采纳AI":"人工覆写 PAT-HAX-REC-006")+"）";
+   renderState("review","USER");
+  },
+  backToEdit:function(){rec("backtrack","panel-review","OBSERVED");renderState("normal","USER");},
+  confirmReview:function(){
+   if(!document.getElementById("chk-confirm").checked){errSummary([{t:"chk-confirm",m:"请勾选复核确认声明"}]);rec("error_trigger","panel-errors","FAILURE");renderState("validation_error","USER");document.getElementById("panel-errors").focus();return;}
+   rec("review_confirm","panel-review","SUCCESS");
+   // State sync: move INC-9042 card to review column
+   var card=document.querySelector('[data-card="INC-9042"]');
+   if(card){var from=card.closest(".kcol");document.querySelector('.kcol[data-col="review"]').appendChild(card);AINIE._recount(from);AINIE._recount(document.querySelector('.kcol[data-col="review"]'));}
+   renderState("success","USER");
+   rec("task_end","panel-success","OBSERVED");
+  },
+  resetSession:function(){
+   S.events=[];S.seq=0;S.aiUnlocked=false;S.filter="";
+   SPEC_CONFIG.required_evidence.forEach(function(id){S.inspected[id]=false;
+    var c=document.getElementById(SPEC_CONFIG.evidence_containers[id]);if(c)c.classList.remove("inspected");
+    var b=document.getElementById("st-"+id);if(b){b.className="pill pill-h";b.textContent="待核阅";}
+    var bt=document.getElementById("btn-inspect-"+id);if(bt)bt.textContent="标记已核阅";
+   });
+   document.getElementById("filter-badge").classList.add("hidden");
+   document.querySelectorAll(".bar,.pt").forEach(function(el){el.classList.remove("dim");});
+   document.querySelectorAll(".trow,.kcard").forEach(function(el){el.classList.remove("hidden");el.style.opacity="1";});
+   rec("task_start","panel-case","OBSERVED",{source:"HARNESS"});
+   renderVariant();renderState("normal","HARNESS");
+  },
+  exportTraceObject:function(){
+   var kind=S.mode==="STUDY"?"HUMAN_STUDY":(S.mode==="TEST"?"SYNTHETIC_QA":"HARNESS_TEST");
+   return {schema_version:"1.0.0",trace_id:"trace-dashcmd-"+S.variant.toLowerCase()+"-"+Date.now(),trace_kind:kind,
+    study_id:S.mode==="STUDY"?"BICID-PILOT-2026":"NO_HUMAN_STUDY",session_id:"sess-dashcmd-"+S.variant.toLowerCase(),
+    participant_pseudo_id:S.mode==="STUDY"?"P-ANON-01":"NOT_A_PERSON",task_id:SPEC_CONFIG.task_id,case_id:"INC-9042",
+    variant_id:S.variant,prototype_hash:"sha256-dashboard-command-center-v1",assignment_id:"assign-"+S.variant,
+    consent:{recording_allowed:true,consent_version:S.mode==="STUDY"?"BICID-CONSENT-V1":"SIMULATED_NOT_HUMAN"},
+    clock:{start_utc:startUtc,relative_clock:"PERFORMANCE_NOW"},
+    events:S.events.map(function(e){return Object.assign({},e);}),
+    exported_at_utc:new Date().toISOString(),
+    integrity:{event_count:S.events.length,dropped_event_count:0,export_complete:true},
+    privacy_policy_id:"ainie-minimal-telemetry-no-pii"};
+  },
+  downloadTrace:function(){
+   var b=new Blob([JSON.stringify(AINIE.exportTraceObject(),null,2)],{type:"application/json"});
+   var u=URL.createObjectURL(b);var a=document.createElement("a");a.href=u;a.download="SessionTrace_DashCmd_"+S.variant+".json";a.click();URL.revokeObjectURL(u);
+  }
+ };
+ window.AINIE_Telemetry={exportTrace:AINIE.exportTraceObject,getMetrics:function(){hud();return document.getElementById("hud-fric").textContent;}};
+ rec("task_start","panel-case","OBSERVED");
+ renderVariant();
+ if(initialState!=="normal")AINIE.forceState(initialState);else hud();
+})();
+</script>
+</body>
+</html>

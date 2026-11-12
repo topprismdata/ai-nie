@@ -1,0 +1,172 @@
+{
+  "group": "E_highref_governance",
+  "verified_at": "2026-11-12",
+  "items": [
+    {
+      "law_id": "EMP-GREEN-CHEN-2019-LOOP",
+      "doi_resolves": false,
+      "citation_correct": false,
+      "actual_citation": "Ben Green and Yiling Chen. 2019. The Principles and Limits of Algorithm-in-the-Loop Decision Making. Proc. ACM Hum.-Comput. Interact. 3, CSCW, Article 50 (November 2019), 24 pages. DOI: 10.1145/3359152.",
+      "claim_verdict": "MISATTRIBUTED",
+      "actual_findings": "研究设计：Amazon Mechanical Turk 受控实验（2019 年 3 月），非田野研究。两个模拟预测任务由真实数据建模：审前释放（DOJ 全美 75 大县 1990-2009 数据，47,141 名审前释放被告，xgboost 模型 5 折交叉验证 AUC 0.66，与 COMPAS 同级；300 例样本）与贷款违约（Lending Club 2015 全部 206,913 笔贷款，AUC 0.71；300 例样本）。6 种处理：Baseline / RA Prediction / Default（默认预填模型预测）/ Update（先自评再看预测再修改）/ Explanation（特征影响解释）/ Feedback（逐例结果反馈）。每人 40 例，Brier score 激励。有效样本 N=1156（审前）+ N=732（贷款），受试者为众包工人（非法官/信贷员）。三个期望（desiderata）：准确性/可靠性/公平性——仅准确性被满足：除 Feedback 外所有处理显著优于 Baseline（审前参与者均分 0.768 vs 模型单独 0.803；RA Prediction 增益 0.464，Update 最优 0.782，p=0.041，d=0.03；贷款 0.793 vs 模型 0.823，RA Prediction 增益 0.682，Update 0.813，p=0.019，d=0.05）；所有条件下人类仍显著低于模型单独表现。全部条件下：①无法有效评估自身与模型的预测准确性 ②不按模型实际表现校准依赖度 ③与模型交互存在种族偏见（disparate interaction：模型影响差异与偏离差异指标，仅审前设置可测）。退出问卷显示多样使用策略（跟随/作起点/不确定才用/先自判再对照/忽略）。作者明确警示：『实验对象为外行而非从业者，我们不能把观察到的行为当作风险评估在真实场景中如何使用的直接指示』，呼吁对下游影响做社会技术（sociotechnical）分析。",
+      "discrepancy": "①DOI 错误且挂到完全无关论文：10.1145/3359221 经 Crossref 解析为 Mulligan, Kroll, Kohli, Wong『This Thing Called Fairness』（CSCW 2019）；本文真实 DOI 为 10.1145/3359152。②S3/V2 字段『现场研究/双领域 field study』错误——是众包受控实验，领域为模拟任务（真实数据但非真实工作场景）。③『算法工具并未系统性提升决策质量』与原文方向相反：除 Feedback 外所有算法辅助条件均显著提升人类准确率；论文的失败点是可靠性（无法评估/校准）与公平性（种族偏见交互），以及人类始终低于模型本身。④『一线人员以多样化方式使用工具、自由裁量权与组织流程决定效果』并非本文自身发现——出自其 Related Work 引用的民族志与 Kentucky/Virginia 法官_OVERRIDE 数据；本文受试者是 MTurk 工人。⑤标题译名『原则与边界』与作者/venue 无误。",
+      "corrected_claim_zh": "Ben Green & Yiling Chen（CSCW 2019，PACM HCI 3 CSCW Art.50，DOI 10.1145/3359152）：MTurk 受控实验（非田野研究；审前释放与贷款违约两个模拟预测任务，真实数据建模，6 种算法呈现/交互处理，N=1156/732）检验算法在环决策三准则（准确性/可靠性/公平性）。算法预测显著提升人类准确率（除 Feedback 外全部处理优于 Baseline；RA Prediction 增益 0.464/0.682，先自判再看预测的 Update 最优），但所有条件下人类仍显著低于模型单独表现，且①无法有效评估自身与模型准确性 ②不按模型表现校准依赖 ③交互存在种族偏见——三准则仅准确性满足。作者明确警示众包工人≠一线从业者，实验室结果不能直接外推真实使用。设计含义：高风险 AI 辅助必须把『依赖校准与准确性评估支持』当一等设计目标，且必须做社会技术层面的现场验证。",
+      "gate_eligibility": "NOT_USABLE",
+      "gate_rationale": "不可作任何硬门，原因明确如下：(a) DOI 挂错，按本轮判据直接 NOT_USABLE；(b) 修正重引后也不满足『生成前可静态判定』：本文是实证证据（描述人的行为规律），不含任何可对 spec/令牌静态判定的规范性条款；其 design_implication 属于实验协议与评估流程要求（需现场/组织层面验证），只能在 L3 验证阶段作 SHOULD 级证据引用。",
+      "transfer_boundary": "MTurk 众包工人、0-100% 风险概率估计、2019 年树模型风险评分 → 企业 Web 控制台迁移限制：不能据此推断一线员工在真实审批流中的行为；『人类不校准依赖』可作为设计警觉点（如提供模型置信度、错误反馈训练），但效应域是风险预测任务而非表单审批 UI；Update 处理（先自判后看预测）是唯一经实验支持提升准确率的交互结构，可作 SHOULD 级交互模式引用。",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1145/3359221",
+          "kind": "doi",
+          "note": "Crossref 解析结果为 Mulligan et al. This Thing Called Fairness (CSCW 2019)，证明原 DOI 挂错"
+        },
+        {
+          "url": "https://dl.acm.org/doi/10.1145/3359152",
+          "kind": "publisher",
+          "note": "真实 DOI：PACM HCI Vol.3 No.CSCW Article 50，Ben Green & Yiling Chen"
+        },
+        {
+          "url": "https://www.benzevgreen.com/wp-content/uploads/2019/09/19-cscw.pdf",
+          "kind": "author_pdf",
+          "note": "作者官方 PDF 全文：摘要/方法/结果数字（AUC 0.66/0.71、N=1156/732、增益 0.464/0.682、三期望结果）逐项核对"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-GOVUK-ERR-CHK",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "GOV.UK Design System (Government Digital Service).『Error summary』组件页（design-system.service.gov.uk/components/error-summary/）；『Help users to Recover from validation errors』pattern（/patterns/validation/）；『Help users to Check answers』pattern（/patterns/check-answers/）；Error summary change history 页。Open Government Licence v3。无 DOI，来源 URL 于 2026-11-12 实测在线并全文核对；组件由 GOV.UK Frontend v6.x 实现。",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "官方 must 条款逐字核实（Error summary 组件页）：①『When a user makes an error, you must show both an error summary and an Error message component next to each answer that contains an error』（顶部汇总+字段旁内联错误必须同时存在）；②『Always show an error summary when there is a validation error, even if there's only one』；③『You must: move keyboard focus to the error summary (the govuk-frontend javascript will do this for you); include the heading \"There is a problem\"; link to each of the answers that have validation errors; make sure the error messages in the error summary are worded the same as those which appear next to the inputs with errors』。链接规则：单字段链到字段本身；多字段（如日期）链到第一个出错字段；不知哪个出错则链到第一个字段。Validation pattern 补充：报错时重显页面并保留用户已填内容、页面 <title> 前加 \"Error: \"、顶部展示 error summary 并移焦点、『Do not validate when the user moves away from a field』、禁用 HTML5 校验（form 加 novalidate、不得加 required 属性）。实现史（change history 页）证实焦点管理为组件内置：2022-02 v4.0.1 起静态 HTML 移除 tabindex、由 JS 在需要时注入，并提供 disableAutoFocus 参数；2018-11 链接行为改为滚动/聚焦到 label 或 legend 避免遮挡；2019-10 输入不可见时改为滚动到输入框；2022-11 role=\"alert\" 移入嵌套元素修复 JAWS 不整读问题；2025-02 指南明确自动聚焦行为。Check answers 为 pattern 级指引（非 must 条款）：『Show a single check answers page immediately before the confirmation screen for small to medium-sized transactions』；官方理由为定性表述：『increase users\" confidence…; reduce error rates as users are given a second chance to notice and correct errors before submitting data』；『You should provide a Change link next to each section』；大型交易建议每 section 末尾汇总并『test this approach with your users』；研究出处仅指向 DWP Carer\"s Allowance 服务博客（2016）。证据基础：validation pattern 页自述『This approach to validation has been used on a number of services over an extended period of time. For example, Renew or replace your adult passport』——官方未发布量化可用性研究。",
+      "discrepancy": "规范性内容全部属实且为 must 级（不是建议）；差异有三：①『多轮跨部门无障碍与可用性测试表明…屏幕阅读器与键盘用户极易迷失』——官方页面未引用任何可核验的测试研究，其自述证据是『多个服务长期使用』（如护照续期）加组件 history 中由无障碍缺陷驱动的迭代修复（JAWS 修复、焦点行为修正），属于隐性多轮社区反馈而非公开研究报告；②『Check Answers 汇总页可显著提高用户自主发现录入错误的比例』无任何官方量化出处，check-answers 页仅有定性表述『reduce error rates…second chance』；③『tabindex=\"-1\"』表述过时：v4.0.1（2022-02）起静态 HTML 不含 tabindex，由 govuk-frontend JS 按需注入（可 disableAutoFocus），若以静态 HTML 属性做断言会误判；④Check Answers 是 pattern 级祈使指引（非 must），且适用范围限定中小型交易。",
+      "corrected_claim_zh": "GOV.UK Design System 官方规范（GDS，OGLv3）：表单校验出错时必须同时渲染页面顶部 Error summary 与字段旁内联 Error message（『Always show…even if there\"s only one』）；必须将键盘焦点移至 Error summary（govuk-frontend JS 自动实现，v4.0.1 起由 JS 注入 tabindex，可 disableAutoFocus）；汇总内每条错误必须链接到出错答案（单字段→字段；多字段→首个出错字段），且汇总文案与内联错误逐字一致；页面 <title> 前加 \"Error: \"；禁用 HTML5 校验（novalidate、不加 required）；不在字段失焦时校验。依据为多服务长期使用与无障碍缺陷修复史，官方未发布量化可用性研究。Check answers 为 pattern 级指引：中小型交易在确认页前展示单一 check answers 页（官方定性理由：给用户第二次发现并修正错误的机会、提升信心），每区段应提供 Change 链接；大型交易需自行用户测试。",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "一手来源（官方规范正文）确认 + 条款可在生成前对生成的 HTML/模板静态判定 + 迁移企业控制台无失真，三条全满足。可静态判定条款清单（编译期检查生成产物 DOM/结构即可断言）：(1) 校验失败渲染路径必须同时存在 error summary 区块（含 role=\"alert\" 容器）与每个出错控件相邻的内联 error message（govuk-error-summary / govuk-error-message 或等价语义结构）；(2) 错误数≥1 必渲染汇总，0 错误不得渲染空汇总列表；(3) 汇总内每条错误必须是链接且 href 指向出错控件的 ID（多字段问题→首个出错字段 ID）；(4) 汇总条目文本与对应内联错误文本逐字一致；(5) 汇总含固定问题标题（英文服务为 \"There is a problem\"，中文服务须有等价固定标题）并置于页面顶部；(6) 页面 <title> 以 \"Error: \" 前缀（报错态）；(7) form 带 novalidate 且控件不得有 required 属性；(8) Check answers（条件性 MUST：仅当 spec 声明为多步提交流程）：最终提交前存在汇总复核态，含每区段 Change 链接（pattern 级祈使句，强度低于组件 must，可按项目配置开关）；(9) 失焦校验不得默认开启（静态：无 blur 触发校验的默认接线）。焦点落点断言（提交失败后 document.activeElement 位于汇总内、点击错误项后焦点落到目标 label/legend/输入）属运行时行为，无法编译期静态判定，但可作为生成后 Playwright 契约测试（与 KB 的 L2 门禁一致），注意断言 JS 注入 tabindex 的实现而非静态属性。",
+      "transfer_boundary": "GOV.UK 组件为渐进增强：无 JS 时汇总仍显示但焦点管理降级——迁移到自研组件时需自实现等价 JS 并以语义角色（role=alert、href→ID、aria-describedby）而非 govuk 类名做断言；\"There is a problem\" 为英文服务惯例，中文控制台保留『固定错误标题』语义即可；Check answers 条款对单步表单不适用，需按服务类型条件化。",
+      "sources": [
+        {
+          "url": "https://design-system.service.gov.uk/components/error-summary/",
+          "kind": "standard",
+          "note": "官方组件页正文：must 条款（同时渲染/总是展示/焦点管理/链接/文案一致）逐字核对"
+        },
+        {
+          "url": "https://design-system.service.gov.uk/components/error-summary/history/",
+          "kind": "standard",
+          "note": "变更史：v4.0.1 tabindex 移入 JS、role=alert JAWS 修复、链接滚动行为演进——焦点管理为规范内置行为的实现证据"
+        },
+        {
+          "url": "https://design-system.service.gov.uk/patterns/validation/",
+          "kind": "standard",
+          "note": "Validation pattern：title 加 Error: 前缀、禁用 HTML5 校验、失焦校验禁令、证据自述（多服务长期使用）"
+        },
+        {
+          "url": "https://design-system.service.gov.uk/patterns/check-answers/",
+          "kind": "standard",
+          "note": "Check answers pattern：中小型交易提交前复核、Change 链接、定性收益表述（reduce error rates）与研究出处（DWP 博客）"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-LAI-2021-SCIENCE-HAI",
+      "doi_resolves": false,
+      "citation_correct": false,
+      "actual_citation": "Vivian Lai, Chacha Chen, Q. Vera Liao, Alison Smith-Renner, Chenhao Tan. Towards a Science of Human-AI Decision Making: A Survey of Empirical Studies. arXiv:2112.11471（2021-12-21，预印本，未刊于 CSCW）。正式发表版：Vivian Lai, Chacha Chen, Q. Vera Liao, Alison Smith-Renner, Chenhao Tan. 2023. Towards a Science of Human-AI Decision Making: An Overview of Design Space in Empirical Human-Subject Studies. In Proceedings of the 2023 ACM Conference on Fairness, Accountability, and Transparency (FAccT \"23), Chicago, IL, pp. 1369-1385. DOI: 10.1145/3593013.3594087.",
+      "claim_verdict": "MISATTRIBUTED",
+      "actual_findings": "该综述筛选 130+ 篇、入组 80+ 篇（摘要称 over 100 papers）2018-2021 年 CHI/CSCW/FAccT/IUI/EMNLP/ACL 等 venue 的人-AI 决策实证研究，按三个研究设计维度组织：①决策任务（按领域分组；提出任务特征四维：风险、所需专长、主观性、AI 模仿 vs 发现）；②AI 模型与辅助元素（辅助元素四组；user agency 层级；指出多数研究聚焦解释类辅助）；③评估指标（任务层 vs AI 层、主观 vs 客观；客观信任指标细分为 agreement/acceptance、over-reliance、under-reliance、appropriate reliance；客观理解指标 forward/counterfactual simulation）。每维度给出 3 条 recommendations（共 9 条）：任务层——建立任务刻画框架、论证任务选择动机并附元数据、扩充数据集；AI 层——以人为中心定义辅助元素设计空间、超越单次离散决策试验（开展现场与纵向研究以获得生态效度，纳入时间/情境/个体差异因素）、任务驱动研究补充特征驱动研究；指标层——按构念效度选指标、推动共同指标、把指标视为价值负载选择。结论提出 3 条核心建议（复用彼此工作/建立共同框架/桥接 AI 与 HCI 社区）。原文无『五项元设计原则』清单，亦无『发现大量既有研究高估人机团队收益』的结论表述。",
+      "discrepancy": "①DOI 10.1145/3449212 经 Crossref 解析为 Murthy, Bhat, Das, Kumar『Individually Vulnerable, Collectively Safe』（CSCW 2021，印度城市家庭老年人网络安全质性研究）——完全无关论文。②venue 错误：2021 版仅为 arXiv 预印本从未进 CSCW；正式发表是 ACM FAccT 2023（改副题为 An Overview of Design Space…，pp.1369-1385）。③作者名单错误：真实作者为 Vivian Lai, Chacha Chen, Q. Vera Liao, Alison Smith-Renner, Chenhao Tan；claim 中 Lisa Patel、Danai Koutra、Nithum Parikh 均不在作者列表。④『五项元设计原则』非原文表述——原文是 3×3 条 recommendations 加 3 条核心建议；claim 所列五条（真实任务动机/生态有效 AI 能力/真实用户群体/多轮交互/区分一致与正确）只能算对散落主题的再概括，其中『多轮交互』『区分一致与正确』在原文中只是段落主题（超越离散试验、agreement vs efficacy 指标区分），不是并列原则清单。⑤『发现大量既有研究高估了人机团队收益』原文无此结论（原文结论是方法学碎片化与效度缺口）。",
+      "corrected_claim_zh": "Lai, Chen, Liao, Smith-Renner, Tan（FAccT 2023，DOI 10.1145/3593013.3594087；前身 arXiv:2112.11471，2021）：系统综述 2018-2021 人-AI 决策实证研究（>100 篇），按决策任务、AI 模型与辅助元素、评估指标三维度总结设计空间与方法学缺陷：任务特征须报告风险/所需专长/主观性/模仿 vs 发现四维；指标上必须区分『采纳 AI 建议（agreement）』与『决策正确（efficacy）』，并细分 over-/under-/appropriate reliance；建议超越单次离散试验、开展现场与纵向研究以获得生态效度、以任务驱动补充特征驱动、按构念效度选择指标。含义（用于实验协议层）：『用户采纳了 AI 建议』不得作为设计有效性的证据；真人实验应报告任务特征元数据并采用客观理解/适当依赖指标。",
+      "gate_eligibility": "NOT_USABLE",
+      "gate_rationale": "as-cited 不可用（DOI 挂到无关论文 + venue/作者错误），按本轮判据直接 NOT_USABLE。修正重引后也只能 SHOULD_ONLY：本文约束对象是研究方法论（L3 真人实验协议），不含任何可对生成产物静态判定的 UI 设计条款；『agreement≠correctness』可固化为评估口径的定义性规则（禁止把采纳率当有效性证据），但那是度量纪律不是 UI 门控。",
+      "transfer_boundary": "综述对象是学术实验设计（多为 MTurk、单轮、简化任务）→ 企业控制台迁移限制：其建议针对研究效度而非产品规则；引用时必须改挂 FAccT 2023 版 DOI；其任务特征四维可作为内部真人评测的 checklist 复用（这是最稳妥的迁移路径）。",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1145/3449212",
+          "kind": "doi",
+          "note": "Crossref 解析结果为 Murthy et al. Individually Vulnerable, Collectively Safe (CSCW 2021)，证明原 DOI 挂错"
+        },
+        {
+          "url": "https://arxiv.org/abs/2112.11471",
+          "kind": "publisher",
+          "note": "arXiv 预印本：真实作者列表（Lai, Chen, Liao, Smith-Renner, Tan）与摘要（三维度+recommendations 结构）"
+        },
+        {
+          "url": "https://ar5iv.labs.arxiv.org/html/2112.11471",
+          "kind": "publisher",
+          "note": "全文核对：3×3 recommendations + 3 条核心建议；无『五项元设计原则』；无『高估团队收益』结论"
+        },
+        {
+          "url": "https://dl.acm.org/doi/10.1145/3593013.3594087",
+          "kind": "publisher",
+          "note": "正式发表版（FAccT 2023，改副题）；正文页 403，经检索索引与 NSF PAR 记录交叉证实元数据"
+        },
+        {
+          "url": "https://par.nsf.gov/biblio/10491345-towards-science-human-ai-decision-making-overview-design-space-empirical-human-subject-studies",
+          "kind": "publisher",
+          "note": "NSF PAR 记录：FAccT 2023-06-12，Chicago，pp.1369-1385，五位真实作者"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-LAI-TAN-2019-XAI-LIMITS",
+      "doi_resolves": false,
+      "citation_correct": false,
+      "actual_citation": "Vivian Lai and Chenhao Tan. 2019. On Human Predictions with Explanations and Predictions of Machine Learning Models: A Case Study on Deception Detection. In Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT* \"19), Atlanta, GA, USA, January 29-31, 2019. DOI: 10.1145/3287560.3287590. arXiv:1811.07901.",
+      "claim_verdict": "MISATTRIBUTED",
+      "actual_findings": "MTurk 组间实验，Ott et al. 2011 酒店评论欺骗检测数据集（800 真 + 800 假评论、20 家芝加哥酒店；heldout 320 条；线性 SVM + bag-of-words 测试集准确率 87%）。沿『人类能动性—完全自动化』光谱设多个机器辅助等级：Control（人类 51.1%≈随机）；仅解释（highlight/heatmap/相似示例，不显示预测标签）——highlight 与 heatmap 有统计显著的小幅提升，示例组不显著；仅预测标签：61.9%（相对 Control +21%）；预测标签+明确声明 87% 准确率：74.6%（相对 +46%）；预测+heatmap：72.5%；预测+示例：69.7%——即在展示预测的基础上添加解释显著提升准确率（72.5%/69.7% vs 61.9%），效应与明确权威声明相当。信任（跟随预测的比例）：真实与随机 heatmap 都显著提高信任（78.7% vs 随机 73.4%，p<0.001）——细节本身有安慰剂式增信效应；但全部 5 个含预测标签条件中，被试对正确预测的信任高于错误预测（其中 2 个条件显著：含准确率声明 p<0.001、随机热图 p=0.015），说明人类有一定区分能力而非盲目顺从。第 5 节：任何准确率声明（即使谎称 50%）都提高信任——对数字不敏感；频率化解释（\"正确 5/10 次\"）可恢复校准。作者结论：准确率与人类能动性存在权衡，解释可中介该权衡。",
+      "discrepancy": "①DOI 10.1145/3290605.3300559 经 Crossref 解析为 Laput & Harrison『SurfaceSight』（CHI 2019，传感论文）——完全无关；本文真实 venue 为 FAT* \"19（非 CHI 2019），真实 DOI 10.1145/3287560.3287590，标题亦与 claim 概括不同。②『添加解释并未显著提升人类+AI 团队总体准确率（相比仅展示模型预测）』与原文相反：预测+解释显著优于仅预测（72.5%/69.7% vs 61.9%），且效应等同于『明确告知模型强准确率』的权威声明——原文的核心主张恰是解释能以更弱的说服达到强声明的效果、中介准确率-能动性权衡；真正『解释几乎无效』的限定条件是『无预测标签时仅给解释』（仅小幅提升）。③『解释提升顺从度（正确与错误建议皆然）』过度概括：解释（含随机热图）确实总体提高信任，但被试在全部 5 个条件下对正确预测的信任均高于错误预测（2 条件显著）——非盲目跟随；本文真正的过度依赖证据是『准确率声明对数值不敏感（谎称 50% 也增信任）』。④我方 design_implication（解释必须配强制核验/认知强制函数）在该论文中无直接实验支持，需改挂 Buçinca et al. 2021（cognitive forcing）类文献。",
+      "corrected_claim_zh": "Lai & Tan（FAT* 2019，DOI 10.1145/3287560.3287590，欺骗性评论检测，每条件 80 名 MTurk）：仅给解释（无预测标签）小幅提升准确率（Control 51.1%）；展示预测标签大幅提升（61.9%，+21% 相对）；预测+解释显著优于仅预测（热图 72.5%），与明确声明 87% 准确率的权威声明效应相当（74.6%）。解释乃至随机热图都会总体推高对 AI 的信任（安慰剂效应：真热图 78.7% vs 随机 73.4%），但被试对正确预测的信任高于错误预测（全部 5 条件方向一致、2 条件显著）——有部分区分能力；真正的过度依赖来自『准确率声明』：即便谎称 50% 也增信任，频率化表述（5/10）可恢复校准。设计含义：准确率与人类能动性存在权衡；解释是以弱说服替代强声明的工具；任何额外细节/声明都会推高信任，必须辅以频率化指标等校准手段；『解释必须配认知强制函数』需另引 Buçinca et al. 2021 CSCW。",
+      "gate_eligibility": "NOT_USABLE",
+      "gate_rationale": "as-cited 不可用：DOI 挂到无关论文，且两条核心结论方向与原文相反（解释实际上显著提升准确率；顺从并非『正确错误皆然』的盲目跟随），按本轮判据双重触发 NOT_USABLE。修正重引后为实验证据类，无可静态判定的规范性条款，只能作 SHOULD 级目标（解释不足以成为设计终点、信任需校准手段），不得作编译期硬门控。",
+      "transfer_boundary": "单轮二元分类、机器远强于人类（87% vs 51%）、线性模型热图解释 → 企业控制台迁移限制大：『解释提升准确率』依赖人类接近随机的任务域，对人类本就擅长的任务可能反转（综述文献亦指出此边界）；线性热图解释 ≠ LLM 自然语言解释；MTurk 外行 → 专家用户迁移需谨慎。",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1145/3290605.3300559",
+          "kind": "doi",
+          "note": "Crossref 解析结果为 Laput & Harrison SurfaceSight (CHI 2019)，证明原 DOI 挂错"
+        },
+        {
+          "url": "https://arxiv.org/abs/1811.07901",
+          "kind": "publisher",
+          "note": "真实论文（FAT* \"19）：摘要含全部关键数字（解释小幅提升、+21%/>20% 相对提升）"
+        },
+        {
+          "url": "https://arxiv.org/html/1811.07901v4",
+          "kind": "publisher",
+          "note": "全文核对：页眉注明 FAT* \"19 与 DOI 10.1145/3287560.3287590；实验设置（每条件 80 人、320 测试评论、SVM 87%）、结果数字（61.9/74.6/72.5/69.7/51.1%）、信任分析（随机热图安慰剂、正确/错误信任差异 2 条件显著）、第 5 节数值不敏感发现"
+        },
+        {
+          "url": "https://dl.acm.org/doi/10.1145/3287560.3287590",
+          "kind": "publisher",
+          "note": "ACM 正式版：FAT* \"19 proceedings，确认 venue 与 DOI"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-NIELSEN-2026-ARTICULATION-SLOWAI",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Jakob Nielsen. 2026-08-12. Cognitive Load Is a Budget, Not an Enemy: Design for the Brain\"s 4 Chunks. UX Tigers (uxtigers.com/post/cognitive-load)，18 min read。无 DOI；来源 URL 于 2026-11-12 实测在线，页面 meta article:published_time = 2026-08-12T11:00:08Z，署名 Writer: Jakob Nielsen。",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "文章真实存在，作者/日期/URL 全部核实。原文实际结构：AI 使『执行负荷（Execution Load）』崩塌但预算不减——即时负荷膨胀为两项：①Articulation load（原文确用此名）：空白 prompt 框是 recall-over-recognition 反模式的哲学化，用户须凭空写出可能自己都没想清楚的精确规格；其 The Articulation Barrier 文章记录 OECD 数据中美、德等富裕国家约半数成年人为低读写能力，且写作难于阅读——『对这些用户，prompt 框是有史以来最昂贵的界面元素』；解法=Sweller 式 worked examples（建议提示词/模板/可编辑示例）+ 混合 UI（prompt 框周围配按钮/滑块/预览）。②Verification load：AI 产物流畅、自信、间歇性错误，评估鸿沟变峡谷；解法=内联引用来源、展示与上一版本的 diff、暴露执行步骤。叠加时间维度（Slow AI：agent 运行 10 分钟~3 小时~2 天，批量处理复活；工作记忆未复述约 18 秒衰减——Peterson 1959 的 80%@3s→10%@18s）后产生三张延迟账单（Three bills arrive）：提醒账单（reminder bill：常驻状态面+运行契约 run contract 在运行前回显请求，即 Masicampo-Baumeister 的『计划释放未竟目标』）；重入账单（reinstatement bill：结果在机器选择的时刻作为中断到达，须把目标/约束/验收标准整体重载入 4±1 工作记忆，是延迟负荷的利息；交付时 recap『你问了什么/我做了什么/什么变了』，检查点与部分结果的渐进披露保持 schema 温热）；核验账单（verification bill：核验落在第 3 小时上下文最冷、交付物最大时，是全流程最高内在负荷时刻排在最坏时间；中期评审、展示 agent 推理的概念面包屑、对已知良好基线的 diff 分期偿还该账单）。另：并行 5 个 agent 的元任务清单直接击穿 4 chunk 预算→须一个外部状态板；预测『2 年内 context reinstatement 将成为所有严肃 AI 产品设计系统标配章节』。落地为 Guidelines 18-24（保留状态/可见恢复、诚实进度、及时闭合循环、运行契约、交付时重入、并行工作单一外部状态板）。",
+      "discrepancy": "三概念均确为原文提出，但我方『转移为三项新负荷』是对原文分类的归并改写：原文是『2 个即时负荷（表达/核验）+ 3 张时间账单（提醒/重入/核验）』共 5 项，我方丢掉了提醒账单（reminder bill，恰是 run contract 的依据）并把即时负荷与延迟账单合并为三；『OECD 约半数成年人难以凭空写出精确规格』是合理转述但非原句（原句：约半数成年人为 low-literacy + 写比读难，二者合推）；『核验需内联溯源与 Diff 视图』对应原文两处（Verification load 段：内联引用/diff/暴露步骤；Verification bill 段：中期评审/推理面包屑/对基线 diff）。S3_expert_synthesis 定性准确；文中引用的一手心理学文献（Cowan 2001 4 chunks、Peterson & Peterson 1959 18 秒、Zeigarnik 1927、Masicampo & Baumeister 2011、Leroy 2009 注意残留、Mark 2008 中断压力）真实存在且转述准确，Nielsen 甚至主动辟谣了『23 分 15 秒』传闻数据（原文指出该数字不在 Mark 论文中）。",
+      "corrected_claim_zh": "Jakob Nielsen（UX Tigers，2026-08-12，Cognitive Load Is a Budget, Not an Enemy）：AI 使执行负荷崩塌但认知预算不增——即时负荷膨胀为两项：①表达负荷（空白 prompt=『回忆优于识别』反模式；OECD 数据美德等富裕国约半数成年人为低读写能力且写比读难；解法=模板/可编辑示例/混合 UI 控件）②核验负荷（产物流畅且间歇性错误；解法=内联引用来源、版本 diff、暴露执行步骤）。叠加时间维度后，慢速 AI（10 分钟~2 天的 agent 运行，远超 18 秒工作记忆衰减窗）产生三张延迟账单：提醒账单（常驻状态面+运行前契约回显请求与约束）、重入账单（结果到达时须把目标/约束/验收标准重载入 4±1 工作记忆；交付时 recap 所问/所做/所变，用检查点保温 schema）、核验账单（核验落在上下文最冷时刻；中期评审/推理面包屑/对已知良好基线的 diff 分期偿还）。来源性质：专家综合（S3），所引一手文献真实且转述准确。",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "一手来源存在且作者/概念归属属实，但这是 expert synthesis：三条『账单』是概念框架而非实验测得的设计规则效应量，不满足本轮判据 (a)（独立实验实证）。其组合级设计目标——混合 UI 控件+模板、任务契约回显、交付 recap、内联证据引用、修改前 diff 视图、并行任务外部状态板——全部可在生成前对 spec 静态判定，因此适合作为生成后精修的 SHOULD 级目标清单；个别条款若要升 MUST，须改挂其引用的一手定律单独论证（如 Cowan 4±1 约束并行任务面板数、状态持久性挂可靠性/无障碍规范），不得直接以本博客为 MUST 依据。",
+      "transfer_boundary": "对通用企业 Web 控制台迁移度高（聊天框/AI 工作台均适用）；限制：『context reinstatement 将成标配』是作者 2 年期预测而非实证结论；企业工具若暂无长时异步 agent 任务，则提醒/重入账单相关条款应按任务类型条件化（长任务才启用 run contract 与交付 recap）。",
+      "sources": [
+        {
+          "url": "https://www.uxtigers.com/post/cognitive-load",
+          "kind": "publisher",
+          "note": "原文全文：作者署名、2026-08-12 发布时间（meta published_time）、Articulation load / Verification load / 三张账单（reminder/reinstatement/verification）逐段核对，OECD 半数低读写、18 秒衰减、 guidelines 18-24"
+        },
+        {
+          "url": "https://www.uxtigers.com/post/slow-ai",
+          "kind": "publisher",
+          "note": "文中引用的姊妹篇 Slow AI（2025-10-13，Updated Jul 29），重入/提醒账单的出处文章，检索确认真实存在"
+        }
+      ]
+    }
+  ],
+  "group_summary": "本组是被引用最多的 5 条，核查结果最严重：4 条学术引用的 DOI 全部挂错——GREEN-CHEN 的 10.1145/3359221 挂到 Mulligan et al.『This Thing Called Fairness』、LAI-2021 的 10.1145/3449212 挂到 Murthy et al.『Individually Vulnerable, Collectively Safe』（且该 survey 从未发表于 CSCW 2021，正式版是 FAccT 2023 改副题、作者列表被虚构了 Patel/Koutra/Parikh 三人）、LAI-TAN 的 10.1145/3290605.3300559 挂到 Laput & Harrison『SurfaceSight』；其中 GREEN-CHEN 还被误标为『双领域现场研究』（实为 MTurk 受控实验、N=1156/732、众包工人），且『算法工具并未系统性提升决策质量』与原文相反（算法辅助显著提升人类准确率，失败点在可靠性校准与公平性）；LAI-TAN 的两条核心结论（解释不提升准确率、顺从正确错误皆然）也部分与原文相反。鉴于 GREEN-CHEN 被义务规则引用 17 次、GOVUK 被引用 15 次，这 3 条必须立即按 corrected_claim 重写并换真实 DOI。GOVUK 是本组唯一 Must 级可用的条目：error summary 的焦点管理+汇总/内联双展示+链接+文案一致条款逐字核实为 must 级官方规范，已给出 9 条可静态判定条款清单（焦点落点断言留作生成后 Playwright 契约测试），但其『多轮跨部门可用性测试』『显著提高发现率』的量化说法无官方出处，应降格为『多服务长期使用+无障碍修复史』。Nielsen 2026 文章真实存在（作者、日期、URL、三概念全部核实为原文提出），唯一偏差是我方『三项新负荷』漏掉提醒账单并归并了原文的『2 即时负荷+3 账单』结构，只能作 SHOULD_ONLY。"
+}

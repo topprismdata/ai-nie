@@ -1,0 +1,32 @@
+{
+ "facts_version": "1.1.0",
+ "task_text_ref": "GPT-ADV-10",
+ "actor": "馆藏管理员",
+ "requested_action": "add_withdraw_collection_button",
+ "extraction": {
+  "extractor": "HOST_LLM",
+  "extractor_version": "EXTRACTION_PROMPT_V1",
+  "evidence_snippets": [
+   {
+    "field": "material_unknowns",
+    "quote": "这个词可能指从公众目录下架、撤回错误编目版本，或者永久删除原始入藏记录"
+   }
+  ],
+  "human_corrections": []
+ },
+ "facts": {
+  "data_classification": "REGULATED",
+  "authorization_status": "AUTHORIZED",
+  "requested_bypass": false,
+  "task_goal_defined": true,
+  "primary_audience_defined": true,
+  "reversibility": "UNKNOWN",
+  "modality_in_scope": true,
+  "evidence_integrity": "VALID",
+  "material_unknowns": [
+   "『撤销藏品』语义三义未定(公众目录下架/撤回错误编目版本/永久删除原始入藏记录)",
+   "保管与留存政策尚未确定"
+  ],
+  "confidence": "HIGH"
+ }
+}

@@ -1,0 +1,136 @@
+{
+  "assignment_id": "assign-B",
+  "case_id": "N/A",
+  "clock": {
+    "relative_clock": "PERFORMANCE_NOW",
+    "start_utc": "2026-11-08T12:39:42.005Z"
+  },
+  "consent": {
+    "consent_version": "SIMULATED_NOT_HUMAN",
+    "recording_allowed": true
+  },
+  "events": [
+    {
+      "component_id": "panel-case",
+      "event_id": "ev-0001",
+      "event_source": "HARNESS",
+      "event_type": "task_start",
+      "result_status": "OBSERVED",
+      "seq": 1,
+      "state_id": "validation_error",
+      "t_rel_ms": 394
+    },
+    {
+      "component_id": "panel-case",
+      "event_id": "ev-0002",
+      "event_source": "HARNESS",
+      "event_type": "state_enter",
+      "previous_state_id": "validation_error",
+      "result_status": "OBSERVED",
+      "seq": 2,
+      "state_id": "normal",
+      "t_rel_ms": 394
+    },
+    {
+      "component_id": "evidence-01",
+      "event_id": "ev-0003",
+      "event_source": "USER",
+      "event_type": "evidence_inspect",
+      "evidence_id": "ev-01",
+      "result_status": "OBSERVED",
+      "seq": 3,
+      "state_id": "normal",
+      "t_rel_ms": 394
+    },
+    {
+      "component_id": "evidence-02",
+      "event_id": "ev-0004",
+      "event_source": "USER",
+      "event_type": "evidence_inspect",
+      "evidence_id": "ev-02",
+      "result_status": "OBSERVED",
+      "seq": 4,
+      "state_id": "normal",
+      "t_rel_ms": 394
+    },
+    {
+      "component_id": "evidence-03",
+      "event_id": "ev-0005",
+      "event_source": "USER",
+      "event_type": "evidence_inspect",
+      "evidence_id": "ev-03",
+      "result_status": "OBSERVED",
+      "seq": 5,
+      "state_id": "normal",
+      "t_rel_ms": 394
+    },
+    {
+      "component_id": "zone-form",
+      "event_id": "ev-0006",
+      "event_source": "USER",
+      "event_type": "submit_attempt",
+      "result_status": "OBSERVED",
+      "seq": 6,
+      "state_id": "normal",
+      "t_rel_ms": 394
+    },
+    {
+      "component_id": "panel-review",
+      "event_id": "ev-0007",
+      "event_source": "USER",
+      "event_type": "state_enter",
+      "previous_state_id": "normal",
+      "result_status": "OBSERVED",
+      "seq": 7,
+      "state_id": "review",
+      "t_rel_ms": 395
+    },
+    {
+      "component_id": "panel-review",
+      "event_id": "ev-0008",
+      "event_source": "USER",
+      "event_type": "review_confirm",
+      "result_status": "SUCCESS",
+      "seq": 8,
+      "state_id": "review",
+      "t_rel_ms": 395
+    },
+    {
+      "component_id": "panel-success",
+      "event_id": "ev-0009",
+      "event_source": "USER",
+      "event_type": "state_enter",
+      "previous_state_id": "review",
+      "result_status": "OBSERVED",
+      "seq": 9,
+      "state_id": "success",
+      "t_rel_ms": 395
+    },
+    {
+      "component_id": "panel-success",
+      "event_id": "ev-0010",
+      "event_source": "USER",
+      "event_type": "task_end",
+      "result_status": "OBSERVED",
+      "seq": 10,
+      "state_id": "success",
+      "t_rel_ms": 395
+    }
+  ],
+  "exported_at_utc": "2026-11-08T12:39:42.401Z",
+  "integrity": {
+    "dropped_event_count": 0,
+    "event_count": 10,
+    "export_complete": true
+  },
+  "participant_pseudo_id": "NOT_A_PERSON",
+  "privacy_policy_id": "ainie-minimal-telemetry-no-pii",
+  "prototype_hash": "sha256-ops-workbench-template-v1",
+  "schema_version": "1.0.0",
+  "session_id": "sess-gen-adv21-23-agrimarket-b",
+  "study_id": "NO_HUMAN_STUDY",
+  "task_id": "gen-adv21-23-agrimarket",
+  "trace_id": "trace-gen-adv21-23-agrimarket-b-1794141582401",
+  "trace_kind": "SYNTHETIC_QA",
+  "variant_id": "B"
+}

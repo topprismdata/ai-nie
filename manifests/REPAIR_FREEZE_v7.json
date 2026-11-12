@@ -1,0 +1,41 @@
+{
+  "freeze_id": "VERIFIER_RELIABILITY_FREEZE_v7",
+  "frozen_utc": "2026-11-08T13:20:16Z",
+  "supersedes": "REPAIR_FREEZE_v6",
+  "gpt_round8_directive": "证明验收器确实能够发现错误，而不是仅仅能够确认自己生成的东西符合自己的结构规范；顺序：运行时验收器可靠性 → 义务规则变异测试 → 第二原型档",
+  "changes_from_v6": [
+    "runtime verifier mutation battery v3: 13 source-level defect classes (guard bypass / error-focus removal / premature validation / telemetry count lie / review bypass / offline-badge|draft-handle|audit-note removal / forced review on non-gated / CFF unlock / critical alert hidden / WIP headers removed / pause control removed) injected into generated + handcrafted prototypes -> 13/13 DETECTED, baselines 3/3 PASS, 0 false clears; SKIP semantics for non-contract handcrafted forms (honest non-drivable disclosure)",
+    "obligation rule mutation battery: 9 classes (rule deletion / necessity downgrade / trigger corruption / unknown CAP ref / fake law ref / duplicate rule_id / bad decision enum / real-file integrity) -> 9/9 detected; consistency suite proven tamper-sensitive",
+    "static spec mutation battery (v6, carried): 16/16 detected 0 FP",
+    "battery hardening during construction: 2 initial MISSED diagnosed as injection-point errors (defect washed by resetSession; anchor hit init-only) — fixed at mutation-construction level, disclosed in report"
+  ],
+  "scope": {
+    "runtime_battery_report": {
+      "path": "tests/RUNTIME_VERIFIER_MUTATION_REPORT.json",
+      "sha256": "f020763e9e1536745e1c7e215e7ee428d079d9665a54b9058b6d6c6227a294f7"
+    },
+    "rule_battery": {
+      "path": "tests/test_obligation_rule_mutations.py",
+      "sha256": "3a7acdd39e83c78bc25ce6153de08f8c0f7046c04704400ff82f525e87597b9e"
+    },
+    "rule_battery_report": {
+      "path": "tests/OBLIGATION_RULE_MUTATION_REPORT.json",
+      "sha256": "db5509ce7c3c28dbbc4e5cbee9d881ac0aac9896abae9ac6799471a335411342"
+    },
+    "engine": {
+      "path": "shared/cli/ainie_kb.py",
+      "sha256": "1bbbbb4482237cd400b80734fca3f84af41622c3699699521bef8e4542952d70"
+    },
+    "template": {
+      "path": "shared/templates/ops_workbench_template.html",
+      "sha256": "9acb02ed883db93936634c995b621fdf2afd1533ecdc81a4a1848c2748cab410"
+    }
+  },
+  "regression": "7/7 test suites PASS; 262-query benchmark ActionAcc 100% all six sets; ForbiddenTop1 0",
+  "verifier_reliability_summary": {
+    "static_spec_mutations": "16/16 detected, 0 false positives",
+    "runtime_mutations": "13/13 detected, baselines 3/3 PASS",
+    "rule_tamper_mutations": "9/9 detected",
+    "total_defect_classes": 38
+  }
+}

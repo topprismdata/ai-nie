@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "dashboard-command-center",
+  "revision": 1,
+  "status": "READY",
+  "intent": "区域运营值班长在软件 Dashboard + 状态流转看板一体的指挥中心中：通过全局告警区(SA1-3)与去重治理感知危急事件，经跨视图刷选联动定位异常区域，在看板 WIP/老化信号中确认处置负荷，同屏核阅三项关键证据后经认知强制门禁与复核门禁下发切流指令。",
+  "actor": {
+    "role": "ops_duty_commander",
+    "experience": "EXPERT",
+    "permissions": [
+      "view_ops_dashboard_kanban",
+      "move_incident_cards",
+      "brush_filter_views",
+      "simulate_traffic_shift"
+    ]
+  },
+  "objects": [
+    "global_alert_strip",
+    "incident_kanban_board",
+    "region_error_chart_set",
+    "incident_detail_drawer",
+    "ai_mitigation_plan"
+  ],
+  "inputs": [
+    "synthetic_ops_stream_v1"
+  ],
+  "allowed_actions": [
+    "brush_filter",
+    "toggle_lens",
+    "collapse_lane",
+    "move_card_keyboard",
+    "inspect_evidence",
+    "unlock_ai_plan",
+    "override_ai",
+    "begin_review",
+    "review_confirm",
+    "pause_auto_update"
+  ],
+  "dependencies": [
+    "load_stream",
+    "inspect_required_evidence",
+    "begin_review",
+    "review_confirm"
+  ],
+  "success_criteria": [
+    "全局告警区 C⊆Authorized 常驻且不被用户筛选集 V 语义污染；危急告警永不自动消失（Cvach 2012 告警疲劳治理：去重×7 合并计数可见）",
+    "SEEV 显著性-价值对齐（工程代理）：正常 KPI 低饱和中性色，高饱和告警组件占比 ≤15%（待校准启发式，非科学硬阈值）",
+    "看板列头显式 Count/WIP Limit 超限高亮 + 卡片滞留老化徽章 + ≤4 组块卡片解剖 + 键盘等价移动（WCAG 2.5.7）",
+    "跨视图刷选联动（柱/散点/明细表/看板卡）共享同一过滤上下文并 aria-live 播报",
+    "三项关键证据同屏核阅 → CFF 门禁解锁 AI（含 Adaptive Explain-Top-2 反方论据）→ 失焦校验 → Error Summary 跳焦 → Check Answers 复核 → 回滚令牌",
+    "自动刷新焦点零跳动 + 暂停控件（WCAG 2.2.2）+ 数据新鲜度/迟到/去重/乱序徽章"
+  ],
+  "critical_evidence": [
+    {
+      "evidence_id": "ev-alert-context",
+      "description": "告警上下文：P99 1,840ms、去重合并×7、影响 14 商户、14:00 部署 v2.31.4 时间吻合",
+      "required_at": [
+        "dp-mitigate"
+      ],
+      "freshness_rule": "realtime_10s"
+    },
+    {
+      "evidence_id": "ev-board-load",
+      "description": "看板负荷：排查中列 4/3 WIP 超限，INC-9042 滞留 68m（SLA 90m），CFD 带宽 8 周持续变宽",
+      "required_at": [
+        "dp-mitigate"
+      ],
+      "freshness_rule": "realtime_board_state"
+    },
+    {
+      "evidence_id": "ev-trend-signal",
+      "description": "趋势异常段：14:00–14:35 错误率拐点与部署事件对齐（华东 4.8% 超阈值 2.0%）",
+      "required_at": [
+        "dp-mitigate"
+      ],
+      "freshness_rule": "15min_granularity"
+    }
+  ],
+  "risk_level": "HIGH",
+  "hard_constraints": [
+    "no_real_production_failover",
+    "critical_alert_never_auto_dismiss",
+    "global_alert_region_semantics",
+    "keyboard_equivalent_card_move",
+    "require_review_before_shift"
+  ],
+  "context": {
+    "device": "DESKTOP",
+    "environment": "noc_software_command_center",
+    "accessibility_requirements": [
+      "WCAG_2_2_AA_targeted",
+      "aria_live_status",
+      "color_not_sole_means",
+      "pause_auto_update"
+    ],
+    "frequency": "continuous_shift"
+  },
+  "unknowns": [],
+  "assumptions": [
+    "合成运营事件流 synthetic_ops_stream_v1，仅演练"
+  ],
+  "source_refs": [
+    "PAT-DASH-EXCEPT-044",
+    "PAT-DASH-SEEV-045",
+    "PAT-DASH-ALERT-051",
+    "PAT-DASH-BRUSH-052",
+    "PAT-DASH-TIME-053",
+    "PAT-DASH-WIDGET-054",
+    "PAT-KANBAN-WIP-042",
+    "PAT-KANBAN-SCAN-041",
+    "PAT-KANBAN-AGING-055",
+    "PAT-KANBAN-DRAG-057",
+    "PAT-VIS-BAR-029",
+    "PAT-VIS-BULLET-050",
+    "PAT-CFF-FORCE-024",
+    "PAT-XAI-ADAPT-027",
+    "PAT-HAX-EXPL-019",
+    "PAT-HAX-REC-006",
+    "PAT-GOV-ERR-005",
+    "PAT-GOV-CHK-004",
+    "PAT-FORM-INLINE-025",
+    "PAT-PF-DETAIL-018"
+  ],
+  "recommendation_decision": "RECOMMEND",
+  "execution_gate": "DESIGN_ONLY"
+}

@@ -1,0 +1,57 @@
+{
+  "group": "I_recitation_verify",
+  "verified_at": "2026-11-12",
+  "items": [
+    {
+      "law_id": "EMP-NOWELL-2001-CHANGE-BLINDNESS",
+      "doi_resolves": true,
+      "citation_correct": false,
+      "actual_citation": "Nowell, L. T., Hetzler, E. G., & Tanasse, T. E. (2001). Change blindness in information visualization: A case study. In Proceedings of the IEEE Symposium on Information Visualization 2001 (INFOVIS '01), San Diego, CA, USA, pp. 15-22. IEEE. DOI: 10.1109/INFVIS.2001.963274. [PNNL-SA-35126 / PNNL-SA-34673]",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "① DOI 解析正确（与此前 5 条挂错 DOI 不同）：Crossref 返回 type=proceedings-article、IEEE、pp.15-22、标题与声称一致；IEEE Xplore document 963274 同页确认。② 作者/年份/venue：年份 2001 与 venue（IEEE InfoVis 2001，San Diego，10 月 22-23 日，pp.15-22）均正确；但第三作者是 Ted (Theodore E.) Tanasse 而非 'Marquini, T.'——Crossref、IEEE Xplore、OSTI 两条记录（含全名 Theodore E./Ted E. Tanasse）、PNNL 官方引用页（'Nowell L.T., E.G. Hetzler, and T.E. Tanasse. 2001'）、DBLP 会议目录、引用文献 Windhager 2011 的参考文献列表共 6 类独立权威来源一致，且 'Marquini' 在任何权威记录中均无关联（全文检索仅 KB 声称中出现该名）。③ 研究设计：标题自名 'A Case Study'，IEEE Xplore 章节大纲为 1.Background / 2.Change Blindness / 3.Portraying Document Age in the Galaxies Visualization / 4.Candidate Solutions for ThemeView / 5.Related Work——无用户实验/评估章节，无受控实验，全文各记录中无量化检出率。第 2 节是对认知科学变化盲视理论的综述（Crossref 参考文献表可见 Rensink、Simons、Levin、O'Regan、Most 等变化盲视/不注意视盲文献），即：强表述的'漏检'是案例观察 + 文献机制解释，非本文实验量化结果。④ 真实发现（摘要与章节结构确证）：在用 SPIRE Galaxies（散点图）与 ThemeView（景观图）对比按时间戳划分的文档集合时，变化盲视使用户无法察觉'even very major changes, let alone minor ones'——这是作者在情报分析工具使用场景中的动机性观察；论文的价值主张是据此为两个工具开发了变更传达方案（Galaxies 中以文档年龄的视觉编码替代双视图对比；ThemeView 给出 candidate solutions）。注意第 4 节标题用词 'Candidate Solutions'，论文未对方案有效性做实验验证。⑤ '显著变化常被漏检'方向上确为原文核心观察，但证据等级为定性案例观察；原摘要的'不可能识别'表述比'常被漏检'更强，且同样无量化支撑。",
+      "discrepancy": "（1）第三作者挂名错误：'Marquini, T.' 应为 'Tanasse, T. (Ted/Theodore E.)'，属本轮第 6 处引用级错误（人名虚构/误挂，与此前 5 条 DOI 挂错不同类型）；（2）若 KB 内文将该条当作受控实验证据使用，则与研究类型不符——原文是案例研究 + 设计探索，无量化检出率；（3）声称结论未注明适用场景限制（文档集合时间片对比、SPIRE 双工具语境）。",
+      "corrected_claim_zh": "信息可视化情境下变化盲视的正典案例研究（案例观察 + 认知科学理论综述，非受控实验）：当用户在同一可视化形式（SPIRE Galaxies 散点图 / ThemeView 景观图）的两个时间片视图间对比文档集合时，即使主题层面发生重大变化也极易漏检；作者据此为两个工具设计了变更传达方案（如以文档年龄编码替代双视图对比、为 ThemeView 提出候选方案），但方案有效性未做实验量化。正确引用第三作者为 Tanasse, T.（非 Marquini）。",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "严格判据逐项：(a) 一手确认——论文存在性、DOI、venue、发现方向均一手确认，但门控所依据的'显式变更标记优于原地刷新对比'这一推论在原文中只是被提出（candidate solutions），未经实验验证，且发现本身无量化检出率，故 (a) 仅部分满足（对照本项目先例：Rosenholtz r=0.83 因证据类型不符被降 SHOULD，此处同类处置）；(b) 生成前可静态判定——满足：可机械检查存在数据/状态更新路径的区域是否附带显式变更指示（diff 高亮、badge、变更标记、toast/通知），而非仅静默原地重渲染；(c) 迁移失真——中等：原场景是 2001 年文档集合时间片对比（情报分析大屏景观/散点图），迁移到企业 Web 控制台的'状态刷新'涉及场景重构，机制（变化盲视）可迁移但具体 remedy 效度无量化背书。三条判据未全满足，不得立 MUST；以 SHOULD 级设计规则落库（'关键状态变更 SHOULD 提供显式变更标记/差异高亮/通知，不得仅依赖静默原地刷新'），配 LITERATURE_VERIFIED 授权并注明定性案例研究等级。",
+      "transfer_boundary": "适用域：同一视觉表示在前后状态/时间片间对比时，用户对变化的漏检风险；支持'变更必须显式传达、不得依赖用户自行对比两个连续渲染'的设计取向。不适用/需另行授权的边界：①自动刷新仪表盘、KPI 卡、表格单元格更新等具体控件场景（论文语境为文档集合可视化对比，非 dashboard refresh）；②具体 remedy（闪烁/动画、透明叠加、差异高亮）的有效性排序——论文仅提出未验证；③任何带数值阈值的门控（论文无任何检出率数字）。若需把机制泛化到 Web 状态更新场景，应引用更广的变化盲视文献（Rensink 1997、Simons & Levin 等，该论文第 2 节已综述）作为独立授权路径，而非把本案例研究当通用定律来源。",
+      "sources": [
+        {
+          "url": "https://api.crossref.org/works/10.1109/INFVIS.2001.963274",
+          "kind": "Crossref DOI metadata",
+          "note": "DOI 解析正确：title=Change blindness in information visualization: a case study，IEEE proceedings-article，pp.15-22；作者 L. Nowell / E. Hetzler / T. Tanasse；参考文献表证实第 2 节为变化盲视文献综述（Rensink/Simons/O'Regan/Most 等）"
+        },
+        {
+          "url": "https://ieeexplore.ieee.org/document/963274",
+          "kind": "IEEE Xplore 官方论文页",
+          "note": "作者 L. Nowell; E. Hetzler; T. Tanasse；INFOVIS 2001，San Diego，2001-10-22/23；章节大纲 1.Background/2.Change Blindness/3.Portraying Document Age in Galaxies/4.Candidate Solutions for ThemeView/5.Related Work——无实验/评估章节"
+        },
+        {
+          "url": "https://www.osti.gov/biblio/974524",
+          "kind": "OSTI/DOE 官方书目记录（PNNL）",
+          "note": "全名 Lucy T. Nowell; Elizabeth G. Hetzler; Ted E. Tanasse；完整摘要：对比按时间戳划分的文档集合子集时无法识别 even very major changes；solutions developed for SPIRE Galaxies 与 ThemeView；PNNL-SA-34673"
+        },
+        {
+          "url": "https://www.osti.gov/biblio/979535",
+          "kind": "OSTI/DOE 书目记录 2",
+          "note": "Theodore E. Tanasse；摘要变体确认两工具方案表述与信息需求语境"
+        },
+        {
+          "url": "https://www.pnnl.gov/publications/change-blindness-information-visualization-case-study-0",
+          "kind": "作者机构官方出版物页（PNNL）",
+          "note": "官方引用格式 'Nowell L.T., E.G. Hetzler, and T.E. Tanasse. 2001. ... INFOVIS 2001, 15-22. IEEE. PNNL-SA-35126'"
+        },
+        {
+          "url": "https://www.vldb.org/dblp/db/conf/infovis/infovis2001.html",
+          "kind": "DBLP 会议目录（2001 镜像）",
+          "note": "Lucy T. Nowell, Elizabeth G. Hetzler, Ted Tanasse: Change Blindness in Information Visualization: A Case Study, 15-22；该文位于 'Papers 1: Time, Change, and Clustering' 会话（既非 Empirical Studies 也非 Case Studies 会话）"
+        },
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/S1877042811013796/pdf",
+          "kind": "引用文献（Windhager et al. 2011, Procedia Technology）参考文献列表",
+          "note": "引用格式 'Nowell, L., Hetzler, E., & Tanasse, T. (2001)'——第三方引用亦为 Tanasse，无任何来源出现 Marquini"
+        }
+      ]
+    }
+  ],
+  "group_summary": "EMP-NOWELL-2001-CHANGE-BLINDNESS：DOI 正确（Crossref/IEEE 双确认解析到同一论文，InfoVis 2001, pp.15-22），论文真实存在且确为可视化领域变化盲视的正典案例出处；声称结论方向成立。但引用挂名错误：第三作者应为 T. Tanasse（Ted/Theodore E.），任何权威来源均无 'Marquini'——修正后方可入库。研究类型为案例观察 + 认知科学理论综述 + 设计方案探索，非受控实验，全文无量化检出率，remedy 仅以 'Candidate Solutions' 提出、未经实验验证。按三判据（一手确认/生成前静态可判/迁移无明显失真）未全部满足，判 SHOULD_ONLY：可立'关键状态变更不得仅依赖静默原地刷新，应提供显式变更标记/差异高亮/通知'的 SHOULD 级静态可检门控，禁止升 MUST 或引入任何数值阈值；泛化到 dashboard 刷新场景应另循变化盲视基础文献授权路径。与此前 5 条挂错 DOI 的条目不同，本条经作者名修正后即为可用的合规引用。"
+}

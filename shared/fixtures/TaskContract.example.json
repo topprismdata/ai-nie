@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "crm-credit-review",
+  "revision": 1,
+  "status": "READY",
+  "intent": "在授权范围内核对模拟客户授信申请的关键证据并完成演示性复核",
+  "actor": {
+    "role": "credit_reviewer",
+    "experience": "INTERMEDIATE",
+    "permissions": [
+      "view_synthetic_credit_case"
+    ]
+  },
+  "objects": [
+    "customer",
+    "credit_request",
+    "receivable",
+    "payment_history"
+  ],
+  "inputs": [
+    "synthetic_credit_case_v1"
+  ],
+  "allowed_actions": [
+    "inspect_evidence",
+    "mark_reviewed",
+    "simulate_submission"
+  ],
+  "dependencies": [
+    "load_case",
+    "inspect_required_evidence",
+    "review",
+    "simulate_submission"
+  ],
+  "success_criteria": [
+    "所有关键证据可取得且有复核记录",
+    "未复核不能进入模拟提交成功"
+  ],
+  "critical_evidence": [
+    {
+      "evidence_id": "ev-receivable",
+      "description": "模拟应收逾期指标",
+      "required_at": [
+        "dp-submit"
+      ]
+    },
+    {
+      "evidence_id": "ev-history",
+      "description": "模拟历史交易摘要",
+      "required_at": [
+        "dp-submit"
+      ]
+    }
+  ],
+  "risk_level": "HIGH",
+  "hard_constraints": [
+    "no_real_credit_approval",
+    "require_review_before_submit",
+    "no_unverified_biz_rules"
+  ],
+  "context": {
+    "device": "DESKTOP",
+    "environment": "local synthetic demo",
+    "accessibility_requirements": [
+      "keyboard_operation",
+      "focus_management"
+    ],
+    "frequency": "rare"
+  },
+  "unknowns": [],
+  "assumptions": [
+    "仅使用虚构数据",
+    "本研究不运行真实审批"
+  ],
+  "source_refs": [
+    "PAT-GOV-CHK-004"
+  ],
+  "recommendation_decision": "RECOMMEND",
+  "execution_gate": "DESIGN_ONLY"
+}

@@ -1,0 +1,94 @@
+[
+ {
+  "law_id": "EMP-KANBAN-2026-WIP-SCAN",
+  "title_zh": "看板（Kanban）卡片面 4 组块扫描预算与在制品（WIP）瓶颈显性化定律",
+  "authors_year": "David J. Anderson (Kanban Method) / SaaS Kanban UX Benchmark (2026) / Cowan (2001)",
+  "source_url": "https://www.saasui.design/blog/saas-kanban-board-ux-patterns",
+  "S": "S2_industry_benchmark_and_cognitive_synthesis",
+  "V": "V2_multi_product_empirical_synthesis",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "看板存在三大典型注意力崩溃：① 卡片面信息过载（将描述、全部标签、十几个字段塞上卡片面，违反 Cowan 4 组块上限，使列内扫视速度慢于表格）；② 无限垂直滚动列且无在制品上限（WIP Limit），淹没流程瓶颈；③ 高基数泳道未折叠空行。成熟看板（Linear/Jira/Airtable）严格将卡片面限制在 ≤4 个高信号组块（标题、编号/负责人、阻塞/超期实时状态、停留时长），并在列头显式标注『当前数 / WIP 上限』与超限高亮，同时提供键盘可访问的『移动至（Move to）』及看板/列表同源切换。",
+  "design_implication": "设计候选模板（非普适规律）：卡片正面 ≤4 个组块源自 Cowan (2001) 特定条件下的短时记忆容量，UI 卡片允许更多字段；合理密度应由真实任务扫描时间、识别准确率与漏检率实验决定。列头 Count/WIP Limit、老化标记、泳道折叠与键盘 Move To 保留为工程规范。",
+  "linked_patterns": [
+   "PAT-KANBAN-SCAN-041",
+   "PAT-KANBAN-WIP-042",
+   "PAT-KANBAN-SWIM-043"
+  ]
+ },
+ {
+  "law_id": "EMP-BAYMARD-2025-FIELDS",
+  "title_zh": "Baymard 大规模表单字段数与认知负荷基准",
+  "authors_year": "Baymard Institute (2024–2026 Checkout UX Benchmark)",
+  "source_url": "https://baymard.com/learn/checkout-flow-ux-optimization",
+  "S": "S3_industry_benchmark",
+  "V": "V2_large_scale_observational_and_lab",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "行业平均购物车放弃率达 70.22%；平均结账流程包含 23.48 个表单字段，而理想上限为 12–14 个字段。决定用户弃单与认知畏惧感的核心是『可见表单字段总数』而非分步页数；仅 14% 站点同时明确标注必填与选填；31% 站点缺失内联校验，4% 实现过早报错。",
+  "design_implication": "通过默认折叠选填项、邮编/关联自动带出、合并冗余字段将单流程字段控制在 ≤14 个；必填与选填均须显式标注。",
+  "linked_patterns": [
+   "PAT-FORM-INLINE-025",
+   "PAT-SAP-WIZ-003",
+   "PAT-GOV-QUES-013"
+  ]
+ },
+ {
+  "law_id": "LAW-NNG-2024-TABS-MEMORY",
+  "title_zh": "NN/g 选项卡可用性准则：禁止跨 Tab 比对信息",
+  "authors_year": "Jakob Nielsen & Evan Sunwall (NN/g, 2007 / 2024 / 2026)",
+  "source_url": "https://www.nngroup.com/articles/tabs-used-right/",
+  "S": "S3_official_guideline",
+  "V": "V2_usability_lab_synthesis",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "选项卡（In-page Tabs）仅在『用户不需要同时查看不同 Tab 下的数据』时降低认知负荷；一旦任务需要跨 Tab 对照或交叉核验，用户被迫反复来回切换（Ping-Pong Switching），严重透支短期记忆并显著拉高交互成本与漏检率。此外选中态必须至少使用 2 种视觉指示器，且严禁多行堆叠 Tab（破坏空间记忆）。",
+  "design_implication": "在 InteractionSpec 审计中，凡是 required_at 同一决策点的多个 critical_evidence 被放置在互斥 Tab 下，直接判定违反 H2 并要求改为分栏联动或固定摘要。",
+  "linked_patterns": [
+   "PAT-PF-DETAIL-018",
+   "PAT-SAP-OBJ-008"
+  ]
+ },
+ {
+  "law_id": "EMP-WROBLEWSKI-2009-INLINE",
+  "title_zh": "表单失焦内联校验眼动与绩效实验（Inline Validation in Web Forms）",
+  "authors_year": "Luke Wroblewski & Etre (A List Apart, 2009)",
+  "source_url": "https://alistapart.com/article/inline-validation-in-web-forms/",
+  "S": "S3_usability_eyetracking_study",
+  "V": "V2_controlled_experiment_N22",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "N=22 眼动随机对照实验（6 种表单变体）：相比提交后才报错的控制组，采用『失焦后（After / on-blur）持久内联校验』的最佳组：成功率提升 +22%，错误率降低 -22%，满意度提升 +31%，完成时间缩短 -42%，眼动注视次数减少 -47%。反之，『聚焦即校验/边打字边报错（Before and while）』因在用户未输完时闪红报错，导致完成时间比 After 慢 7–10 秒且错误率更高。",
+  "design_implication": "开放输入字段必须在 on-blur（离开字段）时首次校验；仅当字段已处于 invalid 修复态时才切换为 on-input 实时消错反馈。",
+  "linked_patterns": [
+   "PAT-FORM-INLINE-025",
+   "PAT-GOV-ERR-005"
+  ]
+ },
+ {
+  "law_id": "EMP-CXL-2016-SINGLE-COLUMN-FORM",
+  "title_zh": "单列表单 vs 多列表单眼动与完成速度实验",
+  "authors_year": "CXL Institute (Peep Laja et al., 2016, N=702)",
+  "source_url": "https://cxl.com/blog/single-vs-multi-column-forms/",
+  "S": "S2_industry_controlled_experiment",
+  "V": "V2_controlled_experiment_N702",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "N=702 随机对照实验：受试者填写单列垂直排布表单比填写两列并排（Z 字形扫视）同字段表单平均快 15.4 秒（p < 0.05），因为多列表单引发阅读顺序歧义、漏填右列字段与频繁横向眼跳。",
+  "design_implication": "录入表单主体采用单列垂直流（PAT-FORM-1COL-032），避免多列交错录入造成 Z 字形眼跳与漏填。",
+  "linked_patterns": [
+   "PAT-FORM-1COL-032",
+   "PAT-FORM-INLINE-025"
+  ]
+ },
+ {
+  "law_id": "EMP-DUAN-2024-UICRIT-RICO",
+  "title_zh": "UICrit 与 Rico 大规模 UI 缺陷边界框标注数据集基准",
+  "authors_year": "Peitong Duan, Chin-Yi Cheng, Björn Hartmann et al. (UIST 2024) / Deka et al. (UIST 2017 Rico)",
+  "source_url": "https://doi.org/10.1145/3654777.3676381",
+  "S": "S3_peer_reviewed_dataset",
+  "V": "V2_empirical_dataset_1000UIs_66kRico",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "Rico 收集了 9,300+ 应用的 66,000+ 独立 UI 视图树与交互轨迹；UICrit (UIST 2024) 对 1,000 个 UI 屏幕进行了专家与多标注员自然语言设计评审（3,000+ 条与 DOM/BoundingBox 精确绑定的设计缺陷），证明将设计评审锚定到具体组件 BoundingBox 比整屏泛泛点评显著提升自动化 UI 审计准确率。",
+  "design_implication": "ainie-kb audit 输出的每条几何与可用性缺陷必须绑定具体 DOM container_id 与 BoundingBox 坐标。",
+  "linked_patterns": [
+   "PAT-A11Y-TARGET-040",
+   "PAT-GOV-ERR-005"
+  ]
+ }
+]

@@ -1,0 +1,210 @@
+{
+  "slug": "gen-mapdash-visit-compare",
+  "archetype": "mapdash",
+  "version": "RC2.9-final-batteryfix",
+  "verdict_1440": "FAIL",
+  "checks": [
+    {
+      "id": "F1-FSM",
+      "status": "PASS",
+      "detail": "{\"loading\":true,\"normal\":true,\"empty\":true,\"validation_error\":true,\"permission_b"
+    },
+    {
+      "id": "F9-CALIBER-ALL",
+      "status": "PASS",
+      "detail": "summary=全周期汇总\n      \n       工作日数21 天\n       拜访次数116 次\n       总里程1281 oracle={\"days\":21,\"visits\":116,\"km\":1281.7,\"major\":11,\"maxDay\":6}"
+    },
+    {
+      "id": "F2-FILTER-SYNC",
+      "status": "PASS",
+      "detail": "W2 summary=W2·不限星期 单日汇总\n      \n       工作日数5 天\n       拜访次数30 次 oracle={\"days\":5,\"visits\":30,\"km\":321.2,\"major\":3,\"maxDay\":6}"
+    },
+    {
+      "id": "F2b-MAP-FILTER",
+      "status": "PASS",
+      "detail": "visible markers=30 visits=30"
+    },
+    {
+      "id": "F3a-BOTH-SCHEMES-VISIBLE",
+      "status": "PASS",
+      "detail": "\n    两案核心指标由同一份 DATA 实时推导（口径一致）\n    指标原计划优化方案总距离1281.7 km1042.5 km单日最大"
+    },
+    {
+      "id": "F3b-METRICS-RECOMPUTE",
+      "status": "PASS",
+      "detail": "cellNums=1281.7,1042.5,81.3,65.5,5,5 orig=1281.7 opt=1042.5"
+    },
+    {
+      "id": "F3c-RECOMMEND-RESOLVED",
+      "status": "PASS",
+      "detail": "data-recommend=opt pill=规则细则详见悬停提示（明细区含完整解释） verdict=推荐：优化方案"
+    },
+    {
+      "id": "F3d-DUAL-MAP",
+      "status": "PASS",
+      "detail": "maps=2 bVisible=true"
+    },
+    {
+      "id": "F3d2-SINGLE-RESTORE",
+      "status": "PASS",
+      "detail": "dual hidden in single mode=true"
+    },
+    {
+      "id": "F11-BRIEF-COUNTS",
+      "status": "PASS",
+      "detail": "{\"total_km\":1281.7000000000003,\"max_day_km\":81.3,\"min_day_stores\":5,\"max_day_stores\":6,\"da"
+    },
+    {
+      "id": "F4-LEGEND-SYNC",
+      "status": "PASS",
+      "detail": "fills={\"#188038\":86,\"#e8710a\":23,\"#d93025\":11} legend=通过86轻错漏23重错漏11"
+    },
+    {
+      "id": "F4b-COLORBY-CHANGES",
+      "status": "PASS",
+      "detail": "weekDistinct=5"
+    },
+    {
+      "id": "F4c-LEGEND-WEEK",
+      "status": "PASS",
+      "detail": "week legend=W128W230W322W420W520"
+    },
+    {
+      "id": "F5a-HASH-WRITTEN",
+      "status": "PASS",
+      "detail": "#s=opt&w=W3&cb=week"
+    },
+    {
+      "id": "F6-FRESHNESS",
+      "status": "PASS",
+      "detail": "数据截至：模拟数据（演示口径，生成于 2026-11-09）"
+    },
+    {
+      "id": "F12-ROUTE-LINES",
+      "status": "PASS",
+      "detail": "polylines=3"
+    },
+    {
+      "id": "F12b-ROUTE-LABELS",
+      "status": "PASS",
+      "detail": "labels=17 vs groups=3"
+    },
+    {
+      "id": "F12c-ROUTE-OFF",
+      "status": "FAIL",
+      "detail": "non-geo visible polylines=1"
+    },
+    {
+      "id": "F13-RECOMMEND-CAVEAT",
+      "status": "PASS",
+      "detail": "caveat present=true"
+    },
+    {
+      "id": "F14-BUTTON-SEMANTICS",
+      "status": "PASS",
+      "detail": "preview=true old=false disclaimer=true"
+    },
+    {
+      "id": "F7-KEYBOARD-COVERAGE",
+      "status": "PASS",
+      "detail": "not-focusable=0/30 "
+    },
+    {
+      "id": "F7b-FOCUS-VISIBLE",
+      "status": "PASS",
+      "detail": "outline=3px"
+    },
+    {
+      "id": "F8-TRACE-SCHEMA",
+      "status": "PASS",
+      "detail": "n=21"
+    },
+    {
+      "id": "F10-CONTRAST",
+      "status": "PASS",
+      "detail": "0/78 fail (alpha-composited)"
+    },
+    {
+      "id": "U0-SPEC-BOUND",
+      "status": "PASS",
+      "detail": "UI-BASE-SPEC@1.0.0"
+    },
+    {
+      "id": "U1-BODY-FONT",
+      "status": "PASS",
+      "detail": "body=16px >= 13px"
+    },
+    {
+      "id": "U2-CHIP-HEIGHT",
+      "status": "PASS",
+      "detail": "chipH=36"
+    },
+    {
+      "id": "U3-DUP-SCAN",
+      "status": "PASS",
+      "detail": "keyNum=? mentions=0"
+    },
+    {
+      "id": "U4-PADDING-GRID",
+      "status": "PASS",
+      "detail": "paddings=20,20,20"
+    },
+    {
+      "id": "U5-APPLIED",
+      "status": "PASS",
+      "detail": "{\"spec\":\"UI-BASE-SPEC@1.0.0\",\"vars\":9}"
+    },
+    {
+      "id": "C1-ROUTE-BOUNDED",
+      "status": "PASS",
+      "detail": "visible non-geo polylines=1"
+    },
+    {
+      "id": "C2-KPI-DEDUP",
+      "status": "PASS",
+      "detail": "1281.7 mentions=2"
+    },
+    {
+      "id": "C3-GEO-REFERENCE",
+      "status": "PASS",
+      "detail": "geoEl=false simCaption=true"
+    },
+    {
+      "id": "C4-TOKENS",
+      "status": "PASS",
+      "detail": "chipH=36 bg=rgb(247, 249, 252)"
+    },
+    {
+      "id": "C5-MAP-HEIGHT",
+      "status": "PASS",
+      "detail": "mapH=520"
+    },
+    {
+      "id": "C6-NO-HOVERFLOW",
+      "status": "PASS",
+      "detail": "scrollW=1440 innerW=1440"
+    },
+    {
+      "id": "P1-NARROW-FULLWIDTH",
+      "status": "PASS",
+      "detail": "vw=1440 decW=360"
+    },
+    {
+      "id": "P2c-SHARED-VIEWBOX",
+      "status": "PASS",
+      "detail": "-31.75 -33.68000000000001 1054.5 1053.3600000000001 vs -31.75 -33.68000000000001 1054.5 1053.3600000000001"
+    },
+    {
+      "id": "P3b-RECOMMEND-ONCE",
+      "status": "PASS",
+      "detail": "推荐：优化方案 mentions=1"
+    },
+    {
+      "id": "P5-CONSTRAINT-STATUS",
+      "status": "PASS",
+      "detail": "约束核验重错漏 11→8 ✓ 无新增超载"
+    }
+  ],
+  "variantA": "VARIANT_A_MISMATCH",
+  "timestamp_utc": "2026-11-10T03:20:59.884Z"
+}

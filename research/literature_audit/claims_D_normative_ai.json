@@ -1,0 +1,147 @@
+[
+ {
+  "law_id": "LAW-WCAG22-2023-TARGET-REDUNDANT",
+  "title_zh": "WCAG 2.2 最小指针目标尺寸（24×24 CSS px）与禁止冗余录入",
+  "authors_year": "W3C Web Accessibility Initiative (WCAG 2.2 Recommendation, Oct 2023)",
+  "source_url": "https://www.w3.org/TR/WCAG22/",
+  "S": "S3_international_standard",
+  "V": "V3_standard_normative",
+  "R": "R3_w3c_document_license",
+  "quantitative_findings": "SC 2.5.8 Target Size (Minimum) (Level AA)：所有指针输入目标尺寸至少为 24×24 CSS 像素（除非满足 24px 间距圆、行内文本链接或用户代理原生控件例外）；SC 2.4.11 Focus Not Obscured (AA)：获得焦点的组件不得被固定头部/浮层完全遮挡；SC 3.3.7 Redundant Entry (A)：同一流程中用户已输入或系统已知的信息必须自动带出或可一键选择。",
+  "design_implication": "GEOMETRY 审计通道对页面所有交互按钮与输入框实测 BoundingBox 与间距圆，检验 ≥24×24px 物理可达性及焦点非遮挡性。",
+  "linked_patterns": [
+   "PAT-GOV-ERR-005",
+   "PAT-GOV-QUES-013",
+   "PAT-WAI-COMBO-022",
+   "PAT-WAI-MODAL-023"
+  ]
+ },
+ {
+  "law_id": "LAW-COOPER-UNDO-VS-CONFIRM",
+  "title_zh": "确认弹窗免疫效应与可撤销优先原则（Undo over Confirmation）",
+  "authors_year": "Alan Cooper (About Face) / Aza Raskin (CHI 2007) / WCAG 2.2 SC 3.3.4",
+  "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html",
+  "S": "S3_international_standard",
+  "V": "V2_usability_observation_and_standard",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "对可逆或常规操作频繁弹出『你确定吗？』模态确认框会引发习惯化盲点（Habituation：用户不读文字直接形成肌肉记忆点确认）；对于可逆操作，提供即时执行 + 带『撤销（Undo）』按钮的非阻断反馈条，比事前确认弹窗错误恢复更快且不打断心流；仅对不可逆高风险操作才启用强制证据复核页（Check Answers）。",
+  "design_implication": "严格区分可逆操作（采用 PAT-UNDO-REVERSIBLE-034 即时执行+Undo）与不可逆高风险操作（采用 PAT-GOV-CHK-004 汇总复核）。",
+  "linked_patterns": [
+   "PAT-UNDO-REVERSIBLE-034",
+   "PAT-GOV-CHK-004",
+   "PAT-WAI-MODAL-023"
+  ]
+ },
+ {
+  "law_id": "LAW-AMERSHI-2019-HAI18",
+  "title_zh": "微软人机 AI 交互 18 条准则（Guidelines for Human-AI Interaction）",
+  "authors_year": "Saleema Amershi, Dan Weld, Eric Horvitz et al. (CHI 2019, N=49 UX practitioners, 20 products)",
+  "source_url": "https://doi.org/10.1145/3290605.3300233",
+  "S": "S3_peer_reviewed_experiment",
+  "V": "V2_multi_round_heuristic_validation",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "凝练 150+ 条 AI 设计建议并经 4 轮共 60 名评估者在 20 款主流 AI 产品上验证，形成四阶段 18 条准则：初始阶段(G1 能力边界、G2 准确率预期)、交互中(G3 时机、G4 上下文相关、G5 社会规范、G6 偏见缓解)、出错时(G7 快速唤起、G8 快速忽略、G9 高效纠偏、G10 存疑时收敛范围、G11 解释原因)、随时间演进(G12 近期记忆、G13 学习行为、G14 谨慎自适应、G15 细粒度反馈、G16 传达操作后果、G17 全局控制、G18 变更通知)。",
+  "design_implication": "AI_BEHAVIOR 层模式的完整检查清单：任何包含 AI 建议的界面必须同时满足 G1/G2（能力与置信度说明）、G8/G9（一键忽略/人工纠偏）、G10（歧义时澄清）、G11（解释原因）与 G14（不打乱熟练用户空间记忆）。",
+  "linked_patterns": [
+   "PAT-HAX-REC-006",
+   "PAT-HAX-EXPL-019",
+   "PAT-HAX-SCOPE-020",
+   "PAT-HAX-ADAPT-021",
+   "PAT-CFF-FORCE-024"
+  ]
+ },
+ {
+  "law_id": "EMP-BUCINCA-2021-CFF",
+  "title_zh": "认知强制函数抑制 AI 过度依赖（To Trust or to Think）",
+  "authors_year": "Buçinca, Malaya & Gajos (CSCW 2021)",
+  "source_url": "https://doi.org/10.1145/3449287",
+  "S": "S3_peer_reviewed_experiment",
+  "V": "V2_controlled_experiment_N199",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "N=199 混合对照实验：当 AI 预测错误时，直接展示 AI 建议+解释（SXAI）的总体决策准确率仅 0.03（源识别准确率 0.08，过度依赖率 64%）；引入认知强制函数（CFF：先独立判断再看 AI / 按需点击展开 AI / 延迟等待）将 AI 错误时的总体决策准确率提升 3 倍至 0.09（p=.003, d=.37），源识别准确率提升至 0.27（p<.0001, d=.66），过度依赖率降至 48%（p=.003, d=.36）。同时发现主观信任度(r=-.24)和主观偏好度(r=-.16)与识别 AI 错误的实际表现呈显著负相关。",
+  "design_implication": "高风险 AI 辅助决策严禁默认直接高亮展示 AI 结论与一键采纳；必须施加认知强制函数（要求用户先核阅关键证据或先给出初判，再解锁/对照 AI 建议）。直接支持 BICID H4（保护性摩擦提升决策质量，即便主观觉得更费脑）。",
+  "linked_patterns": [
+   "PAT-CFF-FORCE-024",
+   "PAT-HAX-EXPL-019",
+   "PAT-HAX-REC-006"
+  ]
+ },
+ {
+  "law_id": "EMP-BANSAL-2021-COMPLEMENTARY",
+  "title_zh": "AI 解释对人机互补团队绩效的双刃剑效应与自适应正反双向解释",
+  "authors_year": "Gagan Bansal, Tongshuang Wu, Joyce Zhou, Marco Tulio Ribeiro, Daniel S. Weld et al. (CHI 2021, N=1,626)",
+  "source_url": "https://doi.org/10.1145/3411764.3445717",
+  "S": "S3_peer_reviewed_experiment",
+  "V": "V2_controlled_experiment_N1626",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "在 Beer(N=566)、Amzbook(N=552)、LSAT(N=508) 三项任务共 1,626 人实验中，当 AI 与人类准确率相当（~84% 与 ~65%）时，仅展示校准后置信度即可实现人机互补（0.89 > AI 0.84 & Human 0.82）；但单向展示预测类别解释（Explain-Top-1）并未显著优于仅展示置信度（0.88 vs 0.89, p=.24），且在 AI 犯错时反而拉低准确率。当 AI 置信度低于阈值（~89%）时切换为『同时解释预测类与最佳备选反方观点（Adaptive Explain-Top-2）』，能显著降低人类对低置信度错误 AI 的盲从率。",
+  "design_implication": "中低置信度 AI 建议严禁只展示支持该结论的单向理由（Explain-Top-1），必须同时并列展示正方依据与反方/备选假设依据（PAT-XAI-ADAPT-027）。",
+  "linked_patterns": [
+   "PAT-XAI-ADAPT-027",
+   "PAT-HAX-EXPL-019",
+   "PAT-CFF-FORCE-024"
+  ]
+ },
+ {
+  "law_id": "EMP-VASCONCELOS-2023-COSTBENEFIT",
+  "title_zh": "AI 解释核验成本-收益框架与视觉内联高亮降本效应",
+  "authors_year": "Helena Vasconcelos, Matthew Jörke, Michael S. Bernstein, Ranjay Krishna et al. (CSCW 2023, 5 Studies, N=731)",
+  "source_url": "https://doi.org/10.1145/3579605",
+  "S": "S3_peer_reviewed_experiment",
+  "V": "V2_controlled_experiment_N731",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "5 项受控实验（N=731，预注册 osf.io/vp749）证明：过度依赖并非不可逆偏见，而是人类权衡『手动完成成本 C_manual』『核验解释成本 C_verify』与『准确收益 B』的理性策略选择。当任务难度高且采用直接在原图/原文上标注路径的『视觉内联高亮解释（Highlight Explanation）』代替需要费力解码的纯文字推理（Written Explanation）时，C_verify 大幅下降，AI 过度依赖显著降低（Hard Pred vs Hard XAI 均值差 1.74, 95% CI [0.889, 2.76]）。",
+  "design_implication": "AI 解释应直接内联锚定在原始业务证据或空间位置上（PAT-XAI-VISUAL-028），禁止只输出一大段与原单据分离的冗长文字解释。",
+  "linked_patterns": [
+   "PAT-XAI-VISUAL-028",
+   "PAT-HAX-EXPL-019",
+   "PAT-PF-DETAIL-018"
+  ]
+ },
+ {
+  "law_id": "EMP-CVACH-2012-ALARM-FATIGUE",
+  "title_zh": "告警疲劳：72–99% 误报导致危急信号脱敏",
+  "authors_year": "Monica Cvach (AJN 2012 综述, 多中心监护数据)",
+  "source_url": "https://doi.org/10.1097/01.NAJ.0000413931.05937.7d",
+  "S": "S3_peer_reviewed_review",
+  "V": "V2_multi_site_observational",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "临床监护 72%–99% 告警为假阳性或无需处置；重复告警导致脱敏，多起死亡事故与告警被忽略/静音直接相关。",
+  "design_implication": "高流量告警流默认去重合并、分级限流、静默需理由与到期时间；严禁自动消除危急告警。",
+  "linked_patterns": [
+   "PAT-DASH-ALERT-051",
+   "PAT-CAR-NOTIF-016"
+  ]
+ },
+ {
+  "law_id": "EMP-SARIKAYA-2019-DASHBOARDS",
+  "title_zh": "83 个真实世界 Dashboard 分类学与『只看不动』博物馆反模式",
+  "authors_year": "Alper Sarikaya, Michael Correll, Lyn Bartram, Melanie Tory & Danyel Fisher (IEEE TVCG / InfoVis 2019)",
+  "source_url": "https://doi.org/10.1109/TVCG.2018.2864903",
+  "S": "S3_peer_reviewed_experiment",
+  "V": "V2_empirical_corpus_83_dashboards",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "对 83 个真实行业 Dashboard 的编码分析表明：最普遍的设计失败是将『战略展示型大屏』与『运营分诊型工作台』混为一谈——堆砌 15–30 个只读聚合图表却不提供异常过滤、下钻上下文与原位处置动作，迫使用户在发现异常后切去其他系统重新搜索。",
+  "design_implication": "运营型 Dashboard 必须遵循『异常优先与原位可行动（Exception-First & Actionable in Place）』，每个异常指标卡片必须直接绑定下钻与处置入口。",
+  "linked_patterns": [
+   "PAT-DASH-EXCEPT-044",
+   "PAT-SAP-ALP-001"
+  ]
+ },
+ {
+  "law_id": "EMP-BACH-2023-DASHPATTERNS",
+  "title_zh": "IEEE TVCG Dashboard 设计模式体系（结构、编码与交互权衡）",
+  "authors_year": "Benjamin Bach, Euan Freeman, Alfie Abdul-Rahman, Cagatay Turkay, Min Chen et al. (IEEE TVCG 2023)",
+  "source_url": "https://doi.org/10.1109/TVCG.2022.3209448",
+  "S": "S3_peer_reviewed_experiment",
+  "V": "V2_systematic_pattern_corpus",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "系统提炼了 8 大类 Dashboard 设计模式（Content, Structure, Page Layout, Visual Encoding, Interaction, Color, Text, Meta）：证明『单屏无滚动摘要 + 按需展开详情抽屉（Stratified Layout）』与『语义一致色彩编码（Semantic Color Palette，全屏高饱和色 ≤3 种）』是控制高密度看板注意力耗散的核心结构。",
+  "design_implication": "规范 Dashboard 的三级空间结构（顶部全局异常与筛选栏 → 中部核心看板/图表区 → 右侧/底部联动处置抽屉）。",
+  "linked_patterns": [
+   "PAT-DASH-EXCEPT-044",
+   "PAT-DASH-SEEV-045",
+   "PAT-PF-DETAIL-018"
+  ]
+ }
+]

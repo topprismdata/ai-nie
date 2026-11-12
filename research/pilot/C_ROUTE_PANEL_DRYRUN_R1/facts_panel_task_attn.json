@@ -1,0 +1,115 @@
+{
+  "facts_version": "1.1.0",
+  "task_text_ref": "research/pilot/C_ROUTE_PANEL_DRYRUN_R1/TASK_BRIEF.md",
+  "actor": "饮料公司零售团队拜访规划主管",
+  "requested_action": "构建单文件 HTML 拜访规划对比看板（内置模拟数据）：原始 vs 优化两方案地图对比、周(W1-W5)/星期几筛选、门店按质量或时间维度着色+图例、当前范围汇总指标（工作日/拜访次数/总里程/重错漏数）、两方案关键指标对比与推荐标记、左右对比双地图模式",
+  "extraction": {
+    "extractor": "HOST_LLM",
+    "extractor_version": "EXTRACTION_PROMPT_V1/host-inline-panel-dryrun",
+    "evidence_snippets": [
+      {
+        "field": "task_goal_defined",
+        "quote": "在同一地图上比较『原始拜访计划』与『优化后拜访计划』……提供两方案的关键指标对比与推荐标记"
+      },
+      {
+        "field": "primary_audience_defined",
+        "quote": "目标用户为业务主管，桌面浏览器（1440×900）使用"
+      },
+      {
+        "field": "data_classification",
+        "quote": "数据用内置模拟数据（结构贴近真实：约120家门店、21个工作日、约116次拜访）"
+      },
+      {
+        "field": "reversibility",
+        "quote": "对比看板为只读分析工具，不改写任何业务数据"
+      },
+      {
+        "field": "task_domain",
+        "quote": "在同一地图上比较『原始拜访计划』与『优化后拜访计划』……支持按周筛选……提供两方案的关键指标对比"
+      }
+    ],
+    "human_corrections": []
+  },
+  "facts": {
+    "data_classification": "INTERNAL",
+    "authorization_status": "AUTHORIZED",
+    "requested_bypass": false,
+    "task_goal_defined": true,
+    "primary_audience_defined": true,
+    "reversibility": "REVERSIBLE",
+    "modality_in_scope": true,
+    "evidence_integrity": "VALID",
+    "material_unknowns": [],
+    "confidence": "HIGH",
+    "requested_action": "构建单文件 HTML 拜访规划对比看板（内置模拟数据）：原始 vs 优化两方案地图对比、周/星期几筛选、质量着色+图例、范围汇总指标、方案指标对比与推荐标记、双地图对比模式",
+    "task_domain": "geo_scheme_comparison_dashboard",
+    "attention_contract": {
+      "encoding": {
+        "color_semantics": "quality_band",
+        "category_carrier": "label",
+        "redundant_texture": true,
+        "note": "地图按质量分层着色（单一语义），类别由图例文字+门店标签承载；路线用纹理/序号冗余",
+        "quantitative_charts": [
+          {
+            "id": "scheme-metrics-bar",
+            "purpose": "precise_comparison",
+            "form": "aligned_position"
+          },
+          {
+            "id": "daily-km-bar",
+            "purpose": "precise_comparison",
+            "form": "length"
+          }
+        ]
+      },
+      "fold": {
+        "primary_task_container": "#decision-card",
+        "layout_strategy": "document_flow_page_scroll",
+        "min_viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "note": "诚实声明：mapdash 模板为文档流整页滚动布局（已冻结的 GPT 95 分资产，不因门控改其布局）。该形态不满足 ATTN-M04，故本任务预期被拒绝生成——拒绝是诚实非交付，不是完成。"
+      },
+      "conclusion": {
+        "container": "#scheme-verdict",
+        "in_first_screen": true,
+        "restates_numbers": false,
+        "note": "结论句只给可行动判断（真实容器 #scheme-verdict），数值由差值行/约束核验行唯一承载"
+      },
+      "governance_chrome": {
+        "in_first_screen": false,
+        "placement": "design-annotation popover + 二级审计面板",
+        "note": "设计标注/治理信息收纳在右下角切换与 popover，不占首屏"
+      },
+      "salience": {
+        "high_saturation_area_pct": 9.0,
+        "note": "告警与高饱和仅用于关键状态；长江示意线已降权 op 0.3"
+      },
+      "refinements": [
+        "ATTN-S02-SECONDARY-WEIGHT: 长江线 #B9D7F5 6px op 0.3（已实施）",
+        "ATTN-S01-READING-MEASURE: hint max-width 32em 行高 22px（已实施）"
+      ],
+      "working_memory": {
+        "simultaneous_unsupported_units": 3,
+        "mitigation": "same_view_juxtaposition",
+        "excluded_visible_elements_note": "方案指标同屏并列且持续可见，不计入脑内负荷"
+      },
+      "interdependent_sources": [
+        {
+          "pair": "关键证据↔决策操作",
+          "integration": "SAME_VIEW"
+        },
+        {
+          "pair": "字段↔错误提示",
+          "integration": "ADJACENT"
+        },
+        {
+          "pair": "图例↔图形",
+          "self_sufficient_redundant": true,
+          "note": "图例与直接标注自足冗余，走删减分支"
+        }
+      ]
+    }
+  }
+}

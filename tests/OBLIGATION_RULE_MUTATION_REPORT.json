@@ -1,0 +1,56 @@
+{
+  "suite": "obligation_rule_mutation_battery_v1",
+  "purpose": "GPT Round-8: prove derivation sensitivity to rule tampering + consistency suite catches malformed rules",
+  "rows": [
+    {
+      "mutation": "RM0-baseline-derives-full-family",
+      "result": "PASS",
+      "detail": "['CAP-APE-001', 'CAP-APE-002', 'CAP-AUD-001', 'CAP-CTX-003', 'CAP-EVL-004', 'CAP-EXS-001', 'CAP-EXS-007', 'CAP-FRM-001', 'CAP-OFF-001', 'CAP-OFF-002', 'CAP-OFF-003', 'CAP-SEM-003', 'CAP-STP-001', 'CAP-STP-002', 'CAP-UIV-001', 'CAP-UIV-002', 'CAP-UIV-003', 'CAP-UIV-004', 'CAP-UIV-005', 'CAP-UIV-006', 'CAP-UIV-007']"
+    },
+    {
+      "mutation": "RM1-rule-deletion-changes-output",
+      "result": "PASS",
+      "detail": "lost=['CAP-EXS-007']"
+    },
+    {
+      "mutation": "RM2-necessity-propagates",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "mutation": "RM3-trigger-corruption-detected",
+      "result": "PASS",
+      "detail": "caps=['CAP-APE-001', 'CAP-APE-002', 'CAP-AUD-001', 'CAP-CTX-003', 'CAP-EVL-004', 'CAP-EXS-001']"
+    },
+    {
+      "mutation": "RM4-unknown-cap-caught",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "mutation": "RM5-fake-law-ref-caught",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "mutation": "RM6-duplicate-rule-id-caught",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "mutation": "RM7-bad-decision-enum-caught",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "mutation": "RM8-real-file-intact",
+      "result": "PASS",
+      "detail": ""
+    }
+  ],
+  "summary": {
+    "total": 9,
+    "detected": 9,
+    "missed": 0
+  }
+}

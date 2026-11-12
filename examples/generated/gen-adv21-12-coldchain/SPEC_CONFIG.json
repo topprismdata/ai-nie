@@ -1,0 +1,115 @@
+{
+  "task_id": "gen-adv21-12-coldchain",
+  "spec_id": "spec-generated-gen-adv21-12-coldchain-v1",
+  "title": "gen-adv21-12-coldchain — AI-NIE 生成型运营工作台（结构由义务编译器保证，语义槽位待宿主补全）",
+  "variant_label": "Variant B (obligation-aware generated)",
+  "required_evidence": [
+    {
+      "evidence_id": "ev-01",
+      "container_id": "evidence-01",
+      "title": "[AUTHORING_REQUIRED] 关键证据 1",
+      "metric": "由 ainie-spec 宿主按任务语义填写（结构槽位由编译",
+      "desc": "[AUTHORING_REQUIRED] 关键证据 1：由 ainie-spec 宿主按任务语义填写（结构槽位由编译器保证）",
+      "inspect_button_id": "btn-inspect-ev-01"
+    },
+    {
+      "evidence_id": "ev-02",
+      "container_id": "evidence-02",
+      "title": "[AUTHORING_REQUIRED] 关键证据 2",
+      "metric": "由 ainie-spec 宿主按任务语义填写（结构槽位由编译",
+      "desc": "[AUTHORING_REQUIRED] 关键证据 2：由 ainie-spec 宿主按任务语义填写（结构槽位由编译器保证）",
+      "inspect_button_id": "btn-inspect-ev-02"
+    }
+  ],
+  "states": {
+    "loading": "panel-load",
+    "normal": "panel-case",
+    "empty": "panel-empty",
+    "validation_error": "panel-errors",
+    "permission_blocked": "panel-permission",
+    "review": "panel-review",
+    "success": "panel-success"
+  },
+  "form_fields": [
+    {
+      "id": "input-primary-value",
+      "label": "处置参数（数值 1–100）",
+      "type": "number",
+      "min": 1,
+      "max": 100,
+      "placeholder": "如 15"
+    },
+    {
+      "id": "input-rationale",
+      "label": "处置理由（≥12 字）",
+      "type": "text",
+      "min_len": 12,
+      "placeholder": "说明依据与回退条件…"
+    }
+  ],
+  "flags": {
+    "ai_panel": false,
+    "review_gate": false,
+    "receipt": false,
+    "rollback": false,
+    "offline": false,
+    "draft": false,
+    "sim_isolation": false,
+    "kanban": false,
+    "alert_strip": false,
+    "audit_note": false
+  },
+  "kanban_columns": [
+    {
+      "id": "queue",
+      "title": "待处理",
+      "limit": 4,
+      "cards": [
+        {
+          "id": "WI-001",
+          "title": "工单 WI-001",
+          "meta": "示例数据",
+          "severity": "normal"
+        }
+      ]
+    },
+    {
+      "id": "working",
+      "title": "处理中",
+      "limit": 3,
+      "cards": [
+        {
+          "id": "WI-002",
+          "title": "工单 WI-002",
+          "meta": "示例数据",
+          "severity": "warn"
+        },
+        {
+          "id": "WI-003",
+          "title": "工单 WI-003",
+          "meta": "示例数据",
+          "severity": "normal"
+        },
+        {
+          "id": "WI-004",
+          "title": "工单 WI-004",
+          "meta": "滞留示例",
+          "severity": "normal"
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "title": "已完成",
+      "limit": null,
+      "cards": []
+    }
+  ],
+  "alert": {
+    "title": "⚠ 严重 CRITICAL｜阈值越限事件（示例数据）",
+    "meta": "阈值≤上限 · 去重合并×3 · 范围:示例区域 · T-30s",
+    "severity": "critical"
+  },
+  "receipt_prefix": "RECEIPT",
+  "rollback_prefix": "ROLLBACK-TOKEN"
+}

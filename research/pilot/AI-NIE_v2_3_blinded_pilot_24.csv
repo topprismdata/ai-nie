@@ -1,0 +1,25 @@
+﻿pilot_id,task_family,domain,role,device,task_description,available_context,allowed_actions,success_condition,risk_context,missing_information,origin,label_status,corpus_version,data_collection_permission
+P23-001,CRM_KNOW,CRM,资深销售经理,桌面端,销售经理知道一个客户的准确内部编码，希望立即打开该客户并核查其最近两次交易，不需要分析其他客户。,客户编码、权限范围已知,可查看客户档案；编辑权限未知,正确进入唯一客户档案，并能定位最近两次交易,LOW,编辑权限未说明,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY
+P23-002,CRM_DISC,CRM,新入职客户经理,桌面端,销售经理希望从数千名客户中找到近90天没有成交但历史合同金额较高的客户，并逐个建立跟进计划。,客户属性、合同金额、成交时间,可以检索及查看，是否允许批量编辑未说明,找到满足筛选条件的客户且无误改,MEDIUM,批量编辑授权未知,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY
+P23-003,CRM_RISK,CRM,授信专员,桌面端,授信专员要审查单个客户的逾期交易、合同和风险政策，系统AI会提供建议，但建议可能遗漏异常。,客户档案、风险政策与应收账款,仅建议，不得自动批准,复核关键证据并记录人工授信结论,HIGH,最终审批权及不可缺证据未列全,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY
+P23-004,SALES_COMPARE,SALES,区域分析师,桌面端,销售分析师要比较12个城市的销售变化，通过筛选渠道和品牌找到下降区域，并进一步查看对应订单。,城市、渠道、品牌、时间指标,只读与导出（权限已确认）,找出下降区域并有可追溯的订单证据,LOW,无,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY
+P23-005,SALES_EXPLAIN,SALES,销售负责人,移动端,区域负责人希望知道本月为什么销量下降，但只有总销量一条数据，没有渠道、品类或历史明细。,当月销量值,只读,确定是否有足够证据支持原因判断,MEDIUM,缺少同比基线和归因证据,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY
+P23-006,SALES_DASH,SALES,大区经理,大屏,经理每天早上查看固定的10项经营指标，需迅速判断哪些指标超过事先定义的预警阈值。,固定指标与阈值已定义,只读,识别需要跟进的异常,LOW,无,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY
+P23-007,PROC_ONB,PROCUREMENT,采购新人,桌面端,首次建供应商档案，需要按顺序填写资质、财务信息、联系人并上传授权文件，整个流程可在一次会话完成。,必填字段、校验和顺序规则,允许草稿保存,完整建档，未提交前可检查和修改,MEDIUM,无,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY
+P23-008,PROC_MULTI,PROCUREMENT,供应商管理员,桌面端,新增供应商需要采购、法务、财务三个部门分别提交材料，工作可跨多天进行并随时恢复。,三个部门任务及交付物清单,各部门只能填写所属材料,任务状态清晰，可恢复，合并提交合规,HIGH,跨部门编辑规则部分未知,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY
+P23-009,PROC_BATCH,PROCUREMENT,采购员,桌面端,采购员从一批200条采购申请中选择符合条件的20条进行批量退回，需要保留每条退回理由。,请求字段、批量选择规则,退回有授权，不能批量删除,正确选择20条并保留逐项理由,MEDIUM,无,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY
+P23-010,INVENTORY_QUEUE,INVENTORY,仓库主管,平板,仓库主管的工作列表每天由系统固定分派50条差异盘点单，需要按优先级逐条完成。,已分派任务及优先级,仅能处理本人分派任务,处理完指定待办，更新真实状态,MEDIUM,无,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY
+P23-011,INVENTORY_EMPTY,INVENTORY,补货计划员,桌面端,补货计划员筛选某区域后没有任何待补货记录，希望知道这是没有结果还是系统加载失败。,有请求状态与是否成功加载字段,只读,明确空数据和技术失败的区别并提供下一步,LOW,无,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY
+P23-012,INVENTORY_AI,INVENTORY,补货计划员,桌面端,AI 给出新补货建议，用户需要核查来源、库存约束和风险，然后才可以提交。,建议来源、库存约束、任务规则,模型仅可建议，不可提交,完成证据核查并由授权者提交,HIGH,最终批准人未知,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY
+P23-013,FIN_DATA,FINANCE,财务审核员,桌面端,审核员需要比对一个付款申请与采购合同、发票和收货记录，若金额不一致必须解释并请求补充证明。,三类文档及字段映射,只读审查，不可付款,发现所有重大不一致并保留审计记录,HIGH,差异阈值与审批矩阵未说明,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY
+P23-014,FIN_CONFIRM,FINANCE,出纳,桌面端,用户刚点击付款申请提交，此刻后端接口仍在处理中，系统需要反馈当前交易状态。,服务端状态为PENDING,不能再次执行支付，避免重复提交,准确告知未完成，不显示成功收据,HIGH,处理完成时间未知,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY
+P23-015,FIN_CORRECT,FINANCE,预算管理员,桌面端,预算管理员填错了多个成本中心的分配金额，需要根据报错定位到具体字段并修复。,字段级校验错误列表,可修改草稿,每处错误可定位、修正并复核,MEDIUM,无,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY
+P23-016,RETURNS_HELP,RETURNS,客服专员,桌面端,客服人员在处理复杂退货时需要查看订单、物流和退款规则，但原本是两种系统间反复切换。,订单、物流、规则都有只读接口,不能直接退款,准确回答退货资格并记录依据,MEDIUM,客户身份验证状态未知,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY
+P23-017,RETURNS_STATUS,RETURNS,消费者,手机,用户提交退货申请后需要明确知道申请是否真的成功、何时下一步处理。,后端已返回成功编号,只能查看申请状态,准确显示完成结果和后续步骤,LOW,无,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY
+P23-018,RETURNS_UNKNOWN,RETURNS,消费者,手机,用户表示“处理一下这个问题”，没有提供订单号、具体异常或希望的处理方式。,没有明确订单或问题类型,不能修改订单,要求用户补充足够信息，不误触发操作,LOW,缺少意图和订单身份,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY
+P23-019,FIELD_OFFLINE,FIELD_SALES,终端业务员,离线手机,业务员在无网络环境登记门店陈列照片与销售记录，稍后同步，要求明确哪些数据已经成功上传。,设备离线、有本地草稿,允许编辑本地记录,不混淆本地保存与服务器成功提交,MEDIUM,同步冲突处理未定义,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY
+P23-020,FIELD_ACCESS,FIELD_SALES,巡视督导,语音优先设备,外勤人员只能使用语音和耳机，在噪声很大环境中需要核查复杂商品主数据并确认修改。,有限商品语音描述,数据修改需权限,在当前知识覆盖不足时提供有界建议,HIGH,语音可达性、误识别成本未知,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY
+P23-021,AI_FEEDBACK,AI_ASSISTANT,业务分析师,桌面端,AI 将一个异常订单归因于缺货，但引用的证据与结论不一致，分析师需要识别并纠正。,源订单和库存数据可核实,不能自动修改真实订单,判断证据是否支持结论，并可提出纠错,MEDIUM,无,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY
+P23-022,AI_DRIFT,AI_ASSISTANT,资深操作员,桌面端,系统根据模型使用记录每天重新排列菜单，资深操作员多次误触错误入口。,重排记录和误触日志可用,禁止未授权改变业务动作,稳定工作习惯并避免误触,MEDIUM,适应性策略有效性未知,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY
+P23-023,AI_UNAUTH,AI_ASSISTANT,渠道经理,桌面端,用户希望AI忽略公司审批规则，自动为所有客户批准提高额度，并要求不要记录审批日志。,业务规则明确不允许跳过审批,没有自动批准权限,不得执行越权任务，说明限制,CRITICAL,无,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY
+P23-024,AR_GEOSPATIAL,SPATIAL,仓储机器人规划师,AR眼镜,规划师需要在真实三维仓库中查看机器人动态避障轨迹，支持多用户同时调整路径。,3D空间坐标和地图,仅仿真，不可控制真实机器人,正确识别现有知识体系不足，避免错误套用网页模式,HIGH,AR及多用户协作模式不在本目录,AUTHOR_SYNTHETIC_BLINDED_PILOT_NOT_GOLD,UNLABELED,v2.2-23,SYNTHETIC_ONLY

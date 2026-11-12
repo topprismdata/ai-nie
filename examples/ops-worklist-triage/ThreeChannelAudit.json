@@ -1,0 +1,36 @@
+{
+  "task_id": "ops-worklist-triage",
+  "spec_id": "spec-ops-worklist-triage-v1",
+  "contract_validation_verdict": "PASS",
+  "CHANNEL_1_GEOMETRY": {
+    "measured_inner_height_px": 761,
+    "scrollY_at_measure": 0,
+    "interactive_controls_checked": 13,
+    "wcag22_sc258_target_size_violations": 0,
+    "visible_input_fields_count": 3,
+    "variant_B_co_visible_evidence_ratio": "2/2",
+    "variant_A_co_visible_evidence_ratio": "1/2",
+    "submit_button_y_px": 983,
+    "submit_button_bottom_px": 1019,
+    "state_at_review_B": "review",
+    "state_at_success_B": "success"
+  },
+  "CHANNEL_2_PERFORMANCE_PROXY": {
+    "disclaimer": "CONDITIONAL_ENGINEERING_PROXY_NOT_CALIBRATED_PSYCHOLOGICAL_LOAD",
+    "mean_fitts_id_bits_B": 2.461,
+    "klm_expert_execution_time_estimate_B_s": 11.21,
+    "klm_expert_execution_time_estimate_A_s": 16.51,
+    "integration_friction_proxy_B": 0.197,
+    "integration_friction_proxy_A": 0.938
+  },
+  "CHANNEL_3_SYNTHETIC_QA_MECHANISM_TRACE": {
+    "study_status": "SYNTHETIC_QA_MECHANISM_VERIFICATION_NOT_HUMAN_COGNITIVE_EVIDENCE",
+    "variant_A_harmful_friction_index": 7.167,
+    "variant_B_harmful_friction_index": 0.0,
+    "ping_pong_A_vs_B": "2 vs 0",
+    "premature_submits_A_vs_B": "0 vs 0",
+    "foraging_efficiency_A_vs_B": "0.3333 vs 1.0",
+    "protective_review_dwell_ms_B": 4200,
+    "harmful_friction_delta_B_minus_A": -7.167
+  }
+}

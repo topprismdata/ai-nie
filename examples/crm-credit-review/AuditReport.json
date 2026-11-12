@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0.0",
+  "audit_id": "audit-crm-credit-review-v2-live",
+  "spec_id": "spec-credit-review-v2",
+  "task_id": "crm-credit-review",
+  "variant_id": "B",
+  "prototype_hash": "sha256-crm-credit-review-v2",
+  "run_manifest_hash": "sha256-live-browser-run-20261108",
+  "environment": {
+    "browser": "Chrome/CDP-Relay",
+    "viewport": "1440x900",
+    "playwright_version": "omp-browser-cdp-1.0",
+    "axe_version": "semantic-a11y-1.0"
+  },
+  "summary": {
+    "verdict": "PASS",
+    "tested_transition_count": 10,
+    "applicable_transition_count": 10,
+    "p0_failures": 0,
+    "a11y_critical_serious_count": 0,
+    "untested_count": 0
+  },
+  "findings": [
+    {
+      "finding_id": "f-fsm-all-7-states",
+      "track": "DETERMINISTIC",
+      "severity": "INFO",
+      "rule_id": "D-FSM-REACHABILITY",
+      "status": "PASS",
+      "expected": "All 7 declared FSM states render visibly",
+      "actual": "7/7 states (loading, normal, empty, validation_error, permission_blocked, review, success) verified visible",
+      "message": "全部 7 个状态机节点均通过 DOM 可达性与可见性断言",
+      "reproduction": "window.AINIE_App.forceState(state_id)"
+    },
+    {
+      "finding_id": "f-h2-covisible-evidence",
+      "track": "DETERMINISTIC",
+      "severity": "INFO",
+      "rule_id": "D-EVIDENCE-COVISIBLE",
+      "status": "PASS",
+      "expected": "All 3 critical_evidence containers simultaneously visible in normal & review states",
+      "actual": "coVisibleInNormal=true",
+      "message": "三项关键证据(ev-receivable, ev-history, ev-cashflow-covenant)在 Variant B 同屏并列展示，消除跨 Tab 记忆负担 (Sweller 1992)",
+      "reproduction": "Load ?variant=B&state=normal"
+    },
+    {
+      "finding_id": "f-cff-gate",
+      "track": "COGNITIVE_REVIEW",
+      "severity": "INFO",
+      "rule_id": "C-CFF-BUCINCA-2021",
+      "status": "PASS",
+      "expected": "AI recommendation locked until evidence inspected or provisional judgment entered",
+      "actual": "cffLockedInitially=true, aiUnlockedAfterEvidence=true",
+      "message": "认知强制门禁生效，阻断初看页面时的 System 1 自动化偏见锚定 (Buçinca et al., CSCW 2021)",
+      "reproduction": "Inspect all 3 evidence cards or click provisional judgment button"
+    },
+    {
+      "finding_id": "f-error-summary-focus",
+      "track": "DETERMINISTIC",
+      "severity": "INFO",
+      "rule_id": "D-ERROR-FOCUS",
+      "status": "PASS",
+      "expected": "Premature submit focuses #panel-errors and clicking error link jumps focus to #btn-inspect-ev-receivable",
+      "actual": "activeIdOnError=panel-errors, activeIdAfterJump=btn-inspect-ev-receivable",
+      "message": "未核阅完证据点击提交时进入 validation_error，焦点自动移入 #panel-errors，点击锚点准确跳焦至目标控件 (GOV.UK GDS)",
+      "reproduction": "window.AINIE_App.attemptSubmit() on fresh session"
+    },
+    {
+      "finding_id": "f-wroblewski-onblur",
+      "track": "DETERMINISTIC",
+      "severity": "INFO",
+      "rule_id": "D-INLINE-VALIDATION-TIMING",
+      "status": "PASS",
+      "expected": "Focusing empty input does not prematurely flash error",
+      "actual": "notInvalidOnFocus=true",
+      "message": "输入框遵循 Wroblewski (2009) 失焦校验规则，无过早闪红报错",
+      "reproduction": "Focus #input-approved-limit"
+    }
+  ],
+  "test_artifacts": [
+    "examples/crm-credit-review/SessionTrace_Variant_B.json",
+    "examples/crm-credit-review/SessionTrace_Variant_A.json"
+  ],
+  "manual_review_required": [
+    "human_screen_reader_walkthrough",
+    "domain_credit_policy_signoff"
+  ],
+  "limitations": [
+    "automated_a11y_does_not_replace_human_assistive_tech_testing"
+  ],
+  "rerun_required": false,
+  "timestamp_utc": "2026-11-08T04:11:39.224Z"
+}

@@ -1,0 +1,267 @@
+{
+  "group": "G_cognitive_classics",
+  "verified_at": "2026-11-12",
+  "items": [
+    {
+      "law_id": "LAW-ZEIGARNIK-1927-MASICAMPO-2011",
+      "doi_resolves": true,
+      "citation_correct": false,
+      "actual_citation": "Masicampo, E. J., & Baumeister, R. F. (2011). Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals. Journal of Personality and Social Psychology, 101(4), 667–683. https://doi.org/10.1037/a0024192 (PMID 21688924) // Zeigarnik, B. (1927). Das Behalten erledigter und unerledigter Handlungen. Psychologische Forschung, 9, 1–85.",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "Zeigarnik 1927（英译本一手文本）：共 164 名个别被试（学生/教师/儿童）+ 2 个团体实验（47 成人、45 儿童），每人做 18–22 个任务、一半被中断；主实验 32 人 IR/CR=1.9（未完成回忆优势 90%），复制实验 IR/CR=2.0，团体实验成人 1.9、儿童 2.1；总结句 'unfinished tasks are remembered approximately twice as well as completed ones'。边界条件（原文实测）：疲劳时反转为 0.61、延迟到次日优势降到 ~13–14%、任务未形成独立张力系统时 IR/CR≈0.97–1.12。Masicampo & Baumeister 2011 共 6 项实验：S1 N=73（69 入析，3 组）——未完成任务的侵入性思维 3.00 vs 控制 1.82（p=.01, η²=.10）、阅读理解 6.13 vs 6.93（p=.014），计划组两项均与控制组无差异（p=.93/.96）；S2 N=68（词干补全可及性：目标组 1.96 vs 控制 1.04, p=.001；计划组 1.39, p=.048）；S3 N=126（效应受目标重要性调节：高重要性者 plan 才降低可及性 p=.030）；S4 N=97（字谜：目标组 6.55 vs 计划组 9.55, p=.012，消除效应完全由计划是否被真实执行中介, Sobel z=2.28）；S5A N=174 / S5B N=80（MTurk：计划不改变情绪；仅罗列可选做法不消除侵入，必须承诺具体的做什么+何时+何地）。摘要原文：'Allowing participants to formulate specific plans for their unfulfilled goals eliminated the various activation and interference effects.'",
+      "discrepancy": "① N=107 错误：Zeigarnik 实际用 164 名个别被试 + 92 名团体被试；② '约90%（约2倍）' 只对主实验和总结成立（1.9–2.1），原文有大量反转/消失边界（疲劳、延迟、任务框架）；③ 论文机制是【被试自己承诺'何时/何地/如何做'的具体计划】（implementation-intention 式），不是系统『保存状态』——『保存状态+恢复句柄』是我方 UI 外推，未经检验；④ '完全消除' 在摘要层面成立但受计划特异性（S5B）、计划被真实执行（S4）、目标重要性（S3）调节；⑤ '工作记忆干扰' 非原文措辞（实测为侵入性思维、可及性、跨任务成绩）",
+      "corrected_claim_zh": "蔡格尼克效应：Zeigarnik(1927, 164 名个别被试 + 47 成人 + 45 儿童团体实验) 发现未完成任务的回忆优势平均约 90%（IR/CR≈1.9–2.1，即约 2 倍），但疲劳、延迟回忆、任务未框架化为独立目标时效应消失或反转。Masicampo & Baumeister (2011, JPSP 101(4):667-683, 6 项实验 N=73/68/126/97/174/80)：只要用户对未完成目标承诺一个具体的『做什么+何时+何地』计划，其侵入性思维、记忆可及性与跨任务干扰即被消除（计划组与已完成组无差异）；消除依赖计划的特异性与被真实执行。设计含义：跨会话长流程/异步任务必须提供保存状态与可见恢复入口，且恢复入口应具体呈现『继续什么+从哪继续』（等价于用户可承诺的具体计划），仅罗列可选操作无效。",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "一手来源确认；『跨会话流是否提供保存状态+具体恢复入口』可在生成前对 spec 静态判定；迁移到 Web 控制台直接。硬门控只约束恢复句柄的存在性与具体性，不约束『完全消除干扰』的效应量宣称。",
+      "transfer_boundary": "原始验证域=个人目标/阅读理解/字谜实验室任务，效应量 η²≈.04–.17 为小到中；控制台迁移只保留存在性门控；『完全消除干扰』不得进入文案或度量预期；效应依赖用户真实采纳恢复计划（S4 中介证据）。",
+      "sources": [
+        {
+          "url": "https://gwern.net/doc/psychology/willpower/1927-zeigarnik.pdf",
+          "kind": "author_pdf",
+          "note": "Zeigarnik 1927 英译全文：N=164 个别 + 47/45 团体；IR/CR=1.9/2.0/1.9/2.1 及全部边界条件"
+        },
+        {
+          "url": "https://opis-cdn.tinkoffjournal.ru/mercury/MasicampoBaumeister2011JPSP.pdf",
+          "kind": "author_pdf",
+          "note": "Masicampo & Baumeister 2011 全文 PDF（作者版）：6 研究样本量、η²、中介与摘要原文"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21688924/",
+          "kind": "pmc",
+          "note": "PubMed 卷期页 101(4):667-683, doi 10.1037/a0024192"
+        },
+        {
+          "url": "https://psycnet.apa.org/doiLanding?doi=10.1037%2Fa0024192",
+          "kind": "doi",
+          "note": "APA DOI 解析确认"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-NIELSEN-1993-RESPONSE-TIMES",
+      "doi_resolves": "unknown",
+      "citation_correct": true,
+      "actual_citation": "Nielsen, J. (1993). Usability Engineering. Boston: Academic Press, Chapter 5（NN/g 文章 'Response Times: The 3 Important Limits', 1993-01-01 即该书第 5 章节选）；其转引 Miller, R. B. (1968). Response time in man-computer conversational transactions. Proc. AFIPS Fall Joint Computer Conference, Vol. 33, 267–277；Card, S. K., Robertson, G. G., & Mackinlay, J. D. (1991). The information visualizer. Proc. CHI '91, 181–188.",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "NN/g 一手原文：'The basic advice regarding response times has been about the same for thirty years [Miller 1968; Card et al. 1991]'。0.1s=系统感觉瞬时反应极限；1.0s=用户思维流不被打断的极限（用户已察觉延迟）；10s=保持注意力聚焦对话的极限，更长须提供 percent-done 进度指示及明确的中断手段；约 >10s 的操作用进度条，2–10s 用轻量进度反馈。原文明确这是 30 年工程惯例的转述，不是 Nielsen 的新实证。文章无 '10–18 秒'、无 '工作记忆彻底断裂' 表述。",
+      "discrepancy": "① 三阈值真实出处是 Miller 1968（IBM 人机对话响应时间）与 Card et al. 1991（Information Visualizer 时间带），Nielsen 1993 是规范化转述——我方标 V3_replicated_lab_experiment 分类错误；② '超过 10–18 秒' 在任何一手来源中 NOT_FOUND（原文只有 10s）；③ '工作记忆与注意力彻底断裂' 夸大，原文只说 10s 是注意力聚焦极限；④ '骨架屏' 是我方对现代进度反馈的实现载体扩展，原文只推荐 percent-done/进度指示",
+      "corrected_claim_zh": "响应时间三阈值是 30+ 年经验法则（源头 Miller 1968 AFIPS FJCC 33:267-277 与 Card, Robertson & Mackinlay 1991 CHI，经 Nielsen 1993《Usability Engineering》第 5 章规范化）：≤0.1s 感觉即时；≤1.0s 思维流不中断（>0.1s 用户已察觉延迟、失去直接操纵感）；>10s 注意力转向其他任务，必须提供进度指示与可中断/重入手段；2–10s 给轻量进度反馈。按延迟档（<100ms / 100ms–1s / 1s–10s / >10s）匹配加载反馈等级；骨架屏/流式反馈为现代实现载体（设计扩展，非原文规定）。",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "一手来源（Nielsen 本人文章/书）确认且为稳定 30 年的行业标准；全部阈值可在生成前对 spec/响应预算静态判定（某操作延迟属哪档、是否配了对应反馈）；迁移到 Web 控制台无失真。但门控依据性质应登记为规范/经验法则（NORMATIVE_STANDARD 类），非复现实验。",
+      "transfer_boundary": "Miller 1968 数据来自 1960s 分时终端对话交互；阈值本身迁移稳健，但据此做绝对性能承诺（如'必须在 1s 内完成'）需按实际后端 SLA 校准；'10–18s' 变体必须删除。",
+      "sources": [
+        {
+          "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+          "kind": "vendor_doc",
+          "note": "Nielsen 本人一手文章（其书第 5 章节选），含三阈值原文与 2014 更新，及 Miller 1968/Card 1991 引文"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-MARK-2008-INTERRUPTION-COST",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Mark, G., Gudith, D., & Klocke, U. (2008). The cost of interrupted work: more speed and stress. In Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '08). ACM. https://doi.org/10.1145/1357054.1357072",
+      "claim_verdict": "CONFIRMED",
+      "actual_findings": "N=48（15 男 33 女，81% 德国大学生，平均 26 岁）；3×2 析因：中断语境（组内：无打断 B / 同语境 S / 异语境 D）×媒体（组间：电话 vs IM）；任务=模拟 HR 经理回答 12 封邮件/条件，每 2 分钟打断一次。核心结果【方向与我方 claim 一致，未被写反】：被打断者更快完成——B 22.77min > D 20.60 > S 20.31（B vs S p<.05、B vs D p<.05），质量无差异（错误 p=.19、礼貌 p=.91），补偿机制=写得更快更短（B 组邮件最长 p<.05）。修正 NASA-TLX：总体 workload F(2,92)=3.82 p<.03（D vs B p<.01）；stress F=12.15 p<.001（S、D vs B 均 p<.001）；frustration p<.007（vs B 均 p<.01）；time pressure p<.01（S vs B p<.01，D vs B p=.10 边缘）；effort p<.001（S vs B p<.05，D vs B p<.001）。个性：openness 与 personal structure 预测被打断任务完成时间（R²=.14, p<.04）。",
+      "discrepancy": "方向无差异（NONE——我方已正确写成'更快但压力更高'）。两处小注：① '均显著升高(p<.01)' 中 effort 的 S vs B 为 p<.05、time pressure 的 D vs B 为 p=.10 边缘；② 设计含义（非阻断通知/禁模态）是外推，原文测的是电话/IM 打断，未对比模态框 vs 通知两种 UI。",
+      "corrected_claim_zh": "KEEP（可在 quantitative_findings 补：补偿机制为加快速度+写更短邮件；effort 一项 p<.05、time pressure 异语境 p=.10 边缘；实验为每 2 分钟打断、约 20 分钟邮件任务的实验室模拟办公室）",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "一手来源确认；'非危急反馈走非阻断通道、不得用阻断式模态打断用户输入'是 spec 级属性，生成前可静态判定；stress p<.001 方向极稳健。",
+      "transfer_boundary": "实验室受控模拟（学生样本、每 2 分钟打断、单一邮件任务、20 分钟）；迁移到控制台只支持'打断有心理代价'的方向性，不提供可容忍打断频率阈值；模态 vs 通知的优劣未经本文直接检验，门控措辞应绑定'反馈类信息不得阻断主任务流'。",
+      "sources": [
+        {
+          "url": "https://ics.uci.edu/~gmark/chi08-mark.pdf",
+          "kind": "author_pdf",
+          "note": "作者版全文：N=48、3×2 设计、全部 F/p 值与 Table 1/3"
+        },
+        {
+          "url": "https://doi.org/10.1145/1357054.1357072",
+          "kind": "doi",
+          "note": "ACM DL 解析确认标题与 venue（CHI '08）"
+        },
+        {
+          "url": "https://www.interruptions.net/literature/Mark-CHI08.pdf",
+          "kind": "author_pdf",
+          "note": "副本交叉验证"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-PIROLLI-CARD-1999-FORAGING",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Pirolli, P., & Card, S. K. (1999). Information foraging. Psychological Review, 106(4), 643–675. https://doi.org/10.1037/0033-295X.106.4.643",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "理论核心（原文逐字）：'natural information systems evolve towards stable states that maximize gains of valuable information per unit cost'；'people, when possible, will modify their strategies or the structure of the environment to maximize their rate of gaining valuable information'。理论构成：adaptation（rational）分析 + 过程模型 ACT-IF（production system，用扩散激活计算文献刺激的 information scent）；三个模型族 = 信息斑块模型（时间分配/过滤/增强）、信息气味模型（从近端线索识别信息价值）、信息饮食模型（是否选择/追随某信息项的决策）；田野研究证明人确实会改造环境与策略以提高觅食收益。信息气味定义 = 近端线索（引文文本、摘要等）对远处内容价值的可感知预示。",
+      "discrepancy": "① 核心最大化原理与我方一致；② '高气味→无效探索步数与回退率显著下降' 不是该论文的实证发现——论文未报告此类效应量/检验，属合理推论而非原文数据；③ V 分类 'V3_replicated_lab_experiment' 错误：本文是理论+建模论文（含田野研究支撑），非复现实验",
+      "corrected_claim_zh": "信息觅食理论（Psychological Review 106(4):643-675）：假设人在可行时改造策略或环境结构，以最大化单位成本获得的有价值信息速率；信息气味=近端线索（链接文本/摘要/徽章）对目标内容价值的可感知预示，由 ACT-IF 扩散激活计算。设计推论（理论推论，非本文实证）：列表/工作台外露高区分度业务特征（逾期天数、风险等级、异常幅度）可提高气味、减少逐条打开详情的盲目探索。",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "主张为策略级理论，无数值阈值；'气味要素存在性'虽可静态检查，但所宣称的行为效应（减少盲开/回退）未经该文实证，作硬门控会超出证据。",
+      "transfer_boundary": "原始域=学术文献库检索/分析师任务；迁移到企业控制台列表设计只能作为设计推论；若要考核'无效探索下降'须自行实测。",
+      "sources": [
+        {
+          "url": "https://act-r.psy.cmu.edu/wordpress/wp-content/uploads/2012/12/280uir-1999-05-pirolli.pdf",
+          "kind": "author_pdf",
+          "note": "作者版（UIR 技术报告，被 Psych Review 接受版）：摘要与理论构成原文"
+        },
+        {
+          "url": "https://psycnet.apa.org/record/1999-11924-001",
+          "kind": "publisher",
+          "note": "APA PsycNet 卷期页 106(4):643-675"
+        },
+        {
+          "url": "https://doi.org/10.1037/0033-295X.106.4.643",
+          "kind": "doi",
+          "note": "DOI 解析确认"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-CHI-PIROLLI-2001-SNIFACT",
+      "doi_resolves": true,
+      "citation_correct": false,
+      "actual_citation": "Chi, E. H., Pirolli, P., Chen, K., & Pitkow, J. (2001). Using Information Scent to Model User Information Needs and Actions on the Web. In Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '01, Seattle). ACM. https://doi.org/10.1145/365024.365325（ACM DL 元数据标题作 '…and the Web'）",
+      "claim_verdict": "MISATTRIBUTED",
+      "actual_findings": "该论文提出的是两个算法：WUFIS（Web User Flow by Information Scent：给定信息需求关键词向量+入口页，用 TF.IDF 加权+近端/远端气味矩阵+扩散激活 A(t)=αS·A(t-1)+E 预测用户流经路径）与 IUNIS（Inferring User Need by Information Scent：从浏览路径反推信息需求关键词）。实证评估：19 个网站（27–12,000 页，信息型/电商/大企业），人类评委盲评 3 个算法版本输出的 top-10 URL 与查询的相关性（0–10 分，570 个评分），平均：组合 7.54 > 远端 6.69 > 近端 5.20；近端线索可提取的 11 例中 8 例≥9 分、且一致优于远端。全文无 'Bloodhound'、无 'SNIF-ACT' 字样；无 '放弃率'、无 '回退率随语义重叠降低而指数上升' 的定量结果（α 参数只模拟不再继续浏览的用户比例，援引 Law of Surfing）。",
+      "discrepancy": "① Bloodhound 不是本论文：Bloodhound 项目=Chi, Rosien 等 (CHI '03) 'The bloodhound project: automating discovery of web usability issues using the InfoScentπ simulator'；② SNIF-ACT=Pirolli & Fu (2003, UM '03, Springer LNCS 2702, doi 10.1007/3-540-44963-9_8) 的 ACT-R 认知模型，与本 DOI 无关；③ '准确模拟点击去向' 部分成立但证据是盲评相关度（7.54/10）而非行为吻合度；④ '放弃率''回退率指数上升' 在原文 NOT_FOUND——我方虚构了定量结论",
+      "corrected_claim_zh": "Chi, Pirolli, Chen & Pitkow (CHI 2001) 的 WUFIS/IUNIS 算法证明：基于近端线索（链接文本/摘要/徽章词与需求向量的 TF.IDF 语义重叠）的气味矩阵能以可用精度模拟并反推用户在 Web 图上的导航（19 站点盲评均分 7.54/10；近端线索可提取时≥9/10 且一致优于远端内容线索）。引用 Bloodhound 应改引 Chi 等 CHI '03 项目；引用 SNIF-ACT 应改引 Pirolli & Fu 2003 (UM '03)。设计含义（列表项嵌入与目标任务对齐的近端气味徽章）为理论推论。",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "评估指标是盲评相关度而非行为效应；'气味徽章存在性'可静态检查，但'低语义重叠→回退上升'无原文数据支撑，作为 MUST 硬门控会虚构效应量。",
+      "transfer_boundary": "评估对象是 2001 年静态企业网站+通用信息查询；控制台内的筛选器/徽章语义结构不同；迁移需自建'气味重叠度→点击行为'的本地验证，不得直接引用本文学科外数字。",
+      "sources": [
+        {
+          "url": "https://cs.fit.edu/~pkc/apweb/related/chi-chi01.pdf",
+          "kind": "author_pdf",
+          "note": "论文全文：WUFIS/IUNIS 算法定义与 19 站点盲评数据（表 1）"
+        },
+        {
+          "url": "https://doi.org/10.1145/365024.365325",
+          "kind": "doi",
+          "note": "ACM DL 解析确认 venue/年份"
+        },
+        {
+          "url": "https://www.peterpirolli.com/ewExternalFiles/Pirolli-Fu%20UM2003.pdf",
+          "kind": "author_pdf",
+          "note": "SNIF-ACT 真实出处（Pirolli & Fu, UM 2003）——纠正误挂"
+        },
+        {
+          "url": "https://www.scholar-inbox.com/paper/Chi2003_The_bloodhound_project_automating",
+          "kind": "publisher",
+          "note": "Bloodhound 项目真实出处（CHI '03, InfoScentπ）——纠正误挂"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-KIRSH-MAGLIO-1994-EPISTEMIC",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Kirsh, D., & Maglio, P. (1994). On distinguishing epistemic from pragmatic action. Cognitive Science, 18(4), 513–549. https://doi.org/10.1207/s15516709cog1804_1",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "定义（原文）：'epistemic actions — physical actions that make mental computation easier, faster, or more reliable'。方法：记录 30+ 被试 × 6 局 Tetris 的按键与局面 + 对部分被试做速示式心理旋转测试 + 自建专家系统（Robotetris）对照。发现：专家在无需旋转即可放置时大量执行旋转——旋转时间进程直方图显示快速/双重旋转（间隔≤200ms）集中在方块出现后 800–1600ms 的识别期；放置前执行'移到墙边再移回'校验列位置；被试心理旋转 RT 随角度差 0/90/180° 约 0.9–1.3 秒（论文图）。作者 1992 会议论文一手数字：'Pieces can be physically rotated in less than 100 ms whereas we estimate that mental rotation takes in the neighborhood of 800 to 1200 ms'。后续纵向研究（Maglio & Kirsh 1996）：技能越高，回溯式 epistemic 动作占比越高，同时遵循练习幂律。三个功能：降低内部计算的空间复杂度、时间复杂度与不可靠性（出错概率）。",
+      "discrepancy": "① '反应时间比纯脑内心算快数百毫秒' 量级低估：作者一手数字为物理旋转动作 <100ms vs 心理旋转 800–1200ms，差距约 0.7–1.1 秒（近一个数量级），不是'数百毫秒'；② '错误更少' 方向成立（原文 'more reliably'），但论文未给错误率下降百分比；③ '排序、高亮对齐' 作为 epistemic 动作例证是我方外推（原文例证是 Tetris 旋转与靠墙校验）；④ 期刊版 PDF 为扫描件无法逐字提取，期刊页面上旋转时长的精确统计量 NOT_FOUND，上述数字取自作者自己的 1992/1996 会议论文一手文本",
+      "corrected_claim_zh": "Kirsh & Maglio (1994, Cognitive Science 18(4):513-549)：认识论操作=使内部计算更容易、更快、更可靠的身体动作。Tetris 专家在识别期（方块出现后 800–1600ms）高频旋转方块以提前消歧、放置前做'靠墙-移回'校验；物理旋转动作耗时 <100ms，心理旋转约 800–1200ms（RT 随角度差约 0.9–1.3s），外部动作比内部心算快约一个数量级且更可靠。设计含义：允许用户排序、高亮、固定列等'外化计算'操作应视为降低认知负荷的收益，遥测分析不应默认计为有害摩擦（概念性迁移）。",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "定义与方向一手确认；但'对比表必须可排序/高亮'的硬门控其实证基础是高速游戏域，向控制台迁移是概念外推；且该定律的用途（遥测不误判）本身不是生成前静态判定。",
+      "transfer_boundary": "实验域=实时街机游戏的专家玩家；控制台无实时坠落压力，时间收益数量级不可平移，只迁移'外化计算有益'的方向性原则；具体收益需在控制台场景自测。",
+      "sources": [
+        {
+          "url": "https://philpapers.org/archive/KIRODE.pdf",
+          "kind": "author_pdf",
+          "note": "1994 期刊论文作者版扫描：定义、30+ 被试×6 局、识别期旋转直方图"
+        },
+        {
+          "url": "https://escholarship.org/content/qt6sh2w26v/qt6sh2w26v_noSplash_c3b200676ce5a9b6beab4ce6073dc9e3.pdf",
+          "kind": "author_pdf",
+          "note": "Kirsh & Maglio 1992 CogSci 会议论文（可全文提取）：'<100 ms' vs '800 to 1200 ms' 原文"
+        },
+        {
+          "url": "https://adrenaline.ucsd.edu/kirsh/Articles/Cogsci96/cogsci96.pdf",
+          "kind": "author_pdf",
+          "note": "1996 纵向研究：技能↑回溯式 epistemic 动作↑、练习幂律"
+        },
+        {
+          "url": "https://onlinelibrary.wiley.com/doi/10.1207/s15516709cog1804_1",
+          "kind": "publisher",
+          "note": "Wiley DOI 解析确认 18(4):513-549"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-CARD-1983-KLM-GOMS",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "Card, S. K., Moran, T. P., & Newell, A. (1980). The keystroke-level model for user performance time with interactive systems. Communications of the ACM, 23(7), 396–410. https://doi.org/10.1145/358886.358895 // Card, S. K., Moran, T. P., & Newell, A. (1983). The Psychology of Human-Computer Interaction. Hillsdale, NJ: Erlbaum（KLM 见第 8 章，算子表 p.264）// Raskin, J. (2000). The Humane Interface. Addison-Wesley（M 放置规则的现代整理）",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "算子常数（CMN 标准值，经 John & Kieras 1996 ToCHI 示例模型逐项复现：K=0.20s、P=1.10s、M=1.35s）：K=0.20s 为 55wpm 熟练打字员均值，细分 0.12s(90wpm)/0.20s(55wpm)/0.28s(40wpm 普通用户)/1.2s(新手)，鼠标键按下 B=0.10s、单击 BB=0.20s；P=1.10s（典型范围 0.8–1.5s，可按 Fitts 连续计算）；H=0.40s；M=1.35s（CMN 标准值；Olson & Olson 后验推荐 1.2s）；R(t)=系统响应（用户可与其他工作重叠，不必全计阻塞）。T_execute=Σ(K+P+H+D+M+R) 只预测专家无错执行时间 ✓。精度：CACM 1980 原文 'The root-mean-square (RMS) error is 21 percent of the average predicted execution time'——RMS 误差≈平均预测执行时间的 21%。M 放置规则：CMN 原版为 5 条启发式（Rule 0：在每个不属于参数串的 K 前、每条选择命令的 P 前插入 M；Rule 1：删除可预期的 M……），Raskin 2000 扩展整理为规则 0–8（我方 KB 引用的 DePaul 课程页按 Raskin 给出 8 条操作步骤，内容与之一致）。",
+      "discrepancy": "① 算子常数全部正确（K=0.20/P=1.10/H=0.40/M=1.35 均为一手值）；② 精度：若任何地方写'误差约 14%'则错误——CACM 1980 原文是 RMS≈平均预测执行时间的 21%；③ M=1.35s 是 CMN 标准值，但 Olson & Olson/Kieras 后续推荐 1.2s，实务两值并存，宜注明；④ 我方 source_url 是二手课程页（内容与 Raskin 一致），一手应为 CACM 1980 与 CMN 1983 p.264；⑤ '规则 0–8' 编号属 Raskin 2000，CMN 原版只有 Rule 0–4 五条",
+      "corrected_claim_zh": "KLM（Card, Moran & Newell 1980 CACM 23(7):396-410；1983 书第 8 章）预测熟练用户无错执行时间 T=Σ(K+P+H+D+M+R)：K=0.20s（按打字速度 0.12–0.28s；鼠标按下 B=0.10s）、P=1.10s（典型 0.8–1.5s 或按 Fitts 连续计算）、H=0.40s、M=1.35s（Olson & Olson 修正值 1.2s）、R=系统响应（可重叠，不必全计阻塞）。M 放置用 CMN 规则 0–4（Raskin 2000 扩展为规则 0–8：认知单元边界插入、删除预期内冗余 M）。精度：原文报告 RMS 误差≈平均预测执行时间的 21%，只能作量级估计（PERFORMANCE_PROXY），不得作硬性耗时承诺。",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "可在生成前静态计算（spec 动作序列+常数表）且一手确认；但 21% RMS 精度、1980 年代键鼠常数、M 放置启发式需为直接操纵界面修订（John & Kieras 明确指出），作生成期硬门限（如'必须<Xs'）会产生伪精度，只宜作代理指标与瓶颈定位。",
+      "transfer_boundary": "常数来自 1980 键盘/鼠标/命令行环境专家用户；现代 Web 控制台（触控板、滚轮、下拉、异步加载）常数漂移；物理键盘 K 假设对纯鼠标场景应换用 B=0.10s；只用于相对比较与跨视图切换摩擦量化。",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1145/358886.358895",
+          "kind": "doi",
+          "note": "ACM DL 确认 CACM 23(7):396-410, 1980"
+        },
+        {
+          "url": "https://iihm.imag.fr/blanch/ens/2010-2011/M1/EIHM/cours/1980-Card-KLM.pdf",
+          "kind": "author_pdf",
+          "note": "CACM 1980 论文扫描：'RMS error is 21 percent of the average predicted execution time' 原文"
+        },
+        {
+          "url": "https://web.eecs.umich.edu/~kieras/docs/GOMS/Compare-GOMS.pdf",
+          "kind": "publisher",
+          "note": "John & Kieras 1996 ToCHI：K=0.20/P=1.10/M=1.35 逐项示例、CMN 5 条 M 规则、KLM 适用限制"
+        },
+        {
+          "url": "https://www.cs.umd.edu/~golbeck/INST631/KSM.pdf",
+          "kind": "standard",
+          "note": "Kieras 1993 KLM 教程：K 细分 0.12/0.20/0.28/1.2、P=1.1(0.8–1.5)、B=0.1、H=0.4、M 推荐 1.2s"
+        },
+        {
+          "url": "http://facweb.cs.depaul.edu/cmiller/eval/goms.html",
+          "kind": "vendor_doc",
+          "note": "我方 KB 现引来源（二手课程页，Raskin 整理的常数与 8 条 M 规则）"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-MACKENZIE-1992-FITTS-2D",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "actual_citation": "MacKenzie, I. S., & Buxton, W. (1992). Extending Fitts' law to two-dimensional tasks. Proceedings of the ACM Conference on Human Factors in Computing Systems (CHI '92), 219–226. New York: ACM. https://doi.org/10.1145/142750.142794（原始出处：Fitts, P. M. (1954). Journal of Experimental Psychology, 47(6), 381–391；与 Accot & Zhai 2003 'Refining Fitts' law models for bivariate pointing' 为不同工作）",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "Shannon 形式 ID=log2(A/W+1) 为 MacKenzie (1989) 主张并被 1992 工作采用，优点：拟合略优、严格对应信息定理、ID 恒非负 ✓。2D 问题是'矩形目标的 W 取什么'：STATUS QUO（水平宽度）、SMALLER-OF（min(W,H)）、W'（沿接近矢量的目标截距弦长，需 A、W、H 与接近角 θ 做几何计算）。CHI '92 实验（鼠标离散指向，平衡宽扁/窄高目标+多接近角）：SMALLER-OF 与 W' 均显著优于 STATUS QUO，两者差异不显著；最高相关模型 MT=230+166·log2(A/W+1)（W=smaller of W or H），r=.950，SE=63ms（作者 1994 IWC 论文原文转述 1992 实验的最佳拟合方程）。MacKenzie (1992) 综述表显示鼠标点选带宽跨研究 2.3–12 bits/s（b≈83–430 ms/bit）。",
+      "discrepancy": "① Shannon 形式与弦长公式 min(w/|cosθ|,h/|sinθ|)（即沿运动轴有效宽度 W'）与论文模型定义一致 ✓；② '典型桌面鼠标 a≈0.10s, b≈0.15s/bit' 不出自该论文——原文最佳拟合为 a=230ms、b=166ms/bit（r=.950, SE=63ms）；a=0.10/b=0.15 在一手来源 NOT_FOUND；③ 论文实测胜出的是 SMALLER-OF（与 W' 无显著差异），不能只呈现弦长模型；④ 与 Accot & Zhai 2003 的 bivariate pointing 修正模型是不同论文，绝对预测勿混引",
+      "corrected_claim_zh": "二维 Fitts 扩展（MacKenzie & Buxton 1992, CHI '92, pp.219-226）：ID=log2(D/W'+1)（Shannon 形式）；对轴对齐矩形 (w,h) 与运动方向 θ，W'=沿运动轴的目标截距弦长=min(w/|cosθ|, h/|sinθ|)；实践中 SMALLER-OF（W'=min(w,h)）与之拟合无显著差异、两者均优于水平宽度（STATUS QUO）；该实验鼠标最佳拟合 MT=230ms+166ms/bit·ID（r=.950, SE=63ms）。DOM 几何审计中作相对难度排序（方向性 ID 标记'过远+沿运动轴过窄'的控件路径）；绝对时间预测须按设备自标定（文献带宽 2.3–12 bits/s）。",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "公式静态可算且一手确认；但 a/b 常数跨研究漂移巨大（83–430 ms/bit），硬门控若绑定绝对毫秒阈值会产生伪精度；相对排序/极端值标记可作审计项（SHOULD 级）。",
+      "transfer_boundary": "1992 机械鼠标+离散指向实验；触屏/滚轮/高 DPI 下常数不同；Accot & Zhai 2003 对 bivariate pointing 有进一步修正（corner-cutting 等）；只迁移 ID 计算与相对排序用途。",
+      "sources": [
+        {
+          "url": "https://www.yorku.ca/mack/CHI92.html",
+          "kind": "author_pdf",
+          "note": "作者官方引用页：CHI '92 pp.219-226, doi 10.1145/142750.142794（附论文 PDF 扫描）"
+        },
+        {
+          "url": "https://www.yorku.ca/mack/IWC.html",
+          "kind": "author_pdf",
+          "note": "MacKenzie & Buxton 1994 IWC（作者原文转述 1992 实验）：最佳模型 MT=230+166·log2(A/W+1), r=.950, SE=63ms；三模型定义与结论"
+        },
+        {
+          "url": "http://www.cs.ucf.edu/courses/cap4104/spr2013/FittModelExample.pdf",
+          "kind": "author_pdf",
+          "note": "MacKenzie 1992 章（作者重印）：Shannon 形式 ID=log2(A/W+1)、鼠标带宽跨研究 2.3–12 bits/s（表 2）"
+        },
+        {
+          "url": "https://doi.org/10.1145/142750.142794",
+          "kind": "doi",
+          "note": "ACM DL 解析确认"
+        }
+      ]
+    }
+  ],
+  "group_summary": "本组 8 条经典认知定律的引用骨架总体可靠：8/8 的 DOI/一手出版物全部真实存在且归属作者/venue/年份正确，无一挂错 DOI（与第一轮 4 条 DOI 挂错形成对比）。三类主要问题：① 数字转述漂移——Zeigarnik 样本 N=107 系虚构（实为 164 个别+92 团体被试）、KLM 若称'14% 误差'则错（CACM 1980 原文为 RMS≈平均预测执行时间的 21%）、Fitts 'a≈0.10s/b≈0.15s/bit' 非论文值（实为 a=230ms/b=166ms/bit, r=.950）；② 概念标签错挂——CHI 2001 论文的算法是 WUFIS/IUNIS 而非 Bloodhound（CHI '03 项目）/SNIF-ACT（Pirolli & Fu 2003），Nielsen 三阈值是 30 年经验法则（Miller 1968/Card 1991 转述）被我方误标为复现实验；③ 方向性检查——Mark 2008 未被写反（我方 claim 与原文一致：被打断者更快完成但 stress p<.001/frustration p<.01/time pressure p<.01/workload p<.01），CONFIRMED。门控结论：3 条 MUST_GATE_OK（Masicampo 具体恢复计划句柄的存在性门控、Nielsen 响应阈值档位匹配、Mark 非阻断反馈），5 条 SHOULD_ONLY（Pirolli 觅食、Chi 气味徽章、Kirsh 认识论操作、KLM 耗时代理、Fitts 2D 相对难度），0 条 NOT_USABLE。所有 MUST 门控均已给出修正后的 claim 文本，可直接替换进 KB。"
+}

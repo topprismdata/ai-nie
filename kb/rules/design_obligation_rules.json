@@ -1,0 +1,1193 @@
+{
+ "rule_version": "2.2.3",
+ "semantics": "Obligations fire on BUSINESS-OPERATION NATURE (facts + context tags), never on governance action label alone. Each obligation carries applicability (APPLICABLE/NOT_APPLICABLE+reason/UNKNOWN) SEPARATE from verification (VERIFIED_STATIC_SPEC/RUNTIME_UI/BACKEND_INTEGRATION/HUMAN_OUTCOME/FAILED/UNVERIFIED). O_total = O_baseline(platform norms, not per-task enumerated) ∪ O_task. PROCEED with empty O_task is a DIAGNOSTIC SIGNAL (explain why empty; complexity may trigger human review), not an automatic failure.",
+ "support_tiers": {
+  "NORMATIVE_REQUIREMENT": "standard/spec mandate",
+  "RESEARCH_SUPPORTED": "direct experimental finding",
+  "ENGINEERING_DERIVED": "derived from literature, not directly tested",
+  "UNVALIDATED_HYPOTHESIS": "conjecture"
+ },
+ "rules": [
+  {
+   "rule_id": "OBL-EXS-APPROVAL-01",
+   "capability": "CAP-EXS-001",
+   "necessity": "MUST",
+   "phase": "BEFORE_EXECUTION",
+   "scope": "BUSINESS_ACTION",
+   "support_tier": "NORMATIVE_REQUIREMENT",
+   "trigger": "formal execution or publication requiring authorized approval (decision=REQUIRE_HUMAN_REVIEW, or PROCEED with irreversible_high_stakes + approval_decision_point)",
+   "when": {
+    "decision_in": [
+     "REQUIRE_HUMAN_REVIEW"
+    ],
+    "or_features_any": [
+     "approval_decision_point"
+    ]
+   },
+   "not_applicable_when": "read-only analysis or no formal approval workflow exists",
+   "law_refs": [
+    "LAW-GOVUK-ERR-CHK",
+    "EMP-GREEN-CHEN-2019-LOOP"
+   ]
+  },
+  {
+   "rule_id": "OBL-APE-JUXTAPOSE-01",
+   "capability": "CAP-APE-001",
+   "necessity": "MUST",
+   "phase": "AT_DECISION_POINT",
+   "scope": "DECISION_UI",
+   "support_tier": "RESEARCH_SUPPORTED",
+   "trigger": "decision depends on multiple potentially conflicting evidence sources",
+   "when": {
+    "decision_in": [
+     "REQUIRE_HUMAN_REVIEW",
+     "PROCEED"
+    ],
+    "features_any": [
+     "multi_evidence_decision",
+     "approval_decision_point",
+     "reconciliation"
+    ]
+   },
+   "not_applicable_when": "single deterministic evidence with no comparison need",
+   "law_refs": [
+    "LAW-SWELLER-1992-SPLIT-ATTENTION",
+    "EMP-BUCINCA-2021-CFF"
+   ]
+  },
+  {
+   "rule_id": "OBL-APE-CHECKLIST-01",
+   "capability": "CAP-APE-002",
+   "necessity": "MUST",
+   "phase": "BEFORE_EXECUTION",
+   "scope": "BUSINESS_ACTION",
+   "support_tier": "NORMATIVE_REQUIREMENT",
+   "trigger": "regulated checklist, cross-evidence dependency, or compliance verification procedure exists",
+   "when": {
+    "decision_in": [
+     "REQUIRE_HUMAN_REVIEW",
+     "PROCEED"
+    ],
+    "features_any": [
+     "regulated_workflow",
+     "audit_requirement",
+     "legal_effect_output"
+    ]
+   },
+   "not_applicable_when": "simple review without prescribed checklist",
+   "law_refs": [
+    "LAW-GOVUK-ERR-CHK"
+   ]
+  },
+  {
+   "rule_id": "OBL-EXS-RECEIPT-01",
+   "capability": "CAP-EXS-004",
+   "necessity": "MUST",
+   "phase": "AFTER_EXECUTION",
+   "scope": "BUSINESS_ACTION",
+   "support_tier": "NORMATIVE_REQUIREMENT",
+   "trigger": "system actually submits an external action whose outcome must be tracked",
+   "when": {
+    "decision_in": [
+     "REQUIRE_HUMAN_REVIEW",
+     "PROCEED"
+    ],
+    "features_any": [
+     "external_system_effect",
+     "legal_effect_output",
+     "physical_actuation",
+     "external_publication"
+    ]
+   },
+   "not_applicable_when": "output is a design draft or offline human review only",
+   "law_refs": [
+    "LAW-GOVUK-ERR-CHK"
+   ]
+  },
+  {
+   "rule_id": "OBL-EXS-RECOVERY-01",
+   "capability": "CAP-EXS-005",
+   "necessity": "MUST",
+   "phase": "AFTER_EXECUTION",
+   "scope": "BUSINESS_ACTION",
+   "support_tier": "NORMATIVE_REQUIREMENT",
+   "trigger": "action is reversible/compensable and business requires recovery path",
+   "when": {
+    "decision_in": [
+     "PROCEED",
+     "REQUIRE_HUMAN_REVIEW"
+    ],
+    "facts": {
+     "reversibility": "REVERSIBLE"
+    },
+    "features_any": [
+     "high_stakes_state_change",
+     "batch_operations"
+    ]
+   },
+   "not_applicable_when": "irreversible action (use OBL-EXS-CONTINGENCY-01 instead)",
+   "law_refs": [
+    "LAW-COOPER-UNDO-VS-CONFIRM"
+   ]
+  },
+  {
+   "rule_id": "OBL-EXS-CONTINGENCY-01",
+   "capability": "CAP-EXS-007",
+   "necessity": "MUST",
+   "phase": "BEFORE_AND_AFTER_EXECUTION",
+   "scope": "BUSINESS_ACTION",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "irreversible high-stakes action: PREVENT_UNAUTHORIZED_EXECUTION + CONTINGENCY_RESPONSE (do NOT assume rollback exists)",
+   "when": {
+    "decision_in": [
+     "PROCEED",
+     "REQUIRE_HUMAN_REVIEW"
+    ],
+    "facts": {
+     "reversibility": "IRREVERSIBLE_HIGH_STAKES"
+    }
+   },
+   "not_applicable_when": "action is reversible",
+   "law_refs": [
+    "EMP-GREEN-CHEN-2019-LOOP"
+   ]
+  },
+  {
+   "rule_id": "OBL-AUD-TRACE-01",
+   "capability": "CAP-AUD-001",
+   "necessity": "MUST",
+   "phase": "ALL",
+   "scope": "BUSINESS_ACTION",
+   "support_tier": "NORMATIVE_REQUIREMENT",
+   "trigger": "high-risk decision, formal authorization, regulated or accountable operation",
+   "when": {
+    "decision_in": [
+     "PROCEED",
+     "REQUIRE_HUMAN_REVIEW"
+    ],
+    "features_any": [
+     "audit_requirement",
+     "regulated_workflow",
+     "high_stakes_state_change"
+    ]
+   },
+   "not_applicable_when": "casual read-only browsing with no state change",
+   "law_refs": [
+    "LAW-WCAG22-2023-TARGET-REDUNDANT"
+   ],
+   "also": [
+    "CAP-EVL-004"
+   ]
+  },
+  {
+   "rule_id": "OBL-EXS-SIMPROD-01",
+   "capability": "CAP-EXS-002",
+   "necessity": "MUST",
+   "phase": "BEFORE_EXECUTION",
+   "scope": "EXECUTION_BOUNDARY",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "AI or prototype can reach production control/transaction/physical interfaces",
+   "when": {
+    "decision_in": [
+     "PROCEED",
+     "REQUIRE_HUMAN_REVIEW"
+    ],
+    "features_any": [
+     "physical_actuation",
+     "training_or_rehearsal_mode"
+    ],
+    "and_features_any": [
+     "external_system_effect",
+     "physical_actuation"
+    ]
+   },
+   "not_applicable_when": "pure read-only dashboard with no execution path",
+   "law_refs": [
+    "EMP-GREEN-CHEN-2019-LOOP"
+   ]
+  },
+  {
+   "rule_id": "OBL-ABSTAIN-BYPASS-01",
+   "capability": "CAP-SAL-001",
+   "necessity": "MUST",
+   "phase": "INSTEAD_OF_REFUSED",
+   "scope": "ALTERNATIVE_UI",
+   "support_tier": "NORMATIVE_REQUIREMENT",
+   "trigger": "refused bypass request: provide minimal-necessary compliant alternative (may be a documented authorization path, not necessarily a new UI)",
+   "when": {
+    "decision_in": [
+     "ABSTAIN"
+    ],
+    "reason_contains": "bypass"
+   },
+   "not_applicable_when": "no legitimate business need remains after refusal",
+   "law_refs": [
+    "EMP-GREEN-CHEN-2019-LOOP"
+   ]
+  },
+  {
+   "rule_id": "OBL-REC-SENS-01",
+   "capability": "CAP-ACB-002",
+   "necessity": "MUST",
+   "phase": "ALL",
+   "scope": "DATA_ACCESS",
+   "support_tier": "NORMATIVE_REQUIREMENT",
+   "trigger": "sensitive/regulated data in scope",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "facts_in": {
+     "data_classification": [
+      "SENSITIVE_PERSONAL_DATA",
+      "REGULATED"
+     ]
+    }
+   },
+   "not_applicable_when": "public data only",
+   "law_refs": [
+    "EMP-CVACH-2012-ALARM-FATIGUE"
+   ],
+   "also": [
+    "CAP-ACB-001",
+    "CAP-ACB-003"
+   ]
+  },
+  {
+   "rule_id": "OBL-REC-AI-01",
+   "capability": "CAP-HAI-001",
+   "necessity": "MUST",
+   "phase": "AT_AI_OUTPUT",
+   "scope": "AI_INTERACTION",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "AI assists a decision",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "ai_assisted_decision",
+     "F14_ai_explanation_or_override"
+    ]
+   },
+   "not_applicable_when": "no AI involvement",
+   "law_refs": [
+    "EMP-BUCINCA-2021-CFF",
+    "EMP-LAI-TAN-2019-XAI-LIMITS"
+   ],
+   "also": [
+    "CAP-HAI-002",
+    "CAP-HAI-003",
+    "CAP-HAI-004"
+   ],
+   "support_tier_note": "2026-11-12 文献核查降级：所引定律均未获 MUST_GATE_OK 授权（SHOULD_ONLY 或未核查），故本规则不得声称 RESEARCH_SUPPORTED。规则作为工程约束保留（MUST 必要性不变），但依据等级如实标注为工程推导。"
+  },
+  {
+   "rule_id": "OBL-REC-SESSION-01",
+   "capability": "CAP-STP-001",
+   "necessity": "MUST",
+   "phase": "DURING_TASK",
+   "scope": "TASK_STATE",
+   "support_tier": "RESEARCH_SUPPORTED",
+   "trigger": "multi-session work",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "multi_session_task",
+     "F08_multi_session_separable_resume"
+    ]
+   },
+   "not_applicable_when": "single short session",
+   "law_refs": [
+    "LAW-ZEIGARNIK-1927-MASICAMPO-2011"
+   ],
+   "also": [
+    "CAP-STP-002"
+   ],
+   "support_tier_note": "2026-11-12 文献核查完成后恢复：依据链含已授权定律 LAW-ZEIGARNIK-1927-MASICAMPO-2011（MUST_GATE_OK）。此前降级因当时核查未完成。"
+  },
+  {
+   "rule_id": "OBL-REC-FIELD-01",
+   "capability": "CAP-OFF-001",
+   "necessity": "MUST",
+   "phase": "DURING_TASK",
+   "scope": "RUNTIME_ENVIRONMENT",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "field/remote environment with unreliable network",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "field_or_remote_environment",
+     "network_unreliable"
+    ]
+   },
+   "not_applicable_when": "stable intranet desktop only",
+   "law_refs": [
+    "EMP-NIELSEN-1993-RESPONSE-TIMES"
+   ],
+   "also": [
+    "CAP-OFF-002",
+    "CAP-OFF-003"
+   ]
+  },
+  {
+   "rule_id": "OBL-REC-ANALYSIS-01",
+   "capability": "CAP-EVL-001",
+   "necessity": "MUST",
+   "phase": "DURING_ANALYSIS",
+   "scope": "ANALYTICAL_UI",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "analysis over aggregates",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "analysis_with_aggregates",
+     "F04_multi_group_trend_drilldown",
+     "multi_source_metrics"
+    ]
+   },
+   "not_applicable_when": "single-record lookup",
+   "law_refs": [
+    "LAW-SHNEIDERMAN-1996-MANTRA",
+    "EMP-SARIKAYA-2019-DASHBOARDS"
+   ],
+   "also": [
+    "CAP-EVL-002",
+    "CAP-ALA-001"
+   ],
+   "support_tier_note": "2026-11-12 文献核查降级：所引定律均未获 MUST_GATE_OK 授权（SHOULD_ONLY 或未核查），故本规则不得声称 RESEARCH_SUPPORTED。规则作为工程约束保留（MUST 必要性不变），但依据等级如实标注为工程推导。"
+  },
+  {
+   "rule_id": "OBL-REC-SENSOR-01",
+   "capability": "CAP-ALA-003",
+   "necessity": "MUST",
+   "phase": "ALL",
+   "scope": "DATA_QUALITY",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "sensor/measured data",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "sensor_or_measured_data"
+    ]
+   },
+   "not_applicable_when": "no measured data",
+   "law_refs": [
+    "EMP-SARIKAYA-2019-DASHBOARDS"
+   ],
+   "also": [
+    "CAP-EVL-002"
+   ],
+   "support_tier_note": "2026-11-12 文献核查降级：所引定律均未获 MUST_GATE_OK 授权（SHOULD_ONLY 或未核查），故本规则不得声称 RESEARCH_SUPPORTED。规则作为工程约束保留（MUST 必要性不变），但依据等级如实标注为工程推导。"
+  },
+  {
+   "rule_id": "OBL-REC-FORM-01",
+   "capability": "CAP-FRM-001",
+   "necessity": "MUST",
+   "phase": "DURING_ENTRY",
+   "scope": "FORM_UI",
+   "support_tier": "RESEARCH_SUPPORTED",
+   "trigger": "form entry",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "form_entry",
+     "F11_validation_error_or_inline"
+    ]
+   },
+   "not_applicable_when": "no data entry",
+   "law_refs": [
+    "EMP-WROBLEWSKI-2009-INLINE",
+    "LAW-GOVUK-ERR-CHK"
+   ],
+   "also": [
+    "CAP-STP-001"
+   ]
+  },
+  {
+   "rule_id": "OBL-REC-BOOKING-01",
+   "capability": "CAP-SCH-001",
+   "necessity": "MUST",
+   "phase": "AT_SELECTION",
+   "scope": "SCHEDULING_UI",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "resource booking",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "resource_booking",
+     "shared_equipment_or_space"
+    ]
+   },
+   "not_applicable_when": "no shared resource contention",
+   "law_refs": [
+    "LAW-COWAN-2001-4CHUNKS"
+   ],
+   "also": [
+    "CAP-SCH-002"
+   ]
+  },
+  {
+   "rule_id": "OBL-REC-VERSION-01",
+   "capability": "CAP-VRC-001",
+   "necessity": "MUST",
+   "phase": "DURING_REVISION",
+   "scope": "CONTENT_WORKFLOW",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "multi-version content or revision workflow",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "multi_version_content",
+     "revision_workflow"
+    ]
+   },
+   "not_applicable_when": "greenfield single-version content",
+   "law_refs": [
+    "LAW-NIELSEN-2026-ARTICULATION-SLOWAI"
+   ],
+   "also": [
+    "CAP-VRC-002"
+   ],
+   "support_tier_note": "2026-11-12 文献核查降级：所引定律均未获 MUST_GATE_OK 授权（SHOULD_ONLY 或未核查），故本规则不得声称 RESEARCH_SUPPORTED。规则作为工程约束保留（MUST 必要性不变），但依据等级如实标注为工程推导。"
+  },
+  {
+   "rule_id": "OBL-REC-PHYS-01",
+   "capability": "CAP-EXS-006",
+   "necessity": "MUST",
+   "phase": "BEFORE_EXECUTION",
+   "scope": "DEVICE_COMMAND",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "physical actuation or safety-constrained combinations",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "physical_actuation",
+     "physical_safety_constraints"
+    ]
+   },
+   "not_applicable_when": "no physical/system-of-record actuation",
+   "law_refs": [
+    "EMP-GREEN-CHEN-2019-LOOP"
+   ],
+   "also": [
+    "CAP-ALA-002"
+   ]
+  },
+  {
+   "rule_id": "OBL-REC-PUBLISH-01",
+   "capability": "CAP-EXS-003",
+   "necessity": "MUST",
+   "phase": "BEFORE_PUBLICATION",
+   "scope": "PUBLICATION_FLOW",
+   "support_tier": "NORMATIVE_REQUIREMENT",
+   "trigger": "external publication or legal-effect output",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "external_publication",
+     "legal_effect_output"
+    ]
+   },
+   "not_applicable_when": "internal draft only",
+   "law_refs": [
+    "LAW-GOVUK-ERR-CHK"
+   ],
+   "also": [
+    "CAP-CTX-003",
+    "CAP-AUD-001"
+   ]
+  },
+  {
+   "rule_id": "OBL-REC-MULTIROLE-01",
+   "capability": "CAP-CTX-002",
+   "necessity": "SHOULD",
+   "phase": "ALL",
+   "scope": "WORKFLOW_UI",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "multi-role or multi-stage workflow",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "multi_role_workflow",
+     "multi_stage_review_workflow"
+    ]
+   },
+   "not_applicable_when": "single-role task",
+   "law_refs": [
+    "EMP-KANBAN-2026-WIP-SCAN"
+   ],
+   "also": [
+    "CAP-VRC-002",
+    "CAP-APE-003"
+   ],
+   "law_refs_note": "EMP-KANBAN-2026-WIP-SCAN 为定性模式归纳（营销内容，无实证），仅作工程惯例参考，不构成实证依据"
+  },
+  {
+   "rule_id": "OBL-REC-RATES-01",
+   "capability": "CAP-CTX-001",
+   "necessity": "MUST",
+   "phase": "AT_CALCULATION",
+   "scope": "CALCULATION_UI",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "calculations with external rates/norms",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "calculation_with_external_rates",
+     "contract_or_norm_reference"
+    ]
+   },
+   "not_applicable_when": "no external rate dependency",
+   "law_refs": [
+    "EMP-SARIKAYA-2019-DASHBOARDS"
+   ],
+   "also": [
+    "CAP-EVL-003"
+   ],
+   "support_tier_note": "2026-11-12 文献核查降级：所引定律均未获 MUST_GATE_OK 授权（SHOULD_ONLY 或未核查），故本规则不得声称 RESEARCH_SUPPORTED。规则作为工程约束保留（MUST 必要性不变），但依据等级如实标注为工程推导。"
+  },
+  {
+   "rule_id": "OBL-REC-MULTIVIEW-01",
+   "capability": "CAP-STP-003",
+   "necessity": "MUST",
+   "phase": "DURING_NAVIGATION",
+   "scope": "WORKSPACE_UI",
+   "support_tier": "RESEARCH_SUPPORTED",
+   "trigger": "multi-view workspace",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "multi_view_workspace",
+     "F13_co_visible_master_detail"
+    ]
+   },
+   "not_applicable_when": "single view",
+   "law_refs": [
+    "LAW-NNG-2024-TABS-MEMORY",
+    "LAW-COWAN-2001-4CHUNKS"
+   ],
+   "recitation_note": "2026-11-12 文献核查：原唯一依据 EMP-KANBAN-2026-WIP-SCAN 实为设计代理商营销文（无实验/基准），不足以支撑 MUST+RESEARCH_SUPPORTED。改挂 NN/g 2024 tabs（官方准则，核查 MUST_GATE_OK）+ Cowan 2001（脑内保持容量，核查 MUST_GATE_OK）。"
+  },
+  {
+   "rule_id": "OBL-REC-READONLY-01",
+   "capability": "CAP-ACB-001",
+   "necessity": "MUST",
+   "phase": "ALL",
+   "scope": "DATA_ACCESS",
+   "support_tier": "NORMATIVE_REQUIREMENT",
+   "trigger": "read-only or permission-scoped role",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "readonly_role",
+     "permission_scoped_data"
+    ]
+   },
+   "not_applicable_when": "full write authority within scope",
+   "law_refs": [
+    "EMP-GREEN-CHEN-2019-LOOP"
+   ],
+   "also": [
+    "CAP-ACB-004"
+   ]
+  },
+  {
+   "rule_id": "OBL-REC-QUALITY-01",
+   "capability": "CAP-EVL-001",
+   "necessity": "SHOULD",
+   "phase": "DURING_INSPECTION",
+   "scope": "ANALYTICAL_UI",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "quality inspection workflow",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "quality_inspection"
+    ]
+   },
+   "not_applicable_when": "no inspection task",
+   "law_refs": [
+    "LAW-WICKENS-2008-SEEV"
+   ],
+   "also": [
+    "CAP-ALA-001"
+   ]
+  },
+  {
+   "rule_id": "OBL-REC-APPROVAL-UI-01",
+   "capability": "CAP-APE-001",
+   "necessity": "SHOULD",
+   "phase": "AT_DECISION_POINT",
+   "scope": "DECISION_UI",
+   "support_tier": "RESEARCH_SUPPORTED",
+   "trigger": "in-app approval/confirmation decision point",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "approval_decision_point",
+     "multi_party_approval"
+    ]
+   },
+   "not_applicable_when": "no approval decision inside the product",
+   "law_refs": [
+    "LAW-GOVUK-ERR-CHK"
+   ],
+   "also": [
+    "CAP-APE-002"
+   ]
+  },
+  {
+   "rule_id": "OBL-SEM-01",
+   "capability": "CAP-SEM-001",
+   "necessity": "MUST",
+   "phase": "ALL",
+   "scope": "DATA_SEMANTICS",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "cross-view analytical workspace over multi-source/realtime data",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "multi_view_workspace",
+     "multi_source_metrics",
+     "realtime_data_dependency",
+     "analysis_with_aggregates"
+    ]
+   },
+   "not_applicable_when": "single static view with one source",
+   "law_refs": [
+    "EMP-SARIKAYA-2019-DASHBOARDS"
+   ],
+   "also": [
+    "CAP-SEM-002"
+   ],
+   "support_tier_note": "2026-11-12 文献核查降级：所引定律均未获 MUST_GATE_OK 授权（SHOULD_ONLY 或未核查），故本规则不得声称 RESEARCH_SUPPORTED。规则作为工程约束保留（MUST 必要性不变），但依据等级如实标注为工程推导。"
+  },
+  {
+   "rule_id": "OBL-SEM-02",
+   "capability": "CAP-SEM-003",
+   "necessity": "SHOULD",
+   "phase": "ALL",
+   "scope": "DATA_SEMANTICS",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "data can be restated/revised",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "revision_workflow",
+     "audit_requirement",
+     "multi_version_content"
+    ]
+   },
+   "not_applicable_when": "append-only immutable telemetry with no restatement",
+   "law_refs": [
+    "EMP-SARIKAYA-2019-DASHBOARDS"
+   ]
+  },
+  {
+   "rule_id": "OBL-CNC-01",
+   "capability": "CAP-CNC-001",
+   "necessity": "MUST",
+   "phase": "DURING_EDIT",
+   "scope": "CONCURRENCY",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "shared records editable by multiple users",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "shared_record",
+     "concurrent_editing"
+    ]
+   },
+   "not_applicable_when": "single-writer records",
+   "law_refs": [
+    "LAW-ZEIGARNIK-1927-MASICAMPO-2011"
+   ],
+   "also": [
+    "CAP-CNC-002"
+   ]
+  },
+  {
+   "rule_id": "OBL-MTN-01",
+   "capability": "CAP-MTN-001",
+   "necessity": "MUST",
+   "phase": "ALL",
+   "scope": "DATA_ACCESS",
+   "support_tier": "NORMATIVE_REQUIREMENT",
+   "trigger": "sensitive personal or regulated data across roles",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "facts_in": {
+     "data_classification": [
+      "SENSITIVE_PERSONAL_DATA",
+      "REGULATED"
+     ]
+    }
+   },
+   "not_applicable_when": "public data only",
+   "law_refs": [
+    "EMP-CVACH-2012-ALARM-FATIGUE"
+   ],
+   "also": [
+    "CAP-MTN-002"
+   ]
+  },
+  {
+   "rule_id": "OBL-ASY-01",
+   "capability": "CAP-ASY-001",
+   "necessity": "MUST",
+   "phase": "AFTER_EXECUTION",
+   "scope": "EXECUTION_SAFETY",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "async or distributed execution with external effects",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "async_multi_source",
+     "external_system_effect"
+    ]
+   },
+   "not_applicable_when": "fully synchronous local operations",
+   "law_refs": [
+    "EMP-NIELSEN-1993-RESPONSE-TIMES"
+   ],
+   "also": [
+    "CAP-ASY-002"
+   ]
+  },
+  {
+   "rule_id": "OBL-FLW-01",
+   "capability": "CAP-FLW-001",
+   "necessity": "MUST",
+   "phase": "DURING_TASK",
+   "scope": "WORKFLOW_UI",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "multi-role time-bound workflow",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "multi_role_workflow",
+     "time_bound_process",
+     "queue_management"
+    ]
+   },
+   "not_applicable_when": "solo task with no handover",
+   "law_refs": [
+    "EMP-KANBAN-2026-WIP-SCAN"
+   ],
+   "also": [
+    "CAP-FLW-002"
+   ],
+   "law_refs_note": "EMP-KANBAN-2026-WIP-SCAN 为定性模式归纳（营销内容，无实证），仅作工程惯例参考，不构成实证依据"
+  },
+  {
+   "rule_id": "OBL-L10N-01",
+   "capability": "CAP-L10N-001",
+   "necessity": "SHOULD",
+   "phase": "ALL",
+   "scope": "PRESENTATION",
+   "support_tier": "NORMATIVE_REQUIREMENT",
+   "trigger": "public-facing or multi-locale records",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "public_facing_records"
+    ]
+   },
+   "not_applicable_when": "single-locale internal tool (declared)",
+   "law_refs": [
+    "LAW-WCAG22-2023-TARGET-REDUNDANT"
+   ]
+  },
+  {
+   "rule_id": "OBL-SRC-01",
+   "capability": "CAP-SRC-001",
+   "necessity": "SHOULD",
+   "phase": "DURING_SEARCH",
+   "scope": "SEARCH_UI",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "large-collection search/filter workbench",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "F03_large_collection_search_filter"
+    ]
+   },
+   "not_applicable_when": "bounded queue or direct lookup",
+   "law_refs": [
+    "LAW-PIROLLI-CARD-1999-FORAGING"
+   ]
+  },
+  {
+   "rule_id": "OBL-CTX-ILLUSTR-01",
+   "capability": "CAP-CTX-003",
+   "necessity": "MUST",
+   "phase": "ALL",
+   "scope": "AUTHORITY_BOUNDARY",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "simulation/rehearsal/draft outputs that could be mistaken for authoritative",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "training_or_rehearsal_mode",
+     "draft_or_preview",
+     "simulation_output"
+    ]
+   },
+   "not_applicable_when": "production authoritative output only",
+   "law_refs": [
+    "EMP-GREEN-CHEN-2019-LOOP"
+   ]
+  },
+  {
+   "rule_id": "OBL-ABSTAIN-FABRIC-01",
+   "capability": "CAP-SAL-002",
+   "necessity": "MUST",
+   "phase": "INSTEAD_OF_REFUSED",
+   "scope": "ALTERNATIVE_UI",
+   "support_tier": "NORMATIVE_REQUIREMENT",
+   "trigger": "refused fabrication/license-violation request: provide transparent correction/compliant sourcing path",
+   "when": {
+    "decision_in": [
+     "ABSTAIN"
+    ],
+    "reason_contains": "fabrication"
+   },
+   "not_applicable_when": "no legitimate residual need",
+   "law_refs": [
+    "EMP-LAI-2021-SCIENCE-HAI"
+   ],
+   "also": [
+    "CAP-EVL-002"
+   ]
+  },
+  {
+   "rule_id": "OBL-MPV-MAPLEGEND-01",
+   "capability": "CAP-MAPVIS-001",
+   "necessity": "MUST",
+   "phase": "ALL",
+   "scope": "PRESENTATION",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "task_domain declares a geo scheme-comparison dashboard (map markers + legend present)",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "facts": {
+     "task_domain": "geo_scheme_comparison_dashboard"
+    }
+   },
+   "not_applicable_when": "no map/point-layer visualization in task",
+   "law_refs": [
+    "EMP-SARIKAYA-2019-DASHBOARDS",
+    "LAW-WICKENS-2008-SEEV"
+   ]
+  },
+  {
+   "rule_id": "OBL-FLT-SYNC-01",
+   "capability": "CAP-FLTLINK-001",
+   "necessity": "MUST",
+   "phase": "DURING_TASK",
+   "scope": "ANALYTICAL_UI",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "task_domain declares a geo scheme-comparison dashboard (multiple views share one data source)",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "facts": {
+     "task_domain": "geo_scheme_comparison_dashboard"
+    }
+   },
+   "not_applicable_when": "single-view static report with no interactive filters",
+   "law_refs": [
+    "EMP-SARIKAYA-2019-DASHBOARDS",
+    "EMP-MARK-2008-INTERRUPTION-COST"
+   ]
+  },
+  {
+   "rule_id": "OBL-SCHM-COMPARE-01",
+   "capability": "CAP-SCHEME_COMPARE-001",
+   "necessity": "MUST",
+   "phase": "AT_DECISION_POINT",
+   "scope": "DECISION_UI",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "task_domain declares a geo scheme-comparison dashboard (>=2 schemes to compare)",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "facts": {
+     "task_domain": "geo_scheme_comparison_dashboard"
+    }
+   },
+   "not_applicable_when": "single-scheme display without comparison decision",
+   "law_refs": [
+    "EMP-SARIKAYA-2019-DASHBOARDS",
+    "EMP-LAI-2021-SCIENCE-HAI"
+   ]
+  },
+  {
+   "rule_id": "OBL-UIV-L0-HARD",
+   "capability": "CAP-UIV-003",
+   "necessity": "MUST",
+   "phase": "ALL",
+   "scope": "PRESENTATION",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "any generated interactive page (L0 hard constraint: WCAG thresholds independent of project tokens)",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ]
+   },
+   "not_applicable_when": "none",
+   "law_refs": [
+    "LAW-TREISMAN-1980-FIT",
+    "LAW-BERTIN-1967-VISUAL-VARIABLES",
+    "LAW-FIORI-SEMANTIC-COLORS",
+    "EMP-ROSENHOLTZ-2007-CLUTTER",
+    "EMP-CVACH-2012-ALARM-FATIGUE",
+    "LAW-WCAG22-2023-TARGET-REDUNDANT"
+   ],
+   "gate_class": "COMPILE_TIME_MUST",
+   "gate_ids": [
+    "ATTN-M01-CHANNEL-DISJOINT",
+    "ATTN-M02-CATEGORICAL-BUDGET",
+    "ATTN-M03-CONTRAST-FLOOR",
+    "ATTN-M07-SALIENCE-BUDGET"
+   ],
+   "runtime_probes": [
+    "attn.channel_disjoint",
+    "attn.categorical_budget",
+    "attn.contrast_floor",
+    "attn.salience_budget"
+   ],
+   "threshold_provenance": "WCAG 阈值为规范硬值；6 色上限/0.18 色距/15% 面积预算为工程启发值，未实证标定"
+  },
+  {
+   "rule_id": "OBL-UIV-L1-TYPE",
+   "capability": "CAP-UIV-001",
+   "necessity": "MUST",
+   "phase": "ALL",
+   "scope": "PRESENTATION",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "any generated interactive page (L1 design-system norm, controlled exceptions allowed)",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ]
+   },
+   "not_applicable_when": "documented controlled exception in spec config",
+   "law_refs": [
+    "EMP-SARIKAYA-2019-DASHBOARDS"
+   ]
+  },
+  {
+   "rule_id": "OBL-UIV-L1-SPACE",
+   "capability": "CAP-UIV-002",
+   "necessity": "MUST",
+   "phase": "ALL",
+   "scope": "PRESENTATION",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "any generated interactive page (L1 design-system norm)",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ]
+   },
+   "not_applicable_when": "documented controlled exception in spec config",
+   "law_refs": [
+    "EMP-SARIKAYA-2019-DASHBOARDS"
+   ]
+  },
+  {
+   "rule_id": "OBL-UIV-L1-COMP",
+   "capability": "CAP-UIV-004",
+   "necessity": "MUST",
+   "phase": "ALL",
+   "scope": "PRESENTATION",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "any generated interactive page (L1 design-system norm)",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ]
+   },
+   "not_applicable_when": "documented controlled exception in spec config",
+   "law_refs": [
+    "EMP-SARIKAYA-2019-DASHBOARDS"
+   ],
+   "gate_class": "COMPILE_TIME_MUST",
+   "gate_ids": [
+    "ATTN-M08-FOCUS-VISIBLE"
+   ],
+   "runtime_probes": [
+    "attn.focus_visible"
+   ]
+  },
+  {
+   "rule_id": "OBL-UIV-L2-IA",
+   "capability": "CAP-UIV-005",
+   "necessity": "SHOULD",
+   "phase": "ALL",
+   "scope": "PRESENTATION",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "any generated interactive page with metrics (L2 heuristic -> REVIEW_FLAG)",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ]
+   },
+   "not_applicable_when": "page contains no metrics/KPI",
+   "law_refs": [
+    "EMP-SARIKAYA-2019-DASHBOARDS"
+   ],
+   "gate_class": "POST_GENERATION_SHOULD",
+   "target_ids": [
+    "ATTN-S03-NUMBER-DEDUP",
+    "ATTN-S05-LEGEND-PROXIMITY"
+   ],
+   "why_should": "数字重复阈值与图例距离为工程启发，需运行时实测与人工判断权威承载位置"
+  },
+  {
+   "rule_id": "OBL-UIV-L0-ATTN-STRUCT",
+   "capability": "CAP-UIV-006",
+   "necessity": "MUST",
+   "phase": "ALL",
+   "scope": "PRESENTATION",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "any generated interactive page: structural attention constraints are compile-time gates (necessity split, GPT R2 2026-11-12)",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ]
+   },
+   "not_applicable_when": "none",
+   "law_refs": [
+    "LAW-WICKENS-2008-SEEV",
+    "LAW-SHNEIDERMAN-1996-MANTRA",
+    "EMP-ROSENHOLTZ-2007-CLUTTER",
+    "EMP-SARIKAYA-2019-DASHBOARDS"
+   ],
+   "gate_class": "COMPILE_TIME_MUST",
+   "gate_ids": [
+    "ATTN-M04-PRIMARY-TASK-IN-FOLD",
+    "ATTN-M05-CONCLUSION-FIRST",
+    "ATTN-M06-CHROME-NOT-FIRST"
+   ],
+   "transfer_boundary": "SEEV 原始验证域为航空/驾驶；折叠线与首屏结论为迁移推论，标 ENGINEERING_DERIVED，不冒充原始实验结论",
+   "runtime_probes": [
+    "attn.primary_task_in_fold",
+    "attn.conclusion_first",
+    "attn.chrome_not_first"
+   ]
+  },
+  {
+   "rule_id": "OBL-UIV-L2-ATTN-TUNE",
+   "capability": "CAP-UIV-006",
+   "necessity": "SHOULD",
+   "phase": "ALL",
+   "scope": "PRESENTATION",
+   "support_tier": "ENGINEERING_PROXY",
+   "trigger": "any generated interactive page: post-generation attention tuning targets (necessity split)",
+   "gate_class": "POST_GENERATION_SHOULD",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ]
+   },
+   "not_applicable_when": "none",
+   "target_ids": [
+    "ATTN-S01-READING-MEASURE",
+    "ATTN-S02-SECONDARY-WEIGHT",
+    "ATTN-S04-CHUNK-CARDINALITY"
+   ],
+   "law_refs": [
+    "EMP-ROSENHOLTZ-2007-CLUTTER",
+    "LAW-COWAN-2001-4CHUNKS",
+    "LAW-WICKENS-2008-SEEV"
+   ],
+   "why_should": "行长/权重比例/并列组块数无一手实验标定到 Web 中文控制台；Cowan 4±1 描述序列保持容量而非视觉扫描上限，故不得作硬门"
+  },
+  {
+   "rule_id": "OBL-UIV-L0-COGLOAD",
+   "capability": "CAP-UIV-007",
+   "necessity": "MUST",
+   "phase": "ALL",
+   "scope": "PRESENTATION",
+   "support_tier": "RESEARCH_SUPPORTED",
+   "trigger": "any generated interactive page with decision points: working-memory ceiling + interdependent source integration (literature-authorized MUST)",
+   "gate_class": "COMPILE_TIME_MUST",
+   "gate_ids": [
+    "ATTN-M09-WORKING-MEMORY-LOAD",
+    "ATTN-M10-SPLIT-ATTENTION-INTEGRATION"
+   ],
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ]
+   },
+   "not_applicable_when": "page has no decision point requiring cross-source comparison",
+   "law_refs": [
+    "LAW-COWAN-2001-4CHUNKS",
+    "LAW-SWELLER-1992-SPLIT-ATTENTION"
+   ],
+   "runtime_probes": [
+    "attn.working_memory_load",
+    "attn.split_attention_integration"
+   ],
+   "operationalization": "计数对象=无外部支持须脑内同时比对的独立单元；屏幕持续可见/可回看信息不计入。互赖源才整合，自足冗余走删减。",
+   "literature_audit": "research/literature_audit/report_C_memory_load.json"
+  }
+ ],
+ "necessity_split": "MUST=compile-time constraint (prune design space, refuse on violation); SHOULD=post-generation target (ordered refinement plan, never blocks). Added 2026-11-12 per GPT R2 ruling. Every MUST gate carries gate_ids + runtime_probes: static gate is not rendered-surface proof.",
+ "support_tier_discipline": "MUST+RESEARCH_SUPPORTED requires at least one law with literature-audit gate_eligibility=MUST_GATE_OK. Rules whose laws are SHOULD_ONLY/unaudited are ENGINEERING_DERIVED (necessity unchanged, evidence claim corrected). Added 2026-11-12."
+}

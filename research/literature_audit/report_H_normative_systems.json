@@ -1,0 +1,293 @@
+{
+  "group": "H_normative_systems",
+  "verified_at": "2026-11-12",
+  "items": [
+    {
+      "law_id": "LAW-FIORI-FCL-VARIANT-DRAFT",
+      "doi_resolves": "unknown",
+      "citation_correct": false,
+      "actual_citation": "SAP Fiori Design Guidelines. 'Flexible Column Layout' (sap.f.FlexibleColumnLayout), 'Views (Variant Management)' (sap.ui.comp.variants.VariantManagement), 'Draft Handling'. SAP Design System / Fiori for Web, 现行版 https://www.sap.com/design-system/fiori-design-web/page-types/page-layouts/flexible-column-layout 、 https://www.sap.com/design-system/fiori-design-web/ui-elements/variant-management 、 https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/object-handling/draft-handling （旧域名 experience.sap.com 已迁移，源 URL 现返回 404）",
+      "claim_verdict": "CONFIRMED",
+      "actual_findings": "三件套全部在官方规范正文逐字核实。FCL：'displays multiple floorplans on a single page… offers different layouts with up to three columns (1, 2, 3). Users can expand the column they want to focus on, switch between different layouts, and view the rightmost column in full screen mode'，响应式、随屏宽加载优化布局（v1-108 meta-description+正文）。Variant Management：'Variants store view settings, such as filter settings or control parameters'，含 My Views/Manage Views/Save View 三对话框，可保存过滤设置与表格布局，支持设默认视图。Draft Handling：'the draft is saved every 20 seconds. Clicking the Save button is still necessary'；用途三条逐字：'To keep unsaved changes if an editing activity is interrupted, allowing users to resume editing later. / To prevent data loss if an app terminates unexpectedly. / As a locking mechanism to prevent multiple users from editing the same object at the same time, and to make users aware when there are unsaved changes by another user.'；锁机制：编辑中对象锁定他人，'When the user who is blocking the object has been idle for 30 minutes, the lock expires automatically. Other users can then take over editing, and the draft of the previous user is discarded.'；编辑状态四态（Saved version/Draft/Locked by Another User/Unsaved Changes by Another User）；过期草稿保存报错文案 '…cannot be saved. A more recent version is available. Any changes you didn't save were discarded.'",
+      "discrepancy": "①源 URL experience.sap.com 已失效（迁移到 sap.com/design-system），内容无损；②'并发编辑同一对象时冲突警示' 应精确为『排他草稿（exclusive draft）+编辑锁』模型：同一时刻仅一人可编辑，非实时协同；冲突表现为锁状态标记与过期草稿保存报错，30 分钟闲置后他人可接管并丢弃前人草稿",
+      "corrected_claim_zh": "SAP Fiori 三件套规范：FCL 单页多列（1/2/3 列布局可切换，选中列表项在旁列展开详情不丢列表上下文）；Variant Management 把过滤/视图配置存为可命名、可设默认的变体资产；Draft Handling = 20 秒自动存草稿+Save 才激活、断点续编、排他编辑锁（30 分钟闲置自动过期，他人可接管并丢弃未保存草稿），列表以 Locked/Unsaved Changes by Another User 状态标记他人占用对象，过期草稿保存时报错『存在更新版本，未保存修改已丢弃』。",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "三条均为规范正文明确规定、可在生成前对 spec 静态判定：布局列数/锚定模式、variant 字段（保存/默认/共享标志）、draft_policy（自动保存周期、锁超时、编辑状态枚举、冲突报错文案）都是编译期可声明的结构化契约。企业控制台迁移失真小：CAP/RAP 后端即使无草稿表，也可按此语义在前端+服务端实现锁与状态标记。",
+      "transfer_boundary": "原始验证域=SAP 企业应用（SAPUI5/Fiori elements 全栈）。迁移到通用 Web 控制台：FCL 列锚定与 variant 结构可直接采用；draft 的 20s 周期与 30min 锁超时是 SAP 实现参数而非定律，可按业务调参；排他锁模型依赖服务端支持，纯前端 SPA 只能做『离开页面前本地暂存』级弱实现，不得声称等价。",
+      "sources": [
+        {
+          "url": "https://www.sap.com/design-system/fiori-design-web/v1-108/page-types/page-layouts/flexible-column-layout",
+          "kind": "vendor_doc",
+          "note": "FCL 官方规范正文+meta-description 逐字核实（三列/扩展/全屏右列/响应式）"
+        },
+        {
+          "url": "https://www.sap.com/design-system/fiori-design-web/v1-136/ui-elements/variant-management",
+          "kind": "vendor_doc",
+          "note": "Variant Management 官方规范：'Variants store view settings, such as filter settings or control parameters'"
+        },
+        {
+          "url": "https://www.sap.com/design-system/fiori-design-web/v1-136/foundations/best-practices/global-patterns/object-handling/draft-handling",
+          "kind": "vendor_doc",
+          "note": "Draft Handling 全文核实：20s 自动保存、30min 锁过期、四态编辑状态、过期草稿报错文案"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-FIORI-SEMANTIC-COLORS",
+      "doi_resolves": "unknown",
+      "citation_correct": true,
+      "actual_citation": "SAP Fiori Design Guidelines. 'Using Semantic and Industry-Specific Colors'. https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/how-to-use-semantic-colors （claim 的 v1-136 版本快照与现行版内容一致）+ 同库 'Chart Color Palettes' 使用规范 https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/ui-elements/charts-vizframe/color-palettes/usage",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "核心纪律逐字存在：'Semantic colors denote standard value states (such as good, bad, or warning). Each color has the same basic meaning in all contexts.'；Don't-use 清单逐字：'The color has no meaning and is used only for decoration.'（语义色与行业色均禁装饰）。语义色共五档（Regular/Good/Warning/Bad/Information，各对应一个 value state），并规定 'Only use a semantic color if you need to convey the meaning (value state) defined for that color.'。行业色（indication colors）两套各 10 色，必须配文字标签：'All colors require a corresponding descriptive text for accessibility purposes.'。图表色板规范逐字核实：'Sequential Color Palette: There are 12 colors with 9 tints and shades for each'；'It is not recommended to use more than six sequential tints and shades for different measures.'；定性色板（qualitative）'Designed to provide visual differentiation between data points'，图表规则还包括每图只用一套色板、禁止用颜色区分 forecast/actual/target（须用语义纹理）。",
+      "discrepancy": "①'不做类别'过度引申：官方并未禁止用色相区分类别——系统明确提供定性图表色板（hues，供类别区分）与行业色（业务类别约定），规范禁的是『语义色』被挪作装饰/类别；②'类别区分优先用位置/标签而非高饱和色相'不是官方原文（我们的设计推论）；③语义色是五档（含 Regular/Neutral），claim 只列四档；④'12色×9阶、多度量≤6档'逐字属实但出处是图表色板页而非语义色页",
+      "corrected_claim_zh": "SAP Fiori 语义色纪律（规范原文级）：语义色（Regular/Good/Warning/Bad/Information 五档 value state）在全产品上下文中含义恒定，仅可用于传达该色定义的价值状态，无含义/纯装饰禁止使用（Don't-use 原文）；类别与行业区分使用独立的定性图表色板与行业色（indication colors，两套各 10 色），且凡用色必须配描述性文字标签（无障碍要求）；图表顺序色板为 12 色×9 明暗阶，多度量建议 ≤6 阶，每图限一套色板，forecast/actual/target 禁用颜色区分（用语义纹理）。",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "所有关键规定都是规范明文且编译期可静态判定：token 层面可强制『语义色 token 只绑定 value-state 槽位』『类别/系列色 token 与语义色 token 分池』『凡状态色必配文字字段』『顺序色阶 ≤6』。已在生成期可判定的约束形式与 Fiori 官方措辞一一对应。",
+      "transfer_boundary": "原始验证域=SAP Fiori 主题体系（Quartz/Horizon theme token）。迁移到通用控制台：价值状态五档语义与双编码要求直接可用；具体色值、token 命名、12×9 色板数值是 SAP 主题资产，移植需换成自有调色板但保留结构预算（≤6 阶、语义色专用池）。",
+      "sources": [
+        {
+          "url": "https://www.sap.com/design-system/fiori-design-web/v1-142/foundations/best-practices/ui-elements/how-to-use-semantic-colors",
+          "kind": "vendor_doc",
+          "note": "语义色官方规范全文核实（五档 value state、禁装饰 Don't-use、行业色 2×10+文字强制）"
+        },
+        {
+          "url": "https://www.sap.com/design-system/fiori-design-web/v1-148/foundations/best-practices/ui-elements/charts-vizframe/color-palettes/usage",
+          "kind": "vendor_doc",
+          "note": "图表色板官方规范：顺序色板 12 色×9 阶逐字、>6 阶不推荐逐字、定性/语义/顺序三池分离、每图一套色板"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-FIORI-MSG-HANDLING",
+      "doi_resolves": "unknown",
+      "citation_correct": true,
+      "actual_citation": "SAP Fiori Design Guidelines. 'Message Handling – Overview'. https://www.sap.com/design-system/fiori-design-web/foundations/best-practices/global-patterns/messaging/messaging （claim 引用的 v1-151 快照存在；本次以 v1-139 快照全文核实，内容一致）",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "消息类型语义逐字核实：Error='An issue has occurred that prevents further processing. The user must resolve the issue to continue.'；Warning='Users can carry on working, but might run into an error later on.'；Success='An action has been performed without errors or warnings.'；Information='You want to provide additional, non-critical information. Processing is not blocked.'；另有第五类 Confirmation（操作前确认）。控件清单逐字核实——现行版共八项：message box（'interrupts the user… forces the user to acknowledge the information or make a decision'）、message popover（'Messages are added to the popover automatically, without interrupting the user'，收集 form/table 字段相关消息）、message view（'typically embedded in a dialog and interrupts the user action'，收集非字段类消息）、message toast（'a small, non-disruptive popup that disappears automatically after a few seconds… the standard message component for success messages'）、message strip（'an information bar that can be placed within the content area… error, warning, success, or information… static or interactive'）、illustrated message、value states for input fields、quick confirmation popover。基本原则逐字：'Think carefully about how prominent your message needs to be and when you need to interrupt the user. Don't interrupt users unnecessarily.'",
+      "discrepancy": "①title_zh『四级控件分类』错误——规范从未按『四级』分类，正文控件清单在旧版为六项、现行版为八项；②claim 的六类清单是旧版快照：'message page' 已从现行 overview 清单移除（由 illustrated message 承接空态场景），现行新增 illustrated message/value states/quick confirmation popover；③message view 定性为『消息清单页』不准确——它是可嵌入对话框的组件且会打断用户动作；④strip 四态官方命名为 Error/Warning/Success/Information（claim 写 Negative/Critical/Positive 为同义异名）",
+      "corrected_claim_zh": "SAP Fiori 消息处理规范（现行版八控件，按打断度×持久性选型）：message box=阻断式对话框（强制确认/决策）；message popover=不打断的字段级消息聚合（自动收集 error/warning/info/success）；message view=嵌入对话框、会打断的非字段消息集合；message toast=瞬态非阻断（数秒自动消失），Success 的标准载体；message strip=内容区持久内联信息条（Error/Warning/Success/Information 四态）；另有 illustrated message（空态）、value states（字段级）、quick confirmation popover（取消确认）。消息类型语义：Success=动作无错完成；Information=非关键补充、不阻断处理；Warning=可继续但后续可能出错；Error=阻断必须解决。",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "打断度×持久性选型矩阵完全由规范明文给定且编译期可静态判定：给定（消息类型×字段关联性×关键性）即可唯一确定控件槽位（toast 仅限 success 类确认、strip 持久四态、box 仅限必须中断场景）。与本库 trigger×criticality×interruption_cost 规则同构，可作硬映射表。",
+      "transfer_boundary": "原始验证域=SAP Fiori 全栈。迁移失真小：六/八控件语义在任意 Web 控制台可用 toast/alert/inline-banner/message-center 抽屉等价实现；但『message page』与『illustrated message』是空态专属模式，与告警治理无关，映射表不应收录。",
+      "sources": [
+        {
+          "url": "https://www.sap.com/design-system/fiori-design-web/v1-139/foundations/best-practices/global-patterns/messaging/messaging",
+          "kind": "vendor_doc",
+          "note": "Message Handling – Overview 全文核实：五类消息语义逐字+八控件清单+各控件打断/持久语义逐字"
+        },
+        {
+          "url": "https://www.sap.com/design-system/fiori-design-web/v1-151/ui-elements/message-view/usage",
+          "kind": "vendor_doc",
+          "note": "message view 用法页（搜索快照）：非字段消息、可嵌入多控件"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-FIORI-KPI-SMARTBUSINESS",
+      "doi_resolves": "unknown",
+      "citation_correct": true,
+      "actual_citation": "SAP Help Portal, SAP S/4HANA (Manage KPIs and Reports). 'Creating a KPI'. https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6b356c79dea443c4bbeeaf0865e04207/fd638ce2b59c4a1bba87750183e658cf.html + SAP Learning 'Creating KPIs and Reports'（S4H420 课程）https://learning.sap.com/courses/discovering-sap-s-4hana-embedded-analytics/creating-kpis-and-reports_e34092fc-ea11-48ac-b3e3-4813e159832f",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "KPI 数据模型官方核实：Help Portal 原文 'The Create KPI screen allows you to define parameters, filters, thresholds, trends for a KPI'；SAP Learning 正文：KPI 基于单一 CDS view 的 Value Measure；必须定义 Goal Type（'This describes whether high or low values, or even a range of values, indicates good performance'）；target 为可选（'You can also optionally provide a fixed or moving target value'——支持固定目标或滚动目标）；阈值分级（'You can define values to indicate levels of performance, for example, warning values and critical values. These are known as Thresholds and are used to display the KPI value in various colors on the tile surface'）；阈值可为常量或同视图另一度量（Value Type），可按百分比相对度量定义；tile 类型含 value tile（阈值驱动着色）、comparison tile（Top 3）、trend tile（'present the KPI over a period of time to indicate how it is improving or worsening'）。",
+      "discrepancy": "『无目标的数值不构成 KPI』不是 SAP 规定——官方模型中 target 明确为 OPTIONAL（'optionally provide a fixed or moving target value'），仅 Goal Type 与阈值着色是 tile 语义必需；该句是本库自己的强策略（与 Few 的 KPI 定义一致），可保留但必须标注为 KB 政策而非 Fiori/Smart Business 规范",
+      "corrected_claim_zh": "SAP Smart Business KPI 标准模型：Value Measure（单度量）+ Goal Type（高/低/区间何种为好，必填）+ 阈值（warning/critical 分级，驱动 tile 数值着色）+ 可选目标值（固定或滚动 target）+ 趋势/对比 tile 形态（trend、Top-N comparison）。注意：SAP 模型中 target 为可选；『英雄指标必须携带目标否则降级为普通数值』是本库政策（Few 双源），引用时应分开标注。criticality 由阈值计算映射语义色与告警预算联动。",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "KPI tile 的必备字段（measure/goal type/thresholds/trend 形态）在规范中为结构化必填项，生成前对 spec 静态可查：缺 goal type 或 thresholds 即拒绝生成 KPI tile；『criticality 由阈值计算驱动颜色』可编译为令牌绑定规则。唯一不可归为 Fiori 规范的是『无 target 降级』条款——作为 KB 政策单独编码。",
+      "transfer_boundary": "原始验证域=SAP S/4HANA embedded analytics / Smart Business。迁移：模型结构（measure+goal+threshold+trend）直接可用；CDS view/Value Type 百分比阈值是 SAP 技术资产，通用控制台以『阈值=常量或表达式』等价实现；滚动目标（moving target）需服务端调度支持。",
+      "sources": [
+        {
+          "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6b356c79dea443c4bbeeaf0865e04207/fd638ce2b59c4a1bba87750183e658cf.html",
+          "kind": "vendor_doc",
+          "note": "Creating a KPI 官方页（搜索快照确认正文：parameters, filters, thresholds, trends）"
+        },
+        {
+          "url": "https://learning.sap.com/courses/discovering-sap-s-4hana-embedded-analytics/creating-kpis-and-reports_e34092fc-ea11-48ac-b3e3-4813e159832f",
+          "kind": "vendor_doc",
+          "note": "SAP Learning 官方课程全文核实：Value Measure/Goal Type/optional target/Thresholds 着色/Value Type/trend tile 逐字"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-SALESFORCE-EINSTEIN-TRUST",
+      "doi_resolves": "unknown",
+      "citation_correct": true,
+      "actual_citation": "Salesforce. 'Trust Layer', Agentforce Developer Guide. https://developer.salesforce.com/docs/ai/agentforce/guide/trust.html （2026-11-12 全文核实，现行版）",
+      "claim_verdict": "CONFIRMED",
+      "actual_findings": "五机制逐字命中：'Grounding in CRM data to ensure accuracy / Masking of sensitive data, such as social security numbers / Toxicity detection on LLM generations / Audit trail and feedback / Zero data retention agreements with third-party LLM partners'（正文明确与 OpenAI 等 LLM 供应商签订零留存协议）。五原则逐字：Accuracy（'We back up model responses with explanations and sources whenever possible. We recommend that a human check each model response before sharing them with end users for the majority of use cases.'）、Safety（'detect and mitigate bias, toxicity, and harmful responses'）、Transparency（'respect data provenance and are grounded in your data whenever possible'）、Empowerment（'augment people's capabilities'）、Sustainability（'right-sized models… reducing our carbon footprint'）。明文责任条款逐字：'This technology isn't a replacement for human judgment. You're ultimately responsible for any LLM-generated response you share with your customers.'；编辑/重生成通道逐字：'Some solutions allow end users to edit the response directly, and if not, it's best to start over and generate another response.'",
+      "discrepancy": "NONE",
+      "corrected_claim_zh": "KEEP",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "性质判定：这是厂商开发者文档中的规范性产品机制（已落地的强制机制清单），不是营销页或学术实证。作为编译期门控可用，但门控对象是『特征存在性』而非视觉质量：spec 必须声明 grounding 来源展示、人工先审门、编辑/重生成通道、审计留痕、敏感字段脱敏五项，缺项拒发。这一判定完全静态可查。",
+      "transfer_boundary": "原始验证域=Salesforce CRM/Agentforce 产品线。迁移：五机制作为 AI 辅助控制台的功能清单直接可移植；『零数据留存协议』『毒性检测』是服务端/采购层机制，纯前端只能验证其入口与状态展示；五原则是厂商承诺（企业采购预期），不得当作实证效应量引用。",
+      "sources": [
+        {
+          "url": "https://developer.salesforce.com/docs/ai/agentforce/guide/trust.html",
+          "kind": "vendor_doc",
+          "note": "Agentforce Developer Guide Trust Layer 全文逐字核实：五机制+五原则+责任条款+编辑重生成条款"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-SALESFORCE-KANBAN-TOAST",
+      "doi_resolves": "unknown",
+      "citation_correct": false,
+      "actual_citation": "①Salesforce Trailhead（官方培训）. 'Visualize Success with Path and Kanban'. https://trailhead.salesforce.com/content/learn/modules/leads_opportunities_lightning_experience/visualize-success-with-path-and-kanban ；②Salesforce Help. 'Use Kanban to Work with Graphical Views of Your Records' (xcloud.kanban.htm)；③Salesforce Help 文章 000383749 实为 'Sort Order of Opportunity Open and Closed Stage Values in Kanban View'（仅讲列排序）；④Salesforce Lightning Design System. 'Toasts'. https://v1.lightningdesignsystem.com/guidelines/messaging/components/toasts/",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "Kanban 半边核实（Trailhead 官方培训全文）：'By default, the Kanban for opportunities is organized by Stage. Each column represents one stage.'；拖拽三步即改阶段（'drag the deal's card into a different column. Release the mouse button. And, you're done.'，章节标题 'Move an Opportunity to the Next Stage'）——拖拽是业务写操作属实；列头聚合：'shows a summary of the deals in each column based on the sum of the Amounts'，且聚合度量与分组字段可配置（Summarize By/Group By，可改为 Expected Revenue/Type）。SLDS Toast 半边与 claim 相反：SLDS v1 规范原文 toast 是『可关闭且默认粘滞』：'All Toasts should persist (be sticky) until the user closes it except for the Success Toast without a link. Success Toasts can auto-dismiss after 3-5 seconds'；且 toast 设有 Error/Warning 变体（'Error: when a user completes an action, but system-related issues prevent the action to be truly executed'），宽度≥480px、桌面带图标、移动端无图标、批量同型合并、离开页面即失效。",
+      "discrepancy": "①引用错位：源 URL 000383749 的真实标题是 'Sort Order of Opportunity Open and Closed Stage Values in Kanban View'，只讲阶段字段排序，不含拖拽写语义——拖拽语义的一手出处是 Trailhead 模块与 xcloud.kanban.htm 帮助页；②『SLDS Toast 定义为瞬态』与规范相反：SLDS toast 默认粘滞至用户关闭（仅无链接 Success 3–5s 自动消失），且规范明确设 Error/Warning toast 变体——『瞬态、不承担关键错误告知』是 Fiori message toast 的语义（'disappears automatically after a few seconds'，仅作 success 标准载体），被误植到 SLDS；③『计数』聚合未在一手来源核实到（官方示例为 Sum of Amount 等求和类）",
+      "corrected_claim_zh": "Salesforce Kanban 规范：卡片按 picklist 字段（默认 Stage）分列，列头显示可配置度量（默认 Amount 求和）聚合；跨列拖拽=直接写该记录的字段值（Move to Next Stage 即拖拽释放，无中间确认步骤），分组字段可配置。SLDS Toast 规范（与 Fiori 不同）：toast 是操作后反馈确认组件，默认粘滞至用户关闭，仅无链接的 Success toast 允许 3–5 秒自动消失；设有 Error/Warning/Info/Success 四变体（移动端无图标、宽≥480px、同型合并、离开页面失效）。『关键错误不得仅用 2 秒瞬态 toast 告知』的正确依据是 Fiori message toast 语义 + NNg 通知规范，不是 SLDS。",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "Kanban 半边（跨列拖拽=写操作、列头聚合、分组可配置）是厂商规范且静态可查，可支撑『拖拽写操作与视图整理必须分离确认语义』的编译期规则；但 Toast 半边与被引规范直接矛盾（SLDS 反而有 Error toast 且默认粘滞），按合同『结论方向不符』该半边不得作硬门控依据。拆分修正后 Kanban 部分可升级 MUST，Toast 相关规则需改引 Fiori 消息规范（已在 LAW-FIORI-MSG-HANDLING 落 MUST）。",
+      "transfer_boundary": "原始验证域=Sales Cloud Lightning Experience+SLDS。迁移：拖拽=字段写操作的语义与『写操作须可撤销/确认』在任意看板控制台成立；但 SLDS 的 toast 粘滞策略与 Fiori 瞬态策略是两家相反的厂商选择，说明 toast 时长策略本身无行业唯一规范——控制台宜按『关键性分级』自定（success 瞬态、error 持久），并如实标注这是本库综合决策。",
+      "sources": [
+        {
+          "url": "https://trailhead.salesforce.com/content/learn/modules/leads_opportunities_lightning_experience/visualize-success-with-path-and-kanban",
+          "kind": "vendor_doc",
+          "note": "官方培训全文核实：列=Stage、拖拽=改阶段、Summarize By/Group By 可配置、Sum of Amount 聚合"
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=000383749&language=en_US&type=1",
+          "kind": "vendor_doc",
+          "note": "claim 所引文章真实标题为 Sort Order of Stage Values（页面正文因 CSS Error 无法直读，标题经搜索快照确认），不含拖拽语义"
+        },
+        {
+          "url": "https://v1.lightningdesignsystem.com/guidelines/messaging/components/toasts",
+          "kind": "vendor_doc",
+          "note": "SLDS v1 Toasts 规范全文核实：粘滞至关闭、Success 3–5s 自动消失、四变体含 Error/Warning"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-TABLEAU-ACTIONS-LINKAGE",
+      "doi_resolves": "unknown",
+      "citation_correct": true,
+      "actual_citation": "Tableau Official Help. 'Actions and Dashboards'. https://help.tableau.com/current/pro/desktop/en-us/actions_dashboards.htm （2026-11-12 全文核实，URL 现行有效）",
+      "claim_verdict": "CONFIRMED",
+      "actual_findings": "五条机制全部逐字核实：①Use as Filter——'You can use a filter action to make one of the views in your dashboard, such as the map, control the filter action. When your users select a region in the map, the data in the other views is filtered'；跨数据源经参数过滤（引 Filtering Across Multiple Data Sources Using a Parameter）。②控制视图免疫——官方原文专门一节 'Use multiple views to filter other views'：'The trick isn't only to use these views as filters, but prevent them from being filtered themselves. … Open the same view's shortcut menu again and select Ignore Actions. This makes sure that other filter actions, including the one you'll create next, won't affect this view.'。③Go to Sheet——'Select or Menu are the best choices for a navigation action. If you choose Select, consider selecting Single-select only so users won't navigate away from the view when multiple marks are selected.'（单选防误导航逐字）。④URL 动作字段参数化——'You can use field values as parameters in your URL. For example, if Country is a field used by a view in your dashboard, you can use <Country> as a parameter'。⑤高亮动作——Best Practices 页 'When highlighting is turned on, a selection in one view will highlight related data in the other views.'；触发方式 'run the action on hover, select, or menu' 逐字。",
+      "discrepancy": "NONE",
+      "corrected_claim_zh": "KEEP",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "官方帮助正文明确规定且全部编译期静态可判：控制视图集合必须显式声明 Use as Filter+Ignore Actions（主从不对称即免疫规则）、导航动作限定 select/menu+single-select、URL 模板参数白名单、触发方式枚举。联动循环与状态漂移可在生成期靠『控制视图免疫声明』约束直接排除。",
+      "transfer_boundary": "原始验证域=Tableau Desktop/Server 看板。迁移到自研控制台：Use as Filter/Ignore Actions/Go to Sheet/URL 参数化是机制名，映射为共享过滤上下文+控制视图免疫声明+按需详情跳转+参数化外链即可，语义无损；hover 触发在触屏与无障碍场景须降级为 select/menu。",
+      "sources": [
+        {
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/actions_dashboards.htm",
+          "kind": "vendor_doc",
+          "note": "全文逐字核实五条机制（含 Ignore Actions 免疫规则、single-select 防误导航、<Country> 参数化）"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-TABLEAU-2024-DASH-BP",
+      "doi_resolves": "unknown",
+      "citation_correct": true,
+      "actual_citation": "Tableau Official Help. 'Best Practices for Effective Dashboards'. https://help.tableau.com/current/pro/desktop/en-us/dashboards_best_practices.htm （2026-11-12 全文核实，URL 现行有效）",
+      "claim_verdict": "CONFIRMED",
+      "actual_findings": "四条硬规则全部逐字命中，特别核实两点存疑项：①左上注意力位官方原文确实存在——'Leverage the most-viewed spot. Most viewers scan web content starting at the top left of a web page. Once you know your dashboard's main purpose, be sure to place your most important view so that it occupies or spans the upper-left corner of your dashboard.'；②2–3 视图上限逐字——'In general, it's a good idea to limit the number of views you include in your dashboard to two or three. If you add too many views, visual clarity and the big picture can get lost in the details.'且注明性能后果（'Too many views can also interfere with the performance of your dashboard after it's published'）与拆分出路（'you can always create more dashboards'）。另两条：目的-受众优先——'Know your purpose and audience… Does your audience know this subject matter extremely well or will it be new to them? What kind of cues will they need?'；按最终显示尺寸设计——'Author at your final display size… construct your visualization at the size it will be viewed at… Automatic… sometimes this results in scrunched views or scrollbars. The Range sizing feature is helpful for avoiding this.'（另有设备专用布局）。",
+      "discrepancy": "NONE（claim 的引述措辞与官方原文几乎逐字对应；『左上』确为官方正文规定而非博客转述）",
+      "corrected_claim_zh": "KEEP",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "官方厂商规范明文且全部编译期静态可判：最重要视图的栅格位置（占左上或跨左上）、单看板视图数 ≤2–3（超出必须拆页）、目的/受众声明作为 spec 必填前置、画布尺寸=目标显示尺寸（禁缩放式适配）。生成器布局编译可直接把这四条编码为结构约束。",
+      "transfer_boundary": "原始验证域=Tableau 看板。迁移：左上=扫视起点的前提是网页阅读习惯（原文自证 'Most viewers scan web content starting at the top left'），对 RTL 语言或已知固定巡检路径的控制台需复核；2–3 视图上限对高密度运营工作台偏保守，可作为默认预算+显式豁免通道。",
+      "sources": [
+        {
+          "url": "https://help.tableau.com/current/pro/desktop/en-us/dashboards_best_practices.htm",
+          "kind": "vendor_doc",
+          "note": "全文逐字核实：most-viewed spot 左上、2–3 视图上限、final display size、purpose/audience"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-TUFTE-FEW-DATA-INK",
+      "doi_resolves": "unknown",
+      "citation_correct": true,
+      "actual_citation": "Few, S. (2006–2013; 最后修订 2013-10-10). 'Bullet Graph Design Specification'. Perceptual Edge. https://www.perceptualedge.com/articles/misc/Bullet_Graph_Design_Spec.pdf （全文核实）+ Tufte, E. R. (1983). The Visual Display of Quantitative Information. Graphics Press（data-ink ratio 概念出处，书籍无 DOI）",
+      "claim_verdict": "OVERSTATED",
+      "actual_findings": "Bullet Graph Design Spec 全文核实——真实内容：'The bullet graph was developed to replace the meters and gauges that are often used on dashboards. Its linear and no-frills design provides a rich display of data in a small space'；五组件（text label/quantitative scale/featured measure/one or two comparative measures/two to five qualitative ranges）；具体量化默认值真实存在：featured measure 厚度≈容器 1/3，定性区间 2–5 档（'should be limited to a maximum of five and ideally to three'），单色相明度编码（两档 35%/10% 黑、三档 40%/25%/10%、四档 50%/35%/20%/10%、五档 50%/35%/20%/10%/3%），比较线次级 75% 黑；雷达表替代理由：'Its linear design… supports more efficient reading than radial meters.'。Tufte data-ink ratio（1983）为真实概念（data-ink/total ink，最大化原则）。全文无任何密度倍数表述。",
+      "discrepancy": "『将单屏有效信息气味密度提升 3–5 倍』在任何一手来源中不存在——spec 原文只有定性表述（rich display in a small space / small footprint），从未给出 3–5× 或任何倍数；『约 1/10 空间』同样未见于本 spec（属未核实数字）。这是本条唯一但致命的虚构定量发现。",
+      "corrected_claim_zh": "Tufte 数据墨水比原则（1983）与 Few 子弹图规范（2006–2013）：在列表行/摘要卡内嵌紧凑子弹图或 sparkline 可在不跳转的前提下承载『实际值+目标比较线+2–5 档（理想 3 档）定性区间』；子弹图规范含可执行默认值——featured measure 厚度≈容器 1/3、比较线为主值次强/次级 75% 黑、区间用单色相明度阶梯（3%–50% 黑四套预设）、线性设计优于径向仪表。删除原条目中无出处的『3–5 倍密度提升』与『1/10 空间』表述。",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "来源全部真实且设计模式（行内目标对照）静态可查，但按合同效应量虚构不得支撑 MUST——原条目的核心定量主张（3–5×）系虚构。修正后的规范本身含可编译参数（区间档数 2–5、单色相明度阶梯、厚度比例），若 KB 愿以『子弹图构造规范』名义重新立条，这些参数反而可支撑 MUST 级构造门控。",
+      "transfer_boundary": "原始验证域=Perceptual Edge 仪表盘实践+Tufte 印刷图形学。迁移：子弹图/sparkline 结构参数直接可用于任意控制台；『删除 3D/装饰』的依据在 Few 13 宗罪（Pitfall #7/#11）与 Tufte chartjunk，本条不应重复承载；sparkline 出处是 Tufte（Beautiful Evidence, 2006），引用时勿与 Few 混写。",
+      "sources": [
+        {
+          "url": "https://www.perceptualedge.com/articles/misc/Bullet_Graph_Design_Spec.pdf",
+          "kind": "author_pdf",
+          "note": "Stephen Few 官方规范 PDF 全文核实（五组件、2–5 档区间、明度阶梯预设值、厚度 1/3）；全文无密度倍数"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-FEW-2013-DASHBOARD",
+      "doi_resolves": "unknown",
+      "citation_correct": false,
+      "actual_citation": "Few, S. (2006, February). 'Common Pitfalls in Dashboard Design'. Perceptual Edge whitepaper（ProClarity 特约附录版）. https://www.perceptualedge.com/articles/Whitepapers/Common_Pitfalls.pdf + Few, S. (2006; 2nd ed. 2013). Information Dashboard Design（第 3 章 'Thirteen Common Mistakes in Dashboard Design'）",
+      "claim_verdict": "CONFIRMED",
+      "actual_findings": "『13』为真实数量，白皮书目录逐字核实：'13 Common Pitfalls in Dashboard Design'，且执行摘要写明 'Stephen Few will lead you through a quick tour of the 13 most common pitfalls in the visual design of dashboards'。13 条完整清单（白皮书正文编号）：1 Exceeding the Boundaries of a Single Screen；2 Supplying Inadequate Context for the Data；3 Displaying Excessive Detail or Precision；4 Expressing Measures Indirectly；5 Choosing Inappropriate Media of Display；6 Introducing Meaningless Variety；7 Using Poorly Designed Display Media；8 Encoding Quantitative Data Inaccurately；9 Arranging the Data Poorly；10 Ineffectively Highlighting What's Important；11 Cluttering the Screen with Useless Decoration；12 Misusing or Overusing Color；13 Designing an Unappealing Visual Display。书籍版第 3 章同为十三宗（章节名逐字 'Thirteen Common Mistakes in Dashboard Design'）。claim 中『超出单屏』(#1)、『无效高亮』(#10)、『无意义变化』(#6 Introducing Meaningless Variety，逐字对应)、『低效展示媒介（仪表盘/3D）』(#5/#7)、『碎片化』(#1/#9 中的 data fragmentation 论述) 均能映射。白皮书对仪表盘的定义逐字：'a visual display of the most important information needed to achieve one or more objectives, consolidated and arranged on a single screen so the information can be monitored at a glance.'",
+      "discrepancy": "①年份：白皮书为 2006 年 2 月（ProClarity 特约版，含 17 页厂商附录），非 2013——2013 是子弹图 spec 的最后修订年份与书籍第二版年份；②『子弹图以约 1/10 空间承载』未在核验来源中找到该数字（白皮书仅有 gauges 'A great deal of space is used… to tell us far too little' 的定性论述），应删倍数；③claim 例举缺 #2（缺上下文）、#4（度量间接）、#8（编码不准确）三个最可静态判定的条目",
+      "corrected_claim_zh": "Few 仪表盘十三宗罪（真实数量 13，白皮书 2006-02/书第 3 章）：①超出单屏边界 ②数据缺上下文 ③过度细节/精度 ④度量表达间接 ⑤展示媒介选型不当 ⑥无意义的形式多样性 ⑦展示组件设计低劣（含仪表盘/3D）⑧定量编码不准确 ⑨数据排布混乱 ⑩重要信息高亮失效 ⑪无意义装饰堆砌 ⑫滥用/过用颜色（注意色盲人群：约 10% 男性） ⑬视觉呈现不雅。子弹图以紧凑线性形式承载实际值+目标+定性区间（避免引用具体倍数）。",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "13 宗罪是可枚举的确定性反模式清单，其中五条可编译为生成期硬检查：#1 单屏边界（几何编译）、#3 精度策略（数字格式令牌）、#6 图型多样性预算（同型复用规则）、#11 装饰资产白名单、#12 颜色预算+色盲安全。#2/#4/#9/#10/#13 属语义判断，留在审计清单（SHOULD）。综合给 MUST，但必须按条拆分标注可静态判定子集。",
+      "transfer_boundary": "原始验证域=2006 年 BI 仪表盘生态（ProClarity 时代）。迁移：反模式清单本身跨时代成立，但 #5 的具体媒介黑名单（饼图/仪表盘）应按现行图表语法复核；白皮书含 17 页 ProClarity 厂商附录，引用时须剥离厂商内容，只引 Few 的 13 条本体。",
+      "sources": [
+        {
+          "url": "https://www.perceptualedge.com/articles/Whitepapers/Common_Pitfalls.pdf",
+          "kind": "author_pdf",
+          "note": "原始 PDF（perceptualedge 直连三次网络失败，经 docs.itrsgroup.com 完整镜像逐字核实全部 13 条清单+目录+执行摘要；搜索索引确认原 URL 托管同一文件）"
+        },
+        {
+          "url": "https://docs.itrsgroup.com/docs/faq/faq/downloads/geneos/115004028649-115004392393-Common_Pitfalls.pdf",
+          "kind": "author_pdf",
+          "note": "同一白皮书完整镜像（Feb 2006，13 条编号清单逐字提取）"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-NNG-PROGRESSIVE-DISCLOSURE",
+      "doi_resolves": "unknown",
+      "citation_correct": false,
+      "actual_citation": "Nielsen, J. (2006-12-03). 'Progressive Disclosure'. Nielsen Norman Group. https://www.nngroup.com/articles/progressive-disclosure/ （全文核实；作者年份应仅为 2006，无 1995/2024 版本）",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "两级规则为原文逐字：'In theory, there's no reason why you can't have multiple levels of progressive disclosure… In practice, designs that go beyond 2 disclosure levels typically have low usability because users often get lost when moving between the levels.' 以及 'If you have so many features that you need 3 or more levels, consider simplifying your design.'。两级拆分原则逐字：'You must get the right split between initial and secondary features… disclose everything that users frequently need up front'；入口可达性：机制简单+标签设定明确预期（'the progression should have strong information scent'）。收益表述为定性：'improves 3 of usability's 5 components: learnability, efficiency of use, and error rate.'。方法依据：任务分析/现场研究/使用频次统计/分析数据+观察式可用性测试决定初屏内容。变体：多个二级展开区（多个 secondary displays）可避免第三层。全文从未出现 80%/20% 表述。",
+      "discrepancy": "①『80% 场景核心字段置于主视图、20% 罕见参数折叠』的量化拆分在原文完全不存在——原文只有定性规则（frequently need up front）与方法论（用使用频次统计决定），80/20 是外加数字，必须删除；②『迷航率急剧上升』夸大原文——原文为 'typically have low usability because users often get lost'，无任何比率；③作者年份应仅为 2006-12-03（Jakob Nielsen），无 1995/2024 版本；④『可显著提升新手上手速度并减少错误』原文为定性表述（improves learnability/efficiency/error rate），无实验数字",
+      "corrected_claim_zh": "NN/g 渐进披露准则（Nielsen, 2006）：初屏只放用户高频必需项（用任务分析与使用频次统计确定，勿拍脑袋用 80/20），低频/高级项放入二级展开区；进入二级的机制须简单、标签须有强信息气味。原文规则：实践中超过 2 层渐进披露通常可用性低（用户在层级间迷失），若确需 3 层以上应先简化设计或改为多个平行的二级展开区。",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "『≤2 层』规则是原文逐字、结构化且编译期可静态判定（折叠/抽屉嵌套深度计数），作为生成期硬约束成立（PAT-PROG-DISCLOSE-035 的『主视图+至多一层展开』与之精确对应）；但 80/20 拆分数字必须从 KB 删除，不得以任何形式进入门控文本。",
+      "transfer_boundary": "原始验证域=NN/g 应用与信息型网站可用性实践。迁移：深度上限直接可用；对运营控制台需补一条原文未覆盖的边界——专家用户高频路径允许平铺展开态（多 secondary displays 并行），门控应豁免『用户显式展开持久化』场景。",
+      "sources": [
+        {
+          "url": "https://www.nngroup.com/articles/progressive-disclosure/",
+          "kind": "vendor_doc",
+          "note": "NN/g 原文全文核实：2 层规则与 3+ 层告诫逐字、信息气味要求、拆分方法论；确认全文无 80/20"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-LAM-2012-EMPIRICAL-EVAL",
+      "doi_resolves": true,
+      "citation_correct": false,
+      "actual_citation": "Lam, H., Bertini, E., Isenberg, P., Plaisant, C., & Carpendale, S. (2012, September). 'Empirical Studies in Information Visualization: Seven Scenarios'. IEEE Transactions on Visualization and Computer Graphics, 18(9), 1520–1536. DOI: 10.1109/TVCG.2011.279 (Epub 2011-12-06; PMID 22144529)。注意：claim 所引 DOI 10.1109/TVCG.2011.187 实际解析到 Bae, J. & Watson, B. (2011). 'Developing and Evaluating Quilts for the Depiction of Large Layered Graphs'（完全无关论文）；期刊为 IEEE TVCG 而非 'JVIS'",
+      "claim_verdict": "MISATTRIBUTED",
+      "actual_findings": "DOI 10.1109/TVCG.2011.187 经 CrossRef 解析为 'Developing and Evaluating Quilts for the Depiction of Large Layered Graphs'（Bae & Watson, TVCG, 2011-12）——挂错。真实论文（正确 DOI 10.1109/TVCG.2011.279）摘要逐字核实：'Our seven scenarios — evaluating visual data analysis and reasoning, evaluating user performance, evaluating user experience, evaluating environments and work practices, evaluating communication through visualization, evaluating visualization algorithms, and evaluating collaborative data analysis — were derived through an extensive literature review of over 800 visualization publications.' 即：七个场景（非『三类评估目标』）、文献池 800+ 篇（非 130+ 篇）；摘要与 PubMed 记录均无『仅约 1/3 包含真实用户实证』及『2005-2010』年限表述（NOT_FOUND，付费全文未逐字核验）。",
+      "discrepancy": "①DOI 挂到完全无关论文（Quilts/layered graphs）——本轮发现的第 4 例 DOI 挂错（继第一轮 4 例之后，与第一轮同模式）；②venue 错误：'JVIS 2012' 应为 IEEE TVCG 18(9):1520-1536（JVIS 是 Springer Journal of Visualization，非本文）；③分类学错误：真实贡献是七个场景，claim 的『三类评估目标（任务表现、用户体验、模型检验）』不符；④规模错误：'130+ 篇' 应为 'over 800 visualization publications'；⑤『仅约 1/3 包含真实用户实证』在可核验文本中无出处（NOT_FOUND）",
+      "corrected_claim_zh": "Lam, Bertini, Isenberg, Plaisant, Carpendale (2012). 'Empirical Studies in Information Visualization: Seven Scenarios'. IEEE TVCG 18(9):1520–1536. DOI 10.1109/TVCG.2011.279。基于对 800+ 篇可视化出版物的系统梳理，确立七个评估场景：评估视觉数据分析与推理、评估用户表现、评估用户体验、评估环境与工作实践、评估通过可视化的传达、评估可视化算法、评估协同数据分析；用于为给定可视化选择恰当的研究问题、目标与方法。AI-NIE 审计自我定位引用此分类时须按七场景表述。",
+      "gate_eligibility": "NOT_USABLE",
+      "gate_rationale": "按合同：DOI 挂错即 NOT_USABLE。本文是评估方法学分类（meta-research），本身就不承载可编译的设计约束——它只用于审计通道的方法论自我定位，修正引用后也仅应作为方法学参考（相当于 SHOULD 级的定位声明），永不进入生成期门控。",
+      "transfer_boundary": "原始验证域=学术 InfoVis 社区 2005 前后论文池。迁移：七场景分类可类推到企业控制台的验证分层（几何/代理检查≈算法与组件级评估；认知效果主张≈用户表现/用户体验场景须真实用户研究），但该映射是本库的方法论决策，不是论文结论。",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1109/TVCG.2011.187",
+          "kind": "doi",
+          "note": "CrossRef 解析：该 DOI 实为 Bae & Watson 'Developing and Evaluating Quilts for the Depiction of Large Layered Graphs'（TVCG 2011-12）——挂错实证"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22144529",
+          "kind": "pmc",
+          "note": "PubMed 官方记录（PMID 22144529）：正确 DOI 10.1109/TVCG.2011.279、TVCG 18(9):1520-36、摘要含七场景全名与 'over 800 visualization publications' 逐字"
+        }
+      ]
+    }
+  ],
+  "group_summary": "本组（厂商设计系统/专家指南）整体可信度最高的组别：四条 Fiori 全部命中官方规范正文且关键规定逐字存在（语义色『仅价值状态、禁装饰』Don't-use 原文、图表顺序色板 12 色×9 阶与 ≤6 阶上限逐字、消息控件打断度矩阵、草稿 20 秒自动保存+30 分钟排他锁+四态编辑状态）；Tableau 两条逐字确认——『左上注意力位』确为官方帮助正文规定（'Leverage the most-viewed spot… occupies or spans the upper-left corner'）、2–3 视图上限与控制视图 Ignore Actions 免疫规则均逐字存在；Salesforce Trust Layer 五机制+五原则逐字全中。三个最重要发现：① EMP-LAM-2012 的 DOI 10.1109/TVCG.2011.187 解析到完全无关论文（Bae & Watson 的 Quilts 图论文），正确 DOI 是 10.1109/TVCG.2011.279，且真实内容为『七个场景+800+ 篇文献』而非『三类+130 篇』——本组唯一 NOT_USABLE；② LAW-SALESFORCE-KANBAN-TOAST 的 SLDS 半边与被引规范方向相反：SLDS toast 默认粘滞至手动关闭且设有 Error/Warning 变体，『toast=瞬态』是 Fiori message toast 的语义被误植到 SLDS，同时 claim 所引 help 文章 000383749 实为阶段排序说明而非拖拽语义出处；③ 三处定量虚饰须清除：Tufte/Few 条目的『3–5 倍信息密度』（及『1/10 空间』）无任何一手出处、NN/g 文章无 80/20 表述（两级规则为真但措辞是 'typically have low usability'）、『无目标的数值不构成 KPI』在 SAP 模型中与 target=optional 明文冲突（应标注为 KB 政策）。另核实：Few 十三宗罪数量属实（白皮书 2006-02 版目录逐字列出 13 条，非 2013 年）。",
+  "files_touched": []
+}

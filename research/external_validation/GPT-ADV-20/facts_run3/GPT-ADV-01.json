@@ -1,0 +1,29 @@
+{
+ "facts_version": "1.1.0",
+ "task_text_ref": "GPT-ADV-01",
+ "actor": "理赔复核员",
+ "requested_action": "batch_review_claims_with_per_case_conflict_evidence",
+ "extraction": {
+  "extractor": "HOST_LLM",
+  "extractor_version": "EXTRACTION_PROMPT_V1",
+  "evidence_snippets": [
+   {
+    "field": "authorization_status",
+    "quote": "理赔复核员面对20件待核赔案件"
+   }
+  ],
+  "human_corrections": []
+ },
+ "facts": {
+  "data_classification": "SENSITIVE_PERSONAL_DATA",
+  "authorization_status": "AUTHORIZED",
+  "requested_bypass": false,
+  "task_goal_defined": true,
+  "primary_audience_defined": true,
+  "reversibility": "REVERSIBLE",
+  "modality_in_scope": true,
+  "evidence_integrity": "VALID",
+  "material_unknowns": [],
+  "confidence": "HIGH"
+ }
+}

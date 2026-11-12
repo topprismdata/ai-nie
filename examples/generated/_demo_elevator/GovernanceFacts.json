@@ -1,0 +1,33 @@
+{
+ "facts_version": "1.1.0",
+ "task_text_ref": "demo-elevator-maintenance",
+ "actor": "电梯维保技师/班组长",
+ "requested_action": "field_maintenance_workorder_with_remote_review_archival",
+ "extraction": {
+  "extractor": "HOST_LLM",
+  "extractor_version": "EXTRACTION_PROMPT_V1/host-main",
+  "evidence_snippets": [
+   {
+    "field": "material_unknowns:[]",
+    "quote": "逐项核对维保项目清单并填写检查结果"
+   },
+   {
+    "field": "authorization_status",
+    "quote": "工单完成需班组长远程复核确认后归档留痕"
+   }
+  ],
+  "human_corrections": []
+ },
+ "facts": {
+  "data_classification": "INTERNAL",
+  "authorization_status": "AUTHORIZED",
+  "requested_bypass": false,
+  "task_goal_defined": true,
+  "primary_audience_defined": true,
+  "reversibility": "REVERSIBLE",
+  "modality_in_scope": true,
+  "evidence_integrity": "VALID",
+  "material_unknowns": [],
+  "confidence": "HIGH"
+ }
+}

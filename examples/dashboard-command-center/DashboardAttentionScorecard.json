@@ -1,0 +1,55 @@
+{
+  "metric_nature": "ENGINEERING_PROXY_SCORECARD_NOT_CALIBRATED_COGNITIVE_LOAD",
+  "scorecard": {
+    "color_congestion_R_sat_component_ratio": {
+      "value": 0.25,
+      "denominator": 4,
+      "heuristic_target": "<=0.15 (engineering heuristic, NOT scientific law)",
+      "flag": true
+    },
+    "salience_value_alignment_proxy": {
+      "value": 0.95,
+      "target": ">=0.70 (diagnostic goal)",
+      "flag": false,
+      "note": "S=component area x contrast weight; V=independent TaskContract risk weights; proxy only"
+    },
+    "sa_level_structure": {
+      "level1_exception_strip": true,
+      "level2_threshold_context": true,
+      "level3_projection_countdown": true,
+      "flag": false
+    },
+    "kanban_card_chunk_budget": {
+      "value": 4,
+      "candidate_template": "<=4 chunks (PROVISIONAL, calibrate with scan-time tests)",
+      "flag": false
+    },
+    "wip_and_aging_signals": {
+      "column_wip_headers": true,
+      "overlimit_highlight": true,
+      "aging_badges": true,
+      "flag": false
+    },
+    "alert_governance": {
+      "dedupe_merge_visible": true,
+      "critical_never_auto_dismiss": true,
+      "snooze_requires_reason": true,
+      "flag": false
+    },
+    "freshness_and_temporal_control": {
+      "freshness_badge": true,
+      "pause_control": true,
+      "event_vs_ingest_time": true,
+      "flag": false
+    },
+    "cross_view_linkage": {
+      "shared_filter_sync": true,
+      "lens_switch_preserves_context": true,
+      "flag": false
+    }
+  },
+  "flagged": [
+    "color_congestion_R_sat_component_ratio"
+  ],
+  "verdict": "REVIEW_FLAGS"
+}

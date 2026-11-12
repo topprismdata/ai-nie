@@ -1,0 +1,48 @@
+{
+  "slug": "gen-adv21-12-coldchain",
+  "verdict": "PASS",
+  "total_checks": 7,
+  "failures": 0,
+  "checks": [
+    {
+      "check_id": "R1-FSM",
+      "detail": "{\"loading\":true,\"normal\":true,\"empty\":true,\"validation_error\":true,\"permission_blocked\":true,\"review",
+      "status": "PASS"
+    },
+    {
+      "check_id": "R4-NO-PREMATURE",
+      "detail": "",
+      "status": "PASS"
+    },
+    {
+      "check_id": "R2-COVISIBLE",
+      "detail": "ev-01,ev-02",
+      "status": "PASS"
+    },
+    {
+      "check_id": "R3-GUARD",
+      "detail": "validation_error",
+      "status": "PASS"
+    },
+    {
+      "check_id": "R5-GATE",
+      "detail": "flag=false state=success",
+      "status": "PASS"
+    },
+    {
+      "check_id": "R5b-SUCCESS",
+      "detail": "",
+      "status": "PASS"
+    },
+    {
+      "check_id": "R7-TRACE",
+      "detail": "events=7",
+      "status": "PASS"
+    }
+  ],
+  "environment": {
+    "browser": "Chromium/CDP(headless)",
+    "viewport": "1440x900"
+  },
+  "timestamp_utc": "2026-11-08T12:39:41.862Z"
+}

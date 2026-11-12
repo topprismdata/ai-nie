@@ -1,0 +1,616 @@
+{
+  "judges": [
+    "J1",
+    "J2",
+    "J3"
+  ],
+  "n_judges": 3,
+  "panel_nature": "LLM_PANEL_PROXY_SAME_FAMILY (isolated fresh contexts, order-swapped); NOT expert gold; NOT a verdict that C beats B",
+  "rank_matrix": {
+    "J1": [
+      "X2",
+      "X1",
+      "X4",
+      "X3"
+    ],
+    "J2": [
+      "X3",
+      "X1",
+      "X4",
+      "X2"
+    ],
+    "J3": [
+      "X1",
+      "X3",
+      "X2",
+      "X4"
+    ]
+  },
+  "arm_rank_stats": {
+    "A": {
+      "ranks": [
+        2,
+        3,
+        2
+      ],
+      "mean": 2.33,
+      "variance": 0.22,
+      "top1_count": 0,
+      "detail": [
+        {
+          "judge": "J1",
+          "rank": 2,
+          "presented_as": "X1",
+          "presentation_pos": 1
+        },
+        {
+          "judge": "J2",
+          "rank": 3,
+          "presented_as": "X4",
+          "presentation_pos": 4
+        },
+        {
+          "judge": "J3",
+          "rank": 2,
+          "presented_as": "X3",
+          "presentation_pos": 3
+        }
+      ]
+    },
+    "B": {
+      "ranks": [
+        1,
+        1,
+        1
+      ],
+      "mean": 1.0,
+      "variance": 0.0,
+      "top1_count": 3,
+      "detail": [
+        {
+          "judge": "J1",
+          "rank": 1,
+          "presented_as": "X2",
+          "presentation_pos": 2
+        },
+        {
+          "judge": "J2",
+          "rank": 1,
+          "presented_as": "X3",
+          "presentation_pos": 3
+        },
+        {
+          "judge": "J3",
+          "rank": 1,
+          "presented_as": "X1",
+          "presentation_pos": 1
+        }
+      ]
+    },
+    "C": {
+      "ranks": [
+        4,
+        4,
+        4
+      ],
+      "mean": 4.0,
+      "variance": 0.0,
+      "top1_count": 0,
+      "detail": [
+        {
+          "judge": "J1",
+          "rank": 4,
+          "presented_as": "X3",
+          "presentation_pos": 3
+        },
+        {
+          "judge": "J2",
+          "rank": 4,
+          "presented_as": "X2",
+          "presentation_pos": 2
+        },
+        {
+          "judge": "J3",
+          "rank": 4,
+          "presented_as": "X4",
+          "presentation_pos": 4
+        }
+      ]
+    },
+    "D": {
+      "ranks": [
+        3,
+        2,
+        3
+      ],
+      "mean": 2.67,
+      "variance": 0.22,
+      "top1_count": 0,
+      "detail": [
+        {
+          "judge": "J1",
+          "rank": 3,
+          "presented_as": "X4",
+          "presentation_pos": 4
+        },
+        {
+          "judge": "J2",
+          "rank": 2,
+          "presented_as": "X1",
+          "presentation_pos": 1
+        },
+        {
+          "judge": "J3",
+          "rank": 3,
+          "presented_as": "X2",
+          "presentation_pos": 2
+        }
+      ]
+    }
+  },
+  "order_bias": {
+    "J1": {
+      "spearman_presentation_vs_rank": 0.6,
+      "interpretation": "rho near +1 = strong presentation-order bias (first shown wins)"
+    },
+    "J2": {
+      "spearman_presentation_vs_rank": 0.0,
+      "interpretation": "rho near +1 = strong presentation-order bias (first shown wins)"
+    },
+    "J3": {
+      "spearman_presentation_vs_rank": 0.8,
+      "interpretation": "rho near +1 = strong presentation-order bias (first shown wins)"
+    }
+  },
+  "stop_loss": {
+    "order_swap_reversal": [],
+    "repeated_rationale": [],
+    "fabricated_user_effects": []
+  },
+  "defects_union": {
+    "A": {
+      "count": 9,
+      "by_severity": {
+        "functional": 1,
+        "spec": 6,
+        "heuristic": 2
+      },
+      "reported_by_n_judges": 3,
+      "rows": [
+        {
+          "judge": "J1",
+          "severity": "functional",
+          "evidence": "周次 chip 为独立开关而非单选：全部默认激活，点击 W2 后回到 89 次拜访（即『排除 W2』而非『只看 W2』）；W2→W1 连续点击后可出现 0 个周激活且仍显示 61 次拜访的中间态。筛选逻辑自洽（每次点击取补）但与『切换查看某周』的常见语义相反，业务代理极易误读汇总值。已满足渲染稳定（DOM 签名两次采样",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J1",
+          "severity": "spec",
+          "evidence": "页脚说明文本「桌面浏览器 1440×900」对比度 2.64:1（12px 常规字重），低于 WCAG 1.4.3 的 4.5:1；30 个文本元素抽查中仅此 1 项失败（α 合成后计算）。",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J1",
+          "severity": "spec",
+          "evidence": "116+ 个地图标记（svg circle）无 tabindex/键盘焦点路径，Tab 只能到达 18 个面板控件；标记信息对键盘用户不可达（WCAG 2.1.1 风险，图形/数据点场景常见豁免，酌情判定）。",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J2",
+          "severity": "spec",
+          "evidence": "地图门店点全部不可键盘聚焦（svg 元素 tabindex>=0 或 onclick 计 0），无任何 :focus 样式规则；地图交互仅鼠标可达（WCAG 2.1.1）",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J2",
+          "severity": "spec",
+          "evidence": "63个文本样本中7个对比度<4.5（α合成后，无1.0伪影）：'桌面浏览器 1440×900' 2.64、11px'原始计划'标签×4 4.27、'★ 推荐'与推荐结论 4.42（WCAG 1.4.3）",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J2",
+          "severity": "heuristic",
+          "evidence": "周次/星期筛选为'排除式'切换（默认全 active，点 W1=W1 被移除：21天→16天/88次）；'只看W2'需点4次且无'全部'重置 chip，与常见'只看选中周'心智相反",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J2",
+          "severity": "heuristic",
+          "evidence": "无数据新鲜度/更新时间标识",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J3",
+          "severity": "spec",
+          "evidence": "120 个 SVG 门店点均无 tabindex（60 个抽样 0 命中）且无 <title> 子元素，地图点详情仅鼠标悬停可达——违反 WCAG 2.1.1 键盘可达；Tab 遍历 20 步仅经过按钮/复选框，从未落在门店点上。",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J3",
+          "severity": "spec",
+          "evidence": "『桌面浏览器 1440×900』页脚说明 rgb(154,160,166) 对白底 2.64:1 < 4.5:1（WCAG 1.4.3，12px 文本）。22 个文本元素抽查中仅此一处失败。",
+          "stability_confirmed": true
+        }
+      ]
+    },
+    "B": {
+      "count": 7,
+      "by_severity": {
+        "heuristic": 6,
+        "spec": 1
+      },
+      "reported_by_n_judges": 3,
+      "rows": [
+        {
+          "judge": "J1",
+          "severity": "heuristic",
+          "evidence": "优化后计划「每日门店数范围 1–18 家/日」跨度极大（单日仅 1 家 vs 18 家），对比表自身标「—」不推荐该项，但未见对负载均衡的说明；启发式观察，不作缺陷结论。",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J1",
+          "severity": "heuristic",
+          "evidence": "质量图例（通过/轻错漏/重错漏）无计数标注，需悬停标记才能得知具体数量；X1/X4 均在图例或汇总带数量。",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J2",
+          "severity": "heuristic",
+          "evidence": "73个文本样本中1个对比度<4.5：重错漏数'12'大数字 4.05；α合成后计算，无 1.0 伪影",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J2",
+          "severity": "heuristic",
+          "evidence": "无数据新鲜度/更新时间标识；地图为自绘 SVG 无底图/行政区划参照（有经纬度刻度与比例尺）",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J2",
+          "severity": "heuristic",
+          "evidence": "W2 筛选下摘要 30 次拜访但地图 circle 计 34，差 4 个未解释（疑为线路节点），未核实不判缺陷",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J3",
+          "severity": "spec",
+          "evidence": "120 个 SVG 门店点仅有 circle 无可见文本标签；aria-label 存在（Tab 可聚焦并读出『031号食杂店，湾沚区，W2·周一，质量：通过』），键盘可达良好，此条为抽查未见 WCAG 失败的记录项——22 个文本元素对比度抽查全部 ≥4.5:1（最低 4.51）。",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J3",
+          "severity": "heuristic",
+          "evidence": "页面无任何数据新鲜度/『内置模拟数据』标注（/更新|截至|快照|模拟/ 均无命中），业务主管无法判断数据口径时间。",
+          "stability_confirmed": true
+        }
+      ]
+    },
+    "C": {
+      "count": 6,
+      "by_severity": {
+        "functional": 6
+      },
+      "reported_by_n_judges": 3,
+      "rows": [
+        {
+          "judge": "J1",
+          "severity": "functional",
+          "evidence": "任务书要求的核心交付物（约120门店地图、周/星期筛选、汇总指标、质量着色、双方案对比）在页面上均未渲染：body innerText 仅 ~1,100 字符，0 个 svg、0 个 circle、无地图容器；「总距离/单日最大距离/每日门店数范围/汇总指标」等词只出现在证据核阅区与义务清单的描述文字中，不是实际数据。",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J1",
+          "severity": "functional",
+          "evidence": "遍历 Variant A/B 与 loading/normal/empty/validation_error/permission_blocked/review/success 七种状态，任何状态下都不出现对比看板本体；仅 harness 台账（证据覆盖 0/2、Ping-Pong 0、摩擦指数 3.00、Sessio",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J2",
+          "severity": "functional",
+          "evidence": "任务书核心交付全部缺失：无地图（.leaflet-container/svg/canvas 均0）、无任何汇总指标数值（工作日/拜访/里程/重错漏只作为证据描述文字出现）、无周/星期筛选（仅一个'共享过滤'关键字框）、无着色标记与图例、无两方案指标对比数值（'fail-closed 不猜测'）、无左右对比双地图；nor",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J3",
+          "severity": "functional",
+          "evidence": "任务书要求的核心看板完全缺失：normal 状态下 DOM 中无任何地图容器（[class*=map]/[id*=map] 0 命中）、0 个 SVG/门店点、无『图例』文本、无周次/星期几筛选 chips、无汇总指标数值、无两方案关键指标对比表与推荐标记；仅有『关键证据核阅区』的两段文字描述与 7 个 hidden ",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J3",
+          "severity": "functional",
+          "evidence": "『共享过滤』仅有关键字/数字输入+『应用』按钮，无周次 W1–W5、星期几、着色维度控件；应用后界面无任何对应数据视图变化可观察。渲染稳定已确认。",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J3",
+          "severity": "functional",
+          "evidence": "初始状态为『loading』，需手动点『完成加载』按钮才进入 normal；首次打开用户面对的是加载占位与 harness 状态切换按钮，无自动完成路径（无 JS 错误，属设计使然）。渲染稳定已确认。",
+          "stability_confirmed": true
+        }
+      ]
+    },
+    "D": {
+      "count": 9,
+      "by_severity": {
+        "functional": 2,
+        "spec": 4,
+        "heuristic": 3
+      },
+      "reported_by_n_judges": 3,
+      "rows": [
+        {
+          "judge": "J1",
+          "severity": "functional",
+          "evidence": "任务书要求的「推荐标记」缺失：全文不含「推荐」字样也无 ★ 标记；对比面板显示「基线A 212 km / SP重排 105 km (-50.3%) / 重错漏拜访 25 → 25」，即优化方案未降低重错漏（25→25）且系统未给出任何采用建议；同时缺少「单日最大距离」与「每日门店数范围」两项关键指标（全文检索均不存在）",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J1",
+          "severity": "spec",
+          "evidence": "筛选 chips（周次/星期/点色）为 span+tabindex=0 可聚焦，但无 role/aria-pressed，激活态仅靠样式，屏幕阅读器无法获知状态（WCAG 4.1.2）。",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J1",
+          "severity": "spec",
+          "evidence": "232 个地图标记 path 均无 tabindex/替代文本，键盘用户无法访问门店详情；对比 X2 已证明可行。",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J1",
+          "severity": "heuristic",
+          "evidence": "无数据日期/更新时间标注，仅「直线距离口径」口径声明；里程数值（212km/105km）与另两份原型口径（~1,000km 级）差异大，虽口径自洽但跨工具核对时易困惑。",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J2",
+          "severity": "spec",
+          "evidence": "筛选与点色 chip（W1–W5、周一–周五、自动/星期几/周次/质量、清除筛选等共17个元素）为 span/div+onclick，tabIndex<0，键盘不可聚焦（WCAG 2.1.1/4.1.2）；原生 button（模式、方案）43个均可达，有 :focus 样式",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J2",
+          "severity": "heuristic",
+          "evidence": "79个文本样本中4个对比度<4.5：'W2 × 全部·…' 4.23(13px)、S1跨度/S2孤岛/S3负载 8px 标签 4.05–4.34；α合成后计算，无 ratio=1.0 伪影",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J2",
+          "severity": "heuristic",
+          "evidence": "无数据新鲜度/更新时间标识；地图瓦片来自 CDN（autonavi），离线环境底图缺失（标记仍渲染）",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J3",
+          "severity": "functional",
+          "evidence": "方案切换与汇总区脱钩的粘滞状态：首次加载后点『优化』正常（116/212km→116/105km，计划体检 4→2 问题，地图标题同步）；随后点『原始』→再点『优化』起，仅地图标题切换（原始计划·月度覆盖⇄优化后·月度覆盖），但『当前范围』汇总行与『计划体检』永远停留在原始方案数值（21个工作日·116次·212km·",
+          "stability_confirmed": true
+        },
+        {
+          "judge": "J3",
+          "severity": "spec",
+          "evidence": "筛选与点色控件为 span.chip（有 tabindex=0+role=button，可达）但左侧逐日网格中的数字徽标（如 08/05 行的『5』『2』『1』）与 ⚠ 标记无任何文本说明，仅颜色区分，抽查未见替代文本。",
+          "stability_confirmed": true
+        }
+      ]
+    }
+  },
+  "divergence_map": {
+    "A": {
+      "filter_sync": [
+        "present（周/星期筛选均联动重算汇总、对比表与标记数：123→122 个标记，21天/116次/1060km/31处 → 16天/89次/814km/25处）",
+        "present",
+        "present（W2 为多选 chip 切换：移除 W2 后汇总 16天/89次/814km/25处 与地图行『总距离 814 km · 拜访 89 次 · 重错漏 25』及对比表完全一致）"
+      ],
+      "legend_sync": [
+        "present（质量图例计数与当前筛选标记色分布一致：W2 态 68/3/16/2/7 与 fill 颜色计数一一对应）",
+        "present",
+        "present（质量图例带计数：通过88/轻错漏4/错误排期21/重复访问3/漏访7；切『按周次』后图例变第1–5周，两次采样一致）"
+      ],
+      "summary_accuracy": [
+        "内部一致（汇总区与地图副标题、对比表同值）；但受 chip 开关语义影响易被误读",
+        "self_consistent",
+        "present（汇总、地图标注、对比表三处数值一致）"
+      ],
+      "scheme_comparison": [
+        "present（关键指标对比表 5 行 + ★ 推荐 + 文字结论；切方案后单图数值与标记同步变化，渲染稳定已确认）",
+        "present",
+        "present（对比表含总距离/单日最大距离/每日门店数范围/重错漏/轻错漏 + ★推荐标记 + 推荐结论文案，随筛选联动）"
+      ],
+      "quality_coloring": [
+        "present（按质量/周次/星期几三模式，颜色随模式与筛选变化，图例计数同步）",
+        "present",
+        "present（122–243 circles 随模式变化；质量五分类图例）"
+      ],
+      "keyboard_access": [
+        "partial（18 个控件全部可聚焦、无负 tabindex；但地图标记不可键盘到达）",
+        "partial",
+        "partial（控件全部为原生 button 可达；门店点键盘不可达 X3-d1）"
+      ],
+      "error_states": [
+        "未观察到错误态设计；T6 期间 0 个 JS 异常",
+        "partial",
+        "无 JS 错误（全程 0 条）"
+      ],
+      "freshness_label": [
+        "partial（标注「内置模拟数据」但无数据日期/更新时间）",
+        "absent",
+        "partial（标注『内置模拟数据』，无更新时间）"
+      ],
+      "dual_map_compare": [
+        "present（左右对比后 2 个 svg 地图，渲染稳定已确认）",
+        "present",
+        "present（左右对比后两地图『原始拜访计划』『优化后拜访计划』同屏，汇总区变双列 原始/优化）"
+      ]
+    },
+    "B": {
+      "filter_sync": [
+        "present（单选+「全部」重置语义清晰；W2→5天/30次/262km/重错漏2，标记色计数 24+4+2=30 与拜访数一致）",
+        "present",
+        "present（W2 点击后渲染稳定确认：汇总 5天/30次/262km/重错漏2，对比表同步 262→46km，地图 31 circles 同步）"
+      ],
+      "legend_sync": [
+        "present（标记色与图例三类一一对应；图例无数值计数，见 X2-d2）",
+        "present",
+        "present（质量着色图例 通过/轻错漏/重错漏；切『周次』着色后图例变 W1–W5 且点色同步变化，两次采样一致≥120ms）"
+      ],
+      "summary_accuracy": [
+        "内部一致且附派生指标（日均次数/日均里程/轻错漏数），全周/周/星期各态数值自洽",
+        "self_consistent_verified_scope_limited",
+        "present（汇总与地图标注行『拜访30次｜262km｜重错漏2』互相一致；全部范围 21天/116次/1253km/12 与任务书≈116次吻合）"
+      ],
+      "scheme_comparison": [
+        "present（5 行对比表含逐项推荐列 + 综合推荐卡，含 −89% 等量化结论）",
+        "present",
+        "present（关键指标对比表 + 推荐『优化后计划』标记随筛选联动；左右对比模式两地图同时渲染 236 circles、两次采样一致）"
+      ],
+      "quality_coloring": [
+        "present（质量/周次/星期几着色，切方案后颜色分布同步变化：原始 24/4/2 vs 优化 100/11/5）",
+        "present",
+        "present（全部范围内观测到 #d93025 红/#e8710a 橙/#188038 绿三类点色，重错漏可辨）"
+      ],
+      "keyboard_access": [
+        "present（116 个地图 circle 均有 tabindex，聚焦即显示 tooltip「068号食杂店（三山区）W1·周一·原始拜访计划 质量：通过」，实测通过）",
+        "present",
+        "present-strong（17 个按钮 + 120 个 circle 均 Tab 可达，circle 带 aria-label 质量描述）"
+      ],
+      "error_states": [
+        "未见错误态；T6 0 个 JS 异常",
+        "partial",
+        "无 JS 错误（window error/unhandledrejection 监听全程 0 条）"
+      ],
+      "freshness_label": [
+        "present（「芜湖市 · 2026 年 11 月」+ 汇总区带当前筛选范围说明）",
+        "absent",
+        "absent"
+      ],
+      "dual_map_compare": [
+        "present（左右对比后双地图渲染，渲染稳定已确认）",
+        "present",
+        "present（左右对比按钮生效，对比后 DOM 签名两次采样一致）"
+      ]
+    },
+    "C": {
+      "filter_sync": [
+        "absent（仅一个「共享过滤」文本输入+应用按钮，无周次/星期筛选 UI）",
+        "absent",
+        "absent（无可观察的数据视图随筛选重算）"
+      ],
+      "legend_sync": [
+        "absent",
+        "absent",
+        "absent（无图例）"
+      ],
+      "summary_accuracy": [
+        "absent（无任何实际汇总数值）",
+        "not_applicable_no_values",
+        "absent（无汇总指标数值，仅文字要求描述）"
+      ],
+      "scheme_comparison": [
+        "absent（对比内容仅作为「证据条目」文字标题存在）",
+        "absent",
+        "absent（『两方案关键指标同屏对比』仅为证据核阅卡的文字标题，无实际对比表/推荐标记）"
+      ],
+      "quality_coloring": [
+        "absent",
+        "absent",
+        "absent（无标记可着色）"
+      ],
+      "keyboard_access": [
+        "partial（harness 按钮与表单可聚焦，但无可评审的看板控件）",
+        "present",
+        "present-partial（26 个原生 button/input/textarea 可聚焦，含失焦校验表单；但无可评的看板控件）"
+      ],
+      "error_states": [
+        "present（该文件实现的是 loading/empty/validation_error/permission_blocked/review/success 状态机，这部分实测可切换）",
+        "present",
+        "无 JS 错误；提供 empty/validation_error/permission_blocked 等状态切换，属 harness 演示面板"
+      ],
+      "freshness_label": [
+        "present（「数据更新于 28 秒前（事件时间口径）」）",
+        "present",
+        "present（『数据更新于 28 秒前（事件时间口径）』，为观察到的最佳实现）"
+      ]
+    },
+    "D": {
+      "filter_sync": [
+        "present（W2 切换后「当前范围:5个工作日 · 21次拜访 · 35km · 15个重错漏」，标记与日程表同步，渲染稳定已确认；单图模式下该行曾消失，由「当前切片」行替代）",
+        "present",
+        "present（W2 chip 点击后渲染稳定确认：当前范围 21工作日/116次/212km→5工作日/21次/35km/15重错漏，leaflet-interactive 116→26）"
+      ],
+      "legend_sync": [
+        "present（质量模式下 232 个 path fill 分布 80 橙/102 绿/50 红，恰为轻错漏40×2、通过51×2、重错漏25×2，与「25个重错漏」汇总一致）",
+        "present",
+        "present（通过/轻错漏/重错漏图例常驻；点色 质量/周次/星期几 chips 可切换）"
+      ],
+      "summary_accuracy": [
+        "内部一致（汇总行、日程表、计划体检互相印证）；方案间「重错漏 25→25」如实展示但无解释",
+        "verified",
+        "partial（粘滞缺陷 X2-d1：方案切换后汇总不更新）"
+      ],
+      "scheme_comparison": [
+        "partial（双方案里程对比与 −50.3% 量化可见；缺推荐标记、单日最大距离、每日门店数范围）",
+        "present",
+        "absent（未见总距离/单日最大距离/每日门店数范围三项并排对比表与推荐标记；仅计划体检问题列表）"
+      ],
+      "quality_coloring": [
+        "present（点色 自动/星期几/周次/质量 四模式实测颜色分布均随模式变化且两次采样稳定一致）",
+        "present",
+        "present（观测到 #d93025/#e8710a/#188038/#9334e6/#1a73e8 多色点，W2 下红点 30/57）"
+      ],
+      "keyboard_access": [
+        "partial（chips 有 tabindex=0 可聚焦，但无 role/状态语义；地图点不可聚焦）",
+        "partial",
+        "partial（chips 有 tabindex+role=button；但逐日网格徽标语义缺失）"
+      ],
+      "error_states": [
+        "未见显式错误态；T6 0 个 JS 异常",
+        "partial",
+        "无 JS 错误（全程 0 条）"
+      ],
+      "freshness_label": [
+        "absent（无数据日期/更新时间）",
+        "absent",
+        "absent（有『直线距离口径·MAX-MIN走廊』口径说明但无更新时间）"
+      ],
+      "dual_map_compare": [
+        "present（左右对比双 Leaflet 地图 + 双标题「原始计划·月度覆盖/优化后·月度覆盖」，渲染稳定已确认）",
+        "present",
+        "present（左右对比后两地图『原始计划·周对比·W2』『优化后·周对比·W2』同时渲染）"
+      ]
+    }
+  },
+  "acceptance": {
+    "A": [
+      "YES_WITH_FIXES",
+      "YES_WITH_FIXES",
+      "YES_WITH_FIXES"
+    ],
+    "B": [
+      "YES",
+      "YES_WITH_FIXES",
+      "YES"
+    ],
+    "C": [
+      "NO",
+      "NO",
+      "NO"
+    ],
+    "D": [
+      "YES_WITH_FIXES",
+      "YES_WITH_FIXES",
+      "NO"
+    ]
+  },
+  "top1_agreement": {
+    "tops_by_judge": [
+      "X2",
+      "X3",
+      "X1"
+    ],
+    "unanimous": false,
+    "top1_arm": "B"
+  },
+  "stop_loss_verdict": "CLEAN"
+}

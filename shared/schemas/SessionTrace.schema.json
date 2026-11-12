@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/ainie/SessionTrace.schema.json",
+  "title": "SessionTrace",
+  "description": "AI-NIE V1.0 contract draft; schema validates structure, external referential invariants require ainie-kb validate.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "trace_id",
+    "trace_kind",
+    "study_id",
+    "session_id",
+    "participant_pseudo_id",
+    "task_id",
+    "case_id",
+    "variant_id",
+    "prototype_hash",
+    "assignment_id",
+    "consent",
+    "clock",
+    "events",
+    "exported_at_utc",
+    "integrity",
+    "privacy_policy_id"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "trace_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trace_kind": {
+      "type": "string",
+      "enum": [
+        "HUMAN_STUDY",
+        "SYNTHETIC_QA",
+        "HARNESS_TEST"
+      ]
+    },
+    "study_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "participant_pseudo_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "variant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prototype_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assignment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "consent": {
+      "type": "object",
+      "required": [
+        "recording_allowed",
+        "consent_version"
+      ],
+      "properties": {
+        "recording_allowed": {
+          "type": "boolean"
+        },
+        "consent_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "consent_time_utc": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "clock": {
+      "type": "object",
+      "required": [
+        "start_utc",
+        "relative_clock"
+      ],
+      "properties": {
+        "start_utc": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relative_clock": {
+          "type": "string",
+          "enum": [
+            "PERFORMANCE_NOW",
+            "MONOTONIC_EQUIVALENT"
+          ]
+        },
+        "clock_offset_note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "seq",
+          "event_id",
+          "event_type",
+          "event_source",
+          "t_rel_ms",
+          "state_id",
+          "component_id",
+          "result_status"
+        ],
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "event_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "event_type": {
+            "type": "string",
+            "enum": [
+              "view_switch",
+              "evidence_inspect",
+              "filter_change",
+              "backtrack",
+              "error_trigger",
+              "review_confirm",
+              "submit_attempt",
+              "task_start",
+              "task_end",
+              "state_enter",
+              "system_latency",
+              "other"
+            ]
+          },
+          "event_source": {
+            "type": "string",
+            "enum": [
+              "USER",
+              "SYSTEM",
+              "HARNESS"
+            ]
+          },
+          "t_rel_ms": {
+            "type": "number",
+            "minimum": 0
+          },
+          "timestamp_utc": {
+            "type": "string"
+          },
+          "state_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "component_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "previous_state_id": {
+            "type": "string"
+          },
+          "evidence_id": {
+            "type": "string"
+          },
+          "result_status": {
+            "type": "string",
+            "enum": [
+              "SUCCESS",
+              "FAILURE",
+              "CANCELLED",
+              "OBSERVED",
+              "NA"
+            ]
+          },
+          "system_latency_ms": {
+            "type": "number",
+            "minimum": 0
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "exported_at_utc": {
+      "type": "string",
+      "minLength": 1
+    },
+    "integrity": {
+      "type": "object",
+      "required": [
+        "event_count"
+      ],
+      "properties": {
+        "event_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "dropped_event_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "export_complete": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "independent_outcome_ref": {
+      "type": "string"
+    },
+    "independent_workload_ref": {
+      "type": "string"
+    },
+    "privacy_policy_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

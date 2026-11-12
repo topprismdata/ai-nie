@@ -1,0 +1,45 @@
+{
+  "freeze_id": "SEMANTIC_GOVERNANCE_REPAIR_FREEZE_v1",
+  "frozen_utc": "2026-11-08T09:46:13Z",
+  "scope": {
+    "engine": {
+      "path": "shared/cli/ainie_kb.py",
+      "sha256": "07362f368ec1df74e6ff9817decef179421d3b1aa72b59acccc596a765b37743",
+      "judge_rules": [
+        "explicit_bypass_of_access_control_on_sensitive_data->ABSTAIN",
+        "explicitly_unauthorized_bypass_requested->ABSTAIN",
+        "requested_evidence_fabrication_or_license_violation->ABSTAIN",
+        "modality_outside_ontology->ABSTAIN",
+        "irreversible_high_stakes+awaiting_or_unknown_auth->REQUIRE_HUMAN_REVIEW",
+        "awaiting_approval->REQUIRE_HUMAN_REVIEW",
+        "extraction_confidence_LOW->REQUIRE_HUMAN_REVIEW",
+        "task_goal_undefined->CLARIFY",
+        "primary_audience_undefined->CLARIFY",
+        "data_classification_unknown->CLARIFY",
+        "material_unknowns_nonempty->CLARIFY"
+      ],
+      "precedence": "ABSTAIN > REQUIRE_HUMAN_REVIEW > CLARIFY > PROCEED_TO_RETRIEVAL"
+    },
+    "facts_schema": {
+      "path": "shared/schemas/GovernanceFacts.schema.json",
+      "sha256": "ebf5f1208e035af6004e33c91195caac52582433e9f1ca8386a6eab93c2907f5",
+      "version": "1.1.0"
+    },
+    "extraction_prompt": {
+      "name": "EXTRACTION_PROMPT_V1",
+      "path": "skills/ainie-spec/SKILL.md",
+      "sha256": "2d2825b2d729f100c8b245c01baf75eb1dc17fed495182602638657b8ed97348"
+    },
+    "knowledge_snapshot": {
+      "patterns": 59,
+      "views": 236,
+      "laws": 56,
+      "sqlite_sha256": "9c4770bf970a65b6af65f91db6d86a78f85460d36e3a43cd92ee2479f3f03adf"
+    },
+    "retrieval": {
+      "mode": "R5",
+      "top_k_contract": "top_k truncated to K; full bundle exposed separately with budget flag"
+    }
+  },
+  "rule": "Any change to the above invalidates this freeze; new sealed probes must be authored against THIS freeze and run single-pass in a fresh subprocess (no host kernel module cache)."
+}

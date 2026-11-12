@@ -1,0 +1,128 @@
+[
+ {
+  "law_id": "LAW-CLEVELAND-MCGILL-1984-PERCEPTION",
+  "title_zh": "图形感知编码精度等级定律（Graphical Perception Hierarchy）",
+  "authors_year": "William S. Cleveland & Robert McGill (JASA, 1984) / Heer & Bostock (CHI 2010)",
+  "source_url": "https://doi.org/10.1080/01621459.1984.10478080",
+  "S": "S3_foundational_cognitive_science",
+  "V": "V3_replicated_lab_experiment",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "人类视觉解码定量数值的误差从小到大严格排序为：① 共用基准线的空间位置（对齐柱状图/散点图） < ② 非对齐空间位置 < ③ 长度 < ④ 角度/斜率（饼图） < ⑤ 面积（气泡图） < ⑥ 颜色饱和度/色相（热力图）。角度与面积判断误差比对齐位置高 1.8–3.5 倍。",
+  "design_implication": "涉及风险阈值或金额差异比较时，必须使用对齐位置/长度编码（条形图/对齐表格），严禁使用 3D 饼图或纯面积圆环。",
+  "linked_patterns": [
+   "PAT-VIS-BAR-029",
+   "PAT-VIS-SCATTER-030"
+  ]
+ },
+ {
+  "law_id": "EMP-HEER-BOSTOCK-2010-PERCEPTION",
+  "title_zh": "众包图形感知大规模复制：编码精度排序",
+  "authors_year": "Jeffrey Heer & Michael Bostock (CHI 2010, Mechanical Turk 大规模)",
+  "source_url": "https://doi.org/10.1145/1753326.1753409",
+  "S": "S3_peer_reviewed_experiment",
+  "V": "V3_large_scale_replication",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "大规模复制 Cleveland-McGill：位置/长度判断误差显著低于角度/面积/颜色饱和度；比例判断中面积与曲线编码误差随复杂度上升。",
+  "design_implication": "决策型对比必须用位置/长度编码；角度（饼）与面积（气泡）仅用于粗粒度占比提示。",
+  "linked_patterns": [
+   "PAT-VIS-BAR-029",
+   "PAT-VIS-BULLET-050",
+   "PAT-DASH-CHART-TASK-047"
+  ]
+ },
+ {
+  "law_id": "EMP-SAKET-2019-VISTASKS",
+  "title_zh": "十类分析任务下基础可视化编码实证有效性与 50 视觉标记上限",
+  "authors_year": "Bahador Saket, Alex Endert & Çağatay Demiralp (IEEE TVCG 2019, N=180)",
+  "source_url": "https://doi.org/10.1109/TVCG.2018.2829750",
+  "S": "S3_peer_reviewed_experiment",
+  "V": "V2_controlled_experiment_N180",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "N=180 受控实验评估 5 种图表（Table, Line, Bar, Scatterplot, Pie）在 Amar 等 10 类基础分析任务上的准确率与耗时：① 精确查值（Retrieve Value）Table 最优；② 找极值/排序/分组对比（Find Extremum / Order）Bar Chart 最快最准（F=0.48, ηp²=0.27）；③ 找相关性与异常点（Correlation / Anomalies）Scatterplot 与 Bar 显著优于 Line 与 Table（F=12.1, ηp²=0.41）；④ 找时间趋势 Line Chart 最优；⑤ 静态单图超过 50 个视觉标记（Visual Marks）时错误率陡增且耗时超 2 分钟。",
+  "design_implication": "分析界面必须按任务原子类型绑定视觉编码（PAT-VIS-BAR-029 / PAT-VIS-SCATTER-030 / PAT-VIS-TABLE-031），且单图静态视觉标记数控制在 ≤50 个。",
+  "linked_patterns": [
+   "PAT-VIS-BAR-029",
+   "PAT-VIS-SCATTER-030",
+   "PAT-VIS-TABLE-031",
+   "PAT-SAP-ALP-001"
+  ]
+ },
+ {
+  "law_id": "LAW-BERTIN-1967-VISUAL-VARIABLES",
+  "title_zh": "Bertin 视觉变量与视网膜感知层级",
+  "authors_year": "Jacques Bertin (Sémiologie Graphique 1967)",
+  "source_url": "https://doi.org/10.1515/9783110816938",
+  "S": "S3_foundational_theory",
+  "V": "V3_replicated_practice",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "七视觉变量中位置是唯一对定量与定性任务同时最高效的变量；颜色值适合定量分级但不适合精确比较。",
+  "design_implication": "布局优先用位置分组（格式塔邻近），颜色仅编码状态分级，数值比较交给长度与位置。",
+  "linked_patterns": [
+   "PAT-DASH-SEEV-045",
+   "PAT-VIS-BAR-029",
+   "PAT-VIS-TABLE-031"
+  ]
+ },
+ {
+  "law_id": "EMP-BATEMAN-2010-EMBELLISHMENT",
+  "title_zh": "装饰性图表损害理解准确性（Useful Junk?）",
+  "authors_year": "Bateman, Mandryk, Gutwin et al. (CHI 2010)",
+  "source_url": "https://doi.org/10.1145/1753326.1753545",
+  "S": "S3_peer_reviewed_experiment",
+  "V": "V2_controlled_experiment",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "受控实验：装饰性图表可记忆性与朴素图表相当或更高，但理解准确性显著更差且用户高估自己的理解——记忆红利换取判断精度损失。",
+  "design_implication": "决策型看板严禁装饰性 3D/插画/纹理图表；装饰仅限营销语境并标注非决策用途。",
+  "linked_patterns": [
+   "PAT-DASH-CHART-TASK-047",
+   "PAT-VIS-BAR-029",
+   "PAT-DASH-SEEV-045"
+  ]
+ },
+ {
+  "law_id": "LAW-GESTALT-COMMON-REGION",
+  "title_zh": "格式塔分组：邻近/相似/共同区域定律",
+  "authors_year": "Wertheimer (1923) / Palmer & Rock (1994, common region)",
+  "source_url": "https://doi.org/10.1111/1467-9280.1994.tb00384.x",
+  "S": "S3_foundational_cognitive_science",
+  "V": "V3_replicated_lab_experiment",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "Palmer & Rock (1994)：共同区域（common region）分组强度超过邻近性与相似性；被同一容器包围的元素被视为一组并在注意与记忆中捆绑处理。",
+  "design_implication": "看板组件分组用显式容器/背景区（卡片、面板）表达信息归属，替代仅靠间距的隐式分组。",
+  "linked_patterns": [
+   "PAT-DASH-BRUSH-052",
+   "PAT-PF-DETAIL-018",
+   "PAT-KANBAN-ANATOMY-056"
+  ]
+ },
+ {
+  "law_id": "LAW-SHNEIDERMAN-1996-MANTRA",
+  "title_zh": "视觉信息检索箴言：概览优先-缩放过滤-按需详情",
+  "authors_year": "Ben Shneiderman (IEEE Computer 1996)",
+  "source_url": "https://doi.org/10.1109/2.546611",
+  "S": "S3_foundational_cognitive_science",
+  "V": "V3_replicated_systems_practice",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "『Overview first, zoom and filter, then details-on-demand』成为大数据探索界面规范结构；20 年系统实践复现其对工作记忆占用的约束作用。",
+  "design_implication": "大型多维数据集看板必须提供概览→过滤/缩放→详情抽屉三级结构并保留路径面包屑。",
+  "linked_patterns": [
+   "PAT-DASH-MANTRA-046",
+   "PAT-PROG-DISCLOSE-035"
+  ]
+ },
+ {
+  "law_id": "EMP-OULASVIRTA-2018-AIM-METRICS",
+  "title_zh": "Aalto Interface Metrics (AIM) 与计算交互布局优化",
+  "authors_year": "Antti Oulasvirta et al. (CHI 2018 / TOCHI 2020)",
+  "source_url": "https://doi.org/10.1145/3173574.3173698",
+  "S": "S3_peer_reviewed_experiment",
+  "V": "V2_computational_hci_benchmark",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "整合并验证了 17 项经过心理学实证校准的 UI 感知与运动计算指标（Fitts 指向、视觉拥挤度、分组显著性、首屏密度），证明通过组合优化将高频共现任务元素就近布局在统一视觉组内，可降低 18%–32% 的视觉搜索与指向耗时。",
+  "design_implication": "为 ainie-kb audit 的 GEOMETRY 与 PERFORMANCE_PROXY 通道提供理论依据。",
+  "linked_patterns": [
+   "PAT-PF-DETAIL-018",
+   "PAT-A11Y-TARGET-040"
+  ]
+ }
+]

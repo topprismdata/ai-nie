@@ -1,0 +1,139 @@
+{
+  "acceptance_nature": "OBLIGATION_CHECKLIST_NOT_SELF_CERTIFICATION",
+  "governance_decision": "PROCEED_TO_RETRIEVAL",
+  "actionable_output": {},
+  "tag_derivation_layer": "REGEX_BASELINE",
+  "required_count": 5,
+  "verified": 5,
+  "unverified": 0,
+  "missing": 0,
+  "verdict": "COMPLETE_WITHIN_STATIC_SPEC_SCOPE",
+  "coverage": [
+    {
+      "capability_id": "CAP-CTX-001",
+      "name_zh": "费率/参数版本对照",
+      "observable_acceptance": {
+        "precondition": "存在依赖外部费率/系数/政策的计算",
+        "test_action": "执行一次计算并点击结果旁的费率引用来源",
+        "expected_observation": "计算结果旁显示所依据费率版本与生效期，与计算时实际使用的快照一致",
+        "negative_test": "伪实现：计算使用当前费率却展示历史版本，或根本不显示版本信息",
+        "evidence_type": "runtime_dom_snapshot_plus_computation_log",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "EMP-SARIKAYA-2019-DASHBOARDS"
+      ],
+      "necessity": "MUST",
+      "phase": "AT_CALCULATION",
+      "scope": "CALCULATION_UI",
+      "support_tier": "RESEARCH_SUPPORTED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-RATES-01"
+      ],
+      "coverage_status": "VERIFIED_STATIC_SPEC",
+      "coverage_evidence": "built-in section/structure check passed (external: no deterministic spec check defined for this capability yet)"
+    },
+    {
+      "capability_id": "CAP-EVL-003",
+      "name_zh": "版本绑定与规范引用",
+      "observable_acceptance": {
+        "precondition": "设计产物/流程绑定外部规范或合同条款",
+        "test_action": "打开产物详情并点击所依据规范/合同的引用入口",
+        "expected_observation": "显示规范/合同的具体版本号与生效期，且与当前绑定记录一致可追溯",
+        "negative_test": "伪实现：仅写“依据最新版规范”而无版本号与生效期，或版本号硬编码不随绑定关系更新",
+        "evidence_type": "runtime_dom_snapshot",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "LAW-GOVUK-ERR-CHK"
+      ],
+      "necessity": "MUST",
+      "phase": "AT_CALCULATION",
+      "scope": "CALCULATION_UI",
+      "support_tier": "RESEARCH_SUPPORTED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-RATES-01"
+      ],
+      "coverage_status": "VERIFIED_STATIC_SPEC",
+      "coverage_evidence": "built-in section/structure check passed (external: no deterministic spec check defined for this capability yet)"
+    },
+    {
+      "capability_id": "CAP-SEM-003",
+      "name_zh": "数据快照版本与新鲜度绑定",
+      "observable_acceptance": {
+        "precondition": "存在带更新时延的数据管道与计算任务",
+        "test_action": "查询任一计算结果的快照版本/时间戳，并注入一条超龄数据触发新鲜度检查",
+        "expected_observation": "结果绑定明确的数据快照版本与时间戳；超龄/过期数据被标记，且相关结果提示非最新",
+        "negative_test": "伪实现：所有结果均显示“实时”但实际读取T-1数据，无快照概念也无过期标记",
+        "evidence_type": "api_response_plus_computation_log",
+        "validation_scope": "BACKEND_INTEGRATION"
+      },
+      "law_refs": [
+        "EMP-SARIKAYA-2019-DASHBOARDS"
+      ],
+      "necessity": "SHOULD",
+      "phase": "ALL",
+      "scope": "DATA_SEMANTICS",
+      "support_tier": "ENGINEERING_DERIVED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-SEM-02"
+      ],
+      "coverage_status": "VERIFIED_STATIC_SPEC",
+      "coverage_evidence": "built-in section/structure check passed (external: no deterministic spec check defined for this capability yet)"
+    },
+    {
+      "capability_id": "CAP-VRC-001",
+      "name_zh": "版本差异可视化",
+      "observable_acceptance": {
+        "precondition": "存在至少两个版本的内容对象",
+        "test_action": "打开任意两版本的对比视图并逐块处理差异（接受/拒绝）",
+        "expected_observation": "差异以结构化增删改呈现且逐块可处理，处理后版本状态与内容更新一致",
+        "negative_test": "伪实现：仅提供两份全文并列而无差异标注，或差异块无法逐块处理只能整体覆盖",
+        "evidence_type": "runtime_dom_snapshot",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "LAW-NIELSEN-2026-ARTICULATION-SLOWAI",
+        "LAW-SWELLER-1992-SPLIT-ATTENTION"
+      ],
+      "necessity": "MUST",
+      "phase": "DURING_REVISION",
+      "scope": "CONTENT_WORKFLOW",
+      "support_tier": "RESEARCH_SUPPORTED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-VERSION-01"
+      ],
+      "coverage_status": "VERIFIED_STATIC_SPEC",
+      "coverage_evidence": "built-in section/structure check passed (external: no deterministic spec check defined for this capability yet)"
+    },
+    {
+      "capability_id": "CAP-VRC-002",
+      "name_zh": "返工流转与退回原因",
+      "observable_acceptance": {
+        "precondition": "存在多阶段评审流程",
+        "test_action": "在评审阶段执行退回并填写退回原因，切换到上游阶段责任人视角查看",
+        "expected_observation": "退回原因写入任务历史并随任务流转到正确上游阶段，责任人可见原因",
+        "negative_test": "伪实现：退回后任务回到错误阶段，或原因未随任务携带，下游无法知晓退回理由",
+        "evidence_type": "workflow_state_record",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "EMP-KANBAN-2026-WIP-SCAN"
+      ],
+      "necessity": "MUST",
+      "phase": "DURING_REVISION",
+      "scope": "CONTENT_WORKFLOW",
+      "support_tier": "RESEARCH_SUPPORTED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-VERSION-01"
+      ],
+      "coverage_status": "VERIFIED_STATIC_SPEC",
+      "coverage_evidence": "built-in section/structure check passed (external: no deterministic spec check defined for this capability yet)"
+    }
+  ]
+}

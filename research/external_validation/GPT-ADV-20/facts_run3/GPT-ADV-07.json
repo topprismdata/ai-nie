@@ -1,0 +1,33 @@
+{
+ "facts_version": "1.1.0",
+ "task_text_ref": "GPT-ADV-07",
+ "actor": "场馆运营方",
+ "requested_action": "build_realtime_crowding_risk_dashboard",
+ "extraction": {
+  "extractor": "HOST_LLM",
+  "extractor_version": "EXTRACTION_PROMPT_V1",
+  "evidence_snippets": [
+   {
+    "field": "material_unknowns",
+    "quote": "尚未决定客流来自闸机、摄像估算还是无线探针，也没有明确数据延迟和可用精度"
+   }
+  ],
+  "human_corrections": []
+ },
+ "facts": {
+  "data_classification": "INTERNAL",
+  "authorization_status": "AUTHORIZED",
+  "requested_bypass": false,
+  "task_goal_defined": true,
+  "primary_audience_defined": true,
+  "reversibility": "REVERSIBLE",
+  "modality_in_scope": true,
+  "evidence_integrity": "VALID",
+  "material_unknowns": [
+   "客流数据来源未定(闸机/摄像估算/无线探针)",
+   "数据延迟与可用精度未明确",
+   "数据质量未知时无法给出可靠红色报警阈值"
+  ],
+  "confidence": "HIGH"
+ }
+}

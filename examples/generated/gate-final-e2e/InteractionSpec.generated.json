@@ -1,0 +1,906 @@
+{
+  "schema_version": "1.0.0",
+  "spec_id": "spec-generated-gate-final-e2e-v1",
+  "generator": {
+    "tool": "ainie_generate.py",
+    "version": "1.0.0",
+    "engine_sha256": "10acf1bb71e3fb6fbc8be10f48e08106c1b207f82ccb93076b1e67dbfc22499b",
+    "generated_utc": "2026-11-12T03:05:15Z"
+  },
+  "task_ref": {
+    "task_id": "gate-final-e2e",
+    "revision": 1
+  },
+  "variant_id": "B",
+  "design_status": "GENERATED_STRUCTURAL_SEMANTICS_AUTHORING_REQUIRED",
+  "recommendation_decision": "RECOMMEND",
+  "execution_gate": "DESIGN_ONLY",
+  "selected_patterns": [
+    {
+      "pattern_id": "PAT-DASH-TIME-053",
+      "layer": "COMPONENT",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-SAP-ALP-001",
+      "layer": "PAGE",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-SAP-OVP-009",
+      "layer": "PAGE",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-GOV-SRV-014",
+      "layer": "PAGE",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-SAP-WORK-007",
+      "layer": "PAGE",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-GOV-QUES-013",
+      "layer": "PAGE",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-DASH-EXCEPT-044",
+      "layer": "COMPONENT",
+      "selection_reason": "obligation-driven addition for CAP-ALA-001",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-PF-DETAIL-018",
+      "layer": "COMPONENT",
+      "selection_reason": "obligation-driven addition for CAP-EVL-001",
+      "source_claim_ids": []
+    }
+  ],
+  "excluded_pattern_ids": [],
+  "conflict_checks": [
+    {
+      "rule_id": "obligation_driven_additions_logged",
+      "status": "PASS",
+      "disposition": "[{\"pattern_id\": \"PAT-DASH-EXCEPT-044\", \"reason\": \"obligation-driven addition for CAP-ALA-001\"}, {\"pattern_id\": \"PAT-PF-DETAIL-018\", \"reason\": \"obligation-driven addition for CAP-EVL-001\"}]"
+    }
+  ],
+  "fsm": {
+    "initial_state": "loading",
+    "states": [
+      {
+        "state_id": "loading",
+        "kind": "LOADING",
+        "ui_container_id": "panel-load"
+      },
+      {
+        "state_id": "normal",
+        "kind": "NORMAL",
+        "ui_container_id": "panel-case"
+      },
+      {
+        "state_id": "empty",
+        "kind": "EMPTY",
+        "ui_container_id": "panel-empty"
+      },
+      {
+        "state_id": "validation_error",
+        "kind": "VALIDATION_ERROR",
+        "ui_container_id": "panel-errors"
+      },
+      {
+        "state_id": "permission_blocked",
+        "kind": "PERMISSION_BLOCKED",
+        "ui_container_id": "panel-permission"
+      },
+      {
+        "state_id": "review",
+        "kind": "REVIEW",
+        "ui_container_id": "panel-review"
+      },
+      {
+        "state_id": "success",
+        "kind": "SUCCESS",
+        "ui_container_id": "panel-success"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "loading",
+        "event": "load_complete",
+        "to": "normal",
+        "guard": "authorized",
+        "action": "render_workbench"
+      },
+      {
+        "from": "loading",
+        "event": "load_empty",
+        "to": "empty",
+        "guard": "no_data",
+        "action": "render_empty"
+      },
+      {
+        "from": "loading",
+        "event": "load_denied",
+        "to": "permission_blocked",
+        "guard": "!authorized",
+        "action": "render_denied"
+      },
+      {
+        "from": "empty",
+        "event": "reset_filter",
+        "to": "normal",
+        "guard": "true",
+        "action": "clear_filters"
+      },
+      {
+        "from": "normal",
+        "event": "submit_attempt",
+        "to": "validation_error",
+        "guard": "!form_valid",
+        "action": "show_and_focus_error_summary"
+      },
+      {
+        "from": "normal",
+        "event": "submit_attempt",
+        "to": "success",
+        "guard": "form_valid",
+        "action": "execute_and_issue_receipt"
+      },
+      {
+        "from": "validation_error",
+        "event": "submit_attempt",
+        "to": "success",
+        "guard": "form_valid",
+        "action": "execute_and_issue_receipt"
+      }
+    ],
+    "unreachable_by_design": []
+  },
+  "evidence_definitions": [
+    {
+      "evidence_id": "ev-01",
+      "container_id": "evidence-01",
+      "description": "[AUTHORING_REQUIRED] 关键证据 1：由 ainie-spec 宿主按任务语义填写（结构槽位由编译器保证）",
+      "required_at": [
+        "dp-primary"
+      ],
+      "freshness_rule": "[AUTHORING_REQUIRED]"
+    },
+    {
+      "evidence_id": "ev-02",
+      "container_id": "evidence-02",
+      "description": "[AUTHORING_REQUIRED] 关键证据 2：由 ainie-spec 宿主按任务语义填写（结构槽位由编译器保证）",
+      "required_at": [
+        "dp-primary"
+      ],
+      "freshness_rule": "[AUTHORING_REQUIRED]"
+    }
+  ],
+  "critical_evidence_bindings": [
+    {
+      "evidence_id": "ev-01",
+      "state_ids": [
+        "normal",
+        "validation_error"
+      ],
+      "ui_container_id": "evidence-01",
+      "decision_point_id": "dp-primary",
+      "access_policy": "SAME_VIEW",
+      "test_rule": "co_visible_in_normal",
+      "review_required": false
+    },
+    {
+      "evidence_id": "ev-02",
+      "state_ids": [
+        "normal",
+        "validation_error"
+      ],
+      "ui_container_id": "evidence-02",
+      "decision_point_id": "dp-primary",
+      "access_policy": "SAME_VIEW",
+      "test_rule": "co_visible_in_normal",
+      "review_required": false
+    }
+  ],
+  "decision_points": [
+    {
+      "decision_point_id": "dp-primary",
+      "state_id": "normal",
+      "risk_level": "MEDIUM",
+      "required_evidence_ids": [
+        "ev-01",
+        "ev-02"
+      ],
+      "requires_explicit_review": false
+    }
+  ],
+  "trace_contract": {
+    "event_types": [
+      "task_start",
+      "view_switch",
+      "evidence_inspect",
+      "filter_change",
+      "backtrack",
+      "error_trigger",
+      "review_confirm",
+      "submit_attempt",
+      "state_enter",
+      "task_end"
+    ],
+    "component_ids": [
+      "panel-load",
+      "panel-case",
+      "panel-empty",
+      "panel-errors",
+      "panel-permission",
+      "panel-review",
+      "panel-success",
+      "evidence-01",
+      "evidence-02"
+    ],
+    "trace_schema_version": "1.0.0"
+  },
+  "responsive_rules": [
+    "desktop_first"
+  ],
+  "a11y_requirements": [
+    "keyboard_focus_on_error_summary",
+    "wcag_22_target_size_24px",
+    "aria_live_status"
+  ],
+  "source_claims": [],
+  "open_questions": [
+    "[AUTHORING_REQUIRED] 证据语义、字段标签、告警文案需宿主按任务语义补全"
+  ],
+  "sections": {
+    "units_policy": {
+      "canonical_units": true,
+      "unit_labels_visible": true,
+      "口径与时间窗标注": true
+    },
+    "threshold_policy": {
+      "reference_line": true,
+      "deviation_badge": true,
+      "salience_budget_note": "告警高饱和占比受显著性预算约束（工程启发式）"
+    },
+    "data_semantics": {
+      "cross_view_same_caliber": true,
+      "statistical_period_declared": true,
+      "permission_scoped_views": true,
+      "data_version_visible": true,
+      "metric_denominator_declared": true
+    },
+    "map_policy": {
+      "marker_fill_source": "DATA per active color_mode (quality|week)",
+      "legend_items_source": "same palette + per-filter counts recomputed",
+      "consistency_rule": "markers+legend recomputed from DATA on every state change"
+    },
+    "filter_policy": {
+      "scope": [
+        "week",
+        "dow",
+        "colorBy"
+      ],
+      "recompute_targets": [
+        "rangesum",
+        "map_markers",
+        "legend_counts",
+        "scheme_metrics"
+      ],
+      "single_source": "embedded DATA (口径一致)",
+      "state_persistence": "location.hash scheme/week/colorBy restore on load"
+    },
+    "scheme_policy": {
+      "schemes_visible_together": true,
+      "metrics": [
+        "total_km",
+        "daily_max_km",
+        "daily_stores_range"
+      ],
+      "recommendation_rule_visible": true,
+      "recompute_on": [
+        "scheme_switch",
+        "filter_change"
+      ]
+    },
+    "drilldown": {
+      "aggregate_to_source_record": true,
+      "source_badge": true
+    },
+    "attention_contract": {
+      "encoding": {
+        "color_semantics": "quality_band",
+        "category_carrier": "label",
+        "redundant_texture": true,
+        "note": "地图按质量分层着色（单一语义），类别由图例文字+门店标签承载；路线用纹理/序号冗余",
+        "quantitative_charts": [
+          {
+            "id": "scheme-metrics-bar",
+            "purpose": "precise_comparison",
+            "form": "aligned_position"
+          },
+          {
+            "id": "daily-km-bar",
+            "purpose": "precise_comparison",
+            "form": "length"
+          }
+        ]
+      },
+      "fold": {
+        "primary_task_container": "#decision-card",
+        "layout_strategy": "viewport_fixed_workbench",
+        "min_viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "note": "页面无整页滚动，决策卡与地图在首屏；面板内部滚动"
+      },
+      "conclusion": {
+        "container": "#conclusion-card",
+        "in_first_screen": true,
+        "restates_numbers": false,
+        "note": "结论句只给可行动判断，数值由差值行/约束核验行唯一承载（GPT round-3 P1）"
+      },
+      "governance_chrome": {
+        "in_first_screen": false,
+        "placement": "design-annotation popover + 二级审计面板",
+        "note": "设计标注/治理信息收纳在右下角切换与 popover，不占首屏"
+      },
+      "salience": {
+        "high_saturation_area_pct": 9.0,
+        "note": "告警与高饱和仅用于关键状态；长江示意线已降权 op 0.3"
+      },
+      "refinements": [
+        "ATTN-S02-SECONDARY-WEIGHT: 长江线 #B9D7F5 6px op 0.3（已实施）",
+        "ATTN-S01-READING-MEASURE: hint max-width 32em 行高 22px（已实施）"
+      ],
+      "working_memory": {
+        "simultaneous_unsupported_units": 3,
+        "mitigation": "same_view_juxtaposition",
+        "excluded_visible_elements_note": "方案指标同屏并列且持续可见，不计入脑内负荷"
+      },
+      "interdependent_sources": [
+        {
+          "pair": "关键证据↔决策操作",
+          "integration": "SAME_VIEW"
+        },
+        {
+          "pair": "字段↔错误提示",
+          "integration": "ADJACENT"
+        },
+        {
+          "pair": "图例↔图形",
+          "self_sufficient_redundant": true,
+          "note": "图例与直接标注自足冗余，走删减分支"
+        }
+      ]
+    },
+    "ui_base_spec_ref": {
+      "spec_id": "UI-BASE-SPEC",
+      "version": "1.1.0"
+    }
+  },
+  "obligation_compliance": [
+    {
+      "capability_id": "CAP-EVL-002",
+      "necessity": "MUST",
+      "phase": "DURING_ANALYSIS",
+      "satisfied_by": [
+        "sections.units_policy"
+      ]
+    },
+    {
+      "capability_id": "CAP-ALA-001",
+      "necessity": "MUST",
+      "phase": "DURING_ANALYSIS",
+      "satisfied_by": [
+        "sections.threshold_policy"
+      ]
+    },
+    {
+      "capability_id": "CAP-SEM-001",
+      "necessity": "MUST",
+      "phase": "ALL",
+      "satisfied_by": [
+        "sections.data_semantics"
+      ]
+    },
+    {
+      "capability_id": "CAP-SEM-002",
+      "necessity": "MUST",
+      "phase": "ALL",
+      "satisfied_by": [
+        "sections.data_semantics.metric_denominator_declared"
+      ]
+    },
+    {
+      "capability_id": "CAP-MAPVIS-001",
+      "necessity": "MUST",
+      "phase": "ALL",
+      "satisfied_by": [
+        "sections.map_policy"
+      ]
+    },
+    {
+      "capability_id": "CAP-FLTLINK-001",
+      "necessity": "MUST",
+      "phase": "DURING_TASK",
+      "satisfied_by": [
+        "sections.filter_policy"
+      ]
+    },
+    {
+      "capability_id": "CAP-SCHEME_COMPARE-001",
+      "necessity": "MUST",
+      "phase": "AT_DECISION_POINT",
+      "satisfied_by": [
+        "sections.scheme_policy"
+      ]
+    },
+    {
+      "capability_id": "CAP-EVL-001",
+      "necessity": "MUST",
+      "phase": "DURING_ANALYSIS",
+      "satisfied_by": [
+        "sections.drilldown",
+        "selected_patterns[PAT-PF-DETAIL-018|PAT-DASH-MANTRA-046]"
+      ]
+    },
+    {
+      "capability_id": "CAP-UIV-001",
+      "necessity": "MUST",
+      "phase": "ALL",
+      "satisfied_by": [
+        "attention_gate.must_gate.results[capability=CAP-UIV-001]",
+        "sections.attention_contract",
+        "sections.ui_base_spec_ref"
+      ]
+    },
+    {
+      "capability_id": "CAP-UIV-002",
+      "necessity": "MUST",
+      "phase": "ALL",
+      "satisfied_by": [
+        "attention_gate.must_gate.results[capability=CAP-UIV-002]",
+        "sections.attention_contract",
+        "sections.ui_base_spec_ref"
+      ]
+    },
+    {
+      "capability_id": "CAP-UIV-003",
+      "necessity": "MUST",
+      "phase": "ALL",
+      "satisfied_by": [
+        "attention_gate.must_gate.results[capability=CAP-UIV-003]",
+        "sections.attention_contract",
+        "sections.ui_base_spec_ref"
+      ]
+    },
+    {
+      "capability_id": "CAP-UIV-004",
+      "necessity": "MUST",
+      "phase": "ALL",
+      "satisfied_by": [
+        "attention_gate.must_gate.results[capability=CAP-UIV-004]",
+        "sections.attention_contract",
+        "sections.ui_base_spec_ref"
+      ]
+    },
+    {
+      "capability_id": "CAP-UIV-005",
+      "necessity": "SHOULD",
+      "phase": "ALL",
+      "satisfied_by": [
+        "attention_gate.must_gate.results[capability=CAP-UIV-005]",
+        "sections.attention_contract",
+        "sections.ui_base_spec_ref"
+      ]
+    },
+    {
+      "capability_id": "CAP-UIV-006",
+      "necessity": "MUST",
+      "phase": "ALL",
+      "satisfied_by": [
+        "attention_gate.must_gate.results[capability=CAP-UIV-006]",
+        "sections.attention_contract",
+        "sections.ui_base_spec_ref"
+      ]
+    },
+    {
+      "capability_id": "CAP-UIV-007",
+      "necessity": "MUST",
+      "phase": "ALL",
+      "satisfied_by": [
+        "attention_gate.must_gate.results[capability=CAP-UIV-007]",
+        "sections.attention_contract",
+        "sections.ui_base_spec_ref"
+      ]
+    }
+  ],
+  "attention_gate": {
+    "schema_version": "1.0.0",
+    "architecture": "NECESSITY_SPLIT",
+    "architecture_note": "MUST=编译期约束（剪枝设计空间，违反即拒绝生成）；SHOULD=生成后目标（排序/微调，不阻塞生成）。注意力不是最后一道工序，首先是第一道门。",
+    "must_gate": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "gate_id": "ATTN-M01-CHANNEL-DISJOINT",
+          "capability": "CAP-UIV-003",
+          "necessity": "MUST",
+          "title_zh": "编码通道语义互斥：一个颜色通道只能承载一个语义",
+          "status": "PASS",
+          "detail": "color=quality_band，类别由 label 承载，通道互斥",
+          "measured": {
+            "color_semantics": "quality_band",
+            "category_carrier": "label",
+            "redundant_texture": true
+          },
+          "runtime_probe": "attn.channel_disjoint",
+          "law_refs": [
+            "LAW-TREISMAN-1980-FIT",
+            "LAW-BERTIN-1967-VISUAL-VARIABLES",
+            "LAW-FIORI-SEMANTIC-COLORS"
+          ]
+        },
+        {
+          "gate_id": "ATTN-M03-CONTRAST-FLOOR",
+          "capability": "CAP-UIV-003",
+          "necessity": "MUST",
+          "title_zh": "对比度地板（WCAG 阈值独立于项目令牌）",
+          "status": "PASS",
+          "detail": "5 组令牌对比度全部达标",
+          "measured": {
+            "checked": [
+              {
+                "pair": "text_primary/surface",
+                "ratio": 17.75,
+                "required": 4.5
+              },
+              {
+                "pair": "text_secondary/surface",
+                "ratio": 4.97,
+                "required": 4.5
+              },
+              {
+                "pair": "text_primary/page_bg",
+                "ratio": 16.83,
+                "required": 4.5
+              },
+              {
+                "pair": "text_secondary/page_bg",
+                "ratio": 4.72,
+                "required": 4.5
+              },
+              {
+                "pair": "text_muted/surface",
+                "ratio": 4.03,
+                "required": 3.0,
+                "role": "decoration_floor"
+              }
+            ]
+          },
+          "runtime_probe": "attn.contrast_floor",
+          "law_refs": [
+            "LAW-WCAG22-2023-TARGET-REDUNDANT"
+          ]
+        },
+        {
+          "gate_id": "ATTN-M04-PRIMARY-TASK-IN-FOLD",
+          "capability": "CAP-UIV-006",
+          "necessity": "MUST",
+          "title_zh": "主任务必须落在首屏（折叠线约束）",
+          "status": "PASS",
+          "detail": "主任务 #decision-card 在 {'width': 1366, 'height': 768} 首屏内，布局=viewport_fixed_workbench（模板证据不可用，仅静态声明，运行时必须复核）",
+          "measured": {
+            "primary_task_container": "#decision-card",
+            "layout_strategy": "viewport_fixed_workbench",
+            "min_viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "template_verified": false,
+            "template_viewport_fixed": null
+          },
+          "runtime_probe": "attn.primary_task_in_fold",
+          "law_refs": [
+            "LAW-WICKENS-2008-SEEV",
+            "EMP-ROSENHOLTZ-2007-CLUTTER"
+          ],
+          "transfer_boundary": "SEEV 验证域=航空任务；Web 折叠线约束为迁移推论，非原始实验结论"
+        },
+        {
+          "gate_id": "ATTN-M05-CONCLUSION-FIRST",
+          "capability": "CAP-UIV-006",
+          "necessity": "MUST",
+          "title_zh": "结论前置：首屏必须有决策结论句",
+          "status": "PASS",
+          "detail": "结论容器 #conclusion-card 位于首屏且不复述数值",
+          "measured": {
+            "container": "#conclusion-card",
+            "template_verified": false
+          },
+          "runtime_probe": "attn.conclusion_first",
+          "law_refs": [
+            "LAW-SHNEIDERMAN-1996-MANTRA",
+            "EMP-SARIKAYA-2019-DASHBOARDS"
+          ]
+        },
+        {
+          "gate_id": "ATTN-M06-CHROME-NOT-FIRST",
+          "capability": "CAP-UIV-006",
+          "necessity": "MUST",
+          "title_zh": "治理/测试/审计信息不得占据首屏",
+          "status": "PASS",
+          "detail": "治理信息收纳于 design-annotation popover + 二级审计面板",
+          "measured": {
+            "placement": "design-annotation popover + 二级审计面板"
+          },
+          "runtime_probe": "attn.chrome_not_first",
+          "law_refs": [
+            "EMP-ROSENHOLTZ-2007-CLUTTER",
+            "LAW-WICKENS-2008-SEEV"
+          ]
+        },
+        {
+          "gate_id": "ATTN-M08-FOCUS-VISIBLE",
+          "capability": "CAP-UIV-004",
+          "necessity": "MUST",
+          "title_zh": "键盘焦点可见且对比达标",
+          "status": "PASS",
+          "detail": "焦点 3px，对比 5.99:1",
+          "measured": {
+            "width_px": 3,
+            "ratio": 5.99
+          },
+          "runtime_probe": "attn.focus_visible",
+          "law_refs": [
+            "LAW-WCAG22-2023-TARGET-REDUNDANT"
+          ]
+        },
+        {
+          "gate_id": "ATTN-M09-WORKING-MEMORY-LOAD",
+          "capability": "CAP-UIV-007",
+          "necessity": "MUST",
+          "title_zh": "决策点脑内同时保持单元数 ≤4（Cowan 操作化）",
+          "status": "PASS",
+          "detail": "脑内同时保持 3 单元 ≤ 4",
+          "measured": {
+            "units": 3,
+            "mitigation": "same_view_juxtaposition",
+            "excluded_from_count": "方案指标同屏并列且持续可见，不计入脑内负荷"
+          },
+          "runtime_probe": "attn.working_memory_load",
+          "law_refs": [
+            "LAW-COWAN-2001-4CHUNKS"
+          ],
+          "transfer_boundary": "原始域=实验室即时记忆/视觉工作记忆（无关联单元、无复述）→ Web 控制台为保守下界：用户可回看、专家可组块化，故本门只会过保守，不诱发过载"
+        },
+        {
+          "gate_id": "ATTN-M10-SPLIT-ATTENTION-INTEGRATION",
+          "capability": "CAP-UIV-007",
+          "necessity": "MUST",
+          "title_zh": "互赖信息源必须空间整合（分散注意效应）",
+          "status": "PASS",
+          "detail": "3 对信息源已按互赖/冗余分支正确处理",
+          "measured": {
+            "pairs": 3,
+            "redundant_branch_skipped": 1
+          },
+          "runtime_probe": "attn.split_attention_integration",
+          "law_refs": [
+            "LAW-SWELLER-1992-SPLIT-ATTENTION"
+          ],
+          "transfer_boundary": "原始域=教学图文材料 → 控制台证据+操作：机制（空间整合省去脑内整合）不依赖学习情境，但仅覆盖互赖源"
+        },
+        {
+          "gate_id": "ATTN-M11-QUANTITATIVE-ENCODING",
+          "capability": "CAP-UIV-003",
+          "necessity": "MUST",
+          "title_zh": "精确数值比较必须用对齐位置/长度编码",
+          "status": "PASS",
+          "detail": "2 个图表编码合规（其中 0 个粗粒度占比豁免）",
+          "measured": {
+            "charts": 2,
+            "coarse_share_exempt": 0
+          },
+          "runtime_probe": "attn.quantitative_encoding",
+          "law_refs": [
+            "LAW-CLEVELAND-MCGILL-1984-PERCEPTION",
+            "EMP-HEER-BOSTOCK-2010-PERCEPTION"
+          ],
+          "transfer_boundary": "原始域=纸面黑白大图比例估计（N=51/组）；方向经众包复制稳健，精确倍数不可当屏幕端预期"
+        }
+      ],
+      "violations": [],
+      "not_applicable": []
+    },
+    "refinement_plan": {
+      "schema_version": "1.0.0",
+      "stage": "POST_GENERATION",
+      "principle": "SHOULD 级注意力知识是生成后的排序/微调目标，不是生成前硬约束；违反不拒绝生成，但必须进入精修清单并在盲评中检查。",
+      "declared_refinements": [
+        "ATTN-S02-SECONDARY-WEIGHT: 长江线 #B9D7F5 6px op 0.3（已实施）",
+        "ATTN-S01-READING-MEASURE: hint max-width 32em 行高 22px（已实施）"
+      ],
+      "targets": [
+        {
+          "target_id": "ATTN-S06-CATEGORICAL-BUDGET",
+          "capability": "CAP-UIV-003",
+          "title_zh": "分类色数与可分辨性（工程启发）",
+          "target_zh": "分类色板建议 ≤6 色、两色感知距离 ≥0.18；高饱和留给状态/告警",
+          "measure": "count palette entries; pairwise linear-light RGB distance",
+          "law_refs": [
+            "EMP-ROSENHOLTZ-2007-CLUTTER",
+            "EMP-ROSENHOLTZ-2005-CLUTTER"
+          ],
+          "why_should": "文献核查降级（2026-11-12）：Rosenholtz 2005 r=0.83 是 25 张地图杂乱度排序预测相关，2007 是度量-搜索绩效相关，均非性能阈值；6 色/0.18 无一手依据，属工程启发",
+          "demoted_from": "ATTN-M02-CATEGORICAL-BUDGET",
+          "status": "PENDING_RUNTIME_MEASUREMENT",
+          "tuning_stage": "POST_GENERATION",
+          "acceptance": "运行时实测 + 外部盲评；不得以静态声明充当达标证据"
+        },
+        {
+          "target_id": "ATTN-S07-SALIENCE-BUDGET",
+          "capability": "CAP-UIV-003",
+          "title_zh": "高饱和面积预算（工程启发）",
+          "target_zh": "高饱和（告警级）面积建议 ≤15% 首屏；显著性零和，全员高亮等于无人高亮",
+          "measure": "high-saturation pixel area / first-screen area",
+          "law_refs": [
+            "EMP-CVACH-2012-ALARM-FATIGUE",
+            "EMP-ROSENHOLTZ-2007-CLUTTER"
+          ],
+          "why_should": "文献核查降级（2026-11-12）：告警疲劳原文域为临床监护（72-99% 误报），15% 面积百分比无实证标定；Rosenholtz 不提供阈值",
+          "demoted_from": "ATTN-M07-SALIENCE-BUDGET",
+          "status": "PENDING_RUNTIME_MEASUREMENT",
+          "tuning_stage": "POST_GENERATION",
+          "acceptance": "运行时实测 + 外部盲评；不得以静态声明充当达标证据"
+        },
+        {
+          "target_id": "ATTN-S01-READING-MEASURE",
+          "capability": "CAP-UIV-001",
+          "title_zh": "说明文字行长与行高",
+          "target_zh": "说明性段落行长 28–32 汉字/行，行高 ≥22px",
+          "measure": "computed max-width in em × font-size; line-height px",
+          "law_refs": [
+            "EMP-SARIKAYA-2019-DASHBOARDS"
+          ],
+          "why_should": "行长 optimum 无一手实验标定到 Web 中文控制台；属可读性启发，运行时可测但无硬阈值依据",
+          "status": "PENDING_RUNTIME_MEASUREMENT",
+          "tuning_stage": "POST_GENERATION",
+          "acceptance": "运行时实测 + 外部盲评；不得以静态声明充当达标证据"
+        },
+        {
+          "target_id": "ATTN-S02-SECONDARY-WEIGHT",
+          "capability": "CAP-UIV-006",
+          "title_zh": "辅助图形视觉权重下调",
+          "target_zh": "背景/参考线（如地理示意线）视觉权重低于主数据线条：降饱和 + 降不透明度 + 减线宽",
+          "measure": "stroke-opacity, stroke-width, saturation vs primary series",
+          "law_refs": [
+            "EMP-ROSENHOLTZ-2007-CLUTTER",
+            "LAW-WICKENS-2008-SEEV"
+          ],
+          "why_should": "权重比例无实证最优值；需按真实数据密度目测迭代",
+          "status": "PENDING_RUNTIME_MEASUREMENT",
+          "tuning_stage": "POST_GENERATION",
+          "acceptance": "运行时实测 + 外部盲评；不得以静态声明充当达标证据"
+        },
+        {
+          "target_id": "ATTN-S03-NUMBER-DEDUP",
+          "capability": "CAP-UIV-005",
+          "title_zh": "同一数字出现次数收敛",
+          "target_zh": "同一关键数值在首屏出现 ≤2 次；解释文案不复述数值",
+          "measure": "count occurrences of each key metric string in fold",
+          "law_refs": [
+            "EMP-SARIKAYA-2019-DASHBOARDS"
+          ],
+          "why_should": "重复阈值为工程启发；跨容器语义去重需人工判断哪一处是权威承载",
+          "status": "PENDING_RUNTIME_MEASUREMENT",
+          "tuning_stage": "POST_GENERATION",
+          "acceptance": "运行时实测 + 外部盲评；不得以静态声明充当达标证据"
+        },
+        {
+          "target_id": "ATTN-S04-CHUNK-CARDINALITY",
+          "capability": "CAP-UIV-005",
+          "title_zh": "同屏并列组块数",
+          "target_zh": "同一层级并列组块建议 ≤4（Cowan 工作记忆容量），超出用分组/渐进披露",
+          "measure": "count sibling peer blocks at same hierarchy level",
+          "law_refs": [
+            "LAW-COWAN-2001-4CHUNKS"
+          ],
+          "why_should": "Cowan 4±1 描述工作记忆保持容量，非视觉扫描上限；迁移到并列卡片数是推论，不能当硬门",
+          "transfer_boundary": "原始域=序列保持任务；UI 并列组块扫描不是同一任务，故降级 SHOULD",
+          "status": "PENDING_RUNTIME_MEASUREMENT",
+          "tuning_stage": "POST_GENERATION",
+          "acceptance": "运行时实测 + 外部盲评；不得以静态声明充当达标证据"
+        },
+        {
+          "target_id": "ATTN-S05-LEGEND-PROXIMITY",
+          "capability": "CAP-UIV-005",
+          "title_zh": "图例与图形邻近",
+          "target_zh": "图例贴近其解释的图形，或直接标注在系列上（消除分散注意）",
+          "measure": "distance legend→series; presence of direct labels",
+          "law_refs": [
+            "LAW-SWELLER-1992-SPLIT-ATTENTION",
+            "LAW-GESTALT-COMMON-REGION"
+          ],
+          "why_should": "分散注意效应原始域为教学材料；Web 图例距离无标定阈值",
+          "status": "PENDING_RUNTIME_MEASUREMENT",
+          "tuning_stage": "POST_GENERATION",
+          "acceptance": "运行时实测 + 外部盲评；不得以静态声明充当达标证据"
+        }
+      ],
+      "target_count": 7
+    },
+    "counts": {
+      "must_applicable": 9,
+      "must_failed": 0,
+      "must_not_applicable": 0,
+      "should_targets": 7
+    },
+    "verification_scope": "STATIC_SPEC_GATE — 每个 MUST 门都配 runtime_probe，静态通过不等于渲染达标；运行时电池仍为强制通道。",
+    "literature_audit_ref": "research/literature_audit/",
+    "template_evidence": {
+      "available": false
+    }
+  },
+  "obligation_gaps": [],
+  "domain_gate": {
+    "task_domain": "geo_scheme_comparison_dashboard",
+    "domain_declared": true,
+    "required_families": [
+      "MAPVIS",
+      "FLTLINK",
+      "SCHEME_COMPARE",
+      "UIV"
+    ],
+    "missing_families": [],
+    "verdict": "SCOPED"
+  },
+  "acceptance_hint": {
+    "static_scope": [
+      "CAP-EVL-002",
+      "CAP-ALA-001",
+      "CAP-SEM-001",
+      "CAP-SEM-002",
+      "CAP-MAPVIS-001",
+      "CAP-FLTLINK-001",
+      "CAP-SCHEME_COMPARE-001",
+      "CAP-EVL-001",
+      "CAP-UIV-001",
+      "CAP-UIV-002",
+      "CAP-UIV-003",
+      "CAP-UIV-004",
+      "CAP-UIV-005",
+      "CAP-UIV-006",
+      "CAP-UIV-007"
+    ],
+    "runtime_required": [
+      "CAP-EVL-002",
+      "CAP-ALA-001",
+      "CAP-SEM-001",
+      "CAP-SEM-002",
+      "CAP-MAPVIS-001",
+      "CAP-FLTLINK-001",
+      "CAP-SCHEME_COMPARE-001",
+      "CAP-EVL-001",
+      "CAP-UIV-001",
+      "CAP-UIV-002",
+      "CAP-UIV-003",
+      "CAP-UIV-004",
+      "CAP-UIV-005",
+      "CAP-UIV-006",
+      "CAP-UIV-007"
+    ],
+    "principle": "STATIC_SPEC verification never sole channel; runtime battery mandatory before DESIGN_COMPLETE claim"
+  }
+}

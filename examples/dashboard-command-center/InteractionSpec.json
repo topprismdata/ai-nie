@@ -1,0 +1,541 @@
+{
+  "schema_version": "1.0.0",
+  "spec_id": "spec-dashboard-command-center-v1",
+  "task_ref": {
+    "task_id": "dashboard-command-center",
+    "revision": 1
+  },
+  "variant_id": "B",
+  "knowledge_snapshot_id": "kb-v2.7-patterns-59-laws-56",
+  "design_status": "GENERATABLE",
+  "recommendation_decision": "RECOMMEND",
+  "execution_gate": "DESIGN_ONLY",
+  "selected_patterns": [
+    {
+      "pattern_id": "PAT-DASH-EXCEPT-044",
+      "layer": "PAGE",
+      "selection_reason": "SA1-2-3 全局告警区+阈值上下文+SLA倒计时",
+      "source_claim_ids": [
+        "clm-endsley-sa"
+      ]
+    },
+    {
+      "pattern_id": "PAT-KANBAN-WIP-042",
+      "layer": "PAGE",
+      "selection_reason": "四列 WIP 列头 4/3 超限高亮暴露瓶颈",
+      "source_claim_ids": [
+        "clm-kanban"
+      ]
+    },
+    {
+      "pattern_id": "PAT-PF-DETAIL-018",
+      "layer": "PAGE",
+      "selection_reason": "看板/图表/处置抽屉三区同屏联动",
+      "source_claim_ids": [
+        "clm-sweller"
+      ]
+    },
+    {
+      "pattern_id": "PAT-GOV-CHK-004",
+      "layer": "FLOW",
+      "selection_reason": "切流指令 Check Answers 复核门禁+回退预案",
+      "source_claim_ids": [
+        "clm-govuk"
+      ]
+    },
+    {
+      "pattern_id": "PAT-KANBAN-SCAN-041",
+      "layer": "COMPONENT",
+      "selection_reason": "卡片面 4 组块解剖",
+      "source_claim_ids": [
+        "clm-kanban"
+      ]
+    },
+    {
+      "pattern_id": "PAT-KANBAN-AGING-055",
+      "layer": "COMPONENT",
+      "selection_reason": "滞留 68m 老化徽章+SLA 倒计时",
+      "source_claim_ids": [
+        "clm-kanban"
+      ]
+    },
+    {
+      "pattern_id": "PAT-KANBAN-DRAG-057",
+      "layer": "COMPONENT",
+      "selection_reason": "键盘『移动至』等价操作+后果播报",
+      "source_claim_ids": [
+        "clm-wcag"
+      ]
+    },
+    {
+      "pattern_id": "PAT-DASH-ALERT-051",
+      "layer": "COMPONENT",
+      "selection_reason": "去重合并×7 计数+危急常驻",
+      "source_claim_ids": [
+        "clm-cvach"
+      ]
+    },
+    {
+      "pattern_id": "PAT-DASH-BRUSH-052",
+      "layer": "COMPONENT",
+      "selection_reason": "柱状图刷选联动散点/明细表/看板卡",
+      "source_claim_ids": [
+        "clm-shneiderman"
+      ]
+    },
+    {
+      "pattern_id": "PAT-DASH-SEEV-045",
+      "layer": "COMPONENT",
+      "selection_reason": "低饱和基线+告警色预算（工程代理）",
+      "source_claim_ids": [
+        "clm-rosenholtz",
+        "clm-wickens"
+      ]
+    },
+    {
+      "pattern_id": "PAT-DASH-TIME-053",
+      "layer": "COMPONENT",
+      "selection_reason": "新鲜度徽章+暂停控件+事件时间口径",
+      "source_claim_ids": [
+        "clm-sarikaya"
+      ]
+    },
+    {
+      "pattern_id": "PAT-VIS-BAR-029",
+      "layer": "COMPONENT",
+      "selection_reason": "区域错误率对齐基线柱状+阈值线",
+      "source_claim_ids": [
+        "clm-saket"
+      ]
+    },
+    {
+      "pattern_id": "PAT-VIS-BULLET-050",
+      "layer": "COMPONENT",
+      "selection_reason": "SLA 子弹图替代仪表盘",
+      "source_claim_ids": [
+        "clm-few"
+      ]
+    },
+    {
+      "pattern_id": "PAT-GOV-ERR-005",
+      "layer": "COMPONENT",
+      "selection_reason": "Error Summary 跳焦",
+      "source_claim_ids": [
+        "clm-govuk"
+      ]
+    },
+    {
+      "pattern_id": "PAT-FORM-INLINE-025",
+      "layer": "COMPONENT",
+      "selection_reason": "切流比例失焦校验",
+      "source_claim_ids": [
+        "clm-wroblewski"
+      ]
+    },
+    {
+      "pattern_id": "PAT-CFF-FORCE-024",
+      "layer": "AI_BEHAVIOR",
+      "selection_reason": "证据核阅/初判先行的认知强制门禁",
+      "source_claim_ids": [
+        "clm-bucinca"
+      ]
+    },
+    {
+      "pattern_id": "PAT-XAI-ADAPT-027",
+      "layer": "AI_BEHAVIOR",
+      "selection_reason": "低置信度并列反方论据（DNS 抖动替代解释）",
+      "source_claim_ids": [
+        "clm-bansal"
+      ]
+    },
+    {
+      "pattern_id": "PAT-HAX-EXPL-019",
+      "layer": "AI_BEHAVIOR",
+      "selection_reason": "正负因子+解释≠正确性声明",
+      "source_claim_ids": [
+        "clm-bansal"
+      ]
+    },
+    {
+      "pattern_id": "PAT-HAX-REC-006",
+      "layer": "AI_BEHAVIOR",
+      "selection_reason": "人工覆写灰度 15% 通道",
+      "source_claim_ids": [
+        "clm-bucinca"
+      ]
+    }
+  ],
+  "excluded_pattern_ids": [
+    "PAT-SAP-WIZ-003",
+    "PAT-SAP-INI-010",
+    "PAT-WAI-MODAL-023"
+  ],
+  "conflict_checks": [
+    {
+      "rule_id": "rosenholtz_seev_salience_budget",
+      "status": "PASS",
+      "disposition": "高饱和告警组件 1/7≈14.3%（组件计数口径，待校准启发式）"
+    },
+    {
+      "rule_id": "cowan_kanban_4chunk_card_face",
+      "status": "PASS",
+      "disposition": "卡片面 4 组块（PROVISIONAL 模板）"
+    },
+    {
+      "rule_id": "cvach_critical_never_auto_dismiss",
+      "status": "PASS",
+      "disposition": "危急告警常驻全局区，仅可 ack 不可自动消失"
+    },
+    {
+      "rule_id": "wcag_keyboard_equivalent_move",
+      "status": "PASS",
+      "disposition": "每卡『移动至▸』键盘按钮 + aria-label"
+    }
+  ],
+  "fsm": {
+    "initial_state": "loading",
+    "states": [
+      {
+        "state_id": "loading",
+        "kind": "LOADING",
+        "ui_container_id": "panel-load"
+      },
+      {
+        "state_id": "normal",
+        "kind": "NORMAL",
+        "ui_container_id": "panel-case"
+      },
+      {
+        "state_id": "empty",
+        "kind": "EMPTY",
+        "ui_container_id": "panel-empty"
+      },
+      {
+        "state_id": "validation_error",
+        "kind": "VALIDATION_ERROR",
+        "ui_container_id": "panel-errors"
+      },
+      {
+        "state_id": "permission_blocked",
+        "kind": "PERMISSION_BLOCKED",
+        "ui_container_id": "panel-permission"
+      },
+      {
+        "state_id": "review",
+        "kind": "REVIEW",
+        "ui_container_id": "panel-review"
+      },
+      {
+        "state_id": "success",
+        "kind": "SUCCESS",
+        "ui_container_id": "panel-success"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "loading",
+        "event": "load_complete",
+        "to": "normal",
+        "guard": "authorized",
+        "action": "render_command_center"
+      },
+      {
+        "from": "loading",
+        "event": "load_empty",
+        "to": "empty",
+        "guard": "no_events",
+        "action": "render_empty"
+      },
+      {
+        "from": "loading",
+        "event": "load_denied",
+        "to": "permission_blocked",
+        "guard": "!authorized",
+        "action": "render_denied"
+      },
+      {
+        "from": "empty",
+        "event": "reset_filter",
+        "to": "normal",
+        "guard": "true",
+        "action": "clear_shared_filter"
+      },
+      {
+        "from": "normal",
+        "event": "filter_empty",
+        "to": "empty",
+        "guard": "matching_count==0",
+        "action": "render_empty"
+      },
+      {
+        "from": "normal",
+        "event": "submit_attempt",
+        "to": "validation_error",
+        "guard": "!all_evidence_inspected || !form_valid",
+        "action": "focus_error_summary"
+      },
+      {
+        "from": "validation_error",
+        "event": "begin_review",
+        "to": "review",
+        "guard": "all_evidence_inspected && form_valid",
+        "action": "render_check_answers"
+      },
+      {
+        "from": "normal",
+        "event": "begin_review",
+        "to": "review",
+        "guard": "all_evidence_inspected && form_valid",
+        "action": "render_check_answers"
+      },
+      {
+        "from": "review",
+        "event": "back_to_edit",
+        "to": "normal",
+        "guard": "true",
+        "action": "preserve_inputs"
+      },
+      {
+        "from": "review",
+        "event": "review_confirm",
+        "to": "success",
+        "guard": "explicit_checkbox_confirmed",
+        "action": "simulate_shift_and_sync_board"
+      }
+    ],
+    "unreachable_by_design": []
+  },
+  "critical_evidence_bindings": [
+    {
+      "evidence_id": "ev-alert-context",
+      "state_ids": [
+        "normal",
+        "validation_error",
+        "review"
+      ],
+      "ui_container_id": "evidence-alert-context",
+      "decision_point_id": "dp-mitigate",
+      "access_policy": "SAME_VIEW",
+      "test_rule": "visible_in_drawer_normal_state",
+      "review_required": true
+    },
+    {
+      "evidence_id": "ev-board-load",
+      "state_ids": [
+        "normal",
+        "validation_error",
+        "review"
+      ],
+      "ui_container_id": "board-load-box",
+      "decision_point_id": "dp-mitigate",
+      "access_policy": "SAME_VIEW",
+      "test_rule": "visible_in_charts_zone",
+      "review_required": true
+    },
+    {
+      "evidence_id": "ev-trend-signal",
+      "state_ids": [
+        "normal",
+        "validation_error",
+        "review"
+      ],
+      "ui_container_id": "evidence-trend-signal",
+      "decision_point_id": "dp-mitigate",
+      "access_policy": "SAME_VIEW",
+      "test_rule": "visible_in_charts_zone",
+      "review_required": true
+    }
+  ],
+  "decision_points": [
+    {
+      "decision_point_id": "dp-mitigate",
+      "state_id": "review",
+      "risk_level": "HIGH",
+      "required_evidence_ids": [
+        "ev-alert-context",
+        "ev-board-load",
+        "ev-trend-signal"
+      ],
+      "requires_explicit_review": true
+    }
+  ],
+  "trace_contract": {
+    "event_types": [
+      "task_start",
+      "view_switch",
+      "evidence_inspect",
+      "filter_change",
+      "backtrack",
+      "error_trigger",
+      "review_confirm",
+      "submit_attempt",
+      "state_enter",
+      "task_end"
+    ],
+    "component_ids": [
+      "panel-load",
+      "panel-case",
+      "panel-empty",
+      "panel-errors",
+      "panel-permission",
+      "panel-review",
+      "panel-success",
+      "evidence-alert-context",
+      "board-load-box",
+      "evidence-trend-signal",
+      "zone-board",
+      "zone-charts",
+      "input-limit",
+      "input-why"
+    ],
+    "trace_schema_version": "1.0.0"
+  },
+  "responsive_rules": [
+    "desktop_first_3zone_grid"
+  ],
+  "a11y_requirements": [
+    "aria_live_status",
+    "color_plus_icon_dual_encoding",
+    "keyboard_card_move",
+    "pause_auto_update",
+    "focus_stable_on_refresh"
+  ],
+  "source_claims": [
+    {
+      "claim_id": "clm-endsley-sa",
+      "source_id": "LAW-ENDSLEY-1995-SA",
+      "claim_text": "SA 三层级；失误分布数据归属 Jones & Endsley 1996 航空样本",
+      "source_authority": "S3",
+      "effect_evidence": "V3",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-cvach",
+      "source_id": "EMP-CVACH-2012-ALARM-FATIGUE",
+      "claim_text": "72–99% 告警假阳性导致脱敏",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-rosenholtz",
+      "source_id": "EMP-ROSENHOLTZ-2005-CLUTTER",
+      "claim_text": "特征拥挤度压缩背景协方差保障弹出（阈值为工程启发式）",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-wickens",
+      "source_id": "LAW-WICKENS-2008-SEEV",
+      "claim_text": "SEEV 注意分配；对齐度为工程代理指标",
+      "source_authority": "S3",
+      "effect_evidence": "V3",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-saket",
+      "source_id": "EMP-SAKET-2019-VISTASKS",
+      "claim_text": "任务-编码有效性矩阵（N=180）",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-few",
+      "source_id": "LAW-FEW-2013-DASHBOARD",
+      "claim_text": "子弹图替代仪表盘；13 反模式清单",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-bucinca",
+      "source_id": "EMP-BUCINCA-2021-CFF",
+      "claim_text": "CFF 在 AI 错误时准确率 0.03→0.09 (N=199)",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-bansal",
+      "source_id": "EMP-BANSAL-2021-COMPLEMENTARY",
+      "claim_text": "Adaptive Explain-Top-2 降低低置信度盲从 (N=1626)",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-shneiderman",
+      "source_id": "LAW-SHNEIDERMAN-1996-MANTRA",
+      "claim_text": "概览-缩放过滤-按需详情+联动视图",
+      "source_authority": "S3",
+      "effect_evidence": "V3",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-sarikaya",
+      "source_id": "EMP-SARIKAYA-2019-DASHBOARDS",
+      "claim_text": "83 看板语料：博物馆大屏反模式",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-kanban",
+      "source_id": "EMP-KANBAN-2026-WIP-SCAN",
+      "claim_text": "卡片≤4组块模板+WIP列头+老化（PROVISIONAL）",
+      "source_authority": "S2",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-wcag",
+      "source_id": "LAW-WCAG22-2023-TARGET-REDUNDANT",
+      "claim_text": "WCAG 2.5.7/2.5.8/2.2.2/4.1.3/1.4.1",
+      "source_authority": "S3",
+      "effect_evidence": "V3",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-sweller",
+      "source_id": "LAW-SWELLER-1992-SPLIT-ATTENTION",
+      "claim_text": "同屏整合关联证据",
+      "source_authority": "S3",
+      "effect_evidence": "V3",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-govuk",
+      "source_id": "LAW-GOVUK-ERR-CHK",
+      "claim_text": "Error Summary 跳焦 + Check Answers",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-wroblewski",
+      "source_id": "EMP-WROBLEWSKI-2009-INLINE",
+      "claim_text": "失焦内联校验 +22%/-42%",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    }
+  ],
+  "open_questions": []
+}

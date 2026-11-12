@@ -1,0 +1,50 @@
+{
+  "task_id": "dashboard-command-center",
+  "variant_A_baseline": {
+    "trace_id": "trace-dashcmd-a-1794120021542",
+    "variant_id": "A",
+    "trace_kind": "SYNTHETIC_QA",
+    "event_count": 18,
+    "total_duration_ms": 24600,
+    "ping_pong_switches": 0,
+    "view_switches": 2,
+    "backtracks": 0,
+    "evidence_coverage_ratio": 1.0,
+    "premature_submit_attempts": 1,
+    "error_triggers": 1,
+    "mean_error_recovery_ms": 3500.0,
+    "protective_review_dwell_ms": 4200,
+    "foraging_efficiency": 0.375,
+    "harmful_friction_index": 3.625
+  },
+  "variant_B_ainie": {
+    "trace_id": "trace-dashcmd-b-1794120021540",
+    "variant_id": "B",
+    "trace_kind": "SYNTHETIC_QA",
+    "event_count": 11,
+    "total_duration_ms": 14500,
+    "ping_pong_switches": 0,
+    "view_switches": 0,
+    "backtracks": 0,
+    "evidence_coverage_ratio": 1.0,
+    "premature_submit_attempts": 0,
+    "error_triggers": 0,
+    "mean_error_recovery_ms": 0.0,
+    "protective_review_dwell_ms": 4200,
+    "foraging_efficiency": 0.75,
+    "harmful_friction_index": 0.25
+  },
+  "deltas_B_minus_A": {
+    "ping_pong_switches_delta": 0,
+    "evidence_coverage_delta": 0.0,
+    "premature_submits_delta": -1,
+    "foraging_efficiency_delta": 0.375,
+    "harmful_friction_index_delta": -3.375,
+    "protective_review_dwell_ms_B": 4200
+  },
+  "bicid_hypotheses_check": {
+    "H1_sequence_captures_friction": false,
+    "H2_co_visible_evidence_reduces_ping_pong": true,
+    "H4_protective_review_prevents_premature_submit": true
+  }
+}

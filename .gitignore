@@ -1,0 +1,23 @@
+# Derived indices — rebuild with: python3 shared/cli/ainie_kb.py index
+kb/indices/svd_model.json
+kb/indices/ainie_kb.sqlite
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node
+node_modules/
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Local scratch
+/tmp/
+*.log

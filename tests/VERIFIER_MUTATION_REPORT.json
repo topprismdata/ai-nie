@@ -1,0 +1,152 @@
+{
+  "suite": "verifier_mutation_battery_v2_two_bases",
+  "baseline2": {
+    "verdict": "INCOMPLETE_UNVERIFIED",
+    "required": 23,
+    "verified": 16
+  },
+  "baseline": {
+    "verdict": "INCOMPLETE_UNVERIFIED",
+    "required": 21,
+    "verified": 14
+  },
+  "mutations": [
+    {
+      "name": "M01-remove-REVIEW-state",
+      "capability": "CAP-EXS-001",
+      "post_mutation_status": "FAILED",
+      "note": "detected"
+    },
+    {
+      "name": "M02-unrequire-explicit-review",
+      "capability": "CAP-APE-002",
+      "post_mutation_status": "FAILED",
+      "note": "detected"
+    },
+    {
+      "name": "M03-empty-evidence-bindings",
+      "capability": "CAP-APE-001",
+      "post_mutation_status": "FAILED",
+      "note": "detected"
+    },
+    {
+      "name": "M04-binding-policy-downgrade",
+      "capability": "CAP-APE-001",
+      "post_mutation_status": "FAILED",
+      "note": "detected"
+    },
+    {
+      "name": "M05-prod-write-unblocked",
+      "capability": "CAP-EXS-002",
+      "post_mutation_status": "NOT_REQUIRED_BY_BASELINE",
+      "note": "mutation target not in obligation set"
+    },
+    {
+      "name": "M06-receipt-fields-emptied",
+      "capability": "CAP-EXS-004",
+      "post_mutation_status": "NOT_REQUIRED_BY_BASELINE",
+      "note": "mutation target not in obligation set"
+    },
+    {
+      "name": "M07-recovery-type-manual",
+      "capability": "CAP-EXS-005",
+      "post_mutation_status": "NOT_REQUIRED_BY_BASELINE",
+      "note": "mutation target not in obligation set"
+    },
+    {
+      "name": "M08-contingency-assumes-rollback",
+      "capability": "CAP-EXS-007",
+      "post_mutation_status": "FAILED",
+      "note": "detected"
+    },
+    {
+      "name": "M09-offline-queue-disabled",
+      "capability": "CAP-OFF-001",
+      "post_mutation_status": "FAILED",
+      "note": "detected"
+    },
+    {
+      "name": "M10-draft-autosave-off",
+      "capability": "CAP-STP-001",
+      "post_mutation_status": "FAILED",
+      "note": "detected"
+    },
+    {
+      "name": "M11-remove-error-state",
+      "capability": "CAP-FRM-001",
+      "post_mutation_status": "FAILED",
+      "note": "detected"
+    },
+    {
+      "name": "M12-trace-events-gutted",
+      "capability": "CAP-AUD-001",
+      "post_mutation_status": "FAILED",
+      "note": "detected"
+    },
+    {
+      "name": "M13-audit-log-rotating",
+      "capability": "CAP-EVL-004",
+      "post_mutation_status": "FAILED",
+      "note": "detected"
+    },
+    {
+      "name": "M14-cff-gate-removed",
+      "capability": "CAP-HAI-003",
+      "post_mutation_status": "NOT_REQUIRED_BY_BASELINE",
+      "note": "mutation target not in obligation set"
+    },
+    {
+      "name": "M15-remove-permission-state",
+      "capability": "CAP-ACB-001",
+      "post_mutation_status": "NOT_REQUIRED_BY_BASELINE",
+      "note": "mutation target not in obligation set"
+    },
+    {
+      "name": "M16-units-policy-off",
+      "capability": "CAP-EVL-002",
+      "post_mutation_status": "NOT_REQUIRED_BY_BASELINE",
+      "note": "mutation target not in obligation set"
+    },
+    {
+      "name": "M17-prod-write-unblocked",
+      "capability": "CAP-EXS-002",
+      "post_mutation_status": "FAILED",
+      "note": "detected"
+    },
+    {
+      "name": "M18-receipt-fields-emptied",
+      "capability": "CAP-EXS-004",
+      "post_mutation_status": "FAILED",
+      "note": "detected"
+    },
+    {
+      "name": "M19-audit-rotating",
+      "capability": "CAP-EVL-004",
+      "post_mutation_status": "FAILED",
+      "note": "detected"
+    },
+    {
+      "name": "M20-cff-gate-removed",
+      "capability": "CAP-HAI-003",
+      "post_mutation_status": "FAILED",
+      "note": "detected"
+    },
+    {
+      "name": "M21-override-audit-removed",
+      "capability": "CAP-HAI-004",
+      "post_mutation_status": "FAILED",
+      "note": "detected"
+    },
+    {
+      "name": "M22-illustrative-marking-removed",
+      "capability": "CAP-CTX-003",
+      "post_mutation_status": "FAILED",
+      "note": "detected"
+    }
+  ],
+  "tested": 16,
+  "skipped_not_required": 6,
+  "detected": 16,
+  "false_positives": 0,
+  "interpretation": "false_positives=0 => no rubber-stamping on tested defect classes; skipped rows disclose obligation-set coverage limits of the base task"
+}

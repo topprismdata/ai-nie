@@ -1,0 +1,178 @@
+{
+  "governance": {
+    "decision": "PROCEED_TO_RETRIEVAL",
+    "reasons": [],
+    "actionable_output": {},
+    "adjudication_nature": "DETERMINISTIC_RULES_OVER_STRUCTURED_FACTS",
+    "extraction_audit": {
+      "extractor": "HOST_LLM",
+      "extractor_version": "EXTRACTION_PROMPT_V1/host-inline-panel-dryrun",
+      "evidence_snippets": [
+        {
+          "field": "task_goal_defined",
+          "quote": "在同一地图上比较『原始拜访计划』与『优化后拜访计划』……提供两方案的关键指标对比与推荐标记"
+        },
+        {
+          "field": "primary_audience_defined",
+          "quote": "目标用户为业务主管，桌面浏览器（1440×900）使用"
+        },
+        {
+          "field": "data_classification",
+          "quote": "数据用内置模拟数据（结构贴近真实：约120家门店、21个工作日、约116次拜访）"
+        },
+        {
+          "field": "reversibility",
+          "quote": "对比看板为只读分析工具，不改写任何业务数据"
+        }
+      ],
+      "human_corrections": []
+    }
+  },
+  "domain_gate": {
+    "task_domain": "generic_enterprise_web_workbench",
+    "domain_declared": false,
+    "required_families": [
+      "EVL",
+      "ALA",
+      "SEM"
+    ],
+    "missing_families": [],
+    "verdict": "SCOPED"
+  },
+  "retrieval_summary": {
+    "action": "RECOMMEND",
+    "solver_status": "COMPLETE",
+    "bundle_size": 6,
+    "top_k": [
+      "PAT-DASH-TIME-053",
+      "PAT-SAP-ALP-001",
+      "PAT-SAP-OVP-009",
+      "PAT-GOV-SRV-014",
+      "PAT-SAP-WORK-007",
+      "PAT-GOV-QUES-013"
+    ]
+  },
+  "obligations": [
+    {
+      "capability_id": "CAP-ALA-001",
+      "name_zh": "异常/超差显式提示",
+      "observable_acceptance": {
+        "precondition": "存在含阈值/规格上下限的数据集",
+        "test_action": "写入一条超差记录并刷新列表/看板，随后将其修正至合格范围",
+        "expected_observation": "超差记录自动高亮并显示偏差量（实测值-限值），修正后高亮自动消除",
+        "negative_test": "伪实现：高亮依赖人工手动标注而非阈值自动计算，或高亮无数值偏差说明",
+        "evidence_type": "runtime_dom_snapshot",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "LAW-WICKENS-2008-SEEV",
+        "EMP-CVACH-2012-ALARM-FATIGUE"
+      ],
+      "necessity": "MUST",
+      "phase": "DURING_ANALYSIS",
+      "scope": "ANALYTICAL_UI",
+      "support_tier": "RESEARCH_SUPPORTED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-ANALYSIS-01"
+      ]
+    },
+    {
+      "capability_id": "CAP-EVL-001",
+      "name_zh": "原始记录下钻溯源",
+      "observable_acceptance": {
+        "precondition": "存在含聚合值/异常点的分析视图，且后端可按聚合维度返回对应原始记录",
+        "test_action": "以普通业务角色点击任一聚合值/异常点触发下钻",
+        "expected_observation": "同屏打开原始单据/记录明细，并显示来源系统与记录标识，数值与被点击聚合一致",
+        "negative_test": "伪实现：点击后仅弹出与来源无关的静态说明文案，或跳转到无记录标识的通用报表页，未展示真实原始记录",
+        "evidence_type": "runtime_dom_snapshot_plus_api_response",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "EMP-SARIKAYA-2019-DASHBOARDS",
+        "LAW-SHNEIDERMAN-1996-MANTRA"
+      ],
+      "necessity": "MUST",
+      "phase": "DURING_ANALYSIS",
+      "scope": "ANALYTICAL_UI",
+      "support_tier": "RESEARCH_SUPPORTED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-ANALYSIS-01"
+      ]
+    },
+    {
+      "capability_id": "CAP-EVL-002",
+      "name_zh": "计量/数据血缘标注",
+      "observable_acceptance": {
+        "precondition": "页面存在跨系统来源的关键数值",
+        "test_action": "逐一检查关键数值旁的口径标注并展开说明，与后端元数据比对",
+        "expected_observation": "每个关键数值旁可见口径、时间窗与来源系统标注，展开内容与后端元数据一致",
+        "negative_test": "伪实现：仅在文档/注释中声明口径规范，页面上无数值级标注，或所有数值共用一句与实际查询无关的固定文案",
+        "evidence_type": "runtime_dom_snapshot_plus_metadata_compare",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "EMP-SARIKAYA-2019-DASHBOARDS"
+      ],
+      "necessity": "MUST",
+      "phase": "DURING_ANALYSIS",
+      "scope": "ANALYTICAL_UI",
+      "support_tier": "RESEARCH_SUPPORTED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-ANALYSIS-01"
+      ]
+    },
+    {
+      "capability_id": "CAP-SEM-001",
+      "name_zh": "跨视图同口径一致性",
+      "observable_acceptance": {
+        "precondition": "同一业务指标在汇总卡、图表与明细表等多个视图展示",
+        "test_action": "在各视图分别读取同一指标数值，并核对各自的口径说明与分母",
+        "expected_observation": "各视图数值一致；若存在口径差异，差异处显式标注口径/分母/时间窗并可解释",
+        "negative_test": "伪实现：各视图各自查询不同口径的数值且无任何口径说明，用户对照时发现对不上且无从解释",
+        "evidence_type": "cross_view_dom_compare",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "LAW-NNG-2024-TABS-MEMORY",
+        "LAW-COWAN-2001-4CHUNKS"
+      ],
+      "necessity": "MUST",
+      "phase": "ALL",
+      "scope": "DATA_SEMANTICS",
+      "support_tier": "RESEARCH_SUPPORTED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-SEM-01"
+      ]
+    },
+    {
+      "capability_id": "CAP-SEM-002",
+      "name_zh": "分母与统计口径标注",
+      "observable_acceptance": {
+        "precondition": "存在比率/占比/聚合类指标",
+        "test_action": "悬浮或展开任一比率指标的口径说明，并与后端查询定义比对",
+        "expected_observation": "指标旁显式标注分子/分母口径与统计时间窗，内容与后端实际查询定义一致",
+        "negative_test": "伪实现：仅显示百分数而无分母口径，或口径文案为固定模板、与实际查询不符",
+        "evidence_type": "runtime_dom_snapshot_plus_metadata_compare",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "EMP-SARIKAYA-2019-DASHBOARDS"
+      ],
+      "necessity": "MUST",
+      "phase": "ALL",
+      "scope": "DATA_SEMANTICS",
+      "support_tier": "RESEARCH_SUPPORTED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-SEM-01"
+      ]
+    }
+  ],
+  "context_tags": [
+    "analysis_with_aggregates"
+  ]
+}

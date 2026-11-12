@@ -1,0 +1,45 @@
+{
+  "purpose": "P1 obligation-aware generation: obligations -> real design artifacts -> independent two-scope acceptance",
+  "principle": "STATIC_SPEC verification never sole channel; RUNTIME_UI battery executed in real headless browser; semantic slots remain [AUTHORING_REQUIRED] (host LLM fills task semantics — structure guaranteed by compiler, verified by acceptance)",
+  "tasks": {
+    "gen-adv21-12-coldchain": {
+      "static": {
+        "verdict": "COMPLETE_WITHIN_STATIC_SPEC_SCOPE",
+        "verified": 4,
+        "required": 4
+      },
+      "runtime": {
+        "verdict": "PASS",
+        "checks": "7/7"
+      },
+      "obligation_gaps": 0,
+      "combined_verdict": "DESIGN_ARTIFACT_VERIFIED_STATIC_AND_RUNTIME (semantics authoring pending)"
+    },
+    "gen-adv21-23-agrimarket": {
+      "static": {
+        "verdict": "COMPLETE_WITHIN_STATIC_SPEC_SCOPE",
+        "verified": 9,
+        "required": 9
+      },
+      "runtime": {
+        "verdict": "PASS",
+        "checks": "8/8"
+      },
+      "obligation_gaps": 0,
+      "combined_verdict": "DESIGN_ARTIFACT_VERIFIED_STATIC_AND_RUNTIME (semantics authoring pending)"
+    },
+    "gen-demo-elevator": {
+      "static": {
+        "verdict": "COMPLETE_WITHIN_STATIC_SPEC_SCOPE",
+        "verified": 10,
+        "required": 10
+      },
+      "runtime": {
+        "verdict": "PASS",
+        "checks": "10/10"
+      },
+      "obligation_gaps": 0,
+      "combined_verdict": "DESIGN_ARTIFACT_VERIFIED_STATIC_AND_RUNTIME (semantics authoring pending)"
+    }
+  }
+}

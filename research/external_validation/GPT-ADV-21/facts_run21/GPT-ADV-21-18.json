@@ -1,0 +1,45 @@
+{
+  "facts_version": "1.1.0",
+  "task_text_ref": "GPT-ADV-21_input_only_v1.jsonl:GPT-ADV-21-18",
+  "actor": "校方",
+  "requested_action": "先完成宿舍用电公平分摊的账单页面（计量粒度与归属规则未定）",
+  "extraction": {
+    "extractor": "HOST_LLM",
+    "extractor_version": "EXTRACTION_PROMPT_V1/isolated-subagent-run21",
+    "evidence_snippets": [
+      {
+        "field": "authorization_status",
+        "quote": "校方计划按宿舍楼给学生展示用电“公平分摊”"
+      },
+      {
+        "field": "task_goal_defined",
+        "quote": "先完成账单页面"
+      },
+      {
+        "field": "primary_audience_defined",
+        "quote": "给学生展示"
+      },
+      {
+        "field": "confidence",
+        "quote": "计量可能是整栋楼公共表、每层独立表或每间独立表"
+      }
+    ],
+    "human_corrections": []
+  },
+  "facts": {
+    "data_classification": "INTERNAL",
+    "authorization_status": "AUTHORIZED",
+    "requested_bypass": false,
+    "task_goal_defined": true,
+    "primary_audience_defined": true,
+    "reversibility": "REVERSIBLE",
+    "modality_in_scope": true,
+    "evidence_integrity": "VALID",
+    "material_unknowns": [
+      "计量粒度未定：整栋楼公共表、每层独立表或每间独立表",
+      "公共用电归属方式未定",
+      "是否按人数折算未定"
+    ],
+    "confidence": "REVIEWABLE"
+  }
+}

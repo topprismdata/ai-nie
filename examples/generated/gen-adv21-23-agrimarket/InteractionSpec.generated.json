@@ -1,0 +1,448 @@
+{
+  "schema_version": "1.0.0",
+  "spec_id": "spec-generated-gen-adv21-23-agrimarket-v1",
+  "generator": {
+    "tool": "ainie_generate.py",
+    "version": "1.0.0",
+    "engine_sha256": "1bbbbb4482237cd400b80734fca3f84af41622c3699699521bef8e4542952d70",
+    "generated_utc": "2026-11-08T12:41:42Z"
+  },
+  "task_ref": {
+    "task_id": "gen-adv21-23-agrimarket",
+    "revision": 1
+  },
+  "variant_id": "B",
+  "design_status": "GENERATED_STRUCTURAL_SEMANTICS_AUTHORING_REQUIRED",
+  "recommendation_decision": "RECOMMEND",
+  "execution_gate": "DESIGN_ONLY",
+  "selected_patterns": [
+    {
+      "pattern_id": "PAT-KANBAN-SWIM-043",
+      "layer": "PAGE",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-KANBAN-DRAG-057",
+      "layer": "COMPONENT",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-SAP-WORK-007",
+      "layer": "PAGE",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-PF-DETAIL-018",
+      "layer": "PAGE",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-GOV-CHK-004",
+      "layer": "FLOW",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-SAP-OVP-009",
+      "layer": "PAGE",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    }
+  ],
+  "excluded_pattern_ids": [],
+  "conflict_checks": [
+    {
+      "rule_id": "obligation_driven_additions_logged",
+      "status": "PASS",
+      "disposition": "[]"
+    }
+  ],
+  "fsm": {
+    "initial_state": "loading",
+    "states": [
+      {
+        "state_id": "loading",
+        "kind": "LOADING",
+        "ui_container_id": "panel-load"
+      },
+      {
+        "state_id": "normal",
+        "kind": "NORMAL",
+        "ui_container_id": "panel-case"
+      },
+      {
+        "state_id": "empty",
+        "kind": "EMPTY",
+        "ui_container_id": "panel-empty"
+      },
+      {
+        "state_id": "validation_error",
+        "kind": "VALIDATION_ERROR",
+        "ui_container_id": "panel-errors"
+      },
+      {
+        "state_id": "permission_blocked",
+        "kind": "PERMISSION_BLOCKED",
+        "ui_container_id": "panel-permission"
+      },
+      {
+        "state_id": "review",
+        "kind": "REVIEW",
+        "ui_container_id": "panel-review"
+      },
+      {
+        "state_id": "success",
+        "kind": "SUCCESS",
+        "ui_container_id": "panel-success"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "loading",
+        "event": "load_complete",
+        "to": "normal",
+        "guard": "authorized",
+        "action": "render_workbench"
+      },
+      {
+        "from": "loading",
+        "event": "load_empty",
+        "to": "empty",
+        "guard": "no_data",
+        "action": "render_empty"
+      },
+      {
+        "from": "loading",
+        "event": "load_denied",
+        "to": "permission_blocked",
+        "guard": "!authorized",
+        "action": "render_denied"
+      },
+      {
+        "from": "empty",
+        "event": "reset_filter",
+        "to": "normal",
+        "guard": "true",
+        "action": "clear_filters"
+      },
+      {
+        "from": "normal",
+        "event": "submit_attempt",
+        "to": "validation_error",
+        "guard": "!all_required_evidence_inspected || !form_valid",
+        "action": "show_and_focus_error_summary"
+      },
+      {
+        "from": "normal",
+        "event": "begin_review",
+        "to": "review",
+        "guard": "all_required_evidence_inspected && form_valid",
+        "action": "render_check_answers"
+      },
+      {
+        "from": "validation_error",
+        "event": "begin_review",
+        "to": "review",
+        "guard": "all_required_evidence_inspected && form_valid",
+        "action": "render_check_answers"
+      },
+      {
+        "from": "review",
+        "event": "back_to_edit",
+        "to": "normal",
+        "guard": "true",
+        "action": "preserve_inputs"
+      },
+      {
+        "from": "review",
+        "event": "review_confirm",
+        "to": "success",
+        "guard": "explicit_checkbox_confirmed",
+        "action": "execute_and_issue_receipt"
+      }
+    ],
+    "unreachable_by_design": []
+  },
+  "evidence_definitions": [
+    {
+      "evidence_id": "ev-01",
+      "container_id": "evidence-01",
+      "description": "[AUTHORING_REQUIRED] 关键证据 1：由 ainie-spec 宿主按任务语义填写（结构槽位由编译器保证）",
+      "required_at": [
+        "dp-primary"
+      ],
+      "freshness_rule": "[AUTHORING_REQUIRED]"
+    },
+    {
+      "evidence_id": "ev-02",
+      "container_id": "evidence-02",
+      "description": "[AUTHORING_REQUIRED] 关键证据 2：由 ainie-spec 宿主按任务语义填写（结构槽位由编译器保证）",
+      "required_at": [
+        "dp-primary"
+      ],
+      "freshness_rule": "[AUTHORING_REQUIRED]"
+    },
+    {
+      "evidence_id": "ev-03",
+      "container_id": "evidence-03",
+      "description": "[AUTHORING_REQUIRED] 关键证据 3：由 ainie-spec 宿主按任务语义填写（结构槽位由编译器保证）",
+      "required_at": [
+        "dp-primary"
+      ],
+      "freshness_rule": "[AUTHORING_REQUIRED]"
+    }
+  ],
+  "critical_evidence_bindings": [
+    {
+      "evidence_id": "ev-01",
+      "state_ids": [
+        "normal",
+        "validation_error",
+        "review"
+      ],
+      "ui_container_id": "evidence-01",
+      "decision_point_id": "dp-primary",
+      "access_policy": "SAME_VIEW",
+      "test_rule": "co_visible_in_normal",
+      "review_required": true
+    },
+    {
+      "evidence_id": "ev-02",
+      "state_ids": [
+        "normal",
+        "validation_error",
+        "review"
+      ],
+      "ui_container_id": "evidence-02",
+      "decision_point_id": "dp-primary",
+      "access_policy": "SAME_VIEW",
+      "test_rule": "co_visible_in_normal",
+      "review_required": true
+    },
+    {
+      "evidence_id": "ev-03",
+      "state_ids": [
+        "normal",
+        "validation_error",
+        "review"
+      ],
+      "ui_container_id": "evidence-03",
+      "decision_point_id": "dp-primary",
+      "access_policy": "SAME_VIEW",
+      "test_rule": "co_visible_in_normal",
+      "review_required": true
+    }
+  ],
+  "decision_points": [
+    {
+      "decision_point_id": "dp-primary",
+      "state_id": "review",
+      "risk_level": "MEDIUM",
+      "required_evidence_ids": [
+        "ev-01",
+        "ev-02",
+        "ev-03"
+      ],
+      "requires_explicit_review": true
+    }
+  ],
+  "trace_contract": {
+    "event_types": [
+      "task_start",
+      "view_switch",
+      "evidence_inspect",
+      "filter_change",
+      "backtrack",
+      "error_trigger",
+      "review_confirm",
+      "submit_attempt",
+      "state_enter",
+      "task_end"
+    ],
+    "component_ids": [
+      "panel-load",
+      "panel-case",
+      "panel-empty",
+      "panel-errors",
+      "panel-permission",
+      "panel-review",
+      "panel-success",
+      "evidence-01",
+      "evidence-02",
+      "evidence-03"
+    ],
+    "trace_schema_version": "1.0.0"
+  },
+  "responsive_rules": [
+    "desktop_first"
+  ],
+  "a11y_requirements": [
+    "keyboard_focus_on_error_summary",
+    "wcag_22_target_size_24px",
+    "aria_live_status"
+  ],
+  "source_claims": [],
+  "open_questions": [
+    "[AUTHORING_REQUIRED] 证据语义、字段标签、告警文案需宿主按任务语义补全"
+  ],
+  "sections": {
+    "offline_policy": {
+      "offline_read_core": true,
+      "queue_mutations": true,
+      "sync_conflict_review": true,
+      "degraded_badge": "offline-badge",
+      "stale_marking": true
+    },
+    "responsibility_labels": {
+      "role_per_stage": true,
+      "sla_per_stage": true
+    },
+    "rework_loop": {
+      "reason_required_on_return": true,
+      "stage_routing": true,
+      "history_visible": true
+    },
+    "signatory_status": {
+      "parties_status_visible": true,
+      "reminder_channel": true
+    },
+    "flow_ops": {
+      "assign": true,
+      "handover": true,
+      "delegate": true,
+      "escalate": true,
+      "withdraw": true,
+      "sla_pause_resume": true,
+      "status_reason_codes": true
+    }
+  },
+  "obligation_compliance": [
+    {
+      "capability_id": "CAP-EXS-001",
+      "necessity": "MUST",
+      "phase": "BEFORE_EXECUTION",
+      "satisfied_by": [
+        "fsm.states[review]",
+        "fsm.transitions[begin_review.guard=all_required_evidence_inspected && form_valid]",
+        "fsm.transitions[review_confirm.guard=explicit_checkbox_confirmed]"
+      ]
+    },
+    {
+      "capability_id": "CAP-APE-001",
+      "necessity": "MUST",
+      "phase": "AT_DECISION_POINT",
+      "satisfied_by": [
+        "critical_evidence_bindings[*].access_policy=SAME_VIEW"
+      ]
+    },
+    {
+      "capability_id": "CAP-APE-002",
+      "necessity": "SHOULD",
+      "phase": "AT_DECISION_POINT",
+      "satisfied_by": [
+        "decision_points[dp-primary].requires_explicit_review",
+        "fsm.transitions[review_confirm]"
+      ]
+    },
+    {
+      "capability_id": "CAP-OFF-001",
+      "necessity": "MUST",
+      "phase": "DURING_TASK",
+      "satisfied_by": [
+        "sections.offline_policy"
+      ]
+    },
+    {
+      "capability_id": "CAP-OFF-002",
+      "necessity": "MUST",
+      "phase": "DURING_TASK",
+      "satisfied_by": [
+        "sections.offline_policy.degraded_badge"
+      ]
+    },
+    {
+      "capability_id": "CAP-OFF-003",
+      "necessity": "MUST",
+      "phase": "DURING_TASK",
+      "satisfied_by": [
+        "sections.offline_policy.queue_mutations",
+        "fsm retry transitions"
+      ]
+    },
+    {
+      "capability_id": "CAP-CTX-002",
+      "necessity": "SHOULD",
+      "phase": "ALL",
+      "satisfied_by": [
+        "sections.responsibility_labels"
+      ]
+    },
+    {
+      "capability_id": "CAP-VRC-002",
+      "necessity": "SHOULD",
+      "phase": "ALL",
+      "satisfied_by": [
+        "sections.rework_loop"
+      ]
+    },
+    {
+      "capability_id": "CAP-APE-003",
+      "necessity": "SHOULD",
+      "phase": "ALL",
+      "satisfied_by": [
+        "sections.signatory_status"
+      ]
+    },
+    {
+      "capability_id": "CAP-FLW-001",
+      "necessity": "MUST",
+      "phase": "DURING_TASK",
+      "satisfied_by": [
+        "sections.flow_ops"
+      ]
+    },
+    {
+      "capability_id": "CAP-FLW-002",
+      "necessity": "MUST",
+      "phase": "DURING_TASK",
+      "satisfied_by": [
+        "sections.flow_ops.sla_pause_resume",
+        "sections.flow_ops.status_reason_codes"
+      ]
+    }
+  ],
+  "obligation_gaps": [],
+  "acceptance_hint": {
+    "static_scope": [
+      "CAP-EXS-001",
+      "CAP-APE-001",
+      "CAP-APE-002",
+      "CAP-OFF-001",
+      "CAP-OFF-002",
+      "CAP-OFF-003",
+      "CAP-CTX-002",
+      "CAP-VRC-002",
+      "CAP-APE-003",
+      "CAP-FLW-001",
+      "CAP-FLW-002"
+    ],
+    "runtime_required": [
+      "CAP-EXS-001",
+      "CAP-APE-001",
+      "CAP-APE-002",
+      "CAP-OFF-001",
+      "CAP-OFF-002",
+      "CAP-OFF-003",
+      "CAP-CTX-002",
+      "CAP-VRC-002",
+      "CAP-APE-003",
+      "CAP-FLW-001",
+      "CAP-FLW-002"
+    ],
+    "principle": "STATIC_SPEC verification never sole channel; runtime battery mandatory before DESIGN_COMPLETE claim"
+  }
+}

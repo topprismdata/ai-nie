@@ -1,0 +1,141 @@
+[
+ {
+  "law_id": "LAW-COWAN-2001-4CHUNKS",
+  "title_zh": "工作记忆真实容量上限：4±1 组块（The Magical Number 4）",
+  "authors_year": "Nelson Cowan (Behavioral and Brain Sciences, 2001)",
+  "source_url": "https://doi.org/10.1017/S0140525X01003922",
+  "S": "S3_foundational_cognitive_science",
+  "V": "V3_meta_analytic_replicated",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "修正 Miller (1956) 的 7±2 乐观估计：在排除复述与长时记忆组块辅助后，成年人工作记忆的真实活跃容量仅为 4±1 个独立组块（Chunks）。",
+  "design_implication": "任何决策点要求用户同时在脑中比对的独立维度或跨页记忆项不得超过 4 个；超过时必须通过外部认知（同屏并列或固定摘要栏）卸载。",
+  "linked_patterns": [
+   "PAT-PF-DETAIL-018",
+   "PAT-GOV-CHK-004"
+  ]
+ },
+ {
+  "law_id": "LAW-MILLER-1956-CHUNKING",
+  "title_zh": "Miller 7±2 与组块化压缩原理",
+  "authors_year": "George A. Miller (Psychological Review 1956)",
+  "source_url": "https://psychclassics.yorku.ca/Miller/",
+  "S": "S3_foundational_cognitive_science",
+  "V": "V3_replicated_lab_experiment",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "即时记忆广度约 7±2 个『块』，但块的内容可通过组块化（chunking）任意扩容——16 位卡号按 4×4 分组后成本降为 1/4。Cowan (2001) 后续将无复述容量修正为 4±1。",
+  "design_implication": "看板信息架构的第一杠杆是组块化（把 12 个指标组织为 3 个语义组），而非单纯删减。",
+  "linked_patterns": [
+   "PAT-KANBAN-SCAN-041",
+   "PAT-PROG-DISCLOSE-035",
+   "PAT-DASH-EXEC-059"
+  ]
+ },
+ {
+  "law_id": "LAW-PETERSON-1959-DECAY",
+  "title_zh": "工作记忆 18 秒指数衰减定律（Short-Term Retention of Individual Verbal Items）",
+  "authors_year": "Lloyd & Margaret Peterson (J. Exp. Psychol., 1959)",
+  "source_url": "https://psycnet.apa.org/record/1960-05499-001",
+  "S": "S3_foundational_cognitive_science",
+  "V": "V3_replicated_lab_experiment",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "当复述被新信息干扰阻断时，工作记忆中的信息保持率从 3 秒时的约 80% 暴跌至 18 秒时的 10% 以下。",
+  "design_implication": "跨页面/跨 Tab 切换会立刻产生注意力干扰，18 秒内用户就会遗忘前一个 Tab 看过的具体数值；因此高风险比对与审批严禁把关键证据分散在互斥 Tab 中，且异步 AI 任务完成后必须提供上下文重入摘要。",
+  "linked_patterns": [
+   "PAT-PF-DETAIL-018",
+   "PAT-AI-REINSTATE-026"
+  ]
+ },
+ {
+  "law_id": "LAW-SWELLER-1992-SPLIT-ATTENTION",
+  "title_zh": "分散注意效应与外在认知负荷（Split-Attention Effect）",
+  "authors_year": "Paul Chandler & John Sweller (British J. Educ. Psych., 1992)",
+  "source_url": "https://doi.org/10.1111/j.2044-8279.1992.tb01017.x",
+  "S": "S3_foundational_cognitive_science",
+  "V": "V3_replicated_lab_experiment",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "将相互依赖的图文/证据物理整合在同一视区的被试，在理解速度与错误率上显著优于需要在分离视区之间来回扫视整合的被试。空间或时间上的分离迫使工作记忆承担纯外在认知负荷（Extraneous Load）。",
+  "design_implication": "直接支撑 BICID H2：关键决策证据必须与决策操作处于同一视觉上下文（SAME_VIEW / PINNED_SUMMARY），字段错误提示必须紧邻对应输入框。",
+  "linked_patterns": [
+   "PAT-PF-DETAIL-018",
+   "PAT-GOV-ERR-005",
+   "PAT-GOV-CHK-004"
+  ]
+ },
+ {
+  "law_id": "EMP-SWELLER-2019-CLT-20YEARS",
+  "title_zh": "认知负荷理论 20 年综述：样例效应、模态效应与元素交互性",
+  "authors_year": "John Sweller, Jeroen J. G. van Merriënboer & Fred Paas (Educational Psychology Review, 2019)",
+  "source_url": "https://doi.org/10.1007/s10648-019-09465-5",
+  "S": "S3_foundational_cognitive_science",
+  "V": "V3_meta_analytic_replicated",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "系统总结 20 年实证：高元素交互性（Element Interactivity，即多个变量必须同时在工作记忆中关联推理）决定内在认知负荷；样例效应（Worked Example Effect）证明在复杂问题上提供完整可修改样例比让用户从空白框自己摸索显著降低外在负荷并提升迁移率。",
+  "design_implication": "AI 导师（ainie-mentor）必须提供完整正反例拆解（Worked Examples），且复杂配置界面必须提供可一键套用的预设模板而非空白框。",
+  "linked_patterns": [
+   "PAT-FORM-1COL-032",
+   "PAT-HAX-REC-006"
+  ]
+ },
+ {
+  "law_id": "LAW-KALYUGA-2003-EXPERTISE-REVERSAL",
+  "title_zh": "专长反转效应（The Expertise Reversal Effect）",
+  "authors_year": "Kalyuga, Ayres, Chandler & Sweller (Educational Psychologist, 2003)",
+  "source_url": "https://doi.org/10.1207/S15326985EP3801_4",
+  "S": "S3_foundational_cognitive_science",
+  "V": "V3_meta_analytic_replicated",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "对新手显著有益的分步引导（如多步 Wizard、冗余解释文本）在熟练专家用户身上会产生显著负效应——不仅拉长操作耗时，还因冗余信息挤占工作记忆而增加错误。",
+  "design_implication": "高频专家任务严禁强制使用冗长分步 Wizard（对应 T31 冲突规则）；应提供紧凑单屏/表格批量操作与键盘快捷键加速通道。",
+  "linked_patterns": [
+   "PAT-SAP-WIZ-003",
+   "PAT-CAR-BATCH-015",
+   "PAT-WAI-COMBO-022"
+  ]
+ },
+ {
+  "law_id": "LAW-HICK-HYMAN-1952-CHOICE",
+  "title_zh": "希克-海曼选择反应时信息熵定律（Hick-Hyman Law）",
+  "authors_year": "William E. Hick (1952) & Ray Hyman (1953)",
+  "source_url": "https://doi.org/10.1080/17470215208416600",
+  "S": "S3_foundational_cognitive_science",
+  "V": "V3_replicated_lab_experiment",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "面对 n 个等概率选项时，决策反应时间 RT = a + b · log2(n + 1)；对于不等概率选项，RT 与选择集的信息熵 H = Σ p_i log2(1/p_i) 呈严格线性正比（b ≈ 0.15s/bit）。",
+  "design_implication": "顶部动作栏与右键菜单应按使用频率分层，主操作按钮 ≤3–5 个，低频操作折叠进次级菜单或通过命令面板（PAT-CMD-PALETTE-033）检索。",
+  "linked_patterns": [
+   "PAT-CMD-PALETTE-033",
+   "PAT-PROG-DISCLOSE-035"
+  ]
+ },
+ {
+  "law_id": "EMP-LEROY-2009-ATTENTION-RESIDUE",
+  "title_zh": "任务切换注意力残留效应（Attention Residue）",
+  "authors_year": "Sophie Leroy (Organizational Behavior and Human Decision Processes, 2009, 2 Experiments)",
+  "source_url": "https://doi.org/10.1016/j.obhdp.2009.04.002",
+  "S": "S3_peer_reviewed_experiment",
+  "V": "V3_replicated_lab_experiment",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "两项实验室对照实验证明：当人从未完成的任务 A 强制切换到任务 B 时，注意力无法瞬间清空，残留于任务 A 的认知激活（Attention Residue）显著降低了在任务 B 上的词汇识别速度与决策表现。",
+  "design_implication": "处理待办队列（Worklist）时应支持单案闭环所需证据在当前抽屉/分栏内一站式就绪（PAT-PF-DETAIL-018），避免审单中途跳去外部系统查数导致注意力残留。",
+  "linked_patterns": [
+   "PAT-PF-DETAIL-018",
+   "PAT-SAP-WORK-007",
+   "PAT-GOV-TASK-011"
+  ]
+ },
+ {
+  "law_id": "EMP-GRIER-2015-NASATLX-META",
+  "title_zh": "NASA-TLX 主观工作负荷 1000+ 实验元分析分位数基准",
+  "authors_year": "Rebecca A. Grier (HFES 2015, 237 publications, >1,000 global workload scores)",
+  "source_url": "https://doi.org/10.1177/1541931215591373",
+  "S": "S3_meta_analysis",
+  "V": "V3_meta_analytic_replicated",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "汇总 237 篇论文超 1,000 组 NASA-TLX（Hart & Staveland 1988）总分：全体任务中位数为 49.93（IQR: 38.0–60.0，全距 6.21–88.5）；日常办公/计算机操作中位数约 42–46，指挥控制/医疗监护中位数约 52–56。超过 60 分即进入全领域前 25% 高负荷警戒区。",
+  "design_implication": "L3 真人实验的 NASA-TLX / Raw-TLX 评估有明确外部常模基准：企业软件任务改造后目标应低于同任务类型中位数（≤45），若 >60 则判定存在严重认知超载。",
+  "linked_patterns": [
+   "PAT-PF-DETAIL-018",
+   "PAT-CFF-FORCE-024"
+  ]
+ }
+]

@@ -1,0 +1,310 @@
+{
+  "judges": [
+    "J1",
+    "J2",
+    "J3"
+  ],
+  "panel_nature": "LLM_PANEL_PROXY_SAME_FAMILY round2 (C_v2 mapdash vs B vs D_owner); NOT expert gold",
+  "rank_matrix": {
+    "J1": [
+      "X3",
+      "X2",
+      "X1"
+    ],
+    "J2": [
+      "X3",
+      "X1",
+      "X2"
+    ],
+    "J3": [
+      "X2",
+      "X1",
+      "X3"
+    ]
+  },
+  "arm_rank_stats": {
+    "C2": {
+      "ranks": [
+        3,
+        3,
+        3
+      ],
+      "mean": 3.0,
+      "variance": 0.0,
+      "top1_count": 0,
+      "detail": [
+        {
+          "judge": "J1",
+          "rank": 3,
+          "presentation_pos": 1
+        },
+        {
+          "judge": "J2",
+          "rank": 3,
+          "presentation_pos": 2
+        },
+        {
+          "judge": "J3",
+          "rank": 3,
+          "presentation_pos": 3
+        }
+      ]
+    },
+    "B": {
+      "ranks": [
+        2,
+        1,
+        2
+      ],
+      "mean": 1.67,
+      "variance": 0.22,
+      "top1_count": 1,
+      "detail": [
+        {
+          "judge": "J1",
+          "rank": 2,
+          "presentation_pos": 2
+        },
+        {
+          "judge": "J2",
+          "rank": 1,
+          "presentation_pos": 3
+        },
+        {
+          "judge": "J3",
+          "rank": 2,
+          "presentation_pos": 1
+        }
+      ]
+    },
+    "D": {
+      "ranks": [
+        1,
+        2,
+        1
+      ],
+      "mean": 1.33,
+      "variance": 0.22,
+      "top1_count": 2,
+      "detail": [
+        {
+          "judge": "J1",
+          "rank": 1,
+          "presentation_pos": 3
+        },
+        {
+          "judge": "J2",
+          "rank": 2,
+          "presentation_pos": 1
+        },
+        {
+          "judge": "J3",
+          "rank": 1,
+          "presentation_pos": 2
+        }
+      ]
+    }
+  },
+  "order_bias": {
+    "J1": {
+      "spearman_presentation_vs_rank": -1.0
+    },
+    "J2": {
+      "spearman_presentation_vs_rank": -0.5
+    },
+    "J3": {
+      "spearman_presentation_vs_rank": 0.5
+    }
+  },
+  "stop_loss": {
+    "reversal": [],
+    "repeated_rationale": [],
+    "fabricated_user_effects": []
+  },
+  "defects_union": {
+    "C2": {
+      "count": 10,
+      "by_severity": {
+        "functional": 4,
+        "spec": 5,
+        "heuristic": 1
+      },
+      "rows": [
+        {
+          "judge": "J1",
+          "severity": "functional",
+          "evidence": ""
+        },
+        {
+          "judge": "J1",
+          "severity": "functional",
+          "evidence": ""
+        },
+        {
+          "judge": "J1",
+          "severity": "spec",
+          "evidence": ""
+        },
+        {
+          "judge": "J1",
+          "severity": "spec",
+          "evidence": ""
+        },
+        {
+          "judge": "J1",
+          "severity": "spec",
+          "evidence": ""
+        },
+        {
+          "judge": "J3",
+          "severity": "functional",
+          "evidence": "质量着色下 5/120 个标记颜色错误：W1 筛选+质量分层下，data-quality=minor 的 S051/S088/S100/S050-类 4 点与 data-quality=major 的 1 点 fill=#188038（绿色=通过色），computed fill 证实非 CSS 覆盖；实际绿/橙/红=2"
+        },
+        {
+          "judge": "J3",
+          "severity": "functional",
+          "evidence": "推荐标记失效：#scheme-recommend 恒显『推荐：—』且 data-recommend=\"undefined\"（原计划/优化方案切换、全部/W1 筛选下均如此）；对比表数据明确（1167.1 vs 945.3 km）按声明的声明式规则（总里程更低者胜，重错漏更高则改推）应推优化方案。源码 computeRe"
+        },
+        {
+          "judge": "J3",
+          "severity": "spec",
+          "evidence": "任务书口径 21 个工作日 / 约 116 次拜访；X3 实测 全部=25 天/120 次（种子 20261109），工作日数偏离 19%。页面已诚实标注『模拟数据（演示口径）』，但与任务书数值不符。"
+        },
+        {
+          "judge": "J3",
+          "severity": "spec",
+          "evidence": "120 个门店 circle 无 tabindex/role，键盘用户无法聚焦任何门店点；页面提示的『空选择守卫』仅覆盖提交路径。WCAG 2.1.1 部分缺口。"
+        },
+        {
+          "judge": "J3",
+          "severity": "heuristic",
+          "evidence": "页面顶部为 harness 控制条（Variant A·贴数反例、6 个状态机按钮、导出 SessionTrace），业务主管视角存在非任务控件混入；任务书未禁止但增加误触面。"
+        }
+      ]
+    },
+    "B": {
+      "count": 7,
+      "by_severity": {
+        "functional(轻微)": 1,
+        "spec": 2,
+        "spec(轻微)": 1,
+        "heuristic": 3
+      },
+      "rows": [
+        {
+          "judge": "J1",
+          "severity": "functional(轻微)",
+          "evidence": ""
+        },
+        {
+          "judge": "J1",
+          "severity": "spec",
+          "evidence": ""
+        },
+        {
+          "judge": "J1",
+          "severity": "spec(轻微)",
+          "evidence": ""
+        },
+        {
+          "judge": "J3",
+          "severity": "heuristic",
+          "evidence": "质量图例（#legend）仅色板+名称（通过/轻错漏/重错漏），无计数；评审任务 T4 定义图例应含色板+计数。标记色与数据一致性已验证：116 点 fill 计数 绿82/橙22/红12 与汇总『重错漏12/轻错漏22』一致。"
+        },
+        {
+          "judge": "J3",
+          "severity": "heuristic",
+          "evidence": "刷新后全部状态丢失（方案回『原始计划』、筛选回『全部』、着色回质量、无 URL hash/localStorage），两次 reload 验证一致。任务书未要求持久化，故记为观察项而非功能缺陷。"
+        },
+        {
+          "judge": "J3",
+          "severity": "spec",
+          "evidence": "对比度抽查 22 个文本元素，1 处失败：对比表占位符『—』rgb(154,160,166)/白底 = 2.64:1（13px 400，需 4.5:1，WCAG 1.4.3）。为占位符号，实际信息损失小。其余 21 处全部通过（最低 4.51:1）。α 合成法，无 ratio=1.0 伪影。"
+        },
+        {
+          "judge": "J3",
+          "severity": "heuristic",
+          "evidence": "页面无数据新鲜度/模拟数据标注。"
+        }
+      ]
+    },
+    "D": {
+      "count": 9,
+      "by_severity": {
+        "functional": 2,
+        "functional(轻微)": 1,
+        "spec": 3,
+        "spec(轻微)": 2,
+        "heuristic": 1
+      },
+      "rows": [
+        {
+          "judge": "J1",
+          "severity": "functional",
+          "evidence": ""
+        },
+        {
+          "judge": "J1",
+          "severity": "functional(轻微)",
+          "evidence": ""
+        },
+        {
+          "judge": "J1",
+          "severity": "spec",
+          "evidence": ""
+        },
+        {
+          "judge": "J1",
+          "severity": "spec(轻微)",
+          "evidence": ""
+        },
+        {
+          "judge": "J1",
+          "severity": "spec(轻微)",
+          "evidence": ""
+        },
+        {
+          "judge": "J3",
+          "severity": "spec",
+          "evidence": "对比度抽查 28 个文本元素 8 处失败（WCAG 1.4.3）：计划矩阵角标『周汇总』4.41:1/4.05:1、『S1跨度』4.34:1、『S2孤岛』4.05:1（8px 字号同时构成可读性问题）、计划体检标题 4.46:1、关闭『×』3.39:1、Leaflet 归属 3.64:1。α 合成法，无 1.0 伪影。"
+        },
+        {
+          "judge": "J3",
+          "severity": "spec",
+          "evidence": "34 个门店标记（path.leaflet-interactive）均无 tabindex，键盘用户无法触达任何门店详情；chips/mode-btn/planbtn 均 tabindex=0 可达。真实鼠标点击弹窗正常（『皖北地锅鸡…通过』）。WCAG 2.1.1 部分缺口。"
+        },
+        {
+          "judge": "J3",
+          "severity": "functional",
+          "evidence": "刷新后无任何状态恢复（无 localStorage/sessionStorage/hash，两次验证：筛选回全部、模式回初始规划、门店 tab 回第一个）。任务书未要求，但相对同类臂（hash 持久化存在）为能力缺口。"
+        },
+        {
+          "judge": "J3",
+          "severity": "heuristic",
+          "evidence": "底图为高德 CDN 瓦片（webrd0X.is.autonavi.com），离线 file:// 环境全部 ERR_ABORTED（99 条网络失败，0 条页面 JS 异常），单文件看板在断网/内网环境地图底图缺失。"
+        }
+      ]
+    }
+  },
+  "acceptance": {
+    "C2": [
+      "NO_WITH_FIXES"
+    ],
+    "B": [
+      "YES"
+    ],
+    "D": [
+      "YES_WITH_FIXES"
+    ]
+  },
+  "top1": {
+    "tops_by_judge": [
+      "X3",
+      "X3",
+      "X2"
+    ],
+    "unanimous": false,
+    "top1_arm": "D"
+  },
+  "stop_loss_verdict": "CLEAN"
+}

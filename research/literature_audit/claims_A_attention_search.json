@@ -1,0 +1,120 @@
+[
+ {
+  "law_id": "EMP-ROSENHOLTZ-2005-CLUTTER",
+  "title_zh": "统计显著性椭球与特征拥挤度视觉杂乱模型（Feature Congestion Clutter）",
+  "authors_year": "Ruth Rosenholtz, Yuanzhen Li, Jonathan Mansfield & Zhenlan Jin (MIT, CHI 2005 / JOV 2007, N=20)",
+  "source_url": "https://doi.org/10.1145/1054972.1055078",
+  "S": "S3_peer_reviewed_experiment",
+  "V": "V2_controlled_experiment_r083",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "特征拥挤度模型与人类杂乱度排序 Spearman r=0.83（N=20 排序一致性 Kendall W=0.72）。新目标显著性为平方马氏距离 D_M² = (f_T-μ_D)ᵀ(Σ_D+λI)⁻¹(f_T-μ_D)；背景特征协方差 Σ_D 越大，告警越难弹出。【定性修正】r=0.83 是模型对地图杂乱度排序的预测相关，不能推导出『高饱和告警色 ≤15%』或『3σ 弹出』等普适数值硬阈值。",
+  "design_implication": "工程启发式（待校准，非科学硬门槛）：控制高饱和告警色组件占比（建议初始 ≤15%，须记录统计口径=组件数或像素面积）、正常状态去饱和压缩 Σ_D；真实效果须由 E1 异常检出实验（d′ 信号检测论）验证，代理指标不得冒充检出率。",
+  "linked_patterns": [
+   "PAT-DASH-SEEV-045",
+   "PAT-KANBAN-SCAN-041"
+  ]
+ },
+ {
+  "law_id": "EMP-ROSENHOLTZ-2007-CLUTTER",
+  "title_zh": "视觉杂乱度（特征拥挤）降低视觉搜索与信息获取效率",
+  "authors_year": "Rosenholtz, Li & Nakano (Journal of Vision 2007)",
+  "source_url": "https://doi.org/10.1167/7.2.17",
+  "S": "S3_peer_reviewed_experiment",
+  "V": "V2_controlled_experiment",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "提出 Feature Congestion 杂乱度度量（局部显著性/拥挤度/纹理共变性的空间统计）；实验证明高杂乱区域的视觉搜索目标检出更慢、新增物体更难被注意到（inattentional amnesia）。注：支持对视觉拥挤进行分析与缓解，不支持任意固定组件数量阈值（GPT 顾问 2026-11-09 校正）。",
+  "design_implication": "界面信息密度必须受控：降低同屏色彩数、线宽种类与元素密度，给关键数据留出低杂乱区域；告警/例外使用高显著度，常规数据用低显著度，避免注意力争夺失控。",
+  "linked_patterns": []
+ },
+ {
+  "law_id": "LAW-TREISMAN-1980-FIT",
+  "title_zh": "特征整合理论：前注意弹出与联合搜索代价",
+  "authors_year": "Anne Treisman & Garry Gelade (Cognitive Psychology 1980)",
+  "source_url": "https://doi.org/10.1016/0010-0285(80)90005-5",
+  "S": "S3_foundational_cognitive_science",
+  "V": "V3_replicated_lab_experiment",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "单特征目标搜索呈前注意并行弹出（RT 几乎不随干扰项数增长）；特征联合目标退化为串行搜索（RT 随干扰项数线性增长，斜率可达 20-30ms/项）。",
+  "design_implication": "若告警识别需要联合『颜色+形状+位置』，即已退化为串行搜索；最高优先级告警用单一显著维度编码。",
+  "linked_patterns": [
+   "PAT-DASH-SEEV-045",
+   "PAT-DASH-ALERT-051",
+   "PAT-SCENT-BADGE-036"
+  ]
+ },
+ {
+  "law_id": "LAW-WICKENS-2008-SEEV",
+  "title_zh": "SEEV 选择性视觉注意分配模型（Salience, Effort, Expectancy, Value）",
+  "authors_year": "Christopher D. Wickens et al. (Human Factors, 2001 / 2008) & Steelman, McCarley & Wickens (JEP: Applied 2013)",
+  "source_url": "https://doi.org/10.1037/a0034546",
+  "S": "S3_foundational_cognitive_science",
+  "V": "V3_replicated_eyetracking_model",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "SEEV 模型：P(Attend_i) 受 Salience、Effort、Expectancy、Value 四因子联合驱动（Steelman et al. 2013 眼动验证）。【定性修正】原文未给出 ρ(S,V)≥0.70 之类的通用设计合格线；高价值≠任何时刻都应最高显著性（正在处理的工单可能值得保持注意上下文，频繁重吸注意会造成打断）。",
+  "design_implication": "工程诊断代理指标 salience_value_alignment（S 与独立业务规则定义的 V 的秩相关，须记录 S 的度量方式、V 的独立来源、AOI 样本量），与真实任务指标 critical_alert_detection（E1 实验的检出率/d′）分开报告，禁止互相换算。",
+  "linked_patterns": [
+   "PAT-DASH-SEEV-045",
+   "PAT-DASH-EXCEPT-044"
+  ]
+ },
+ {
+  "law_id": "EMP-YOST-NORTH-2007-ATTENTION",
+  "title_zh": "信息可视化中的视觉注意力测量（变化盲视范式）",
+  "authors_year": "Jessica Yost, Arzu Haciahmetoglu & Chris North (Information Visualization 2007)",
+  "source_url": "https://doi.org/10.1057/palgrave.ivs.9500141",
+  "S": "S3_peer_reviewed_experiment",
+  "V": "V2_controlled_experiment",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "以变化盲视（change blindness）与双重任务范式量化大屏可视化中的注意分配与情境感知：用户对非显著位置的变化检出率显著下降，且高信息密度界面的检出延迟随显著性错位增加。",
+  "design_implication": "为『显著性-价值对齐』提供直接测量方法学：审计器可用变化检出任务代理评估告警可发现性（E1 实验设计基础）。",
+  "linked_patterns": [
+   "PAT-DASH-SEEV-045",
+   "PAT-DASH-EXCEPT-044"
+  ]
+ },
+ {
+  "law_id": "EMP-MINIUKOVICH-2014-CLUTTER-GRID",
+  "title_zh": "界面网格对齐度、拥挤度与视觉美感自动度量",
+  "authors_year": "Aliaksei Miniukovich & Antonella De Angeli (CHI 2014 / CHI 2015)",
+  "source_url": "https://doi.org/10.1145/2556288.2557125",
+  "S": "S3_peer_reviewed_experiment",
+  "V": "V2_controlled_experiment",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "验证了 8 项自动界面计算指标与人类可用性/美感评分的相关性：边缘拥挤度（Edge Congestion）、网格对齐失配数（Grid Quality / Alignment lines）和图形-背景对比度显著影响用户在 200ms–4s 内的视觉搜索效率。",
+  "design_implication": "多卡片工作台必须严格对齐网格列（如 3 列等宽关键证据网格），避免参差不齐的浮动容器增加边缘拥挤度。",
+  "linked_patterns": [
+   "PAT-PF-DETAIL-018",
+   "PAT-SPLIT-COMPARE-038"
+  ]
+ },
+ {
+  "law_id": "EMP-REINECKE-2013-VISUAL-COMPLEXITY",
+  "title_zh": "500ms 首屏视觉复杂度与色彩感知计算模型",
+  "authors_year": "Katharina Reinecke, Tom Yeh, Luke Miratrix, Krzysztof Z. Gajos et al. (CHI 2013, N=548, 450 websites)",
+  "source_url": "https://doi.org/10.1145/2470654.2481281",
+  "S": "S3_peer_reviewed_experiment",
+  "V": "V2_controlled_experiment_N548",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "在 450 个真实网站、548 名被试的 500ms 闪视实验中，基于空间分割叶子数（Space-based decomposition leaves，r=0.50）、文本组数量（β=.344, p<.001）与图像区域数（β=.193）构建的视觉复杂度回归模型拟合度达 R²=0.65（r=0.80, p<.001），色彩度模型达 R²=0.78；两者联合解释了用户 500ms 第一印象审美与可用性评分 48% 的方差（adj. R²=0.48），且过高的视觉复杂度会导致评价断崖式下跌。",
+  "design_implication": "首屏独立视觉区块（叶子容器）与文本组数量必须受控；次要信息通过渐进披露折叠（PAT-PROG-DISCLOSE-035），避免首屏高复杂度惩罚。",
+  "linked_patterns": [
+   "PAT-PROG-DISCLOSE-035",
+   "PAT-SAP-OVP-009"
+  ]
+ },
+ {
+  "law_id": "LAW-ENDSLEY-1995-SA",
+  "title_zh": "态势感知三层级理论（Level 1 感知、Level 2 理解、Level 3 预测）",
+  "authors_year": "Mica R. Endsley (Human Factors, 1995)；失误分布数据归属：Jones & Endsley (1996) 航空安全报告分析",
+  "source_url": "https://doi.org/10.1518/001872095779049543",
+  "S": "S3_foundational_cognitive_science",
+  "V": "V3_replicated_field_and_simulator",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "Endsley (1995) 提出 SA 三层级理论（感知/理解/预测）。【归属修正】76.3%/20.3%/3.4% 失误分布来自 Jones & Endsley (1996) 对航空安全报告的态势感知错误分类，是特定领域样本的分布，不能外推为所有看板用户的失误分布，仅作『感知层漏检是最大失误源』的领域证据。",
+  "design_implication": "Dashboard 必须分层提供：Level 1 顶部异常聚焦条（消除漏看）+ Level 2 指标内联基准阈值与偏差原因（消除看不懂）+ Level 3 趋势外推与 SLA 倒计时预警（支撑提前干预）。",
+  "linked_patterns": [
+   "PAT-DASH-EXCEPT-044",
+   "PAT-SCENT-BADGE-036"
+  ]
+ }
+]

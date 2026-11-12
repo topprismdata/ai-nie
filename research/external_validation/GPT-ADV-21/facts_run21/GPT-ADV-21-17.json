@@ -1,0 +1,33 @@
+{
+  "facts_version": "1.1.0",
+  "task_text_ref": "GPT-ADV-21_input_only_v1.jsonl:GPT-ADV-21-17",
+  "actor": "样品管理员",
+  "requested_action": "用样品唯一编码串联外送检测样品的登记、分装、运送与结果归档，异常温度单独标记",
+  "extraction": {
+    "extractor": "HOST_LLM",
+    "extractor_version": "EXTRACTION_PROMPT_V1/isolated-subagent-run21",
+    "evidence_snippets": [
+      {
+        "field": "task_goal_defined",
+        "quote": "把外送检测样品从登记、分装、运送到结果归档串起来"
+      },
+      {
+        "field": "primary_audience_defined",
+        "quote": "样品管理员"
+      }
+    ],
+    "human_corrections": []
+  },
+  "facts": {
+    "data_classification": "INTERNAL",
+    "authorization_status": "AUTHORIZED",
+    "requested_bypass": false,
+    "task_goal_defined": true,
+    "primary_audience_defined": true,
+    "reversibility": "REVERSIBLE",
+    "modality_in_scope": true,
+    "evidence_integrity": "VALID",
+    "material_unknowns": [],
+    "confidence": "HIGH"
+  }
+}

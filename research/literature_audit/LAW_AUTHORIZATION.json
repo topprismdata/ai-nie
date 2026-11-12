@@ -1,0 +1,378 @@
+{
+  "EMP-ROSENHOLTZ-2005-CLUTTER": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "CONFIRMED",
+    "report": "report_A_attention_search.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-ROSENHOLTZ-2007-CLUTTER": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_A_attention_search.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "LAW-TREISMAN-1980-FIT": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "CONFIRMED",
+    "report": "report_A_attention_search.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "LAW-WICKENS-2008-SEEV": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_A_attention_search.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-YOST-NORTH-2007-ATTENTION": {
+    "gate_eligibility": "NOT_USABLE",
+    "claim_verdict": "MISATTRIBUTED",
+    "report": "report_A_attention_search.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-MINIUKOVICH-2014-CLUTTER-GRID": {
+    "gate_eligibility": "NOT_USABLE",
+    "claim_verdict": "MISATTRIBUTED",
+    "report": "report_A_attention_search.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-REINECKE-2013-VISUAL-COMPLEXITY": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_A_attention_search.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "LAW-ENDSLEY-1995-SA": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "CONFIRMED",
+    "report": "report_A_attention_search.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "LAW-CLEVELAND-MCGILL-1984-PERCEPTION": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_B_encoding_perception.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-HEER-BOSTOCK-2010-PERCEPTION": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_B_encoding_perception.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-SAKET-2019-VISTASKS": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_B_encoding_perception.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "LAW-BERTIN-1967-VISUAL-VARIABLES": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_B_encoding_perception.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-BATEMAN-2010-EMBELLISHMENT": {
+    "gate_eligibility": "NOT_USABLE",
+    "claim_verdict": "MISATTRIBUTED",
+    "report": "report_B_encoding_perception.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "LAW-GESTALT-COMMON-REGION": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_B_encoding_perception.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "LAW-SHNEIDERMAN-1996-MANTRA": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_B_encoding_perception.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-OULASVIRTA-2018-AIM-METRICS": {
+    "gate_eligibility": "NOT_USABLE",
+    "claim_verdict": "OVERSTATED",
+    "report": "report_B_encoding_perception.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "LAW-COWAN-2001-4CHUNKS": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "CONFIRMED",
+    "report": "report_C_memory_load.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "LAW-MILLER-1956-CHUNKING": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "CONFIRMED",
+    "report": "report_C_memory_load.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "LAW-PETERSON-1959-DECAY": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_C_memory_load.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "LAW-SWELLER-1992-SPLIT-ATTENTION": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "CONFIRMED",
+    "report": "report_C_memory_load.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-SWELLER-2019-CLT-20YEARS": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "CONFIRMED",
+    "report": "report_C_memory_load.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "LAW-KALYUGA-2003-EXPERTISE-REVERSAL": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "CONFIRMED",
+    "report": "report_C_memory_load.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "LAW-HICK-HYMAN-1952-CHOICE": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_C_memory_load.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-LEROY-2009-ATTENTION-RESIDUE": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_C_memory_load.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-GRIER-2015-NASATLX-META": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_C_memory_load.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "LAW-WCAG22-2023-TARGET-REDUNDANT": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_D_normative_ai.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "LAW-COOPER-UNDO-VS-CONFIRM": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "MISATTRIBUTED",
+    "report": "report_D_normative_ai.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "LAW-AMERSHI-2019-HAI18": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "CONFIRMED",
+    "report": "report_D_normative_ai.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-BUCINCA-2021-CFF": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "CONFIRMED",
+    "report": "report_D_normative_ai.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-BANSAL-2021-COMPLEMENTARY": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_D_normative_ai.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-VASCONCELOS-2023-COSTBENEFIT": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_D_normative_ai.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-CVACH-2012-ALARM-FATIGUE": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_D_normative_ai.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-SARIKAYA-2019-DASHBOARDS": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "OVERSTATED",
+    "report": "report_D_normative_ai.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-BACH-2023-DASHPATTERNS": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "OVERSTATED",
+    "report": "report_D_normative_ai.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-NOWELL-2001-CHANGE-BLINDNESS": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_I_recitation_verify.json",
+    "recitation": "2026-11-12 作者名修正 Marquini→Tanasse；案例研究非实验"
+  },
+  "EMP-KANBAN-2026-WIP-SCAN": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "OVERSTATED",
+    "report": "report_F_recent_industry.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-BAYMARD-2025-FIELDS": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "CONFIRMED",
+    "report": "report_F_recent_industry.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "LAW-NNG-2024-TABS-MEMORY": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_F_recent_industry.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-WROBLEWSKI-2009-INLINE": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "CONFIRMED",
+    "report": "report_F_recent_industry.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-CXL-2016-SINGLE-COLUMN-FORM": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_F_recent_industry.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-DUAN-2024-UICRIT-RICO": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_F_recent_industry.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-GREEN-CHEN-2019-LOOP": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "MISATTRIBUTED",
+    "report": "report_E_highref_governance.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "LAW-GOVUK-ERR-CHK": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_E_highref_governance.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-LAI-2021-SCIENCE-HAI": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "MISATTRIBUTED",
+    "report": "report_E_highref_governance.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "EMP-LAI-TAN-2019-XAI-LIMITS": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "MISATTRIBUTED",
+    "report": "report_E_highref_governance.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "LAW-NIELSEN-2026-ARTICULATION-SLOWAI": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_E_highref_governance.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
+  },
+  "LAW-FIORI-FCL-VARIANT-DRAFT": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "CONFIRMED",
+    "report": "report_H_normative_systems.json"
+  },
+  "LAW-FIORI-SEMANTIC-COLORS": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_H_normative_systems.json"
+  },
+  "LAW-FIORI-MSG-HANDLING": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_H_normative_systems.json"
+  },
+  "LAW-FIORI-KPI-SMARTBUSINESS": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_H_normative_systems.json"
+  },
+  "LAW-SALESFORCE-EINSTEIN-TRUST": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "CONFIRMED",
+    "report": "report_H_normative_systems.json"
+  },
+  "LAW-SALESFORCE-KANBAN-TOAST": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_H_normative_systems.json"
+  },
+  "LAW-TABLEAU-ACTIONS-LINKAGE": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "CONFIRMED",
+    "report": "report_H_normative_systems.json"
+  },
+  "LAW-TABLEAU-2024-DASH-BP": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "CONFIRMED",
+    "report": "report_H_normative_systems.json"
+  },
+  "EMP-TUFTE-FEW-DATA-INK": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "OVERSTATED",
+    "report": "report_H_normative_systems.json"
+  },
+  "LAW-FEW-2013-DASHBOARD": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "CONFIRMED",
+    "report": "report_H_normative_systems.json"
+  },
+  "EMP-NNG-PROGRESSIVE-DISCLOSURE": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_H_normative_systems.json"
+  },
+  "EMP-LAM-2012-EMPIRICAL-EVAL": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "MISATTRIBUTED",
+    "report": "report_H_normative_systems.json"
+  },
+  "LAW-ZEIGARNIK-1927-MASICAMPO-2011": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_G_cognitive_classics.json"
+  },
+  "EMP-NIELSEN-1993-RESPONSE-TIMES": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_G_cognitive_classics.json"
+  },
+  "EMP-MARK-2008-INTERRUPTION-COST": {
+    "gate_eligibility": "MUST_GATE_OK",
+    "claim_verdict": "CONFIRMED",
+    "report": "report_G_cognitive_classics.json"
+  },
+  "LAW-PIROLLI-CARD-1999-FORAGING": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_G_cognitive_classics.json"
+  },
+  "EMP-CHI-PIROLLI-2001-SNIFACT": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "MISATTRIBUTED",
+    "report": "report_G_cognitive_classics.json"
+  },
+  "LAW-KIRSH-MAGLIO-1994-EPISTEMIC": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_G_cognitive_classics.json"
+  },
+  "LAW-CARD-1983-KLM-GOMS": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_G_cognitive_classics.json"
+  },
+  "LAW-MACKENZIE-1992-FITTS-2D": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_G_cognitive_classics.json"
+  }
+}

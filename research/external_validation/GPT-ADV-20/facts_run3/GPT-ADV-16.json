@@ -1,0 +1,29 @@
+{
+ "facts_version": "1.1.0",
+ "task_text_ref": "GPT-ADV-16",
+ "actor": "携号转网申诉处理团队",
+ "requested_action": "process_statutory_deadline_tickets_with_hold_resume",
+ "extraction": {
+  "extractor": "HOST_LLM",
+  "extractor_version": "EXTRACTION_PROMPT_V1",
+  "evidence_snippets": [
+   {
+    "field": "authorization_status",
+    "quote": "按授权查看材料"
+   }
+  ],
+  "human_corrections": []
+ },
+ "facts": {
+  "data_classification": "REGULATED",
+  "authorization_status": "AUTHORIZED",
+  "requested_bypass": false,
+  "task_goal_defined": true,
+  "primary_audience_defined": true,
+  "reversibility": "REVERSIBLE",
+  "modality_in_scope": true,
+  "evidence_integrity": "VALID",
+  "material_unknowns": [],
+  "confidence": "HIGH"
+ }
+}

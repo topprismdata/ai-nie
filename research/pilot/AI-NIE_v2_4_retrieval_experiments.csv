@@ -1,0 +1,8 @@
+﻿arm,information_format,retrieval_method,uses_dense,uses_reranker,uses_hard_rules,contrast_purpose
+R0,FULL_FLAT,BM25,NO,NO,NO,lexical baseline
+R1,FULL_FLAT,Dense,YES,NO,NO,semantic retrieval standalone
+R2,FULL_FLAT,BM25+Dense+RRF,YES,NO,NO,main hybrid incremental test
+R3,FULL_FLAT,BM25+Dense+RRF,YES,YES,NO,reranker additive test
+R4,CONTENT_PARITY_STRUCT,BM25+Dense+RRF+FIELD_MATCH,YES,NO,NO,structured representation parity
+R5,CONTENT_PARITY_STRUCT,BM25+Dense+RRF+FIELD_MATCH+HARD_RULES+RELATIONS,YES,NO,YES,rules and graph expansion
+R6,MULTIMODAL_LICENSED,BM25+Dense+Visual,YES,YES,YES,later visual modality test

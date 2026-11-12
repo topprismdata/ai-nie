@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "sales-anomaly-compare",
+  "revision": 1,
+  "status": "READY",
+  "intent": "大区业务总监对比十个销售区域的季度营收同比异动，利用统一量纲与图表-表格联合上下文下钻定位异常归因（同屏比对区域同比拆解、渠道退货率与促销费效比三项证据），经认知强制门禁与复核门禁完成季度促消费用调拨决策。",
+  "actor": {
+    "role": "regional_sales_director",
+    "experience": "EXPERT",
+    "permissions": [
+      "view_regional_analytics",
+      "drilldown_channel_ledger",
+      "simulate_budget_reallocation"
+    ]
+  },
+  "objects": [
+    "regional_kpi_chart_table",
+    "channel_return_breakdown",
+    "promo_roi_ledger"
+  ],
+  "inputs": [
+    "synthetic_regional_sales_q3_v1"
+  ],
+  "allowed_actions": [
+    "filter_region",
+    "inspect_evidence",
+    "unlock_ai_attribution",
+    "override_allocation",
+    "begin_review",
+    "review_confirm"
+  ],
+  "dependencies": [
+    "load_case",
+    "inspect_required_evidence",
+    "begin_review",
+    "review_confirm"
+  ],
+  "success_criteria": [
+    "所有对比指标统一采用单一标准量纲（¥万元 与 同比%），禁止混合日/月/季不同单位强加心算负荷 (Nielsen 2026 Guideline 11, BICID H2)",
+    "图表筛选与三项下钻证据(ev-region-variance, ev-channel-return, ev-promo-roi)同屏联动呈现，消除跨 Tab 往返切换 (Sweller 1992)",
+    "预算调拨提交前经过失焦内联校验与 Check Answers 复核确认"
+  ],
+  "critical_evidence": [
+    {
+      "evidence_id": "ev-region-variance",
+      "description": "十个大区 Q3 营收同比拆解（华南区 ¥4,200 万，同比 -18.4%，占全公司负向偏差的 67%）",
+      "required_at": [
+        "dp-reallocate"
+      ],
+      "freshness_rule": "q3_closed_ledger"
+    },
+    {
+      "evidence_id": "ev-channel-return",
+      "description": "华南区渠道退货与窜货明细（KA 卖场渠道退货率从 3.2% 激增至 14.8%，集中于旧包装批次）",
+      "required_at": [
+        "dp-reallocate"
+      ],
+      "freshness_rule": "erp_return_verified"
+    },
+    {
+      "evidence_id": "ev-promo-roi",
+      "description": "促销费用投放 ROI 对照（满减堆头费 ROI 仅 0.62，而终端冷柜陈列补贴 ROI 达 2.15）",
+      "required_at": [
+        "dp-reallocate"
+      ],
+      "freshness_rule": "tpm_audit_v1"
+    }
+  ],
+  "risk_level": "HIGH",
+  "hard_constraints": [
+    "no_real_erp_budget_transfer",
+    "canonical_units_mandatory",
+    "require_review_before_reallocate"
+  ],
+  "context": {
+    "device": "DESKTOP",
+    "environment": "commercial_bi_decision_workbench",
+    "accessibility_requirements": [
+      "WCAG_2_2_AA",
+      "keyboard_focus_on_error_summary"
+    ],
+    "frequency": "weekly_executive_review"
+  },
+  "unknowns": [],
+  "assumptions": [
+    "使用合成区域销售分析数据 synthetic_regional_sales_q3_v1"
+  ],
+  "source_refs": [
+    "PAT-SAP-ALP-001",
+    "PAT-PF-DETAIL-018",
+    "PAT-CFF-FORCE-024",
+    "PAT-HAX-EXPL-019",
+    "PAT-HAX-REC-006",
+    "PAT-FORM-INLINE-025",
+    "PAT-GOV-ERR-005",
+    "PAT-GOV-CHK-004",
+    "PAT-PF-EMPTY-017"
+  ],
+  "recommendation_decision": "RECOMMEND",
+  "execution_gate": "DESIGN_ONLY"
+}

@@ -1,0 +1,60 @@
+{
+  "metric_nature": "ENGINEERING_PROXY_SCORECARD_NOT_CALIBRATED_COGNITIVE_LOAD",
+  "scorecard": {
+    "color_congestion_R_sat_component_ratio": {
+      "applicable": false,
+      "flag": false,
+      "note": "NOT_APPLICABLE_ASSET_TYPE (excluded via measures.applicability; row semantics designed for a different asset class)"
+    },
+    "salience_value_alignment_proxy": {
+      "value": null,
+      "target": ">=0.70 (diagnostic goal)",
+      "flag": false,
+      "note": "S=component area x contrast weight; V=independent TaskContract risk weights; proxy only"
+    },
+    "sa_level_structure": {
+      "level1_exception_strip": false,
+      "level2_threshold_context": true,
+      "level3_projection_countdown": false,
+      "flag": true
+    },
+    "kanban_card_chunk_budget": {
+      "applicable": false,
+      "flag": false,
+      "note": "NOT_APPLICABLE_ASSET_TYPE (excluded via measures.applicability; row semantics designed for a different asset class)"
+    },
+    "wip_and_aging_signals": {
+      "applicable": false,
+      "flag": false,
+      "note": "NOT_APPLICABLE_ASSET_TYPE (excluded via measures.applicability; row semantics designed for a different asset class)"
+    },
+    "alert_governance": {
+      "applicable": false,
+      "flag": false,
+      "note": "NOT_APPLICABLE_ASSET_TYPE (excluded via measures.applicability; row semantics designed for a different asset class)"
+    },
+    "freshness_and_temporal_control": {
+      "freshness_badge": false,
+      "pause_control": false,
+      "event_vs_ingest_time": false,
+      "flag": true
+    },
+    "cross_view_linkage": {
+      "shared_filter_sync": false,
+      "lens_switch_preserves_context": null,
+      "flag": true
+    }
+  },
+  "flagged": [
+    "sa_level_structure",
+    "freshness_and_temporal_control",
+    "cross_view_linkage"
+  ],
+  "not_applicable": [
+    "alert_governance",
+    "color_congestion_R_sat_component_ratio",
+    "kanban_card_chunk_budget",
+    "wip_and_aging_signals"
+  ],
+  "verdict": "REVIEW_FLAGS"
+}

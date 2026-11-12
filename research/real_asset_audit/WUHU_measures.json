@@ -1,0 +1,53 @@
+{
+  "total_kpi_components": 31,
+  "high_chroma_alarm_components": 2,
+  "sa_strip": {
+    "present": false,
+    "threshold_context": false,
+    "countdown": false
+  },
+  "freshness": {
+    "badge": false,
+    "pause": false,
+    "event_time_distinction": false
+  },
+  "alert_governance": {
+    "dedupe": false,
+    "critical_persistent": false,
+    "snooze_reason": false
+  },
+  "kanban_card_face_chunks": null,
+  "wip": {
+    "headers_present": false,
+    "overlimit_highlighted": false,
+    "aging_present": false
+  },
+  "salience_value_spearman": null,
+  "cross_view": {
+    "filter_sync": true,
+    "lens_sync": true
+  },
+  "asset": {
+    "path": "~/Library/Containers/com.tencent.xinWeChat/.../2026-10/GeoGov_芜湖拜访规划对比看板(3)(2).html",
+    "sha256": "c6292d02c8d70dcbacf9d9787e70671653daab01179e21c5418c3a64d5fc33f5",
+    "bytes": 948097,
+    "modes": [
+      "初始规划",
+      "规划调整",
+      "左右对比",
+      "明日调整",
+      "当日微调"
+    ],
+    "audit_date": "2026-11-08"
+  },
+  "colorby_census": {
+    "finding": "116/116 vector elements fill=#188038 across auto/quality/week/dow in orig+opt modes; state+render() fire, zero visual effect",
+    "verdict": "FALSE_POSITIVE_SELF_CORRECTED (harness sampled before render()'s 30ms setTimeout; async retest: quality=25 red #d93025 exactly matching rangesum 25重错漏, week/dow 5-color+legend sync, both modes)"
+  },
+  "applicability": {
+    "wip_and_aging_signals": false,
+    "alert_governance": false,
+    "kanban_card_chunk_budget": false
+  },
+  "applicability_rationale": "asset=planning comparison dashboard (5 modes, dual-map, scheme pareto); NOT a monitoring console or kanban board; rows excluded per E-01 gating, business owner approved 2026-11-08"
+}

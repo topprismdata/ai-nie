@@ -1,0 +1,1 @@
+entry_id,date,task_id,session_id,participant_role,relationship,observer,minutes,assist_count,q1_done,q2_done,q3_done,wrong_metric,filter_scope_misread,dual_map_misread,freshness_assumption_error,state_loss_interrupted,verbatim_hard_step,verbatim_wish,notes

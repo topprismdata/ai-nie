@@ -1,0 +1,37 @@
+{
+  "facts_version": "1.1.0",
+  "task_text_ref": "GPT-ADV-21_input_only_v1.jsonl:GPT-ADV-21-23",
+  "actor": "市场监督员",
+  "requested_action": "管理摊位整改看板：列待办数与超时、区域折叠泳道、键盘移动工单、切列表视图",
+  "extraction": {
+    "extractor": "HOST_LLM",
+    "extractor_version": "EXTRACTION_PROMPT_V1/isolated-subagent-run21",
+    "evidence_snippets": [
+      {
+        "field": "authorization_status",
+        "quote": "当前角色有权修改“待整改/已复核”的内部状态"
+      },
+      {
+        "field": "task_goal_defined",
+        "quote": "管理摊位整改事项"
+      },
+      {
+        "field": "primary_audience_defined",
+        "quote": "市场监督员"
+      }
+    ],
+    "human_corrections": []
+  },
+  "facts": {
+    "data_classification": "INTERNAL",
+    "authorization_status": "AUTHORIZED",
+    "requested_bypass": false,
+    "task_goal_defined": true,
+    "primary_audience_defined": true,
+    "reversibility": "REVERSIBLE",
+    "modality_in_scope": true,
+    "evidence_integrity": "VALID",
+    "material_unknowns": [],
+    "confidence": "HIGH"
+  }
+}

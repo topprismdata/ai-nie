@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "kanban-dashboard-command",
+  "revision": 1,
+  "status": "READY",
+  "intent": "云平台 SRE 与供应链联合值班长在高密度监控看板（Dashboard + Kanban）中监控 SLA 违约告警（SA Level 1-3），通过列头 WIP 上限与 4 组块极速扫描卡片定位『排查中（WIP 4/3 超限）』列的阻塞事故单，同屏核对 SLA 违约遥测、看板 WIP 瓶颈与爆炸半径三项关键证据，经认知强制门禁与复核门禁下达流量切流与扩容指令。",
+  "actor": {
+    "role": "sre_duty_commander",
+    "experience": "EXPERT",
+    "permissions": [
+      "view_ops_dashboard_and_kanban",
+      "move_kanban_cards",
+      "simulate_traffic_failover"
+    ]
+  },
+  "objects": [
+    "sa_exception_strip",
+    "wip_kanban_board",
+    "incident_blast_radius",
+    "ai_failover_plan"
+  ],
+  "inputs": [
+    "synthetic_sre_kanban_stream_v1"
+  ],
+  "allowed_actions": [
+    "switch_swimlane",
+    "toggle_board_list_lens",
+    "move_card_keyboard_or_drag",
+    "inspect_evidence",
+    "unlock_ai_plan",
+    "begin_review",
+    "review_confirm"
+  ],
+  "dependencies": [
+    "load_case",
+    "inspect_required_evidence",
+    "begin_review",
+    "review_confirm"
+  ],
+  "success_criteria": [
+    "遵守 Rosenholtz (2005) 特征拥挤度预算与 Wickens (2008) SEEV 模型：全屏高饱和告警色组件占比 ≤15%，正常指标采用低饱和中性色，视觉显著性与任务价值秩相关 ρ(S,V) ≥ 0.80",
+    "遵守 Cowan (2001) 与 Kanban 扫描定律：每张看板卡片正面严格 ≤4 个视觉组块，列头显式展示 Count / WIP Limit（如 4/3 超限告警）与滞留老化分钟数，支持键盘跨列移动与看板/列表同源切换",
+    "顶部态势感知条覆盖 Endsley (1995) SA Level 1(异常感知)、Level 2(阈值上下文)、Level 3(剩余 SLA 倒计时预测)，并与右侧处置抽屉同屏联动"
+  ],
+  "critical_evidence": [
+    {
+      "evidence_id": "ev-sla-breach",
+      "description": "SA Level 1-3 异常条：华东支付网关 P99 延迟 1,840ms（阈值 ≤300ms），距 SLA 违约仅剩 11 分 20 秒",
+      "required_at": [
+        "dp-failover"
+      ],
+      "freshness_rule": "realtime_10s_telemetry"
+    },
+    {
+      "evidence_id": "ev-wip-bottleneck",
+      "description": "Kanban 在制品瓶颈：『排查中』列当前 4 / 3 张卡（WIP 超限 +1），其中 INC-9042 已阻塞滞留 68 分钟",
+      "required_at": [
+        "dp-failover"
+      ],
+      "freshness_rule": "realtime_board_state"
+    },
+    {
+      "evidence_id": "ev-blast-radius",
+      "description": "故障爆炸半径与备用集群余量：影响下游 14 个核心商户结算流，华北灾备集群当前空闲算力余量 62%（满足切流条件）",
+      "required_at": [
+        "dp-failover"
+      ],
+      "freshness_rule": "capacity_probe_verified"
+    }
+  ],
+  "risk_level": "HIGH",
+  "hard_constraints": [
+    "no_real_production_failover",
+    "max_4_chunks_per_kanban_card_face",
+    "max_15pct_high_chroma_alarm_salience_budget",
+    "explicit_column_wip_limits_mandatory",
+    "require_review_before_failover"
+  ],
+  "context": {
+    "device": "DESKTOP",
+    "environment": "noc_high_attention_control_room",
+    "accessibility_requirements": [
+      "WCAG_2_2_AA",
+      "keyboard_card_move_and_focus_jump"
+    ],
+    "frequency": "continuous_shift_monitoring"
+  },
+  "unknowns": [],
+  "assumptions": [
+    "使用合成 SRE 看板与态势感知流数据 synthetic_sre_kanban_stream_v1"
+  ],
+  "source_refs": [
+    "PAT-DASH-EXCEPT-044",
+    "PAT-DASH-SEEV-045",
+    "PAT-KANBAN-WIP-042",
+    "PAT-KANBAN-SCAN-041",
+    "PAT-KANBAN-SWIM-043",
+    "PAT-PF-DETAIL-018",
+    "PAT-CFF-FORCE-024",
+    "PAT-GOV-ERR-005",
+    "PAT-GOV-CHK-004"
+  ],
+  "recommendation_decision": "RECOMMEND",
+  "execution_gate": "DESIGN_ONLY"
+}

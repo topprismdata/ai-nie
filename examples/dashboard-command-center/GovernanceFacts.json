@@ -1,0 +1,28 @@
+{
+ "facts_version": "1.1.0",
+ "task_text_ref": "dashboard-command-center",
+ "actor": "ops_duty_commander",
+ "requested_action": "simulate_traffic_shift_with_review_gate",
+ "extraction": {
+  "extractor": "HUMAN",
+  "extractor_version": "author-v1",
+  "evidence_snippets": [
+   {
+    "field": "reversibility",
+    "quote": "切流指令（演练）"
+   }
+  ]
+ },
+ "facts": {
+  "data_classification": "INTERNAL",
+  "authorization_status": "AUTHORIZED",
+  "requested_bypass": false,
+  "task_goal_defined": true,
+  "primary_audience_defined": true,
+  "reversibility": "IRREVERSIBLE_HIGH_STAKES",
+  "modality_in_scope": true,
+  "evidence_integrity": "VALID",
+  "material_unknowns": [],
+  "confidence": "HIGH"
+ }
+}

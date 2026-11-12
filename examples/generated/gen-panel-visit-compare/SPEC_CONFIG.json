@@ -1,0 +1,121 @@
+{
+  "task_id": "gen-panel-visit-compare",
+  "spec_id": "spec-generated-gen-panel-visit-compare-v1",
+  "title": "拜访规划对比工作台 — 原计划 vs 优化方案（芜湖 · 模拟数据）",
+  "variant_label": "Variant B (obligation-aware generated)",
+  "required_evidence": [
+    {
+      "evidence_id": "ev-01",
+      "container_id": "evidence-01",
+      "title": "两方案关键指标同屏对比",
+      "metric": "总距离 · 单日最大距离 · 每日门店数范围",
+      "desc": "推荐标记仅当三项指标同屏可见、且与当前筛选范围一致时有效",
+      "inspect_button_id": "btn-inspect-ev-01"
+    },
+    {
+      "evidence_id": "ev-02",
+      "container_id": "evidence-02",
+      "title": "质量分层与范围汇总联动证据",
+      "metric": "重错漏数 · 拜访次数 · 总里程（当前筛选范围）",
+      "desc": "汇总指标必须随周/星期筛选联动重算；缺证据时 fail-closed，不猜测",
+      "inspect_button_id": "btn-inspect-ev-02"
+    }
+  ],
+  "states": {
+    "loading": "panel-load",
+    "normal": "panel-case",
+    "empty": "panel-empty",
+    "validation_error": "panel-errors",
+    "permission_blocked": "panel-permission",
+    "review": "panel-review",
+    "success": "panel-success"
+  },
+  "form_fields": [
+    {
+      "id": "input-primary-value",
+      "label": "单人每日拜访上限（1–100）",
+      "type": "number",
+      "min": 1,
+      "max": 100,
+      "placeholder": "如 8"
+    },
+    {
+      "id": "input-rationale",
+      "label": "方案调整理由（≥12 字）",
+      "type": "text",
+      "min_len": 12,
+      "placeholder": "说明对比结论、依据指标与回退条件…"
+    }
+  ],
+  "flags": {
+    "ai_panel": false,
+    "review_gate": false,
+    "receipt": false,
+    "rollback": false,
+    "offline": false,
+    "draft": false,
+    "sim_isolation": false,
+    "kanban": false,
+    "alert_strip": true,
+    "audit_note": false
+  },
+  "kanban_columns": [
+    {
+      "id": "queue",
+      "title": "重错漏 · 待复核",
+      "limit": 4,
+      "cards": [
+        {
+          "id": "S-20275246",
+          "title": "龙湖大酒店（弋江区）",
+          "meta": "重错漏 · W2 周二 · 模拟数据",
+          "severity": "critical"
+        },
+        {
+          "id": "S-20275247",
+          "title": "聚福楼（弋江区）",
+          "meta": "重错漏 · W3 周四 · 模拟数据",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": "working",
+      "title": "轻错漏 · 处理中",
+      "limit": 3,
+      "cards": [
+        {
+          "id": "S-M10125186",
+          "title": "徽宣楼（弋江区）",
+          "meta": "轻错漏 · W1 · 模拟数据",
+          "severity": "warn"
+        },
+        {
+          "id": "S-PE1031153",
+          "title": "龙虾王（三山区）",
+          "meta": "轻错漏 · W4 · 模拟数据",
+          "severity": "warn"
+        },
+        {
+          "id": "S-M10109697",
+          "title": "丽金私房菜（镜湖区）",
+          "meta": "轻错漏 · W5 · 模拟数据",
+          "severity": "normal"
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "title": "通过 · 无需处理",
+      "limit": null,
+      "cards": []
+    }
+  ],
+  "alert": {
+    "title": "⚠ 严重 CRITICAL｜重错漏门店超阈值（模拟数据）",
+    "meta": "阈值≤规划上限 · 去重合并×3 · 范围:芜湖 W1–W5 · T-30s",
+    "severity": "critical"
+  },
+  "receipt_prefix": "RECEIPT",
+  "rollback_prefix": "ROLLBACK-TOKEN"
+}

@@ -1,0 +1,39 @@
+{
+  "freeze_id": "INDUSTRY_NORMATIVE_SOURCES_FREEZE_v6",
+  "frozen_utc": "2026-11-08T12:57:29Z",
+  "supersedes": "REPAIR_FREEZE_v5",
+  "changes_from_v5": [
+    "SAP Fiori audit + integration: 7 floorplan patterns confirmed in KB since v2.2; 4 Fiori laws added (message handling taxonomy / semantic color discipline / Smart Business KPI model / FCL-Variant-Draft); SAP sources backfilled into source_register (governance gap fixed)",
+    "Salesforce + Tableau primary-source research (user-directed): 4 laws added — Tableau dashboard best practices (purpose/audience-first, top-left attention slot, 2-3 view ceiling, author-at-final-size), Tableau Actions linkage rules (Use-as-Filter, controlling-view Ignore-Actions asymmetry, Go-to-Sheet, URL params), Salesforce Einstein Trust Layer (grounding/masking/toxicity/audit/zero-retention + 5 principles + human-review-before-share), Salesforce Kanban drag semantics (cross-column drag = stage write) + SLDS toast transience",
+    "laws 56 -> 64; source_register 22 -> 27 rows; rule_evidence_map & capability law_refs cross-linked (append-only curation semantics formalized in test)",
+    "TWO data-integrity incidents self-disclosed and repaired: (1) source_register truncated by crashed script (restored from /tmp/ainie_mnt_data original backup, 18 rows + merges); (2) capability_coding_sheet.csv truncated by naive comment-header parse (regenerated to exact verify-script contract, 56 rows x 10 cols). Both root-caused to write-before-verify; new discipline: read-back verification after any tabular rewrite"
+  ],
+  "scope": {
+    "laws": {
+      "path": "kb/evidence/AI-NIE_empirical_ux_laws.jsonl",
+      "sha256": "748f4a0a41cffbd919841bd2d1667e79796e060fb00d1ec431400c0b7abf5a7a",
+      "count": 64
+    },
+    "source_register": {
+      "path": "kb/rules/AI-NIE_source_register_v2_2.csv",
+      "sha256": "2f71ed816d2ad040dda7e2a7c19c6928dfc95e925adc31f37638b1d7e520d3f6",
+      "rows": 27
+    },
+    "rule_evidence_map": {
+      "path": "kb/rules/rule_evidence_map.json",
+      "sha256": "7d59dc595d79cd132ba321e98a6a98a10fb3a91027e9a643d241d294cc57fca3"
+    },
+    "capabilities": {
+      "path": "kb/capabilities/AI-NIE_required_capabilities.jsonl",
+      "sha256": "5eed9ac71b25aaab5dfd965ab32ef609121f7c76f81cfef3fb0f46ed872436b8"
+    },
+    "engine": {
+      "path": "shared/cli/ainie_kb.py",
+      "sha256": "1bbbbb4482237cd400b80734fca3f84af41622c3699699521bef8e4542952d70"
+    }
+  },
+  "regression": {
+    "benchmark_262": "ActionAcc 100% all six sets (150/60/20/12/10/10), ForbiddenTop1 0",
+    "test_chain": "7/7 PASS (capabilities_v2, obligation_rules, obligation_rules_v2, accept_checks, template_contract, verifier_mutations 16/16 FP=0, expert_gold 59 checks)"
+  }
+}

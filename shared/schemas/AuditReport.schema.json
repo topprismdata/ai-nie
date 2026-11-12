@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/ainie/AuditReport.schema.json",
+  "title": "AuditReport",
+  "description": "AI-NIE V1.0 contract draft; schema validates structure, external referential invariants require ainie-kb validate.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "audit_id",
+    "spec_id",
+    "task_id",
+    "variant_id",
+    "prototype_hash",
+    "run_manifest_hash",
+    "environment",
+    "summary",
+    "findings",
+    "test_artifacts",
+    "manual_review_required",
+    "limitations",
+    "rerun_required",
+    "timestamp_utc"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "audit_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "spec_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "variant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prototype_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_manifest_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "type": "object",
+      "required": [
+        "browser",
+        "viewport",
+        "playwright_version",
+        "axe_version"
+      ],
+      "properties": {
+        "browser": {
+          "type": "string",
+          "minLength": 1
+        },
+        "viewport": {
+          "type": "string",
+          "minLength": 1
+        },
+        "playwright_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "axe_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "os": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "verdict",
+        "tested_transition_count",
+        "applicable_transition_count",
+        "p0_failures",
+        "a11y_critical_serious_count"
+      ],
+      "properties": {
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "PASS_WITH_LIMITATIONS",
+            "FAIL",
+            "NOT_TESTED"
+          ]
+        },
+        "tested_transition_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "applicable_transition_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "p0_failures": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "a11y_critical_serious_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "untested_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "finding_id",
+          "track",
+          "severity",
+          "rule_id",
+          "status",
+          "message",
+          "reproduction"
+        ],
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "track": {
+            "type": "string",
+            "enum": [
+              "DETERMINISTIC",
+              "COGNITIVE_REVIEW",
+              "MANUAL_A11Y",
+              "SECURITY"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "P0",
+              "P1",
+              "P2",
+              "INFO"
+            ]
+          },
+          "rule_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "FAIL",
+              "NOT_TESTED",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reproduction": {
+            "type": "string"
+          },
+          "state_id": {
+            "type": "string"
+          },
+          "artifact_ref": {
+            "type": "string"
+          },
+          "expected": {
+            "type": "string"
+          },
+          "actual": {
+            "type": "string"
+          },
+          "evidence_ref": {
+            "type": "string"
+          },
+          "assessor": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "test_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "manual_review_required": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "rerun_required": {
+      "type": "boolean"
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

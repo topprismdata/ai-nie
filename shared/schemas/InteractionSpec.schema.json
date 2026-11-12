@@ -1,0 +1,502 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/ainie/InteractionSpec.schema.json",
+  "title": "InteractionSpec",
+  "description": "AI-NIE V1.0 contract draft; schema validates structure, external referential invariants require ainie-kb validate.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "spec_id",
+    "task_ref",
+    "variant_id",
+    "knowledge_snapshot_id",
+    "design_status",
+    "recommendation_decision",
+    "execution_gate",
+    "selected_patterns",
+    "excluded_pattern_ids",
+    "conflict_checks",
+    "fsm",
+    "critical_evidence_bindings",
+    "decision_points",
+    "trace_contract",
+    "responsive_rules",
+    "a11y_requirements",
+    "source_claims",
+    "open_questions"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "spec_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_ref": {
+      "type": "object",
+      "required": [
+        "task_id",
+        "revision"
+      ],
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "content_hash": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "variant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "knowledge_snapshot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "design_status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "GENERATABLE",
+        "BLOCKED"
+      ]
+    },
+    "recommendation_decision": {
+      "type": "string",
+      "enum": [
+        "RECOMMEND",
+        "CLARIFY",
+        "ABSTAIN"
+      ]
+    },
+    "execution_gate": {
+      "type": "string",
+      "enum": [
+        "DESIGN_ONLY",
+        "REQUIRES_AUTHORIZED_HUMAN_APPROVAL",
+        "BLOCKED"
+      ]
+    },
+    "selected_patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "pattern_id",
+          "layer",
+          "selection_reason"
+        ],
+        "properties": {
+          "pattern_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "layer": {
+            "type": "string",
+            "enum": [
+              "FLOW",
+              "PAGE",
+              "COMPONENT",
+              "AI_BEHAVIOR"
+            ]
+          },
+          "selection_reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_claim_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "excluded_pattern_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "conflict_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rule_id",
+          "status",
+          "disposition"
+        ],
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "FAIL",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "disposition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ref": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "fsm": {
+      "type": "object",
+      "required": [
+        "initial_state",
+        "states",
+        "transitions"
+      ],
+      "properties": {
+        "initial_state": {
+          "type": "string",
+          "minLength": 1
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "state_id",
+              "kind",
+              "ui_container_id"
+            ],
+            "properties": {
+              "state_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "NORMAL",
+                  "LOADING",
+                  "EMPTY",
+                  "VALIDATION_ERROR",
+                  "PERMISSION_BLOCKED",
+                  "REVIEW",
+                  "SUCCESS",
+                  "SYSTEM_ERROR",
+                  "OTHER"
+                ]
+              },
+              "ui_container_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "entry_condition": {
+                "type": "string"
+              },
+              "fixture_id": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "from",
+              "event",
+              "to",
+              "guard",
+              "action"
+            ],
+            "properties": {
+              "from": {
+                "type": "string",
+                "minLength": 1
+              },
+              "event": {
+                "type": "string",
+                "minLength": 1
+              },
+              "to": {
+                "type": "string",
+                "minLength": 1
+              },
+              "guard": {
+                "type": "string"
+              },
+              "action": {
+                "type": "string"
+              },
+              "expected_outcome": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "unreachable_by_design": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "state_id",
+              "reason"
+            ],
+            "properties": {
+              "state_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "critical_evidence_bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "evidence_id",
+          "state_ids",
+          "ui_container_id",
+          "decision_point_id",
+          "access_policy",
+          "test_rule"
+        ],
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "ui_container_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "decision_point_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "access_policy": {
+            "type": "string",
+            "enum": [
+              "SAME_VIEW",
+              "PINNED_SUMMARY",
+              "REVIEW_GATE",
+              "ACCESSIBLE_ON_DEMAND"
+            ]
+          },
+          "test_rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "review_required": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "decision_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "decision_point_id",
+          "state_id",
+          "risk_level",
+          "required_evidence_ids"
+        ],
+        "properties": {
+          "decision_point_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "risk_level": {
+            "type": "string",
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH"
+            ]
+          },
+          "required_evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "requires_explicit_review": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "trace_contract": {
+      "type": "object",
+      "required": [
+        "event_types",
+        "component_ids",
+        "trace_schema_version"
+      ],
+      "properties": {
+        "event_types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "component_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "trace_schema_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "responsive_rules": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "a11y_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "source_claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id",
+          "source_id",
+          "claim_text",
+          "source_authority",
+          "effect_evidence",
+          "reuse_rights",
+          "checked_at"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "source_version": {
+            "type": "string"
+          },
+          "source_authority": {
+            "type": "string",
+            "enum": [
+              "S0",
+              "S1",
+              "S2",
+              "S3"
+            ]
+          },
+          "effect_evidence": {
+            "type": "string",
+            "enum": [
+              "V0",
+              "V1",
+              "V2",
+              "V3"
+            ]
+          },
+          "reuse_rights": {
+            "type": "string",
+            "enum": [
+              "R0",
+              "R1",
+              "R2",
+              "R3"
+            ]
+          },
+          "checked_at": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "license_note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "content_hash": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

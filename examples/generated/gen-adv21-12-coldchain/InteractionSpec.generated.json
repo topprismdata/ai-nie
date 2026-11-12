@@ -1,0 +1,333 @@
+{
+  "schema_version": "1.0.0",
+  "spec_id": "spec-generated-gen-adv21-12-coldchain-v1",
+  "generator": {
+    "tool": "ainie_generate.py",
+    "version": "1.0.0",
+    "engine_sha256": "1bbbbb4482237cd400b80734fca3f84af41622c3699699521bef8e4542952d70",
+    "generated_utc": "2026-11-08T12:41:42Z"
+  },
+  "task_ref": {
+    "task_id": "gen-adv21-12-coldchain",
+    "revision": 1
+  },
+  "variant_id": "B",
+  "design_status": "GENERATED_STRUCTURAL_SEMANTICS_AUTHORING_REQUIRED",
+  "recommendation_decision": "RECOMMEND",
+  "execution_gate": "DESIGN_ONLY",
+  "selected_patterns": [
+    {
+      "pattern_id": "PAT-SAP-ALP-001",
+      "layer": "PAGE",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-DIFF-REVIEW-037",
+      "layer": "PAGE",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-AI-REINSTATE-026",
+      "layer": "FLOW",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-SPLIT-COMPARE-038",
+      "layer": "PAGE",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-KANBAN-FLOW-058",
+      "layer": "PAGE",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-SAP-OBJ-008",
+      "layer": "PAGE",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    }
+  ],
+  "excluded_pattern_ids": [],
+  "conflict_checks": [
+    {
+      "rule_id": "obligation_driven_additions_logged",
+      "status": "PASS",
+      "disposition": "[]"
+    }
+  ],
+  "fsm": {
+    "initial_state": "loading",
+    "states": [
+      {
+        "state_id": "loading",
+        "kind": "LOADING",
+        "ui_container_id": "panel-load"
+      },
+      {
+        "state_id": "normal",
+        "kind": "NORMAL",
+        "ui_container_id": "panel-case"
+      },
+      {
+        "state_id": "empty",
+        "kind": "EMPTY",
+        "ui_container_id": "panel-empty"
+      },
+      {
+        "state_id": "validation_error",
+        "kind": "VALIDATION_ERROR",
+        "ui_container_id": "panel-errors"
+      },
+      {
+        "state_id": "permission_blocked",
+        "kind": "PERMISSION_BLOCKED",
+        "ui_container_id": "panel-permission"
+      },
+      {
+        "state_id": "review",
+        "kind": "REVIEW",
+        "ui_container_id": "panel-review"
+      },
+      {
+        "state_id": "success",
+        "kind": "SUCCESS",
+        "ui_container_id": "panel-success"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "loading",
+        "event": "load_complete",
+        "to": "normal",
+        "guard": "authorized",
+        "action": "render_workbench"
+      },
+      {
+        "from": "loading",
+        "event": "load_empty",
+        "to": "empty",
+        "guard": "no_data",
+        "action": "render_empty"
+      },
+      {
+        "from": "loading",
+        "event": "load_denied",
+        "to": "permission_blocked",
+        "guard": "!authorized",
+        "action": "render_denied"
+      },
+      {
+        "from": "empty",
+        "event": "reset_filter",
+        "to": "normal",
+        "guard": "true",
+        "action": "clear_filters"
+      },
+      {
+        "from": "normal",
+        "event": "submit_attempt",
+        "to": "validation_error",
+        "guard": "!form_valid",
+        "action": "show_and_focus_error_summary"
+      },
+      {
+        "from": "normal",
+        "event": "submit_attempt",
+        "to": "success",
+        "guard": "form_valid",
+        "action": "execute_and_issue_receipt"
+      },
+      {
+        "from": "validation_error",
+        "event": "submit_attempt",
+        "to": "success",
+        "guard": "form_valid",
+        "action": "execute_and_issue_receipt"
+      }
+    ],
+    "unreachable_by_design": []
+  },
+  "evidence_definitions": [
+    {
+      "evidence_id": "ev-01",
+      "container_id": "evidence-01",
+      "description": "[AUTHORING_REQUIRED] 关键证据 1：由 ainie-spec 宿主按任务语义填写（结构槽位由编译器保证）",
+      "required_at": [
+        "dp-primary"
+      ],
+      "freshness_rule": "[AUTHORING_REQUIRED]"
+    },
+    {
+      "evidence_id": "ev-02",
+      "container_id": "evidence-02",
+      "description": "[AUTHORING_REQUIRED] 关键证据 2：由 ainie-spec 宿主按任务语义填写（结构槽位由编译器保证）",
+      "required_at": [
+        "dp-primary"
+      ],
+      "freshness_rule": "[AUTHORING_REQUIRED]"
+    }
+  ],
+  "critical_evidence_bindings": [
+    {
+      "evidence_id": "ev-01",
+      "state_ids": [
+        "normal",
+        "validation_error"
+      ],
+      "ui_container_id": "evidence-01",
+      "decision_point_id": "dp-primary",
+      "access_policy": "SAME_VIEW",
+      "test_rule": "co_visible_in_normal",
+      "review_required": false
+    },
+    {
+      "evidence_id": "ev-02",
+      "state_ids": [
+        "normal",
+        "validation_error"
+      ],
+      "ui_container_id": "evidence-02",
+      "decision_point_id": "dp-primary",
+      "access_policy": "SAME_VIEW",
+      "test_rule": "co_visible_in_normal",
+      "review_required": false
+    }
+  ],
+  "decision_points": [
+    {
+      "decision_point_id": "dp-primary",
+      "state_id": "normal",
+      "risk_level": "MEDIUM",
+      "required_evidence_ids": [
+        "ev-01",
+        "ev-02"
+      ],
+      "requires_explicit_review": false
+    }
+  ],
+  "trace_contract": {
+    "event_types": [
+      "task_start",
+      "view_switch",
+      "evidence_inspect",
+      "filter_change",
+      "backtrack",
+      "error_trigger",
+      "review_confirm",
+      "submit_attempt",
+      "state_enter",
+      "task_end"
+    ],
+    "component_ids": [
+      "panel-load",
+      "panel-case",
+      "panel-empty",
+      "panel-errors",
+      "panel-permission",
+      "panel-review",
+      "panel-success",
+      "evidence-01",
+      "evidence-02"
+    ],
+    "trace_schema_version": "1.0.0"
+  },
+  "responsive_rules": [
+    "desktop_first"
+  ],
+  "a11y_requirements": [
+    "keyboard_focus_on_error_summary",
+    "wcag_22_target_size_24px",
+    "aria_live_status"
+  ],
+  "source_claims": [],
+  "open_questions": [
+    "[AUTHORING_REQUIRED] 证据语义、字段标签、告警文案需宿主按任务语义补全"
+  ],
+  "sections": {
+    "rate_context": {
+      "version_binding": true,
+      "effective_period_visible": true,
+      "source_document_reference": true
+    },
+    "version_diff": {
+      "side_by_side": true,
+      "add_del_modify_highlights": true,
+      "per_hunk_accept_reject": true
+    },
+    "rework_loop": {
+      "reason_required_on_return": true,
+      "stage_routing": true,
+      "history_visible": true
+    },
+    "data_revision": {
+      "revision_history_visible": true,
+      "restated_values_marked": true
+    }
+  },
+  "obligation_compliance": [
+    {
+      "capability_id": "CAP-CTX-001",
+      "necessity": "MUST",
+      "phase": "AT_CALCULATION",
+      "satisfied_by": [
+        "sections.rate_context"
+      ]
+    },
+    {
+      "capability_id": "CAP-EVL-003",
+      "necessity": "MUST",
+      "phase": "AT_CALCULATION",
+      "satisfied_by": [
+        "sections.rate_context.version_binding"
+      ]
+    },
+    {
+      "capability_id": "CAP-VRC-001",
+      "necessity": "MUST",
+      "phase": "DURING_REVISION",
+      "satisfied_by": [
+        "sections.version_diff"
+      ]
+    },
+    {
+      "capability_id": "CAP-VRC-002",
+      "necessity": "MUST",
+      "phase": "DURING_REVISION",
+      "satisfied_by": [
+        "sections.rework_loop"
+      ]
+    },
+    {
+      "capability_id": "CAP-SEM-003",
+      "necessity": "SHOULD",
+      "phase": "ALL",
+      "satisfied_by": [
+        "sections.data_revision"
+      ]
+    }
+  ],
+  "obligation_gaps": [],
+  "acceptance_hint": {
+    "static_scope": [
+      "CAP-CTX-001",
+      "CAP-EVL-003",
+      "CAP-VRC-001",
+      "CAP-VRC-002",
+      "CAP-SEM-003"
+    ],
+    "runtime_required": [
+      "CAP-CTX-001",
+      "CAP-EVL-003",
+      "CAP-VRC-001",
+      "CAP-VRC-002",
+      "CAP-SEM-003"
+    ],
+    "principle": "STATIC_SPEC verification never sole channel; runtime battery mandatory before DESIGN_COMPLETE claim"
+  }
+}

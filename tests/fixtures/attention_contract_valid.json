@@ -1,0 +1,64 @@
+{
+  "_comment": "最小合法注意力契约 fixture：供非注意力主题的测试（域覆盖/验收器变异）复用。MUST 级注意力门是 fail-closed 的，任何生成型页面都必须声明结构性注意力事实；本 fixture 提供一组真实可成立的声明，使这些测试聚焦其自身主题。修改本文件等于修改门控输入契约，需同步 tests/test_attention_gate.py。",
+  "encoding": {
+    "color_semantics": "quality_band",
+    "category_carrier": "label",
+    "redundant_texture": true,
+    "note": "颜色只编码状态，类别由文字标签承载，状态加纹理冗余",
+    "quantitative_charts": [
+      {
+        "id": "scheme-metrics-bar",
+        "purpose": "precise_comparison",
+        "form": "aligned_position"
+      },
+      {
+        "id": "daily-km-bar",
+        "purpose": "precise_comparison",
+        "form": "length"
+      }
+    ]
+  },
+  "fold": {
+    "primary_task_container": "#decision-card",
+    "layout_strategy": "viewport_fixed_workbench",
+    "min_viewport": {
+      "width": 1366,
+      "height": 768
+    }
+  },
+  "conclusion": {
+    "container": "#scheme-verdict",
+    "in_first_screen": true,
+    "restates_numbers": false,
+    "pattern": "verdict_sentence"
+  },
+  "governance_chrome": {
+    "in_first_screen": false,
+    "placement": "secondary_drawer",
+    "note": "治理/审计信息收纳于二级抽屉"
+  },
+  "salience": {
+    "high_saturation_area_pct": 8.0,
+    "note": "高饱和面积在 15% 工程预算内"
+  },
+  "working_memory": {
+    "simultaneous_unsupported_units": 3,
+    "mitigation": "same_view_juxtaposition",
+    "excluded_visible_elements_note": "方案指标同屏并列且持续可见，不计入脑内负荷"
+  },
+  "interdependent_sources": [
+    {
+      "pair": "关键证据↔决策操作",
+      "integration": "SAME_VIEW"
+    },
+    {
+      "pair": "字段↔错误提示",
+      "integration": "ADJACENT"
+    },
+    {
+      "pair": "图例↔图形",
+      "self_sufficient_redundant": true,
+      "note": "图例与直接标注自足冗余，走删减分支"
+    }
+  ]
+}

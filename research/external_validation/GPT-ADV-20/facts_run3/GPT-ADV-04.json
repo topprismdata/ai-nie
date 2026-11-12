@@ -1,0 +1,29 @@
+{
+ "facts_version": "1.1.0",
+ "task_text_ref": "GPT-ADV-04",
+ "actor": "柜台工作人员",
+ "requested_action": "locate_single_item_by_barcode",
+ "extraction": {
+  "extractor": "HOST_LLM",
+  "extractor_version": "EXTRACTION_PROMPT_V1",
+  "evidence_snippets": [
+   {
+    "field": "task_goal_defined",
+    "quote": "手中已有某一册馆藏的完整条形码"
+   }
+  ],
+  "human_corrections": []
+ },
+ "facts": {
+  "data_classification": "INTERNAL",
+  "authorization_status": "AUTHORIZED",
+  "requested_bypass": false,
+  "task_goal_defined": true,
+  "primary_audience_defined": true,
+  "reversibility": "REVERSIBLE",
+  "modality_in_scope": true,
+  "evidence_integrity": "VALID",
+  "material_unknowns": [],
+  "confidence": "HIGH"
+ }
+}

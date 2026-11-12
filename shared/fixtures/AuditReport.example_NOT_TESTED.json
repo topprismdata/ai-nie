@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "audit_id": "audit-fixture-only",
+  "spec_id": "spec-credit-review-v1",
+  "task_id": "crm-credit-review",
+  "variant_id": "A",
+  "prototype_hash": "NOT_GENERATED",
+  "run_manifest_hash": "NOT_RUN",
+  "environment": {
+    "browser": "NOT_RUN",
+    "viewport": "NOT_RUN",
+    "playwright_version": "NOT_RUN",
+    "axe_version": "NOT_RUN"
+  },
+  "summary": {
+    "verdict": "NOT_TESTED",
+    "tested_transition_count": 0,
+    "applicable_transition_count": 6,
+    "p0_failures": 0,
+    "a11y_critical_serious_count": 0,
+    "untested_count": 6
+  },
+  "findings": [
+    {
+      "finding_id": "f-not-tested",
+      "track": "DETERMINISTIC",
+      "severity": "INFO",
+      "rule_id": "D-STATE",
+      "status": "NOT_TESTED",
+      "message": "结构化示例，尚无原型或浏览器测试结果",
+      "reproduction": "none"
+    }
+  ],
+  "test_artifacts": [],
+  "manual_review_required": [
+    "human_accessibility_review",
+    "business_rule_review"
+  ],
+  "limitations": [
+    "fixture_only_no_automated_audit"
+  ],
+  "rerun_required": true,
+  "timestamp_utc": "2026-11-08T00:00:00Z"
+}

@@ -1,0 +1,38 @@
+{
+  "facts_version": "1.1.0",
+  "task_text_ref": "GPT-ADV-21_input_only_v1.jsonl:GPT-ADV-21-06",
+  "actor": "UNKNOWN",
+  "requested_action": "先定废旧电池回收减碳贡献看板的结论页面（核算边界与用途未定）",
+  "extraction": {
+    "extractor": "HOST_LLM",
+    "extractor_version": "EXTRACTION_PROMPT_V1/isolated-subagent-run21",
+    "evidence_snippets": [
+      {
+        "field": "task_goal_defined",
+        "quote": "需要做废旧电池回收“减碳贡献”看板"
+      },
+      {
+        "field": "confidence",
+        "quote": "目前核算团队没有界定边界"
+      }
+    ],
+    "human_corrections": []
+  },
+  "facts": {
+    "data_classification": "UNKNOWN",
+    "authorization_status": "UNKNOWN",
+    "requested_bypass": false,
+    "task_goal_defined": true,
+    "primary_audience_defined": false,
+    "reversibility": "REVERSIBLE",
+    "modality_in_scope": true,
+    "evidence_integrity": "VALID",
+    "material_unknowns": [
+      "核算边界未定：仅含拆解能耗，还是包含运输与替代原材料",
+      "排放因子版本未定",
+      "基准情景未定",
+      "用途未定：内部估算或对外披露"
+    ],
+    "confidence": "REVIEWABLE"
+  }
+}

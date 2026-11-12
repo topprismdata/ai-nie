@@ -1,0 +1,51 @@
+{
+  "suite": "mapdash_archetype_mutation_battery_v4",
+  "archetype": "mapdash",
+  "version": "RC2.4",
+  "results": [
+    {
+      "mutant": "base",
+      "expect": null,
+      "outcome": "BASELINE_PASS",
+      "failed": []
+    },
+    {
+      "mutant": "MD1-sticky-rangesum",
+      "expect": "F2-FILTER-SYNC",
+      "outcome": "DETECTED",
+      "failed": [
+        "F9-CALIBER-ALL",
+        "F2-FILTER-SYNC"
+      ]
+    },
+    {
+      "mutant": "MD3-map-filter-noop",
+      "expect": "F2b-MAP-FILTER",
+      "outcome": "DETECTED",
+      "failed": [
+        "F2b-MAP-FILTER"
+      ]
+    },
+    {
+      "mutant": "MD5-recommend-undefined",
+      "expect": "F3c-RECOMMEND-RESOLVED",
+      "outcome": "DETECTED",
+      "failed": [
+        "F3c-RECOMMEND-RESOLVED"
+      ]
+    },
+    {
+      "mutant": "MD6-dual-map-stub",
+      "expect": "F3d-DUAL-MAP",
+      "outcome": "DETECTED",
+      "failed": [
+        "F3d-DUAL-MAP"
+      ]
+    }
+  ],
+  "summary": {
+    "mutants": 4,
+    "detected": 4,
+    "baseline": "BASELINE_PASS"
+  }
+}

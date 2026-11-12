@@ -1,0 +1,44 @@
+{
+  "asset": {
+    "path": "~/Downloads/GeoGov_芜湖数据质量检查_v2.html",
+    "sha256": "f47ff83cf1e5af72b6756cac9ec4ff46745819558c512593cf2ec0db0eb60383",
+    "bytes": 698490,
+    "title": "GeoGov · 芜湖数据质量检查（协议对齐版 v2）",
+    "audit_date": "2026-11-08",
+    "audit_discipline": "async-aware render-stability polling per RC-01; alpha-composited contrast per RC-02"
+  },
+  "total_kpi_components": 9,
+  "high_chroma_alarm_components": 495,
+  "salience_value_spearman": null,
+  "sa_strip": {
+    "present": false,
+    "threshold_context": true,
+    "countdown": false
+  },
+  "kanban_card_face_chunks": null,
+  "wip": {
+    "headers_present": false
+  },
+  "alert_governance": {
+    "dedupe": false,
+    "critical_persistent": false,
+    "snooze_reason": false
+  },
+  "freshness": {
+    "badge": false,
+    "pause": false,
+    "event_time_distinction": false
+  },
+  "cross_view": {
+    "filter_sync": false,
+    "lens_sync": null
+  },
+  "applicability": {
+    "wip_and_aging_signals": false,
+    "alert_governance": false,
+    "kanban_card_chunk_budget": false,
+    "color_congestion_R_sat_component_ratio": false
+  },
+  "applicability_rationale": "asset=data-quality ledger+canvas-map checker (1070-row ledger, quality colors are DATA ENCODING not alarms; not monitoring console, not kanban, not KPI-dashboard)",
+  "cross_view_note": "ledger filters (level/rule/text) re-render ledger only; canvas map draws ALL pts (D.stores.filter(lat&&lng)), not filtered view; row click -> __sel detail/governance window"
+}

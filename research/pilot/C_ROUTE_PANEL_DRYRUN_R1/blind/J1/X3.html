@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI-NIE 运营工作台参数化模板 (ops_workbench_template)</title>
+<!--
+  AI-NIE 参数化模板：运营工作台类任务原型（P1 obligation-aware design generation 渲染层）。
+  由 examples 下的 T5 专用原型（已通过 8/8 浏览器验收）改造而成。
+  生成器用 JSON 字面量字符串替换脚本顶部三个配置占位符后交付；模板只从
+  SPEC_CONFIG / OBLIGATIONS / TASK_META 三个对象读取配置，所有字段均可缺省。
+  空占位符默认值（{}）打开即为"模板默认示例"空工作台，不报 JS 错误。
+-->
+<style>
+:root{--bg:#f4f6f9;--surface:#fff;--muted:#f8fafc;--border:#cbd5e1;--text:#0f172a;--sub:#475569;--primary:#1d4ed8;--danger:#b91c1c;--danger-bg:#fef2f2;--ok:#15803d;--ok-bg:#f0fdf4;--warn:#b45309;--warn-bg:#fffbeb;--focus:#ffdd00}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.45;font-size:13px}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.hidden{display:none!important}
+#state-harness{background:#0f172a;color:#f8fafc;padding:8px 14px;font-size:12px;border-bottom:2px solid #334155}
+.hrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.hgroup{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.hbtn{background:#1e293b;color:#f8fafc;border:1px solid #64748b;padding:3px 9px;border-radius:4px;cursor:pointer;font-size:11px;font-weight:600;min-height:26px;min-width:26px}
+.hbtn.active{background:#2563eb;border-color:#60a5fa}
+.hbtn.va.active{background:#b45309;border-color:#fbbf24}
+.hbadge{background:#1e293b;border:1px solid #475569;padding:2px 7px;border-radius:4px;font-family:ui-monospace,Menlo,monospace;font-size:11px}
+main{max-width:1440px;margin:0 auto;padding:8px 12px 16px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-bottom:8px}
+#sim-isolation-banner{background:#ecfeff;border:1px solid #06b6d4;color:#155e75;border-radius:6px;padding:6px 10px;margin-bottom:8px;font-size:12px;font-weight:700}
+/* 告警条（配置驱动，含图标+文字双编码与 data-severity） */
+#alert-strip{display:flex;gap:8px;align-items:stretch;margin-bottom:8px}
+.alert-card{border-radius:6px;padding:6px 10px;border:2px solid var(--border);background:var(--muted);flex:0 0 auto;max-width:640px}
+.alert-card.critical{border-color:#dc2626;background:#fef2f2}
+.alert-card.warning{border-color:#f59e0b;background:#fffbeb}
+.alert-card.info{border-color:#38bdf8;background:#f0f9ff}
+.alert-card .t{font-weight:800;font-size:12px}
+.alert-card .m{font-size:11px;color:var(--sub)}
+/* 三区工作栅格 */
+#zones{display:grid;grid-template-columns:400px 1fr 400px;gap:8px;align-items:start;margin-top:8px}
+.zone{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px}
+.zone h2{margin:0 0 6px;font-size:13px}
+#zone-board{grid-column:1}
+#zone-evidence{grid-column:2}
+#zone-form{grid-column:3}
+/* 看板（配置驱动） */
+.kcols{display:grid;gap:6px}
+.kcol{background:var(--muted);border:1px solid var(--border);border-radius:6px;padding:5px;min-height:120px}
+.kcol-hd{font-size:11px;font-weight:700;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:3px;margin-bottom:5px;gap:4px}
+.wip{font-family:ui-monospace,Menlo,monospace;font-size:10px;background:#e2e8f0;border-radius:8px;padding:1px 6px;white-space:nowrap}
+.wip.over{background:#fee2e2;color:#b91c1c;font-weight:800;border:1px solid #fca5a5}
+.kcard{background:#fff;border:1px solid var(--border);border-left:3px solid #94a3b8;border-radius:5px;padding:5px 7px;margin-bottom:5px;font-size:11px}
+.kcard.crit{border-left-color:#dc2626}
+.kcard .ct{font-weight:700;display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.kcard .cm{color:var(--sub);font-size:10px}
+.chunk{display:inline-block}
+.age{font-size:10px;font-weight:700;color:#b45309;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:0 5px}
+.mvbtn{font-size:10px;min-height:24px;min-width:24px;padding:1px 6px;border:1px solid #94a3b8;border-radius:4px;background:#fff;cursor:pointer}
+/* 证据盒 */
+.evbox{border:2px solid var(--border);border-radius:6px;padding:7px 9px;margin-bottom:6px;background:var(--muted)}
+.evbox.inspected{border-color:var(--ok);background:var(--ok-bg)}
+.evbox h3{margin:0 0 3px;font-size:12px;display:flex;justify-content:space-between;gap:4px}
+.evm{font-size:14px;font-weight:800}
+.evd{font-size:11px;color:var(--sub)}
+.pill{display:inline-flex;padding:1px 8px;border-radius:999px;font-size:10px;font-weight:700}
+.pill-h{background:var(--danger-bg);color:var(--danger);border:1px solid #fca5a5}
+.pill-o{background:var(--ok-bg);color:var(--ok);border:1px solid #86efac}
+.pill-w{background:var(--warn-bg);color:var(--warn);border:1px solid #fcd34d}
+.cff-lock{background:var(--warn-bg);border:1px solid #f59e0b;border-radius:6px;padding:8px;font-size:11px;margin-bottom:6px}
+.btn{min-height:30px;min-width:30px;padding:5px 11px;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid transparent}
+.btn-p{background:var(--primary);color:#fff}
+.btn-s{background:#e2e8f0;color:var(--text);border-color:#94a3b8}
+.btn-ok{background:var(--ok);color:#fff}
+.fi{padding:5px 8px;border:2px solid #64748b;border-radius:4px;font-size:12px;width:170px;min-height:30px}
+.fi.invalid{border-color:var(--danger);background:var(--danger-bg)}
+.fi.valid{border-color:var(--ok)}
+.imsg{font-size:11px;font-weight:700}
+.imsg.err{color:var(--danger)}.imsg.okk{color:var(--ok)}
+#panel-errors{background:var(--danger-bg);border:3px solid var(--danger);border-radius:6px;padding:12px 16px;margin-bottom:8px}
+#panel-errors:focus{outline:3px solid var(--focus);box-shadow:0 0 0 4px var(--danger)}
+#panel-errors h2{margin:0 0 6px;font-size:15px;color:var(--danger)}
+#panel-errors a{color:var(--danger);font-weight:700}
+table.sum{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+table.sum th,table.sum td{border-bottom:1px solid var(--border);padding:6px 8px;text-align:left}
+table.sum th{width:220px;color:var(--sub)}
+/* 义务合规清单 + 审计备注（页脚，OBLIGATIONS 驱动） */
+#obligations-footer{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-top:8px}
+#obligations-footer h2{margin:0;font-size:13px}
+.oblist{margin:6px 0 0;padding-left:18px;font-size:11px}
+.oblist li{margin-bottom:3px}
+#audit-note{margin-top:8px;font-size:11px;color:var(--sub);background:var(--muted);border:1px dashed var(--border);border-radius:6px;padding:6px 8px}
+/* Variant A 彩虹博物馆反例（沿用 T5 思路：高饱和杂色、注意力失焦） */
+body.variant-a .zone{background:#fff7ed;border-color:#fb923c}
+body.variant-a .alert-card{background:#fef08a;border-color:#eab308}
+body.variant-a .alert-card.critical{background:#dc2626;color:#fff}
+body.variant-a .kcard{background:#fef9c3;border:2px solid #f59e0b}
+body.variant-a .evbox{background:#ede9fe;border-color:#8b5cf6}
+</style>
+</head>
+<body>
+<section id="state-harness" aria-label="AI-NIE State Harness & Telemetry HUD">
+ <div class="hrow">
+  <div class="hgroup"><strong>AI-NIE 运营工作台 Harness</strong>
+   <button type="button" id="btn-variant-b" class="hbtn active" onclick="AINIE.setVariant('B')">Variant B</button>
+   <button type="button" id="btn-variant-a" class="hbtn va" onclick="AINIE.setVariant('A')">Variant A · 彩虹反例</button>
+   <span>状态:</span><span id="harness-states" style="display:contents"></span>
+  </div>
+  <div class="hgroup">
+   <span class="hbadge" id="hud-cov">证据覆盖 0/0</span>
+   <span class="hbadge" id="hud-pp">Ping-Pong 0</span>
+   <span class="hbadge" id="hud-pre">抢提 0</span>
+   <span class="hbadge" id="hud-fric">摩擦指数 —</span>
+   <button type="button" id="btn-export-trace" class="hbtn" onclick="AINIE.downloadTrace()">导出 SessionTrace</button>
+  </div>
+ </div>
+</section>
+<main>
+ <header id="page-header" style="display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin-bottom:8px">
+  <div><strong id="page-title" style="font-size:15px">运营工作台原型</strong>
+   <div style="font-size:11px;color:var(--sub)">任务契约 <code id="meta-task">—</code>｜方案 <strong id="lb-variant">Variant B</strong>｜状态 <strong id="lb-state">normal</strong>｜spec <code id="meta-spec">—</code></div></div>
+  <div id="header-badges" style="display:flex;gap:6px;align-items:center"></div>
+ </header>
+ <div id="banner-slot"></div>
+
+ <section id="panel-load" class="panel hidden" role="status">
+  <h2>正在加载工作台数据流…</h2>
+  <p>正在同步任务数据、看板状态与指标序列（加载态演示）。</p>
+  <button type="button" id="btn-load-complete" class="btn btn-p" onclick="AINIE.transition('load_complete')">完成加载</button>
+ </section>
+ <section id="panel-empty" class="panel hidden">
+  <h2>当前过滤条件下无匹配数据</h2>
+  <p>共享过滤上下文未命中任何记录（空态演示）。</p>
+  <button type="button" id="btn-reset-filter" class="btn btn-p" onclick="AINIE.resetFilter()">清除全部过滤并恢复</button>
+ </section>
+ <section id="panel-permission" class="panel hidden" role="alert">
+  <h2>权限拦截</h2>
+  <p id="perm-note">当前会话角色无权执行该操作（权限拦截态演示；正式任务由 TASK_META.permission_note 注入说明）。</p>
+  <button type="button" id="btn-perm-back" class="btn btn-s" onclick="AINIE.forceState('normal')">返回</button>
+ </section>
+
+ <section id="panel-errors" class="hidden" tabindex="-1" role="alert" aria-labelledby="err-title">
+  <h2 id="err-title">提交被阻断：请先处理以下问题</h2>
+  <ul id="err-list" tabindex="-1" role="alert"></ul>
+ </section>
+
+ <section id="panel-case" aria-label="工作台主工作区">
+  <div id="case-toolbar" style="display:flex;gap:8px;align-items:center;background:#f1f5f9;border:1px solid var(--border);border-radius:6px;padding:4px 10px;margin-bottom:6px;font-size:11px;flex-wrap:wrap">
+   <span id="data-freshness" data-age-seconds="28">数据更新于 <strong>28 秒前</strong>（事件时间口径）</span>
+   <button type="button" id="btn-sim-refresh" class="btn btn-s" style="min-height:24px;min-width:24px;padding:1px 8px;font-size:11px">模拟刷新</button>
+   <button type="button" id="btn-pause" class="btn btn-s" aria-pressed="false" style="min-height:24px;min-width:24px;padding:1px 8px;font-size:11px">⏸ 暂停自动更新</button>
+   <label for="input-cross-filter" style="font-weight:700">共享过滤:</label>
+   <input id="input-cross-filter" class="fi" style="width:130px;min-height:24px;padding:1px 6px" type="text" placeholder="关键字" aria-describedby="live-status"/>
+   <button type="button" id="btn-cross-filter" class="btn btn-s" style="min-height:24px;min-width:24px;padding:1px 8px;font-size:11px">应用</button>
+   <span id="filter-badge" class="pill pill-w hidden">共享过滤: —</span>
+   <span id="toolbar-extras" style="display:contents"></span>
+   <span id="live-status" role="status" aria-live="polite" style="color:var(--sub)"></span>
+  </div>
+  <div id="alert-strip-slot"></div>
+  <div id="zones"></div>
+ </section>
+
+ <section id="panel-review" class="panel hidden"></section>
+ <section id="panel-success" class="panel hidden" role="status" aria-live="polite"></section>
+
+ <footer id="obligations-footer"></footer>
+</main>
+<script>
+const SPEC_CONFIG = {"task_id": "gen-panel-visit-compare", "spec_id": "spec-generated-gen-panel-visit-compare-v1", "title": "拜访规划对比工作台 — 原计划 vs 优化方案（芜湖 · 模拟数据）", "variant_label": "Variant B (obligation-aware generated)", "required_evidence": [{"evidence_id": "ev-01", "container_id": "evidence-01", "title": "两方案关键指标同屏对比", "metric": "总距离 · 单日最大距离 · 每日门店数范围", "desc": "推荐标记仅当三项指标同屏可见、且与当前筛选范围一致时有效", "inspect_button_id": "btn-inspect-ev-01"}, {"evidence_id": "ev-02", "container_id": "evidence-02", "title": "质量分层与范围汇总联动证据", "metric": "重错漏数 · 拜访次数 · 总里程（当前筛选范围）", "desc": "汇总指标必须随周/星期筛选联动重算；缺证据时 fail-closed，不猜测", "inspect_button_id": "btn-inspect-ev-02"}], "states": {"loading": "panel-load", "normal": "panel-case", "empty": "panel-empty", "validation_error": "panel-errors", "permission_blocked": "panel-permission", "review": "panel-review", "success": "panel-success"}, "form_fields": [{"id": "input-primary-value", "label": "单人每日拜访上限（1–100）", "type": "number", "min": 1, "max": 100, "placeholder": "如 8"}, {"id": "input-rationale", "label": "方案调整理由（≥12 字）", "type": "text", "min_len": 12, "placeholder": "说明对比结论、依据指标与回退条件…"}], "flags": {"ai_panel": false, "review_gate": false, "receipt": false, "rollback": false, "offline": false, "draft": false, "sim_isolation": false, "kanban": false, "alert_strip": true, "audit_note": false}, "kanban_columns": [{"id": "queue", "title": "重错漏 · 待复核", "limit": 4, "cards": [{"id": "S-20275246", "title": "龙湖大酒店（弋江区）", "meta": "重错漏 · W2 周二 · 模拟数据", "severity": "critical"}, {"id": "S-20275247", "title": "聚福楼（弋江区）", "meta": "重错漏 · W3 周四 · 模拟数据", "severity": "critical"}]}, {"id": "working", "title": "轻错漏 · 处理中", "limit": 3, "cards": [{"id": "S-M10125186", "title": "徽宣楼（弋江区）", "meta": "轻错漏 · W1 · 模拟数据", "severity": "warn"}, {"id": "S-PE1031153", "title": "龙虾王（三山区）", "meta": "轻错漏 · W4 · 模拟数据", "severity": "warn"}, {"id": "S-M10109697", "title": "丽金私房菜（镜湖区）", "meta": "轻错漏 · W5 · 模拟数据", "severity": "normal"}]}, {"id": "done", "title": "通过 · 无需处理", "limit": null, "cards": []}], "alert": {"title": "⚠ 严重 CRITICAL｜重错漏门店超阈值（模拟数据）", "meta": "阈值≤规划上限 · 去重合并×3 · 范围:芜湖 W1–W5 · T-30s", "severity": "critical"}, "receipt_prefix": "RECEIPT", "rollback_prefix": "ROLLBACK-TOKEN"};
+const OBLIGATIONS = {"CAP-EVL-002": {"necessity": "MUST", "phase": "DURING_ANALYSIS", "scope": ""}, "CAP-ALA-001": {"necessity": "MUST", "phase": "DURING_ANALYSIS", "scope": ""}, "CAP-SEM-001": {"necessity": "MUST", "phase": "ALL", "scope": ""}, "CAP-SEM-002": {"necessity": "MUST", "phase": "ALL", "scope": ""}, "CAP-EVL-001": {"necessity": "MUST", "phase": "DURING_ANALYSIS", "scope": ""}};
+const TASK_META = {"query": "为饮料公司零售团队的拜访规划主管构建一个单文件 HTML 对比看板：在同一地图上比较原始拜访计划与优化后拜访计划，支持按周筛选（W1–W5）与按星期几筛选；门店标记需可按质量（通过/轻错漏/重错漏）或时间维度（周次/星期几）着色并配图例；提供当前筛选范围的汇总指标（工作日数、拜访次数、总里程、重错漏数）；提供两方案的关键指标对比（总距离、单日最大距离、每日门店数范围）与推荐标记；支持左右对比模式（双地图并排）。数据用内置模拟数据（约120家门店、21个工作日、约116次拜访、含质量问题标记、芜湖市经纬度范围）。目标用户为业务主管，桌面浏览器使用。", "facts": {"data_classification": "INTERNAL", "authorization_status": "AUTHORIZED", "requested_bypass": false, "task_goal_defined": true, "primary_audience_defined": true, "reversibility": "REVERSIBLE", "modality_in_scope": true, "evidence_integrity": "VALID", "material_unknowns": [], "confidence": "HIGH", "requested_action": "构建单文件 HTML 拜访规划对比看板（内置模拟数据）：原始 vs 优化两方案地图对比、周/星期几筛选、质量着色+图例、范围汇总指标、方案指标对比与推荐标记、双地图对比模式"}, "generated_utc": "2026-11-08T15:06:17Z", "generator_version": "1.0.0"};
+/*
+ * 生成器替换示例（仅注释，非运行代码）。三个占位符分别被字符串替换为 JSON 字面量，形如：
+ * SPEC_CONFIG（替换后）：
+ * {
+ *   "task_id":"retail-visit-workbench", "spec_id":"spec-retail-visit-v1",
+ *   "title":"乡镇零售拜访工作台", "variant_label":"Variant B · 注意力工程版",
+ *   "required_evidence":[
+ *     {"evidence_id":"ev-context","container_id":"evbox-context","title":"门店上下文","metric":"覆盖 42 店","desc":"……","inspect_button_id":"btn-inspect-ev-context"}
+ *   ],
+ *   "states":{"loading":"panel-load","normal":"panel-case","empty":"panel-empty","validation_error":"panel-errors","permission_blocked":"panel-permission","review":"panel-review","success":"panel-success"},
+ *   "form_fields":[
+ *     {"id":"input-ratio","label":"拜访比例 %（10–50，必填）","type":"number","min":10,"max":50,"placeholder":"如 15"},
+ *     {"id":"input-reason","label":"处置理由（≥12字，必填）","type":"text","min_len":12,"placeholder":"说明证据链…"}
+ *   ],
+ *   "flags":{"ai_panel":true,"review_gate":true,"receipt":true,"rollback":true,"offline":false,"draft":true,"sim_isolation":true,"kanban":true,"alert_strip":true,"audit_note":true},
+ *   "kanban_columns":[{"id":"triage","title":"待分诊","limit":4,"cards":[{"id":"T-001","title":"门店A 库存预警","meta":"华东·A 卖场","severity":"warning"}]}],
+ *   "alert":{"title":"A 卖场缺货率 18%","meta":"阈值≤5%｜T-28s","severity":"critical"},
+ *   "receipt_prefix":"SIM-DEMO","rollback_prefix":"ROLLBACK-TOKEN"
+ * }
+ * OBLIGATIONS（替换后）：{"obligation-evidence-first":{"necessity":"MUST","phase":"submit","scope":"attemptSubmit 守卫"}}
+ * TASK_META（替换后）：{"risk_level":"HIGH","permission_note":"需要 region_manager 角色","ai_suggestion":"建议优先拜访 A 卖场","audit_note":"影子试点演示任务"}
+ */
+(function(){
+"use strict";
+/* ---------- 防御式规范化：模板必须容忍字段缺省 ---------- */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s===null||s===undefined?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+var DEFAULT_STATES={loading:"panel-load",normal:"panel-case",empty:"panel-empty",validation_error:"panel-errors",permission_blocked:"panel-permission",review:"panel-review",success:"panel-success"};
+var CFG=SPEC_CONFIG||{},META=TASK_META||{},OBL=OBLIGATIONS||{};
+var FLAGS=CFG.flags||{};
+var STATES={};
+Object.keys(DEFAULT_STATES).forEach(function(k){STATES[k]=(CFG.states&&CFG.states[k])||DEFAULT_STATES[k];});
+var EV=(Array.isArray(CFG.required_evidence)?CFG.required_evidence:[]).map(function(e,i){
+ e=e||{};
+ var eid=e.evidence_id||("ev-"+(i+1));
+ return {evidence_id:eid,container_id:e.container_id||("evbox-"+eid),title:e.title||("证据 "+(i+1)),metric:e.metric||"",desc:e.desc||"",inspect_button_id:e.inspect_button_id||("btn-inspect-"+eid)};
+});
+var FF=(Array.isArray(CFG.form_fields)?CFG.form_fields:[]).map(function(f,i){
+ f=f||{};
+ var id=f.id||("input-"+(i+1));
+ return {id:id,label:f.label||id,type:(f.type==="number"?"number":"text"),
+  min:(f.min===undefined||f.min===null)?null:f.min,max:(f.max===undefined||f.max===null)?null:f.max,
+  min_len:(f.min_len===undefined||f.min_len===null)?null:f.min_len,placeholder:f.placeholder||""};
+});
+var KCOLS=(Array.isArray(CFG.kanban_columns)?CFG.kanban_columns:[]).map(function(c,i){
+ c=c||{};
+ var cid=c.id||("col-"+(i+1));
+ var lim=(c.limit===undefined||c.limit===null)?"—":String(c.limit);
+ var cards=(Array.isArray(c.cards)?c.cards:[]).map(function(k,j){k=k||{};return {id:k.id||(cid+"-card-"+(j+1)),title:k.title||k.id||("卡片 "+(j+1)),meta:k.meta||"",severity:k.severity||"info"};});
+ return {id:cid,title:c.title||cid,limit:lim,cards:cards};
+});
+var ALERT=CFG.alert||null;
+var TITLE=CFG.title||META.title||"运营工作台原型（模板默认示例）";
+var VB=CFG.variant_label||"Variant B · 注意力工程版";
+
+var params=new URLSearchParams(location.search);
+var mode=(params.get("mode")||"DEMO").toUpperCase();
+var initVariant=(params.get("variant")||"B").toUpperCase();
+var initState=params.get("state")||"normal";
+
+var S={mode:mode,variant:initVariant==="A"?"A":"B",state:"normal",inspected:{},aiUnlocked:false,filter:"",seq:0,events:[],receiptSeq:0,fieldInvalid:{}};
+EV.forEach(function(e){S.inspected[e.evidence_id]=false;});
+var t0=performance.now(),startUtc=new Date().toISOString();
+
+/* ---------- 遥测内核（与 T5 同源；事件枚举 10 项） ---------- */
+function rec(type,comp,status,extra){
+ S.seq+=1;
+ var e={seq:S.seq,event_id:"ev-"+String(S.seq).padStart(4,"0"),event_type:type,event_source:(extra&&extra.source)||"USER",t_rel_ms:Math.max(0,Math.round(performance.now()-t0)),state_id:S.state,component_id:comp,result_status:status||"OBSERVED"};
+ if(extra){if(extra.previous_state_id)e.previous_state_id=extra.previous_state_id;if(extra.evidence_id)e.evidence_id=extra.evidence_id;}
+ S.events.push(e);hud();return e;
+}
+function hud(){
+ var vs=[],ins={},insN=0,pre=0,sw=0,fi=0,ei=0,bt=0;
+ S.events.forEach(function(e){
+  if(e.event_type==="view_switch"){sw++;vs.push(e.component_id);}
+  else if(e.event_type==="filter_change"){fi++;}
+  else if(e.event_type==="backtrack"){bt++;}
+  else if(e.event_type==="evidence_inspect"){ei++;if(e.evidence_id&&!ins[e.evidence_id]){ins[e.evidence_id]=1;insN++;}}
+  else if(e.event_type==="submit_attempt"){var allIn=EV.every(function(x){return !!ins[x.evidence_id];});if(EV.length&&!allIn)pre++;}
+ });
+ var pp=0;for(var i=0;i<vs.length-2;i++){if(vs[i]===vs[i+2]&&vs[i]!==vs[i+1])pp++;}
+ var cov=EV.length?insN/EV.length:0;
+ var fe=ei/Math.max(1,sw+fi+ei);
+ var fr=(2.5*pp+3*pre+1.5*bt+2*(1-cov)+1*(1-fe)).toFixed(2);
+ var g=function(id){return document.getElementById(id);};
+ if(g("hud-cov"))g("hud-cov").textContent="证据覆盖 "+insN+"/"+EV.length;
+ if(g("hud-pp"))g("hud-pp").textContent="Ping-Pong "+pp;
+ if(g("hud-pre"))g("hud-pre").textContent="抢提 "+pre;
+ if(g("hud-fric"))g("hud-fric").textContent="摩擦指数 "+fr;
+}
+/* ---------- 校验（Wroblewski 2009：失焦首校验 / 修复态实时消错 / 聚焦空框不提前报错） ---------- */
+function evidenceEnforced(){
+ return !!FLAGS.review_gate||String(META.risk_level||"").toUpperCase()==="HIGH";
+}
+function fieldRangeText(f){
+ if(f.type==="number"){
+  if(f.min!==null&&f.max!==null)return "请输入 "+f.min+"–"+f.max+" 之间的数值";
+  if(f.min!==null)return "请输入不小于 "+f.min+" 的数值";
+  if(f.max!==null)return "请输入不大于 "+f.max+" 的数值";
+  return "请输入有效数值";
+ }
+ return "至少填写 "+(f.min_len||1)+" 字";
+}
+function validateField(f,blur){
+ var i=$(f.id),m=$("msg-"+f.id);
+ if(!i)return true;
+ var raw=(i.value||"").trim(),ok=false;
+ if(f.type==="number"){
+  var v=Number(raw);
+  ok=raw!==""&&!isNaN(v)&&(f.min===null||v>=f.min)&&(f.max===null||v<=f.max);
+ }else{
+  ok=raw.length>=(f.min_len||1);
+ }
+ if(!ok){
+  if(blur||S.fieldInvalid[f.id]){
+   S.fieldInvalid[f.id]=true;
+   i.classList.add("invalid");i.classList.remove("valid");
+   if(m){m.className="imsg err";m.textContent=fieldRangeText(f);}
+  }
+  return false;
+ }
+ i.classList.remove("invalid");i.classList.add("valid");
+ if(m){m.className="imsg okk";m.textContent=(f.type==="number")?("有效: "+raw):("已填写（"+raw.length+" 字）");}
+ return true;
+}
+function errSummary(list){
+ var ul=$("err-list");if(!ul)return;
+ ul.innerHTML="";
+ list.forEach(function(e){
+  var li=document.createElement("li");
+  var a=document.createElement("a");a.href="#"+e.t;a.textContent=e.m;
+  a.addEventListener("click",function(ev){ev.preventDefault();var el=document.getElementById(e.t);if(el){el.focus();el.scrollIntoView({behavior:"smooth",block:"center"});}});
+  li.appendChild(a);ul.appendChild(li);
+ });
+}
+/* ---------- 状态机 ---------- */
+function renderState(st,src){
+ var prev=S.state;S.state=st;
+ var lb=$("lb-state");if(lb)lb.textContent=st;
+ document.querySelectorAll("[data-sb]").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-sb")===st);});
+ Object.keys(STATES).forEach(function(k){
+  var el=$(STATES[k]);if(!el)return;
+  var show=(k===st)||(k==="normal"&&st==="validation_error");
+  el.classList.toggle("hidden",!show);
+ });
+ rec("state_enter",STATES[st]||"panel-case","OBSERVED",{source:src||"USER",previous_state_id:prev});
+}
+function buildReview(){
+ var p=$(STATES.review)||$("panel-review");if(!p)return;
+ var rows=EV.map(function(e,i){
+  return "<tr><th>证据"+(i+1)+" "+esc(e.title)+"</th><td>"+esc(e.metric||e.desc||e.evidence_id)+" — "+(S.inspected[e.evidence_id]?"已核阅 ✓":"未核阅")+"</td></tr>";
+ }).join("");
+ rows+=FF.map(function(f){
+  var i=$(f.id);
+  return "<tr><th>"+esc(f.label)+"</th><td>"+esc(i?i.value:"—")+"</td></tr>";
+ }).join("");
+ if(FLAGS.ai_panel)rows+="<tr><th>AI 建议 vs 最终决策</th><td>AI 建议"+(S.aiUnlocked?"已解锁":"未解锁（门禁保持）")+"｜最终取值见上表</td></tr>";
+ if(FLAGS.rollback)rows+="<tr><th>回退预案</th><td>确认后生成回滚令牌，观察窗内可一键回退</td></tr>";
+ p.innerHTML="<h2>提交前复核（PAT-GOV-CHK-004）</h2>"
+  +"<table class=\"sum\"><tbody>"+rows+"</tbody></table>"
+  +"<label style=\"display:flex;gap:6px;align-items:center;font-weight:700\"><input type=\"checkbox\" id=\"chk-confirm\" checked/>本人已核对上述证据与最终取值（DESIGN_ONLY 演练）</label>"
+  +"<div style=\"display:flex;gap:8px;margin-top:8px\">"
+  +"<button type=\"button\" id=\"btn-review-confirm\" class=\"btn btn-ok\">确认并模拟下发</button>"
+  +"<button type=\"button\" id=\"btn-back-edit\" class=\"btn btn-s\">返回调整</button></div>";
+ var rc=$("btn-review-confirm");if(rc)rc.addEventListener("click",function(){AINIE.confirmReview();});
+ var be=$("btn-back-edit");if(be)be.addEventListener("click",function(){AINIE.backToEdit();});
+}
+function renderVariant(){
+ var isA=S.variant==="A";
+ document.body.classList.toggle("variant-a",isA);
+ var bb=$("btn-variant-b"),ba=$("btn-variant-a");
+ if(bb)bb.classList.toggle("active",!isA);
+ if(ba)ba.classList.toggle("active",isA);
+ var lv=$("lb-variant");if(lv)lv.textContent=isA?"Variant A (彩虹博物馆反例)":VB;
+ /* 反例：隐藏 WIP 列头与老化徽章 */
+ document.querySelectorAll("[data-wip]").forEach(function(w){w.classList.toggle("hidden",isA);});
+ document.querySelectorAll(".age").forEach(function(a){a.classList.toggle("hidden",isA);});
+ /* CFF：仅 ai_panel 渲染时存在；A 直接展开（反例），B 需解锁或全证据核阅 */
+ var lock=$("cff-lock"),ai=$("ai-content");
+ if(lock&&ai){
+  var allIn=EV.every(function(e){return S.inspected[e.evidence_id];});
+  if(isA||S.aiUnlocked||allIn){lock.classList.add("hidden");ai.classList.remove("hidden");}
+  else{lock.classList.remove("hidden");ai.classList.add("hidden");}
+ }
+ hud();
+}
+function recountCol(col){
+ if(!col)return;
+ var n=col.querySelectorAll(".kcard").length;
+ var w=col.querySelector("[data-wip]");
+ if(!w)return;
+ if(!w.getAttribute("data-limit")){var parts=w.textContent.split("/");w.setAttribute("data-limit",(parts[1]||"—").trim().split(" ")[0]);}
+ var lim=w.getAttribute("data-limit");
+ if(lim==="—"){w.textContent=n+" / —";w.classList.remove("over");return;}
+ var over=n>parseInt(lim,10);
+ w.textContent=n+" / "+lim+(over?" ⚠超限":"");
+ w.classList.toggle("over",over);
+}
+/* ---------- 配置驱动 HTML 构建 ---------- */
+function alertStripHTML(){
+ var sev=String(ALERT.severity||"info").toLowerCase();
+ var map={
+  critical:{cls:"critical",icon:"⚠",label:"严重 CRITICAL"},
+  warning:{cls:"warning",icon:"▲",label:"警告 WARNING"},
+  info:{cls:"info",icon:"●",label:"提示 INFO"}
+ };
+ var m=map[sev]||map.info;
+ return "<div id=\"alert-strip\" role=\"region\" aria-label=\"全局告警区\">"
+  +"<div class=\"alert-card "+m.cls+"\" data-severity=\""+esc(sev)+"\" aria-label=\""+esc(m.label+"："+(ALERT.title||""))+"\">"
+  +"<div class=\"t\">"+m.icon+" "+esc(m.label)+"｜"+esc(ALERT.title||"")+"</div>"
+  +"<div class=\"m\">"+esc(ALERT.meta||"")+"</div></div></div>";
+}
+function boardHTML(){
+ var cols=KCOLS.map(function(c){
+  var cards=c.cards.map(function(k){
+   var sev=String(k.severity||"info").toLowerCase();
+   var pill=sev==="critical"?"pill-h":(sev==="warning"?"pill-w":"pill-o");
+   var sevTxt=sev==="critical"?"⚠ 严重":(sev==="warning"?"▲ 警告":"● 观察");
+   return "<div class=\"kcard"+(sev==="critical"?" crit":"")+"\" data-card=\""+esc(k.id)+"\">"
+    +"<div class=\"ct\"><span class=\"chunk\">"+esc(k.title)+"</span><span class=\"chunk pill "+pill+"\">"+esc(sevTxt)+"</span></div>"
+    +"<div class=\"cm\"><span class=\"chunk\">"+esc(k.meta)+"</span><span class=\"chunk age\">滞留 —</span></div>"
+    +"<button type=\"button\" class=\"mvbtn\" data-move=\""+esc(k.id)+"\" aria-label=\"键盘移动 "+esc(k.id)+" 至下一列\">移动至▸</button></div>";
+  }).join("");
+  var n=c.cards.length;
+  var over=(c.limit!=="—"&&n>parseInt(c.limit,10));
+  return "<div class=\"kcol\" data-col=\""+esc(c.id)+"\"><div class=\"kcol-hd\"><span>"+esc(c.title)+"</span>"
+   +"<span class=\"wip"+(over?" over":"")+"\" data-wip data-limit=\""+esc(c.limit)+"\">"+n+" / "+esc(c.limit)+(over?" ⚠超限":"")+"</span></div>"+cards+"</div>";
+ }).join("");
+ return "<div class=\"zone\" id=\"zone-board\" aria-label=\"状态流转看板\">"
+  +"<h2>状态流转看板 <span style=\"font-weight:400;color:var(--sub)\">(列头=当前数/WIP上限)</span></h2>"
+  +"<div class=\"kcols\" style=\"grid-template-columns:repeat("+KCOLS.length+",1fr)\">"+cols+"</div></div>";
+}
+function evidenceZoneHTML(){
+ var boxes=EV.map(function(e,i){
+  return "<div class=\"evbox\" id=\""+esc(e.container_id)+"\" data-ev=\""+esc(e.evidence_id)+"\">"
+   +"<h3><span>关键证据 "+(i+1)+"/"+EV.length+" · "+esc(e.title)+" ("+esc(e.evidence_id)+")</span><span class=\"pill pill-h\" id=\"st-"+esc(e.evidence_id)+"\">待核阅</span></h3>"
+   +(e.metric?"<div class=\"evm\">"+esc(e.metric)+"</div>":"")
+   +(e.desc?"<div class=\"evd\">"+esc(e.desc)+"</div>":"")
+   +"<button type=\"button\" class=\"mvbtn\" id=\""+esc(e.inspect_button_id)+"\" data-inspect=\""+esc(e.evidence_id)+"\">标记已核阅</button></div>";
+ }).join("");
+ var hint=EV.length?"":"<div class=\"evbox\"><h3>（本任务未登记 required_evidence — 模板默认示例）</h3><div class=\"evd\">提交守卫将只校验表单字段。</div></div>";
+ return "<div class=\"zone\" id=\"zone-evidence\" aria-label=\"关键证据核阅区\">"
+  +"<h2>关键证据核阅区（提交门禁 "+(evidenceEnforced()?"启用":"未启用")+"）</h2>"+boxes+hint+"</div>";
+}
+function formZoneHTML(){
+ var html="<div class=\"zone\" id=\"zone-form\" aria-label=\"处置表单区\"><h2>处置表单区</h2>";
+ if(FLAGS.ai_panel){
+  var aiTxt=META.ai_suggestion||"AI 建议将基于已核阅证据生成（模板默认占位，正式运行由 TASK_META.ai_suggestion 注入）";
+  html+="<div id=\"cff-panel\" style=\"border:1px solid #93c5fd;background:var(--muted);border-radius:6px;padding:8px;margin-bottom:6px\">"
+   +"<strong style=\"font-size:12px\">AI 建议（PAT-CFF-FORCE-024 认知强制门禁）</strong>"
+   +"<div id=\"cff-lock\" class=\"cff-lock\">防自动化偏见门禁（Buçinca CSCW 2021）：请先核阅关键证据，或先给出独立初判，再解锁 AI 建议："
+   +"<div style=\"display:flex;gap:6px;margin-top:5px;flex-wrap:wrap\">"
+   +"<button type=\"button\" class=\"btn btn-s\" style=\"min-height:26px;font-size:11px\" data-unlock=\"初判:依据现有证据先行判断\">初判：我先给出判断</button>"
+   +"<button type=\"button\" class=\"btn btn-s\" style=\"min-height:26px;font-size:11px\" data-unlock=\"初判:暂缓决策,先补充证据\">初判：暂缓，先补证据</button>"
+   +"</div></div>"
+   +"<div id=\"ai-content\" class=\"hidden\"><div style=\"font-size:11px\">"+esc(aiTxt)+"｜解释≠正确性证明 (PAT-HAX-EXPL-019)</div></div></div>";
+ }
+ if(FF.length){
+  html+=FF.map(function(f){
+   var attrs="id=\""+esc(f.id)+"\" class=\"fi\" placeholder=\""+esc(f.placeholder)+"\" aria-describedby=\"msg-"+esc(f.id)+"\"";
+   if(f.type==="number"){
+    attrs+=" type=\"number\"";
+    if(f.min!==null)attrs+=" min=\""+f.min+"\"";
+    if(f.max!==null)attrs+=" max=\""+f.max+"\"";
+   }else{
+    attrs+=" type=\"text\"";
+   }
+   return "<div class=\"form-row\" style=\"margin-bottom:8px\">"
+    +"<label for=\""+esc(f.id)+"\" style=\"font-weight:700;font-size:12px\">"+esc(f.label)+"</label>"
+    +"<div style=\"display:flex;gap:8px;align-items:center\"><input "+attrs+"/><span id=\"msg-"+esc(f.id)+"\" class=\"imsg\" aria-live=\"polite\"></span></div>"
+    +"<div style=\"font-size:10px;color:var(--sub)\">失焦校验（Wroblewski 2009）：离开输入框后校验；修复态实时消错；聚焦空框不提前报错。</div></div>";
+  }).join("");
+ }else{
+  html+="<div style=\"font-size:11px;color:var(--sub);margin-bottom:8px\">（本任务未登记 form_fields — 模板默认示例）</div>";
+ }
+ html+="<button type=\"button\" id=\"btn-submit-attempt\" class=\"btn btn-p\">进入提交前复核 (Check Answers)</button>"
+  +"<div style=\"font-size:10px;color:var(--sub);margin-top:4px\">保护性门禁："+(evidenceEnforced()?(EV.length+" 项关键证据全部核阅 + 表单有效"):"表单有效")+" → 方可进入复核态。</div></div>";
+ return html;
+}
+function renderHarness(){
+ var host=$("harness-states");if(!host)return;
+ Object.keys(STATES).forEach(function(k){
+  var b=document.createElement("button");
+  b.type="button";b.className="hbtn";b.setAttribute("data-sb",k);b.textContent=k;
+  b.addEventListener("click",function(){AINIE.forceState(k);});
+  host.appendChild(b);
+ });
+}
+function renderHeader(){
+ var t=$("page-title");if(t)t.textContent=TITLE;
+ var mt=$("meta-task");if(mt)mt.textContent=CFG.task_id||"—";
+ var ms=$("meta-spec");if(ms)ms.textContent=CFG.spec_id||"—";
+ var hb=$("header-badges");
+ if(hb){
+  var pills="";
+  var risk=String(META.risk_level||"").toUpperCase();
+  if(risk==="HIGH")pills+="<span class=\"pill pill-h\">HIGH RISK · DESIGN_ONLY 演练</span>";
+  else if(risk)pills+="<span class=\"pill pill-w\">"+esc(risk)+" · DESIGN_ONLY 演练</span>";
+  else pills+="<span class=\"pill pill-o\">DESIGN_ONLY 演练</span>";
+  if(FLAGS.offline)pills+="<span class=\"pill pill-w\" id=\"offline-badge\">📴 离线模式（本地快照数据）</span>";
+  hb.innerHTML=pills;
+ }
+ if(FLAGS.sim_isolation){
+  var slot=$("banner-slot");
+  if(slot)slot.innerHTML="<div id=\"sim-isolation-banner\">🧪 模拟隔离环境：本页所有操作仅在浏览器内模拟执行，不触达任何生产系统。</div>";
+ }
+}
+function renderSuccess(){
+ var p=$(STATES.success)||$("panel-success");if(!p)return;
+ var html="<h2 style=\"color:var(--ok)\">模拟指令已下发（DESIGN_ONLY 演练回执）</h2>"
+  +"<p>本次提交已完成复核并模拟下发；证据核阅轨迹已封存于 SessionTrace。</p>";
+ if(FLAGS.receipt)html+="<p>回执 <strong id=\"receipt-id\">—</strong></p>";
+ if(FLAGS.rollback)html+="<p>回滚令牌 <strong id=\"rollback-token\">—</strong>（观察窗内一键回退）</p>";
+ html+="<div style=\"display:flex;gap:8px;margin-top:8px\">"
+  +"<button type=\"button\" id=\"btn-success-download\" class=\"btn btn-p\">下载 SessionTrace.json</button>"
+  +"<button type=\"button\" id=\"btn-success-reset\" class=\"btn btn-s\">重置演示</button></div>";
+ p.innerHTML=html;
+ var d=$("btn-success-download");if(d)d.addEventListener("click",function(){AINIE.downloadTrace();});
+ var r=$("btn-success-reset");if(r)r.addEventListener("click",function(){AINIE.resetSession();});
+}
+function renderFooter(){
+ var host=$("obligations-footer");if(!host)return;
+ var keys=Object.keys(OBL||{});
+ var items=keys.map(function(k){
+  var o=OBL[k]||{};
+  return "<li data-obligation=\""+esc(k)+"\"><code>"+esc(k)+"</code>｜必要性 <strong>"+esc(o.necessity||"—")+"</strong>｜阶段 "+esc(o.phase||"—")+"｜范围 "+esc(o.scope||"—")+"</li>";
+ }).join("");
+ host.innerHTML="<h2>义务合规清单（Obligations · 审计对照）</h2>"
+  +"<ul class=\"oblist\">"+(items||"<li>（本任务未登记义务 — OBLIGATIONS 为空）</li>")+"</ul>"
+  +(FLAGS.audit_note?"<div id=\"audit-note\">审计备注："+esc(META.audit_note||"本页为 DESIGN_ONLY 演练；SessionTrace 仅供工程自检，不代表人类认知证据。")+"</div>":"");
+}
+function renderCase(){
+ var slotAlert=$("alert-strip-slot");
+ if(slotAlert)slotAlert.innerHTML=(FLAGS.alert_strip&&ALERT)?alertStripHTML():"";
+ var z=$("zones");
+ if(z)z.innerHTML=((FLAGS.kanban&&KCOLS.length)?boardHTML():"")+evidenceZoneHTML()+formZoneHTML();
+ document.querySelectorAll("[data-inspect]").forEach(function(b){
+  b.addEventListener("click",function(){AINIE.inspectEvidence(b.getAttribute("data-inspect"));});
+ });
+ document.querySelectorAll("[data-move]").forEach(function(b){
+  b.addEventListener("click",function(){AINIE.moveCard(b.getAttribute("data-move"),b);});
+ });
+ document.querySelectorAll("[data-unlock]").forEach(function(b){
+  b.addEventListener("click",function(){AINIE.unlockAI(b.getAttribute("data-unlock"));});
+ });
+ var sub=$("btn-submit-attempt");if(sub)sub.addEventListener("click",function(){AINIE.attemptSubmit();});
+ FF.forEach(function(f){
+  var i=$(f.id);if(!i)return;
+  i.addEventListener("blur",function(){validateField(f,true);});
+  i.addEventListener("input",function(){if(S.fieldInvalid[f.id])validateField(f,false);});
+ });
+}
+/* ---------- 公开 API（与 T5 同源行为，配置驱动） ---------- */
+window.AINIE={
+ _cfg:CFG,
+ setVariant:function(v){S.variant=v==="A"?"A":"B";rec("view_switch","panel-case","OBSERVED",{source:"HARNESS"});renderVariant();},
+ forceState:function(st){
+  if(!STATES[st])return;
+  if(st==="validation_error"){
+   errSummary([{t:STATES.validation_error,m:"（Harness 演练）校验错误面板：正式提交时将在此列出未核阅证据与无效表单项，锚点点击跳焦对应控件"}]);
+  }
+  renderState(st,"HARNESS");
+  if(st==="validation_error"){var pe=$(STATES.validation_error);if(pe)pe.focus();}
+ },
+ transition:function(ev){if(ev==="load_complete")renderState("normal","USER");},
+ inspectEvidence:function(eid){
+  var e=null;
+  for(var i=0;i<EV.length;i++){if(EV[i].evidence_id===eid){e=EV[i];break;}}
+  if(!e)return false;
+  S.inspected[eid]=true;
+  var c=$(e.container_id);if(c)c.classList.add("inspected");
+  var b=$("st-"+eid);if(b){b.className="pill pill-o";b.textContent="已核阅";}
+  var btn=$(e.inspect_button_id);if(btn)btn.textContent="✓ 已核阅";
+  rec("evidence_inspect",e.container_id,"OBSERVED",{evidence_id:eid});
+  renderVariant();
+  return true;
+ },
+ unlockAI:function(){S.aiUnlocked=true;rec("evidence_inspect","cff-panel","OBSERVED");renderVariant();},
+ brushFilter:function(key){
+  S.filter=key||"";
+  var fb=$("filter-badge");
+  if(fb){if(S.filter){fb.classList.remove("hidden");fb.textContent="共享过滤: "+S.filter;}else{fb.classList.add("hidden");}}
+  var n=0;
+  document.querySelectorAll(".kcard").forEach(function(c){
+   var hay=(c.getAttribute("data-card")||"")+" "+c.textContent;
+   var hit=!S.filter||hay.indexOf(S.filter)>=0;
+   c.style.opacity=hit?"1":"0.35";if(hit)n++;
+  });
+  var ls=$("live-status");
+  if(ls)ls.textContent=S.filter?("共享过滤『"+S.filter+"』已应用（命中卡片 "+n+" 张）"):"已清除共享过滤";
+  rec("filter_change","zone-board","OBSERVED");
+ },
+ applyCrossFilter:function(){
+  var inp=$("input-cross-filter");
+  var kw=inp?(inp.value||"").trim():"";
+  AINIE.brushFilter(kw);
+ },
+ resetFilter:function(){
+  var inp=$("input-cross-filter");if(inp)inp.value="";
+  AINIE.brushFilter("");
+  renderState("normal","USER");
+ },
+ moveCard:function(cid,btn){
+  var card=document.querySelector(".kcard[data-card=\""+cid+"\"]");
+  if(!card)return;
+  var colIds=KCOLS.map(function(c){return c.id;});
+  var from=card.closest(".kcol");if(!from)return;
+  var cur=from.getAttribute("data-col");
+  var idx=colIds.indexOf(cur);
+  if(idx<0||idx>=colIds.length-1)return;
+  var nxt=colIds[idx+1];
+  var to=document.querySelector(".kcol[data-col=\""+nxt+"\"]");
+  if(!to)return;
+  to.appendChild(card);
+  recountCol(from);recountCol(to);
+  var ls=$("live-status");if(ls)ls.textContent="键盘移动 "+cid+"：『"+cur+"』→『"+nxt+"』（状态已变更，非排序）";
+  if(btn&&btn.blur)btn.blur();
+  rec("view_switch","zone-board","OBSERVED");
+ },
+ simulateRefresh:function(){
+  var fa=document.activeElement?(document.activeElement.id||document.activeElement.tagName):"";
+  var age=Math.floor(Math.random()*10)+1;
+  var b=$("data-freshness");
+  if(b){b.setAttribute("data-age-seconds",String(age));b.innerHTML="数据更新于 <strong>"+age+" 秒前</strong>（事件时间口径）";}
+  var fb=document.activeElement?(document.activeElement.id||document.activeElement.tagName):"";
+  var stable=fa===fb;
+  var ls=$("live-status");
+  if(ls)ls.textContent="模拟刷新完成：数据年龄 "+age+"s｜焦点"+(stable?"未跳动 ✓":"跳动 ✗");
+  return stable;
+ },
+ togglePause:function(btn){
+  var p=btn.getAttribute("aria-pressed")==="true";
+  btn.setAttribute("aria-pressed",p?"false":"true");
+  btn.textContent=p?"⏸ 暂停自动更新":"▶ 恢复自动更新";
+  var ls=$("live-status");
+  if(ls)ls.textContent=p?"自动更新已恢复":"自动更新已暂停（WCAG 2.2.2 用户可控）";
+ },
+ issueSuccess:function(){
+  S.receiptSeq+=1;
+  if(FLAGS.receipt){
+   var r=$("receipt-id");
+   if(r){
+    var d=new Date(),pad=function(n){return String(n).padStart(2,"0");};
+    var ymd=""+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+    var hms=pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds());
+    r.textContent=(CFG.receipt_prefix||"SIM")+"-"+ymd+"-"+hms+"-"+String(S.receiptSeq).padStart(4,"0");
+   }
+  }
+  if(FLAGS.rollback){
+   var rk=$("rollback-token");
+   if(rk)rk.textContent=(CFG.rollback_prefix||"ROLLBACK-TOKEN")+"-"+Math.random().toString(16).slice(2,6).toUpperCase();
+  }
+  renderState("success","USER");
+  rec("task_end",STATES.success||"panel-success","OBSERVED");
+ },
+ attemptSubmit:function(){
+  /* 守卫只读配置：证据门禁（review_gate 或高风险时强制）+ 表单有效性 */
+  rec("submit_attempt","zone-form","OBSERVED");
+  var errs=[];
+  if(evidenceEnforced()){
+   EV.forEach(function(e,i){
+    if(!S.inspected[e.evidence_id])errs.push({t:e.inspect_button_id,m:"关键证据 "+(i+1)+" 未核阅："+e.title+" ("+e.evidence_id+")"});
+   });
+  }
+  FF.forEach(function(f){
+   if(!validateField(f,true))errs.push({t:f.id,m:fieldRangeText(f)});
+  });
+  if(errs.length){
+   errSummary(errs);
+   rec("error_trigger","panel-errors","FAILURE");
+   renderState("validation_error","USER");
+   var pe=$(STATES.validation_error);if(pe)pe.focus();
+   return;
+  }
+  if(evidenceEnforced()){
+   buildReview();
+   renderState("review","USER");
+  }else{
+   window.AINIE.issueSuccess();
+  }
+ },
+ backToEdit:function(){rec("backtrack","panel-review","OBSERVED");renderState("normal","USER");},
+ confirmReview:function(){
+  var chk=$("chk-confirm");
+  if(!chk||!chk.checked){
+   errSummary([{t:"chk-confirm",m:"请勾选复核确认声明"}]);
+   rec("error_trigger","panel-errors","FAILURE");
+   renderState("validation_error","USER");
+   var pe=$(STATES.validation_error);if(pe)pe.focus();
+   return;
+  }
+  rec("review_confirm",STATES.review||"panel-review","SUCCESS");
+  window.AINIE.issueSuccess();
+ },
+ resetSession:function(){
+  S.events=[];S.seq=0;S.aiUnlocked=false;S.filter="";S.receiptSeq=0;S.fieldInvalid={};
+  EV.forEach(function(e){
+   S.inspected[e.evidence_id]=false;
+   var c=$(e.container_id);if(c)c.classList.remove("inspected");
+   var b=$("st-"+e.evidence_id);if(b){b.className="pill pill-h";b.textContent="待核阅";}
+   var bt=$(e.inspect_button_id);if(bt)bt.textContent="标记已核阅";
+  });
+  FF.forEach(function(f){
+   S.fieldInvalid[f.id]=false;
+   var i=$(f.id);if(i){i.value="";i.classList.remove("invalid","valid");}
+   var m=$("msg-"+f.id);if(m){m.className="imsg";m.textContent="";}
+  });
+  var fb=$("filter-badge");if(fb)fb.classList.add("hidden");
+  document.querySelectorAll(".kcard").forEach(function(c){c.style.opacity="1";});
+  var inp=$("input-cross-filter");if(inp)inp.value="";
+  var ul=$("err-list");if(ul)ul.innerHTML="";
+  var r=$("receipt-id");if(r)r.textContent="—";
+  var rk=$("rollback-token");if(rk)rk.textContent="—";
+  rec("task_start",STATES.normal,"OBSERVED",{source:"HARNESS"});
+  renderVariant();renderState("normal","HARNESS");
+ },
+ exportTraceObject:function(){
+  var kind=S.mode==="STUDY"?"HUMAN_STUDY":(S.mode==="TEST"?"SYNTHETIC_QA":"HARNESS_TEST");
+  var task=CFG.task_id||"unknown-task";
+  return {
+   schema_version:"1.0.0",
+   trace_id:"trace-"+task+"-"+S.variant.toLowerCase()+"-"+Date.now(),
+   trace_kind:kind,
+   study_id:S.mode==="STUDY"?"BICID-PILOT-2026":"NO_HUMAN_STUDY",
+   session_id:"sess-"+task+"-"+S.variant.toLowerCase(),
+   participant_pseudo_id:S.mode==="STUDY"?"P-ANON-01":"NOT_A_PERSON",
+   task_id:task,
+   case_id:META.case_id||"N/A",
+   variant_id:S.variant,
+   prototype_hash:META.prototype_hash||"sha256-ops-workbench-template-v1",
+   assignment_id:"assign-"+S.variant,
+   consent:{recording_allowed:true,consent_version:S.mode==="STUDY"?"BICID-CONSENT-V1":"SIMULATED_NOT_HUMAN"},
+   clock:{start_utc:startUtc,relative_clock:"PERFORMANCE_NOW"},
+   events:S.events.map(function(e){return Object.assign({},e);}),
+   exported_at_utc:new Date().toISOString(),
+   integrity:{event_count:S.events.length,dropped_event_count:0,export_complete:true},
+   privacy_policy_id:"ainie-minimal-telemetry-no-pii"
+  };
+ },
+ downloadTrace:function(){
+  var b=new Blob([JSON.stringify(AINIE.exportTraceObject(),null,2)],{type:"application/json"});
+  var u=URL.createObjectURL(b);
+  var a=document.createElement("a");
+  a.href=u;a.download="SessionTrace_"+(CFG.task_id||"OpsWorkbench")+"_"+S.variant+".json";
+  a.click();URL.revokeObjectURL(u);
+ }
+};
+window.AINIE_Telemetry={exportTrace:AINIE.exportTraceObject,getMetrics:function(){hud();var g=$("hud-fric");return g?g.textContent:"—";}};
+/* ---------- 启动 ---------- */
+function init(){
+ renderHarness();renderHeader();renderCase();renderSuccess();renderFooter();
+ var ex=$("toolbar-extras");
+ if(ex&&FLAGS.draft){
+  ex.innerHTML="<button type=\"button\" id=\"btn-save-draft\" class=\"btn btn-s\" style=\"min-height:24px;min-width:24px;padding:1px 8px;font-size:11px\">💾 保存草稿</button>";
+  var db=$("btn-save-draft");
+  if(db)db.addEventListener("click",function(){var ls=$("live-status");if(ls)ls.textContent="草稿已保存（本地演练，未上传服务器）";});
+ }
+ var sth=$("state-harness");
+ if(sth&&S.mode==="STUDY")sth.classList.add("hidden");
+ var pn=$("perm-note");
+ if(pn&&META.permission_note)pn.textContent=String(META.permission_note);
+ document.title=TITLE+" — AI-NIE 运营工作台模板";
+ rec("task_start",STATES.normal,"OBSERVED");
+ renderVariant();
+ if(initState&&STATES[initState]&&initState!=="normal"){AINIE.forceState(initState);}else{hud();}
+}
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",init);}else{init();}
+})();
+</script>
+</body>
+</html>

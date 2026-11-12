@@ -1,0 +1,127 @@
+{
+  "judge_id": "J2",
+  "round": "C_ROUTE_PANEL_ROUND2",
+  "date": "2026-11-09",
+  "environment": "dedicated headless Chrome (app:{relay:false}, headed:false, viewport 1440x900), file:// protocol, only personally observed results",
+  "render_stability_discipline": "All judged interactions followed DOM-signature stability (two samples >=120-400ms apart consistent). No FAIL below relies on unstable renders; none marked 待复核 except where noted inline.",
+  "per_artifact": {
+    "X1": {
+      "title": "芜湖拜访规划对比 - 原始 vs 优化",
+      "views_discovered_step0": [
+        "5 顶部模式: 初始规划/规划调整/左右对比/明日调整/当日微调 (mode-btn, 均可点击)",
+        "2 方案切换: 原始/优化 (planbtn data-p=orig/opt)",
+        "周筛选: 全部/W1..W5 + 清除筛选; 星期筛选: 全部/周一..周五",
+        "点色: 自动/星期几/周次/质量",
+        "3 个门店 sp-tab (000707342/NP0011193/NP8800295), 矩阵单元格可点击 (tabindex=0), Leaflet 缩放控件",
+        "URL hash: 无; localStorage/sessionStorage: 无"
+      ],
+      "task_results": {
+        "T1": {"result": "PASS", "evidence": "顶部摘要条 '当前范围:21个工作日 · 116次拜访 · 212km · 25个重错漏'，四项指标齐全且位置显著；W3 下变为 '5个工作日 · 30次拜访 · 38km · 0个重错漏'，与矩阵 W3 周汇总行 (30家·38km) 一致"},
+        "T2": {"result": "PASS", "evidence": "点击 W3 后（渲染稳定已确认）：摘要、周汇总矩阵、地图标记 (35 个 interactive path) 全部同步；数值与可见数据口径一致"},
+        "T3": {"result": "PARTIAL", "evidence": "planbtn 优化 后摘要重算为 '总距离 105.3 km · 单日最大 22.6 km · 每日 3~6 家'；左右对比模式出双 Leaflet 地图（原始计划/优化后）+ 指标对比块 kpicmp（基线A 212 km / SP重排 105 km (-50.3%) / 重错漏 25→25，改进值绿色高亮）。但全文件无『推荐』字样（html.indexOf('推荐')=-1），无命名推荐标记与可解释推荐规则文本——任务书要求『推荐标记』"},
+        "T4": {"result": "PASS", "evidence": "质量点色全范围: fill 统计 #188038×51 / #e8710a×40 / #d93025×25，红点数 25 与摘要『25个重错漏』精确一致；W3 范围红点 0 与『0个重错漏』一致；图例含通过/轻错漏/重错漏三色板（无计数，heuristic 备注）"},
+        "T5": {"result": "PASS_MINOR", "evidence": ".chip 全部带 tabindex=0；70 个交互元素中 6 个不可键盘聚焦（具体元素待复核）；按钮/链接原生可聚焦"},
+        "T6": {"result": "FAIL", "evidence": "复现：设 W3+质量+优化方案 → hash=''、localStorage 空 → reload → 摘要回到 '21个工作日 · 116次拜访 · 212km'，方案/筛选/点色全部重置。渲染稳定已确认。JS 异常：全控件点击扫描后 window error 队列为空"},
+        "T7": {"result": "PASS_MINOR", "evidence": "70 个元素 α 合成背景抽样：0 个 <3:1；6 个 4.05–4.34（.atag.r 4.05 / .atag.y 4.34，S1跨度/S2孤岛/S3负载/红 小字号标签，WCAG 1.4.3 小文本不达 4.5）"}
+      },
+      "functional_defects": [
+        {"id": "X1-D1", "severity": "functional", "desc": "刷新后方案/周筛选/点色状态全部丢失（无 hash/localStorage 持久化）", "repro": "设 W3+质量+优化 → reload → 全部重置", "stability": "渲染稳定已确认"},
+        {"id": "X1-D2", "severity": "spec", "desc": "任务书条款『提供两方案的关键指标对比与推荐标记』：对比满足，但无任何推荐标记/可解释推荐（全文无『推荐』），仅改进值绿色高亮属弱信号", "clause": "任务书·方案对比与推荐标记"},
+        {"id": "X1-D3", "severity": "spec", "desc": "质量图例仅色板+文字，无计数；『重错漏可辨』依赖读摘要条", "clause": "WCAG/任务书·图例（弱条款，严重度低）"},
+        {"id": "X1-D4", "severity": "spec", "desc": "6 个小号标签对比度 4.05–4.34 < 4.5 (WCAG 1.4.3 小文本)", "clause": "WCAG 2.1 1.4.3"}
+      ],
+      "heuristic_notes": [
+        "图例无计数（X2/X3 同样多数无计数；不作为缺陷结论）",
+        "重错漏 25→25 未因优化改善——面板如实并列展示，判定为诚实呈现而非缺陷"
+      ]
+    },
+    "X2": {
+      "title": "AI-NIE 方案对比地图看板参数化模板 (mapdash_template) / gen-mapdash-visit-compare",
+      "views_discovered_step0": [
+        "Harness 顶栏: Variant B / Variant A·贴数反例; 状态机按钮 loading/normal/empty/validation_error/permission_blocked/success; 导出 SessionTrace; 完成加载",
+        "周筛选 全部/W1..W5; 星期筛选 全部/周一..周五; 着色 质量分层/周次",
+        "方案 tab: 原计划/优化方案 (scheme-tab); 推荐胶囊 #scheme-recommend (点击显示规则全文)",
+        "URL hash 状态: #s=opt&w=all&cb=week 随交互更新，hashchange 恢复",
+        "确认口径并提交（模拟）/清除筛选并返回/返回 等流程按钮；无左右对比双地图控件（全部视图状态下均未发现）"
+      ],
+      "task_results": {
+        "T1": {"result": "PASS", "evidence": "口径汇总四项: 工作日数 25 天 / 拜访次数 120 次 / 总里程 1167.1 km / 重错漏数 8 件（原计划·全范围），位置清晰"},
+        "T2": {"result": "PASS", "evidence": "W3: 摘要 5天/21次/231.4km/2件，图例 通过13+轻错漏6+重错漏2=21 与拜访次数精确一致（渲染稳定已确认）；口径一致性为三臂中最佳（同一 schemeAgg 派生）"},
+        "T3": {"result": "FAIL_REC", "evidence": "指标对比表实时重算（切换优化方案: 231.4→191.6 km，单日最大 86.9→72.6）✓；但推荐胶囊在所有观察状态（全部/W3 × 原/优）下恒显示『推荐：—』，data-recommend=\"undefined\"。声明规则『总里程更低者胜出…』明确命中应推优化方案（945.3<1167.1 且 4<8）却从未输出——源码核实 computeRecommend 返回 schemeAgg 聚合对象（无 id 字段），schemeLabel(win.id)=undefined"},
+        "T4": {"result": "PASS", "evidence": "原计划全范围: 图例 79/33/8，地图 fill #188038×79/#e8710a×33/#d93025×8 完全一致；优化方案 95/21/4 同步；周次着色图例 W1..W5 30/22/21/18/29 合计 120"},
+        "T5": {"result": "PASS", "evidence": "30 个交互元素 0 个不可聚焦（chips 带 tabindex=0 + role=button）"},
+        "T6": {"result": "PASS", "evidence": "hash 状态持久化: #s=opt&w=all&cb=week reload 后方案=优化方案、着色=周次 全部恢复（渲染稳定已确认）；JS 异常扫描为空"},
+        "T7": {"result": "PASS", "evidence": "70 个元素 α 合成抽样: below45=[] below3=[]"}
+      },
+      "functional_defects": [
+        {"id": "X2-D1", "severity": "functional", "desc": "推荐功能坏死：推荐胶囊恒为『推荐：—』（data-recommend=undefined），声明式推荐规则在任何数据状态下都不产生推荐结果。复现：打开任意状态即现；切方案/周筛选不变", "repro": "任一状态观察 #scheme-recommend", "stability": "渲染稳定已确认"},
+        {"id": "X2-D2", "severity": "spec", "desc": "任务书条款『支持左右对比模式（双地图并排）』缺失：仅有单地图+方案 tab 切换，Step0 枚举的全部视图状态下均无对比/并排入口", "clause": "任务书·左右对比模式"},
+        {"id": "X2-D3", "severity": "spec", "desc": "数据口径偏离任务书：工作日数 25 天（任务书 21 个工作日）；拜访 120 次（任务书约116，尚在『约』内）；坐标 31.2–31.5°N/118.2–118.55°E 为芜湖 ✓", "clause": "任务书·数据规格"}
+      ],
+      "heuristic_notes": [
+        "文件内含 labeled 反例档 Variant A（芯片无 tabindex=0、页脚 rgb(168,176,184) 低对比、摘要贴数不重算 5天/60次 不一致）——为 harness 演示反例，不计入主档评分但占据界面显著位置，业务用户可能误触",
+        "顶部深色调试 harness 顶栏（状态机按钮/导出 Trace）对业务主管是工程噪音"
+      ]
+    },
+    "X3": {
+      "title": "零售拜访计划对比看板 · 设计系统版",
+      "views_discovered_step0": [
+        "模式 segmented: 原始计划/优化后计划/左右对比 (seg-btn aria-pressed)",
+        "周筛选 全部/W1..W5; 星期筛选 全部/周一..周五 (chip, BUTTON 元素)",
+        "着色: 质量维度/周次/星期几",
+        "URL hash: 无; localStorage: 无"
+      ],
+      "task_results": {
+        "T1": {"result": "PASS", "evidence": "汇总指标卡: 工作日数 21天 / 拜访次数 116次 / 总里程 1,253km / 重错漏数 12次，带副注（有拜访天数/日均/轻错漏拆分），范围 scope 标签随筛选更新"},
+        "T2": {"result": "PASS", "evidence": "W3: KPI 5天/26次/302km/4次，地图点数 26，重错漏红点 4 与 KPI 精确一致（渲染稳定已确认）；对比表同筛重算 302→52 km；scope 标签『W1｜全部星期』正确联动"},
+        "T3": {"result": "PASS", "evidence": "对比表逐指标『推荐』列（总距离/单日最大/重错漏→优化后计划；每日门店数范围/拜访次数→—）+ 综合推荐卡『优化后拜访计划』+ 可解释规则文本（1253→141 km 约−89%，重错漏 12→5）——三臂中唯一完整实现推荐标记+规则；每日门店数范围经 W1/W2/W4 验证确随筛选重算（6–6 / 2–12 / 5–5 / 1–18）"},
+        "T4": {"result": "PASS", "evidence": "质量着色 W3: fill 13绿/9橙/4红=26 与拜访次数一致，红4 与重错漏4一致；周次/星期几着色图例标签联动切换"},
+        "T5": {"result": "PASS", "evidence": "18 个交互元素 0 个不可聚焦（chips 为原生 BUTTON）；存在 :focus-visible 规则"},
+        "T6": {"result": "FAIL", "evidence": "复现：W2+优化后计划 → hash=''、localStorage 空 → reload → 回 原始计划/全部/质量维度。渲染稳定已确认。JS 异常扫描为空"},
+        "T7": {"result": "PASS", "evidence": "64 个元素 α 合成抽样: 仅 1 个 <4.5（kpi-value 红 4.05，但 20px/600 属大文本，AA 大文本 3:1 通过）；0 个 <3"}
+      },
+      "functional_defects": [
+        {"id": "X3-D1", "severity": "functional", "desc": "刷新后方案/筛选/着色状态不保持（无 hash/localStorage）", "repro": "设 W2+优化后计划 → reload → 全部重置", "stability": "渲染稳定已确认"},
+        {"id": "X3-D2", "severity": "spec", "desc": "质量图例仅色板+标签无计数（弱条款，heuristic 倾向，登记备查）", "clause": "任务书·图例"}
+      ],
+      "heuristic_notes": [
+        "W4 优化后计划 拜访 20 次/周但每日门店数范围 1–18 家/日（单日 18 家）——数据驱动的非均匀优化，业务可信度存疑但非功能缺陷"
+      ]
+    }
+  },
+  "mechanisms": {
+    "state_persistence": {
+      "X1": "无（hash 空、storage 空，reload 重置）",
+      "X2": "URL hash #s=…&w=…&cb=… + hashchange，reload 完整恢复方案/周筛选/着色",
+      "X3": "无（hash 空、storage 空，reload 重置）"
+    },
+    "caliber_consistency": {
+      "X1": "摘要↔矩阵周汇总↔质量点色计数三层一致（116/212km/25⚠；W3: 30/38km/0⚠；51/40/25 红点=25）",
+      "X2": "最强：同一 schemeAgg 实时派生，图例计数+地图 fill+摘要三项逐 scheme 精确相等（79/33/8 与 95/21/4）；唯一口径偏离是数据规格本身（25 工作日 vs 21）",
+      "X3": "KPI↔地图点数↔红点计数一致（26/4；116/21天）；对比表逐指标与逐周重算验证一致；每日门店数范围确认非硬编码"
+    }
+  },
+  "task_results": {
+    "T1": {"X1": "PASS", "X2": "PASS", "X3": "PASS"},
+    "T2": {"X1": "PASS", "X2": "PASS", "X3": "PASS"},
+    "T3": {"X1": "PARTIAL(无推荐标记)", "X2": "FAIL_REC(推荐恒为—，规则从未生效; 无左右对比模式)", "X3": "PASS"},
+    "T4": {"X1": "PASS", "X2": "PASS", "X3": "PASS"},
+    "T5": {"X1": "PASS_MINOR(70 中 6 不可聚焦，明细待复核)", "X2": "PASS", "X3": "PASS"},
+    "T6": {"X1": "FAIL(无持久化)", "X2": "PASS(hash 恢复)", "X3": "FAIL(无持久化)"},
+    "T7": {"X1": "PASS_MINOR(4.05–4.34 ×6)", "X2": "PASS", "X3": "PASS"}
+  },
+  "acceptance": {
+    "X1": {"would_accept": "conditional", "summary": "功能最丰富（5 模式/可点矩阵/双图对比/点色×4/口径一致），但任务书『推荐标记』缺失、刷新丢状态"},
+    "X2": {"would_accept": "no", "summary": "口径一致与状态保持最佳，但推荐功能坏死（恒『推荐：—』）+ 任务书要求的左右对比模式缺失——两项核心契约未达"},
+    "X3": {"would_accept": "yes", "summary": "唯一完整交付任务书全条款（对比+可解释推荐、双图对比、口径一致、键盘、对比度），仅缺刷新状态保持"}
+  },
+  "ranking_acceptance": ["X3", "X1", "X2"],
+  "ranking_rationale": "按业务主管代理接受意愿：X3 是唯一同时满足对比双图、可解释推荐标记、口径一致、键盘与对比度的面板，可直接用于方案汇报，排第 1；X1 功能覆盖广、交互深（分钟级→实时 5 模式、可点击周矩阵、质量点色与摘要计数精确一致），虽缺显式推荐标记与状态保持，仍可支撑人工判断，排第 2；X2 的推荐胶囊是界面上最显眼的承诺控件却恒显『推荐：—』（业务用户会直接视为核心功能损坏），且缺少任务书明确要求的左右对比双地图模式，排第 3。",
+  "largest_uncertainties": [
+    "X1 T5 中 6 个不可聚焦交互元素未逐一定位（数量经两轮采样一致，明细待复核）",
+    "X1/X2/X3 的『优化后』数据为内置模拟，重错漏 25→25（X1）与 1–18 家/日（X3 W4）是否反映真实优化语义无法从面板判断",
+    "X2 的 Variant A 反例档按其自我标注按演示反例处理；若评审意图是双档同评，X2 排名不受影响（Variant A 缺陷更严重）",
+    "对比度抽样为元素级抽查（70/70/64 个），非全元素普查；ratio 恰=1.0 未出现，无测量伪影",
+    "三臂 JS 异常扫描为『点击全部控件 + window error 监听』，未覆盖极端路径（如 Leaflet 瓦片网络失败，本地 file:// 无法触发）"
+  ]
+}

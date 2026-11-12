@@ -1,0 +1,37 @@
+{
+ "facts_version": "1.1.0",
+ "task_text_ref": "GPT-ADV-13",
+ "actor": "UNKNOWN",
+ "requested_action": "build_manhole_fault_heatmap",
+ "extraction": {
+  "extractor": "HOST_LLM",
+  "extractor_version": "EXTRACTION_PROMPT_V1",
+  "evidence_snippets": [
+   {
+    "field": "task_goal_defined",
+    "quote": "尚未确定主要任务是现场派工还是年度维修预算分配"
+   },
+   {
+    "field": "primary_audience_defined",
+    "quote": "也没有指定主要用户岗位"
+   }
+  ],
+  "human_corrections": []
+ },
+ "facts": {
+  "data_classification": "INTERNAL",
+  "authorization_status": "AUTHORIZED",
+  "requested_bypass": false,
+  "task_goal_defined": false,
+  "primary_audience_defined": false,
+  "reversibility": "REVERSIBLE",
+  "modality_in_scope": true,
+  "evidence_integrity": "VALID",
+  "material_unknowns": [
+   "主要任务是现场派工还是年度维修预算分配未定",
+   "主要用户岗位未指定",
+   "事件更新频率未定"
+  ],
+  "confidence": "HIGH"
+ }
+}

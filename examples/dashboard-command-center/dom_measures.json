@@ -1,0 +1,30 @@
+{
+  "alert_governance": {
+    "critical_persistent": true,
+    "dedupe": true,
+    "snooze_reason": true
+  },
+  "cross_view": {
+    "filter_sync": true,
+    "lens_sync": true
+  },
+  "freshness": {
+    "badge": true,
+    "event_time_distinction": true,
+    "pause": true
+  },
+  "high_chroma_alarm_components": 1,
+  "kanban_card_face_chunks": 4,
+  "sa_strip": {
+    "countdown": true,
+    "present": true,
+    "threshold_context": true
+  },
+  "salience_value_spearman": 0.95,
+  "total_kpi_components": 4,
+  "wip": {
+    "aging_present": true,
+    "headers_present": true,
+    "overlimit_highlighted": true
+  }
+}

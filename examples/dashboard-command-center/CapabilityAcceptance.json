@@ -1,0 +1,108 @@
+{
+  "acceptance_nature": "OBLIGATION_CHECKLIST_NOT_SELF_CERTIFICATION",
+  "governance_decision": "PROCEED_TO_RETRIEVAL",
+  "actionable_output": {},
+  "tag_derivation_layer": "REGEX_BASELINE",
+  "required_count": 7,
+  "verified": 3,
+  "unverified": 4,
+  "missing": 0,
+  "verdict": "INCOMPLETE_UNVERIFIED",
+  "coverage": [
+    {
+      "capability_id": "CAP-APE-001",
+      "name_zh": "审批证据并列对照",
+      "observable_acceptance": "审批人在决策点同屏看到全部必需证据与任务约束对照",
+      "law_refs": [
+        "LAW-SWELLER-1992-SPLIT-ATTENTION",
+        "EMP-BUCINCA-2021-CFF"
+      ],
+      "fired_by": [
+        "OBL-REC-APPROVAL-01"
+      ],
+      "coverage_status": "VERIFIED",
+      "coverage_evidence": "spec structural check"
+    },
+    {
+      "capability_id": "CAP-APE-002",
+      "name_zh": "证据完备清单核对",
+      "observable_acceptance": "审批前强制核对证据清单，缺项不可提交",
+      "law_refs": [
+        "LAW-GOVUK-ERR-CHK"
+      ],
+      "fired_by": [
+        "OBL-REC-IRREV-01",
+        "OBL-REC-APPROVAL-01"
+      ],
+      "coverage_status": "VERIFIED",
+      "coverage_evidence": "spec structural check"
+    },
+    {
+      "capability_id": "CAP-APE-003",
+      "name_zh": "签章/权限人状态可见",
+      "observable_acceptance": "需要签章/会签的流程显示各方状态与催办入口",
+      "law_refs": [
+        "EMP-KANBAN-2026-WIP-SCAN"
+      ],
+      "fired_by": [
+        "OBL-REC-APPROVAL-01"
+      ],
+      "coverage_status": "UNVERIFIED",
+      "coverage_evidence": "no deterministic spec check defined for this capability yet"
+    },
+    {
+      "capability_id": "CAP-EXS-001",
+      "name_zh": "审批状态机（先批准后执行）",
+      "observable_acceptance": "高风险动作存在 待提交→待批准→已批准→已执行 状态机，未批准不可执行",
+      "law_refs": [
+        "LAW-GOVUK-ERR-CHK",
+        "EMP-GREEN-CHEN-2019-LOOP"
+      ],
+      "fired_by": [
+        "OBL-REC-IRREV-01"
+      ],
+      "coverage_status": "VERIFIED",
+      "coverage_evidence": "spec structural check"
+    },
+    {
+      "capability_id": "CAP-EXS-004",
+      "name_zh": "执行回执与结果追踪",
+      "observable_acceptance": "执行后生成回执编号并可追踪 downstream 结果",
+      "law_refs": [
+        "LAW-GOVUK-ERR-CHK"
+      ],
+      "fired_by": [
+        "OBL-REC-IRREV-01"
+      ],
+      "coverage_status": "UNVERIFIED",
+      "coverage_evidence": "no deterministic spec check defined for this capability yet"
+    },
+    {
+      "capability_id": "CAP-EXS-005",
+      "name_zh": "回滚与补救通道",
+      "observable_acceptance": "不可逆动作提供回滚令牌/补救流程及其有效期与限制",
+      "law_refs": [
+        "LAW-COOPER-UNDO-VS-CONFIRM"
+      ],
+      "fired_by": [
+        "OBL-REC-IRREV-01"
+      ],
+      "coverage_status": "UNVERIFIED",
+      "coverage_evidence": "no deterministic spec check defined for this capability yet"
+    },
+    {
+      "capability_id": "CAP-STP-003",
+      "name_zh": "筛选/视图状态保持",
+      "observable_acceptance": "跨视图/透镜切换与返回时过滤、排序、滚动位置保持",
+      "law_refs": [
+        "EMP-KANBAN-2026-WIP-SCAN",
+        "LAW-NNG-2024-TABS-MEMORY"
+      ],
+      "fired_by": [
+        "OBL-REC-MULTIVIEW-01"
+      ],
+      "coverage_status": "UNVERIFIED",
+      "coverage_evidence": "no deterministic spec check defined for this capability yet"
+    }
+  ]
+}

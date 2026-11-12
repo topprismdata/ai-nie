@@ -1,0 +1,146 @@
+{
+  "assignment_id": "assign-B",
+  "case_id": "INC-9042",
+  "clock": {
+    "relative_clock": "PERFORMANCE_NOW",
+    "start_utc": "2026-11-08T06:40:21.020Z"
+  },
+  "consent": {
+    "consent_version": "SIMULATED_NOT_HUMAN",
+    "recording_allowed": true
+  },
+  "events": [
+    {
+      "component_id": "panel-case",
+      "event_id": "ev-0001",
+      "event_source": "HARNESS",
+      "event_type": "task_start",
+      "result_status": "OBSERVED",
+      "seq": 1,
+      "state_id": "normal",
+      "t_rel_ms": 0
+    },
+    {
+      "component_id": "panel-case",
+      "event_id": "ev-0002",
+      "event_source": "HARNESS",
+      "event_type": "state_enter",
+      "previous_state_id": "normal",
+      "result_status": "OBSERVED",
+      "seq": 2,
+      "state_id": "normal",
+      "t_rel_ms": 1400
+    },
+    {
+      "component_id": "evidence-alert-context",
+      "event_id": "ev-0003",
+      "event_source": "USER",
+      "event_type": "evidence_inspect",
+      "evidence_id": "ev-alert-context",
+      "result_status": "OBSERVED",
+      "seq": 3,
+      "state_id": "normal",
+      "t_rel_ms": 3200
+    },
+    {
+      "component_id": "board-load-box",
+      "event_id": "ev-0004",
+      "event_source": "USER",
+      "event_type": "evidence_inspect",
+      "evidence_id": "ev-board-load",
+      "result_status": "OBSERVED",
+      "seq": 4,
+      "state_id": "normal",
+      "t_rel_ms": 5000
+    },
+    {
+      "component_id": "evidence-trend-signal",
+      "event_id": "ev-0005",
+      "event_source": "USER",
+      "event_type": "evidence_inspect",
+      "evidence_id": "ev-trend-signal",
+      "result_status": "OBSERVED",
+      "seq": 5,
+      "state_id": "normal",
+      "t_rel_ms": 6800
+    },
+    {
+      "component_id": "zone-charts",
+      "event_id": "ev-0006",
+      "event_source": "USER",
+      "event_type": "filter_change",
+      "result_status": "OBSERVED",
+      "seq": 6,
+      "state_id": "normal",
+      "t_rel_ms": 7500
+    },
+    {
+      "component_id": "zone-drawer",
+      "event_id": "ev-0007",
+      "event_source": "USER",
+      "event_type": "submit_attempt",
+      "result_status": "OBSERVED",
+      "seq": 7,
+      "state_id": "normal",
+      "t_rel_ms": 8200
+    },
+    {
+      "component_id": "panel-review",
+      "event_id": "ev-0008",
+      "event_source": "USER",
+      "event_type": "state_enter",
+      "previous_state_id": "normal",
+      "result_status": "OBSERVED",
+      "seq": 8,
+      "state_id": "review",
+      "t_rel_ms": 8900
+    },
+    {
+      "component_id": "panel-review",
+      "event_id": "ev-0009",
+      "event_source": "USER",
+      "event_type": "review_confirm",
+      "result_status": "SUCCESS",
+      "seq": 9,
+      "state_id": "review",
+      "t_rel_ms": 13100
+    },
+    {
+      "component_id": "panel-success",
+      "event_id": "ev-0010",
+      "event_source": "USER",
+      "event_type": "state_enter",
+      "previous_state_id": "review",
+      "result_status": "OBSERVED",
+      "seq": 10,
+      "state_id": "success",
+      "t_rel_ms": 13800
+    },
+    {
+      "component_id": "panel-success",
+      "event_id": "ev-0011",
+      "event_source": "USER",
+      "event_type": "task_end",
+      "result_status": "OBSERVED",
+      "seq": 11,
+      "state_id": "success",
+      "t_rel_ms": 14500
+    }
+  ],
+  "exported_at_utc": "2026-11-08T06:40:21.540Z",
+  "integrity": {
+    "dropped_event_count": 0,
+    "event_count": 11,
+    "export_complete": true
+  },
+  "participant_pseudo_id": "NOT_A_PERSON",
+  "privacy_policy_id": "ainie-minimal-telemetry-no-pii",
+  "prototype_hash": "sha256-dashboard-command-center-v1",
+  "schema_version": "1.0.0",
+  "session_id": "sess-dashcmd-b",
+  "study_id": "NO_HUMAN_STUDY",
+  "task_id": "dashboard-command-center",
+  "trace_id": "trace-dashcmd-b-1794120021540",
+  "trace_kind": "SYNTHETIC_QA",
+  "variant_id": "B"
+}

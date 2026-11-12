@@ -1,0 +1,73 @@
+{
+  "freeze_id": "P1_OBLIGATION_AWARE_GENERATION_FREEZE_v5",
+  "frozen_utc": "2026-11-08T12:15:41Z",
+  "supersedes": "REPAIR_FREEZE_v4",
+  "scope": {
+    "generator": {
+      "path": "shared/cli/ainie_generate.py",
+      "sha256": "1a5b3a4e75543bfda1baa6dcd92f2f10ec3c386283b194bcea8983e1ac5dd2b0"
+    },
+    "template": {
+      "path": "shared/templates/ops_workbench_template.html",
+      "sha256": "9acb02ed883db93936634c995b621fdf2afd1533ecdc81a4a1848c2748cab410",
+      "contract_test": "tests/test_template_contract.py 176 assertions PASS (incl. zero-T5-residue guard)"
+    },
+    "engine": {
+      "path": "shared/cli/ainie_kb.py",
+      "sha256": "01e1c5900b5382a3187cb0fee3af5695b0d33340a8875950927a88d8ffbd332b"
+    },
+    "capability_checks": {
+      "path": "shared/cli/ainie_accept_checks.py",
+      "sha256": "34cfe33bce831357ad7fc771b3da80509f9820a7b35990e5f6f3a2ba7cb70ec7"
+    },
+    "obligation_rules": {
+      "path": "kb/rules/design_obligation_rules.json",
+      "sha256": "309fd2297a09f06bb394559b89b87cd2b316508fbc40a312e2ae2274d17ad438"
+    },
+    "capabilities": {
+      "path": "kb/capabilities/AI-NIE_required_capabilities.jsonl",
+      "sha256": "c43f3f9e34074559ac95d74ff17b45762000624169b7198b2da6531b68c6788b"
+    }
+  },
+  "evidence": {
+    "static_acceptance": {
+      "gen-adv21-12-coldchain": {
+        "verdict": "COMPLETE_WITHIN_STATIC_SPEC_SCOPE",
+        "verified": 4,
+        "required": 4
+      },
+      "gen-adv21-23-agrimarket": {
+        "verdict": "COMPLETE_WITHIN_STATIC_SPEC_SCOPE",
+        "verified": 9,
+        "required": 9
+      },
+      "gen-demo-elevator": {
+        "verdict": "COMPLETE_WITHIN_STATIC_SPEC_SCOPE",
+        "verified": 10,
+        "required": 10
+      }
+    },
+    "runtime_acceptance": {
+      "gen-adv21-12-coldchain": {
+        "verdict": "PASS",
+        "checks": "7/7"
+      },
+      "gen-adv21-23-agrimarket": {
+        "verdict": "PASS",
+        "checks": "8/8"
+      },
+      "gen-demo-elevator": {
+        "verdict": "PASS",
+        "checks": "10/10"
+      }
+    },
+    "trace_schema_validation": "3/3 PASS",
+    "regression": "262/262 ActionAcc; 5-suite test chain PASS; template contract 176/176"
+  },
+  "known_limits": [
+    "semantic slots ([AUTHORING_REQUIRED]) not yet authored — structural+behavioral verification only",
+    "one archetype template (ops workbench); form-heavy/analytical-dashboard archetypes pending",
+    "runtime battery is mechanism-level SYNTHETIC_QA, not human cognitive evidence",
+    "generation demonstrated on 2 consumed ADV-21 diagnostics + 1 fresh demo task; no generalization claim"
+  ]
+}

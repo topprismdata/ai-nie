@@ -1,0 +1,454 @@
+{
+  "schema_version": "1.0.0",
+  "spec_id": "spec-generated-gen-mapdash-visit-compare-v1",
+  "generator": {
+    "tool": "ainie_generate.py",
+    "version": "1.0.0",
+    "engine_sha256": "10acf1bb71e3fb6fbc8be10f48e08106c1b207f82ccb93076b1e67dbfc22499b",
+    "generated_utc": "2026-11-11T03:16:38Z"
+  },
+  "task_ref": {
+    "task_id": "gen-mapdash-visit-compare",
+    "revision": 1
+  },
+  "variant_id": "B",
+  "design_status": "GENERATED_STRUCTURAL_SEMANTICS_AUTHORING_REQUIRED",
+  "recommendation_decision": "RECOMMEND",
+  "execution_gate": "DESIGN_ONLY",
+  "selected_patterns": [
+    {
+      "pattern_id": "PAT-DASH-TIME-053",
+      "layer": "COMPONENT",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-SAP-ALP-001",
+      "layer": "PAGE",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-SAP-OVP-009",
+      "layer": "PAGE",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-GOV-SRV-014",
+      "layer": "PAGE",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-SAP-WORK-007",
+      "layer": "PAGE",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-GOV-QUES-013",
+      "layer": "PAGE",
+      "selection_reason": "retrieval bundle",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-DASH-EXCEPT-044",
+      "layer": "COMPONENT",
+      "selection_reason": "obligation-driven addition for CAP-ALA-001",
+      "source_claim_ids": []
+    },
+    {
+      "pattern_id": "PAT-PF-DETAIL-018",
+      "layer": "COMPONENT",
+      "selection_reason": "obligation-driven addition for CAP-EVL-001",
+      "source_claim_ids": []
+    }
+  ],
+  "excluded_pattern_ids": [],
+  "conflict_checks": [
+    {
+      "rule_id": "obligation_driven_additions_logged",
+      "status": "PASS",
+      "disposition": "[{\"pattern_id\": \"PAT-DASH-EXCEPT-044\", \"reason\": \"obligation-driven addition for CAP-ALA-001\"}, {\"pattern_id\": \"PAT-PF-DETAIL-018\", \"reason\": \"obligation-driven addition for CAP-EVL-001\"}]"
+    }
+  ],
+  "fsm": {
+    "initial_state": "loading",
+    "states": [
+      {
+        "state_id": "loading",
+        "kind": "LOADING",
+        "ui_container_id": "panel-load"
+      },
+      {
+        "state_id": "normal",
+        "kind": "NORMAL",
+        "ui_container_id": "panel-case"
+      },
+      {
+        "state_id": "empty",
+        "kind": "EMPTY",
+        "ui_container_id": "panel-empty"
+      },
+      {
+        "state_id": "validation_error",
+        "kind": "VALIDATION_ERROR",
+        "ui_container_id": "panel-errors"
+      },
+      {
+        "state_id": "permission_blocked",
+        "kind": "PERMISSION_BLOCKED",
+        "ui_container_id": "panel-permission"
+      },
+      {
+        "state_id": "review",
+        "kind": "REVIEW",
+        "ui_container_id": "panel-review"
+      },
+      {
+        "state_id": "success",
+        "kind": "SUCCESS",
+        "ui_container_id": "panel-success"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "loading",
+        "event": "load_complete",
+        "to": "normal",
+        "guard": "authorized",
+        "action": "render_workbench"
+      },
+      {
+        "from": "loading",
+        "event": "load_empty",
+        "to": "empty",
+        "guard": "no_data",
+        "action": "render_empty"
+      },
+      {
+        "from": "loading",
+        "event": "load_denied",
+        "to": "permission_blocked",
+        "guard": "!authorized",
+        "action": "render_denied"
+      },
+      {
+        "from": "empty",
+        "event": "reset_filter",
+        "to": "normal",
+        "guard": "true",
+        "action": "clear_filters"
+      },
+      {
+        "from": "normal",
+        "event": "submit_attempt",
+        "to": "validation_error",
+        "guard": "!form_valid",
+        "action": "show_and_focus_error_summary"
+      },
+      {
+        "from": "normal",
+        "event": "submit_attempt",
+        "to": "success",
+        "guard": "form_valid",
+        "action": "execute_and_issue_receipt"
+      },
+      {
+        "from": "validation_error",
+        "event": "submit_attempt",
+        "to": "success",
+        "guard": "form_valid",
+        "action": "execute_and_issue_receipt"
+      }
+    ],
+    "unreachable_by_design": []
+  },
+  "evidence_definitions": [
+    {
+      "evidence_id": "ev-01",
+      "container_id": "evidence-01",
+      "description": "[AUTHORING_REQUIRED] 关键证据 1：由 ainie-spec 宿主按任务语义填写（结构槽位由编译器保证）",
+      "required_at": [
+        "dp-primary"
+      ],
+      "freshness_rule": "[AUTHORING_REQUIRED]"
+    },
+    {
+      "evidence_id": "ev-02",
+      "container_id": "evidence-02",
+      "description": "[AUTHORING_REQUIRED] 关键证据 2：由 ainie-spec 宿主按任务语义填写（结构槽位由编译器保证）",
+      "required_at": [
+        "dp-primary"
+      ],
+      "freshness_rule": "[AUTHORING_REQUIRED]"
+    }
+  ],
+  "critical_evidence_bindings": [
+    {
+      "evidence_id": "ev-01",
+      "state_ids": [
+        "normal",
+        "validation_error"
+      ],
+      "ui_container_id": "evidence-01",
+      "decision_point_id": "dp-primary",
+      "access_policy": "SAME_VIEW",
+      "test_rule": "co_visible_in_normal",
+      "review_required": false
+    },
+    {
+      "evidence_id": "ev-02",
+      "state_ids": [
+        "normal",
+        "validation_error"
+      ],
+      "ui_container_id": "evidence-02",
+      "decision_point_id": "dp-primary",
+      "access_policy": "SAME_VIEW",
+      "test_rule": "co_visible_in_normal",
+      "review_required": false
+    }
+  ],
+  "decision_points": [
+    {
+      "decision_point_id": "dp-primary",
+      "state_id": "normal",
+      "risk_level": "MEDIUM",
+      "required_evidence_ids": [
+        "ev-01",
+        "ev-02"
+      ],
+      "requires_explicit_review": false
+    }
+  ],
+  "trace_contract": {
+    "event_types": [
+      "task_start",
+      "view_switch",
+      "evidence_inspect",
+      "filter_change",
+      "backtrack",
+      "error_trigger",
+      "review_confirm",
+      "submit_attempt",
+      "state_enter",
+      "task_end"
+    ],
+    "component_ids": [
+      "panel-load",
+      "panel-case",
+      "panel-empty",
+      "panel-errors",
+      "panel-permission",
+      "panel-review",
+      "panel-success",
+      "evidence-01",
+      "evidence-02"
+    ],
+    "trace_schema_version": "1.0.0"
+  },
+  "responsive_rules": [
+    "desktop_first"
+  ],
+  "a11y_requirements": [
+    "keyboard_focus_on_error_summary",
+    "wcag_22_target_size_24px",
+    "aria_live_status"
+  ],
+  "source_claims": [],
+  "open_questions": [
+    "[AUTHORING_REQUIRED] 证据语义、字段标签、告警文案需宿主按任务语义补全"
+  ],
+  "sections": {
+    "units_policy": {
+      "canonical_units": true,
+      "unit_labels_visible": true,
+      "口径与时间窗标注": true
+    },
+    "threshold_policy": {
+      "reference_line": true,
+      "deviation_badge": true,
+      "salience_budget_note": "告警高饱和占比受显著性预算约束（工程启发式）"
+    },
+    "data_semantics": {
+      "cross_view_same_caliber": true,
+      "statistical_period_declared": true,
+      "permission_scoped_views": true,
+      "data_version_visible": true,
+      "metric_denominator_declared": true
+    },
+    "map_policy": {
+      "marker_fill_source": "DATA per active color_mode (quality|week)",
+      "legend_items_source": "same palette + per-filter counts recomputed",
+      "consistency_rule": "markers+legend recomputed from DATA on every state change"
+    },
+    "filter_policy": {
+      "scope": [
+        "week",
+        "dow",
+        "colorBy"
+      ],
+      "recompute_targets": [
+        "rangesum",
+        "map_markers",
+        "legend_counts",
+        "scheme_metrics"
+      ],
+      "single_source": "embedded DATA (口径一致)",
+      "state_persistence": "location.hash scheme/week/colorBy restore on load"
+    },
+    "scheme_policy": {
+      "schemes_visible_together": true,
+      "metrics": [
+        "total_km",
+        "daily_max_km",
+        "daily_stores_range"
+      ],
+      "recommendation_rule_visible": true,
+      "recompute_on": [
+        "scheme_switch",
+        "filter_change"
+      ]
+    },
+    "drilldown": {
+      "aggregate_to_source_record": true,
+      "source_badge": true
+    }
+  },
+  "obligation_compliance": [
+    {
+      "capability_id": "CAP-EVL-002",
+      "necessity": "MUST",
+      "phase": "DURING_ANALYSIS",
+      "satisfied_by": [
+        "sections.units_policy"
+      ]
+    },
+    {
+      "capability_id": "CAP-ALA-001",
+      "necessity": "MUST",
+      "phase": "DURING_ANALYSIS",
+      "satisfied_by": [
+        "sections.threshold_policy"
+      ]
+    },
+    {
+      "capability_id": "CAP-SEM-001",
+      "necessity": "MUST",
+      "phase": "ALL",
+      "satisfied_by": [
+        "sections.data_semantics"
+      ]
+    },
+    {
+      "capability_id": "CAP-SEM-002",
+      "necessity": "MUST",
+      "phase": "ALL",
+      "satisfied_by": [
+        "sections.data_semantics.metric_denominator_declared"
+      ]
+    },
+    {
+      "capability_id": "CAP-MAPVIS-001",
+      "necessity": "MUST",
+      "phase": "ALL",
+      "satisfied_by": [
+        "sections.map_policy"
+      ]
+    },
+    {
+      "capability_id": "CAP-FLTLINK-001",
+      "necessity": "MUST",
+      "phase": "DURING_TASK",
+      "satisfied_by": [
+        "sections.filter_policy"
+      ]
+    },
+    {
+      "capability_id": "CAP-SCHEME_COMPARE-001",
+      "necessity": "MUST",
+      "phase": "AT_DECISION_POINT",
+      "satisfied_by": [
+        "sections.scheme_policy"
+      ]
+    },
+    {
+      "capability_id": "CAP-EVL-001",
+      "necessity": "MUST",
+      "phase": "DURING_ANALYSIS",
+      "satisfied_by": [
+        "sections.drilldown",
+        "selected_patterns[PAT-PF-DETAIL-018|PAT-DASH-MANTRA-046]"
+      ]
+    }
+  ],
+  "obligation_gaps": [
+    {
+      "capability_id": "CAP-UIV-001",
+      "status": "NO_STRUCTURAL_MAPPING_YET",
+      "necessity": "MUST"
+    },
+    {
+      "capability_id": "CAP-UIV-002",
+      "status": "NO_STRUCTURAL_MAPPING_YET",
+      "necessity": "MUST"
+    },
+    {
+      "capability_id": "CAP-UIV-003",
+      "status": "NO_STRUCTURAL_MAPPING_YET",
+      "necessity": "MUST"
+    },
+    {
+      "capability_id": "CAP-UIV-004",
+      "status": "NO_STRUCTURAL_MAPPING_YET",
+      "necessity": "MUST"
+    },
+    {
+      "capability_id": "CAP-UIV-005",
+      "status": "NO_STRUCTURAL_MAPPING_YET",
+      "necessity": "SHOULD"
+    },
+    {
+      "capability_id": "CAP-UIV-006",
+      "status": "NO_STRUCTURAL_MAPPING_YET",
+      "necessity": "SHOULD"
+    }
+  ],
+  "domain_gate": {
+    "task_domain": "geo_scheme_comparison_dashboard",
+    "domain_declared": true,
+    "required_families": [
+      "MAPVIS",
+      "FLTLINK",
+      "SCHEME_COMPARE",
+      "UIV"
+    ],
+    "missing_families": [],
+    "verdict": "SCOPED"
+  },
+  "acceptance_hint": {
+    "static_scope": [
+      "CAP-EVL-002",
+      "CAP-ALA-001",
+      "CAP-SEM-001",
+      "CAP-SEM-002",
+      "CAP-MAPVIS-001",
+      "CAP-FLTLINK-001",
+      "CAP-SCHEME_COMPARE-001",
+      "CAP-EVL-001"
+    ],
+    "runtime_required": [
+      "CAP-EVL-002",
+      "CAP-ALA-001",
+      "CAP-SEM-001",
+      "CAP-SEM-002",
+      "CAP-MAPVIS-001",
+      "CAP-FLTLINK-001",
+      "CAP-SCHEME_COMPARE-001",
+      "CAP-EVL-001"
+    ],
+    "principle": "STATIC_SPEC verification never sole channel; runtime battery mandatory before DESIGN_COMPLETE claim"
+  }
+}

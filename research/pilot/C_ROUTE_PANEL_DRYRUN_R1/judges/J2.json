@@ -1,0 +1,86 @@
+{
+  "judge_id": "J2",
+  "per_artifact": {
+    "X1": {
+      "defects": [
+        {"id": "X1-d1", "severity": "spec", "evidence": "筛选与点色 chip（W1–W5、周一–周五、自动/星期几/周次/质量、清除筛选等共17个元素）为 span/div+onclick，tabIndex<0，键盘不可聚焦（WCAG 2.1.1/4.1.2）；原生 button（模式、方案）43个均可达，有 :focus 样式", "render_stability_confirmed": true},
+        {"id": "X1-d2", "severity": "heuristic", "evidence": "79个文本样本中4个对比度<4.5：'W2 × 全部·…' 4.23(13px)、S1跨度/S2孤岛/S3负载 8px 标签 4.05–4.34；α合成后计算，无 ratio=1.0 伪影", "render_stability_confirmed": true},
+        {"id": "X1-d3", "severity": "heuristic", "evidence": "无数据新鲜度/更新时间标识；地图瓦片来自 CDN（autonavi），离线环境底图缺失（标记仍渲染）", "render_stability_confirmed": true}
+      ],
+      "mechanisms": {"filter_sync": "present", "legend_sync": "present", "summary_accuracy": "verified", "scheme_comparison": "present", "quality_coloring": "present", "keyboard_access": "partial", "error_states": "partial", "freshness_label": "absent", "dual_map_compare": "present"},
+      "task_results": {
+        "T1": "找到'当前范围:21个工作日 · 116次拜访 · 212km · 25个重错漏'，位于左侧筛选区底部；与内嵌数据重算一致（orig/000707342: 21天/116次/重错漏25，用页面数据脚本独立复核）",
+        "T2": "点 W2 后摘要变'5个工作日 · 26次拜访 · 19km · 15个重错漏'，地图标记 116→31，渲染稳定确认（签名两次一致）",
+        "T3": "方案表含 Pareto 前沿行（原计划212km/60.2km单日最大 vs 高效率90.7 vs 均衡105.3，✓标记+←当前），点击切换后摘要 212→105km；顶部还有 原始/优化 按钮",
+        "T4": "点色 质量/周次/星期几 均使 116 个标记 fill 变化（质量=#188038/#e8710a/#d93025，周次/星期几=多色系），图例'通过/轻错漏/重错漏'常显",
+        "T5": "43个原生控件全部可聚焦且无禁用；但17个 onclick-only 的 div/span chip 键盘不可达；有 :focus CSS",
+        "T6": "0 个 JS 异常（仅有高德瓦片 requestfailed 网络噪音）"
+      },
+      "acceptance": {"willing_for_real_business_use": "YES_WITH_FIXES", "top_fix_first": "把筛选/点色 chip 改为原生 button 或加 tabindex+键盘事件（WCAG 2.1.1）"}
+    },
+    "X2": {
+      "defects": [
+        {"id": "X2-d1", "severity": "functional", "evidence": "任务书核心交付全部缺失：无地图（.leaflet-container/svg/canvas 均0）、无任何汇总指标数值（工作日/拜访/里程/重错漏只作为证据描述文字出现）、无周/星期筛选（仅一个'共享过滤'关键字框）、无着色标记与图例、无两方案指标对比数值（'fail-closed 不猜测'）、无左右对比双地图；normal 状态与 Variant A 切换后均如此。复现：打开文件即为此状态", "render_stability_confirmed": true}
+      ],
+      "mechanisms": {"filter_sync": "absent", "legend_sync": "absent", "summary_accuracy": "not_applicable_no_values", "scheme_comparison": "absent", "quality_coloring": "absent", "keyboard_access": "present", "error_states": "present", "freshness_label": "present", "dual_map_compare": "absent"},
+      "task_results": {
+        "T1": "未找到任何数值型汇总指标；仅有'关键证据 2/2'的文字说明（重错漏数·拜访次数·总里程为标签非数值）",
+        "T2": "无周筛选控件（仅关键字输入框+应用），无法执行",
+        "T3": "无方案切换与指标对比数值；只有'关键证据1/2 两方案关键指标同屏对比'的核阅占位卡片（待核阅/标记已核阅按钮）",
+        "T4": "无质量着色标记与图例",
+        "T5": "24个原生控件（BUTTON/INPUT）全部可聚焦、0不可达、有 :focus 样式",
+        "T6": "0 个 JS 异常"
+      },
+      "acceptance": {"willing_for_real_business_use": "NO", "top_fix_first": "实现任务书本身：地图、两方案真实数据、筛选联动、指标对比——当前是评审流程壳（证据核阅/表单/状态机），不是对比看板"}
+    },
+    "X3": {
+      "defects": [
+        {"id": "X3-d1", "severity": "heuristic", "evidence": "73个文本样本中1个对比度<4.5：重错漏数'12'大数字 4.05；α合成后计算，无 1.0 伪影", "render_stability_confirmed": true},
+        {"id": "X3-d2", "severity": "heuristic", "evidence": "无数据新鲜度/更新时间标识；地图为自绘 SVG 无底图/行政区划参照（有经纬度刻度与比例尺）", "render_stability_confirmed": true},
+        {"id": "X3-d3", "severity": "heuristic", "evidence": "W2 筛选下摘要 30 次拜访但地图 circle 计 34，差 4 个未解释（疑为线路节点），未核实不判缺陷", "render_stability_confirmed": true}
+      ],
+      "mechanisms": {"filter_sync": "present", "legend_sync": "present", "summary_accuracy": "self_consistent_verified_scope_limited", "scheme_comparison": "present", "quality_coloring": "present", "keyboard_access": "present", "error_states": "partial", "freshness_label": "absent", "dual_map_compare": "present"},
+      "task_results": {
+        "T1": "'汇总指标'面板：工作日数21天/拜访116次/总里程1,253km/重错漏12次（含轻错漏22次副行），地图下方另有'拜访116次｜总里程1,253km｜重错漏12次'条",
+        "T2": "点 W2：摘要 5天/30次/262km/重错漏2、对比表与推荐同步重算（262→46km，−83%），地图标记同步（34 circle）；渲染稳定确认",
+        "T3": "原始/优化后/左右对比切换：优化后 21天→15工作日、1,253→141km、重错漏12→5；对比表（总距离/单日最大/每日门店数范围/拜访次数/重错漏）带逐行'推荐'列与'综合推荐：优化后拜访计划'结论；渲染稳定确认",
+        "T4": "着色 质量维度/周次/星期几 切换后 circle fill 变化且互不相同，图例（通过/轻错漏/重错漏）随模式同步；质量色 #188038/#e8710a/#d93025",
+        "T5": "116 个门店点 tabIndex>=0 可 Tab 聚焦（页面自述'悬停或 Tab 聚焦门店点'），共134个可交互元素，有 :focus 样式",
+        "T6": "0 个 JS 异常"
+      },
+      "acceptance": {"willing_for_real_business_use": "YES_WITH_FIXES", "top_fix_first": "补数据新鲜度标识并给地图配底图/区划参照；复核 W2 下 circle 数与拜访数差异"}
+    },
+    "X4": {
+      "defects": [
+        {"id": "X4-d1", "severity": "spec", "evidence": "地图门店点全部不可键盘聚焦（svg 元素 tabindex>=0 或 onclick 计 0），无任何 :focus 样式规则；地图交互仅鼠标可达（WCAG 2.1.1）", "render_stability_confirmed": true},
+        {"id": "X4-d2", "severity": "spec", "evidence": "63个文本样本中7个对比度<4.5（α合成后，无1.0伪影）：'桌面浏览器 1440×900' 2.64、11px'原始计划'标签×4 4.27、'★ 推荐'与推荐结论 4.42（WCAG 1.4.3）", "render_stability_confirmed": true},
+        {"id": "X4-d3", "severity": "heuristic", "evidence": "周次/星期筛选为'排除式'切换（默认全 active，点 W1=W1 被移除：21天→16天/88次）；'只看W2'需点4次且无'全部'重置 chip，与常见'只看选中周'心智相反", "render_stability_confirmed": true},
+        {"id": "X4-d4", "severity": "heuristic", "evidence": "无数据新鲜度/更新时间标识", "render_stability_confirmed": true}
+      ],
+      "mechanisms": {"filter_sync": "present", "legend_sync": "present", "summary_accuracy": "self_consistent", "scheme_comparison": "present", "quality_coloring": "present", "keyboard_access": "partial", "error_states": "partial", "freshness_label": "absent", "dual_map_compare": "present"},
+      "task_results": {
+        "T1": "'汇总指标（当前筛选范围）'：21天/116次/1,060km/重错漏31处，每项带方案归属标注'原始计划'",
+        "T2": "周/星期 chip 联动摘要、地图与对比表（如排除 W1：16天/88次/800km/25处，对比表 814→578km）；渲染稳定确认；注意语义为排除而非只看",
+        "T3": "原始/优化计划切换：21天→21、1,060→750km、重错漏31→4、拜访116→120次；对比表（总距离/单日最大68→53km/每日门店数5–6 vs 3–7/重错漏/轻错漏）+★推荐列与推荐结论文案；渲染稳定确认",
+        "T4": "按质量/按周次/按星期几切换均改变标记配色，图例同步（质量模式图例含通过88/轻错漏4/错误排期21/重复访问3/漏访7计数，周次模式图例为第1–5周色）",
+        "T5": "18个控件可聚焦；但地图门店点0个可键盘聚焦，无 :focus 样式",
+        "T6": "0 个 JS 异常"
+      },
+      "acceptance": {"willing_for_real_business_use": "YES_WITH_FIXES", "top_fix_first": "门店点加 tabindex/键盘事件与 :focus 样式；筛选语义改'只看选中'并提供全部重置"}
+    }
+  },
+  "ranking_acceptance": ["X3", "X1", "X4", "X2"],
+  "ranking_rationale": {
+    "X3": "全机制在位且键盘可达性最好（116门店点可Tab聚焦、有focus样式），对比度几乎全过，双地图/着色/联动全部实测通过",
+    "X1": "功能最完整且汇总数值与内嵌数据独立复核一致，但17个筛选 chip 键盘不可达构成 WCAG 缺陷，8px标签对比度偏低",
+    "X4": "功能完整、图例最细（含分类计数），但地图点完全键盘不可达、无focus样式，多处小字对比度不达标，排除式筛选语义反直觉",
+    "X2": "任务书核心（地图/指标数值/筛选/着色/对比）全部缺失，仅为评审流程壳，不可用于业务"
+  },
+  "largest_uncertainties": [
+    "X1 的 W2 重错漏数15、X4/X3 的筛选态重错漏数未用页面数据逐一独立重算（仅默认全范围对 X1 做了数据级复核）",
+    "X2 可能存在我未触达的隐藏面板状态（7个状态按钮未逐一穷举），但 normal 与 Variant A 两态下核心功能均缺席",
+    "X3 W2 下 circle(34) 与拜访(30) 差异的构成未查明",
+    "X1 地图瓦片走 CDN，离线/内网部署时底图缺失，本次沙箱中瓦片最终成功渲染但存在 requestfailed 噪音",
+    "对比度仅抽查 ≤400 个叶子元素中的非透明样本（各件 63–79 个），非全量"
+  ]
+}

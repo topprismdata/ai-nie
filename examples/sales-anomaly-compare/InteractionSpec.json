@@ -1,0 +1,320 @@
+{
+  "schema_version": "1.0.0",
+  "spec_id": "spec-sales-anomaly-compare-v1",
+  "task_ref": {
+    "task_id": "sales-anomaly-compare",
+    "revision": 1
+  },
+  "variant_id": "B",
+  "knowledge_snapshot_id": "kb-v2.5-patterns-26-laws-16",
+  "design_status": "GENERATABLE",
+  "recommendation_decision": "RECOMMEND",
+  "execution_gate": "DESIGN_ONLY",
+  "selected_patterns": [
+    {
+      "pattern_id": "PAT-SAP-ALP-001",
+      "layer": "PAGE",
+      "selection_reason": "多区域同比异常对比与图表-表格联合下钻归因",
+      "source_claim_ids": [
+        "clm-sweller-split"
+      ]
+    },
+    {
+      "pattern_id": "PAT-PF-DETAIL-018",
+      "layer": "PAGE",
+      "selection_reason": "主表与三项根因证据同屏并列且统一量纲",
+      "source_claim_ids": [
+        "clm-sweller-split",
+        "clm-nielsen-units"
+      ]
+    },
+    {
+      "pattern_id": "PAT-GOV-CHK-004",
+      "layer": "FLOW",
+      "selection_reason": "促消费用调拨提交前汇总复核",
+      "source_claim_ids": [
+        "clm-govuk-chk"
+      ]
+    },
+    {
+      "pattern_id": "PAT-FORM-INLINE-025",
+      "layer": "COMPONENT",
+      "selection_reason": "调拨金额与整改方案失焦内联校验",
+      "source_claim_ids": [
+        "clm-wroblewski"
+      ]
+    },
+    {
+      "pattern_id": "PAT-GOV-ERR-005",
+      "layer": "COMPONENT",
+      "selection_reason": "未看完三项归因证据或金额越界时顶部汇总跳焦",
+      "source_claim_ids": [
+        "clm-govuk-chk"
+      ]
+    },
+    {
+      "pattern_id": "PAT-PF-EMPTY-017",
+      "layer": "COMPONENT",
+      "selection_reason": "筛选无匹配区域时一键恢复",
+      "source_claim_ids": [
+        "clm-sweller-split"
+      ]
+    },
+    {
+      "pattern_id": "PAT-CFF-FORCE-024",
+      "layer": "AI_BEHAVIOR",
+      "selection_reason": "先核阅渠道退货与 ROI 证据再展开 AI 归因建议",
+      "source_claim_ids": [
+        "clm-bucinca"
+      ]
+    },
+    {
+      "pattern_id": "PAT-HAX-EXPL-019",
+      "layer": "AI_BEHAVIOR",
+      "selection_reason": "展示 AI 归因模型权重与混杂因子边界",
+      "source_claim_ids": [
+        "clm-bucinca"
+      ]
+    },
+    {
+      "pattern_id": "PAT-HAX-REC-006",
+      "layer": "AI_BEHAVIOR",
+      "selection_reason": "支持总监覆写 AI 调拨比例",
+      "source_claim_ids": [
+        "clm-bucinca"
+      ]
+    }
+  ],
+  "excluded_pattern_ids": [
+    "PAT-SAP-INI-010",
+    "PAT-SAP-WORK-007",
+    "PAT-SAP-WIZ-003"
+  ],
+  "conflict_checks": [
+    {
+      "rule_id": "exact_lookup_not_analytical",
+      "status": "PASS",
+      "disposition": "多区域根因对比采用 ALP 而非单对象直达页"
+    }
+  ],
+  "fsm": {
+    "initial_state": "loading",
+    "states": [
+      {
+        "state_id": "loading",
+        "kind": "LOADING",
+        "ui_container_id": "panel-load"
+      },
+      {
+        "state_id": "normal",
+        "kind": "NORMAL",
+        "ui_container_id": "panel-case"
+      },
+      {
+        "state_id": "empty",
+        "kind": "EMPTY",
+        "ui_container_id": "panel-empty"
+      },
+      {
+        "state_id": "validation_error",
+        "kind": "VALIDATION_ERROR",
+        "ui_container_id": "panel-errors"
+      },
+      {
+        "state_id": "permission_blocked",
+        "kind": "PERMISSION_BLOCKED",
+        "ui_container_id": "panel-permission"
+      },
+      {
+        "state_id": "review",
+        "kind": "REVIEW",
+        "ui_container_id": "panel-review"
+      },
+      {
+        "state_id": "success",
+        "kind": "SUCCESS",
+        "ui_container_id": "panel-success"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "loading",
+        "event": "load_complete",
+        "to": "normal",
+        "guard": "authorized",
+        "action": "render_alp"
+      },
+      {
+        "from": "loading",
+        "event": "load_empty",
+        "to": "empty",
+        "guard": "no_data",
+        "action": "render_empty"
+      },
+      {
+        "from": "loading",
+        "event": "load_denied",
+        "to": "permission_blocked",
+        "guard": "!authorized",
+        "action": "render_denied"
+      },
+      {
+        "from": "normal",
+        "event": "submit_attempt",
+        "to": "validation_error",
+        "guard": "!all_evidence_inspected || !form_valid",
+        "action": "focus_error_summary"
+      },
+      {
+        "from": "normal",
+        "event": "begin_review",
+        "to": "review",
+        "guard": "all_evidence_inspected && form_valid",
+        "action": "render_check_answers"
+      },
+      {
+        "from": "review",
+        "event": "review_confirm",
+        "to": "success",
+        "guard": "confirmed",
+        "action": "simulate_reallocation"
+      }
+    ],
+    "unreachable_by_design": []
+  },
+  "critical_evidence_bindings": [
+    {
+      "evidence_id": "ev-region-variance",
+      "state_ids": [
+        "normal",
+        "review"
+      ],
+      "ui_container_id": "evidence-region-variance",
+      "decision_point_id": "dp-reallocate",
+      "access_policy": "SAME_VIEW",
+      "test_rule": "co_visible_in_normal",
+      "review_required": true
+    },
+    {
+      "evidence_id": "ev-channel-return",
+      "state_ids": [
+        "normal",
+        "review"
+      ],
+      "ui_container_id": "evidence-channel-return",
+      "decision_point_id": "dp-reallocate",
+      "access_policy": "SAME_VIEW",
+      "test_rule": "co_visible_in_normal",
+      "review_required": true
+    },
+    {
+      "evidence_id": "ev-promo-roi",
+      "state_ids": [
+        "normal",
+        "review"
+      ],
+      "ui_container_id": "evidence-promo-roi",
+      "decision_point_id": "dp-reallocate",
+      "access_policy": "SAME_VIEW",
+      "test_rule": "co_visible_in_normal",
+      "review_required": true
+    }
+  ],
+  "decision_points": [
+    {
+      "decision_point_id": "dp-reallocate",
+      "state_id": "review",
+      "risk_level": "HIGH",
+      "required_evidence_ids": [
+        "ev-region-variance",
+        "ev-channel-return",
+        "ev-promo-roi"
+      ],
+      "requires_explicit_review": true
+    }
+  ],
+  "trace_contract": {
+    "event_types": [
+      "task_start",
+      "view_switch",
+      "evidence_inspect",
+      "filter_change",
+      "backtrack",
+      "error_trigger",
+      "review_confirm",
+      "submit_attempt",
+      "state_enter",
+      "task_end"
+    ],
+    "component_ids": [
+      "panel-load",
+      "panel-case",
+      "panel-empty",
+      "panel-errors",
+      "panel-permission",
+      "panel-review",
+      "panel-success",
+      "evidence-region-variance",
+      "evidence-channel-return",
+      "evidence-promo-roi",
+      "input-approved-limit",
+      "input-rationale"
+    ],
+    "trace_schema_version": "1.0.0"
+  },
+  "responsive_rules": [
+    "desktop_first"
+  ],
+  "a11y_requirements": [
+    "keyboard_focus_on_error_summary",
+    "wcag_22_target_size_24px"
+  ],
+  "source_claims": [
+    {
+      "claim_id": "clm-sweller-split",
+      "source_id": "LAW-SWELLER-1992-SPLIT-ATTENTION",
+      "claim_text": "Chandler & Sweller (1992): 同屏整合关联证据消除外在负荷。",
+      "source_authority": "S3",
+      "effect_evidence": "V3",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-nielsen-units",
+      "source_id": "LAW-NIELSEN-2026-ARTICULATION-SLOWAI",
+      "claim_text": "Nielsen (2026) Guideline 11: 比较视图必须统一量纲，禁止混合单位强加心算。",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-bucinca",
+      "source_id": "EMP-BUCINCA-2021-CFF",
+      "claim_text": "Buçinca et al. (CSCW 2021): 认知强制函数抑制 AI 过度依赖。",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-wroblewski",
+      "source_id": "EMP-WROBLEWSKI-2009-INLINE",
+      "claim_text": "Wroblewski (2009): 失焦内联校验。",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-govuk-chk",
+      "source_id": "LAW-GOVUK-ERR-CHK",
+      "claim_text": "GOV.UK GDS: Error Summary 与 Check Answers。",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    }
+  ],
+  "open_questions": []
+}

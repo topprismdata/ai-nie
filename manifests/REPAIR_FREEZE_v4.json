@@ -1,0 +1,51 @@
+{
+  "freeze_id": "RC16_DESIGN_OBLIGATION_V2_FREEZE_v4",
+  "frozen_utc": "2026-11-08T11:21:45Z",
+  "supersedes": "REPAIR_FREEZE_v3",
+  "gpt_round6_verdict": "RC1.5 PASS WITH EDITS; DESIGN_OBLIGATION_FRAMEWORK_ESTABLISHED closed; TRL 4/9",
+  "changes_from_v3": [
+    "capability taxonomy v2: 56 caps (41 retained verbatim + 15 new covering all 8 GPT blind spots incl. CAP-EXS-007 PREVENT_UNAUTHORIZED_EXECUTION+CONTINGENCY_RESPONSE and CAP-SRC-001 search workbench); ALL observable_acceptance restructured to 6 executable fields (precondition/test_action/expected_observation/negative_test/evidence_type/validation_scope); validation_scope distribution RUNTIME_UI 26 / BACKEND_INTEGRATION 30 / STATIC_SPEC 0 (static spec never sole acceptance channel)",
+    "obligation rules v2.0.0 (26 rules): nature-based triggers replace blanket action-label firing; per-obligation necessity/phase/scope/support_tier; applicability (APPLICABLE/NOT_APPLICABLE_OR_UNKNOWN+reason) separated from verification; O_total=O_baseline∪O_task; PROCEED+0 obligations = NO_TASK_SPECIFIC_OBLIGATIONS_DERIVED diagnostic signal (non-fatal)",
+    "accept statuses scope-explicit: VERIFIED_STATIC_SPEC / FAILED / UNVERIFIED (UNVERIFIED≠FAILED enforced)",
+    "six-class rule tests (P0-1): positive/negative/semantic-equivalence/single-fact-ablation/conflict/boundary — 9/9 PASS after fixing evaluator OR-branch semantics + approval lexicon gap (批准/签批/审定)",
+    "expert gold standard protocol v0.2: three independent assets (Free-text Gold primary / CAP mapping derived / UNMAPPED log never discarded), MUST/CONDITIONAL/OPTIONAL/FORBIDDEN levels, semantic-equivalence acceptance, pre-registered ΔQ & R_C endpoints (+10pp/-15% candidate thresholds require pilot-owner confirmation), α≥0.667 pilot/≥0.80 formal + raw agreement + 95%CI + Gwet AC1, layered agreement testing, per-item arbitration for security-critical, corrected criteria (adversarial 1-fail=STRICT hard block only; honesty quadruple + clarify-transition test), 8-element experiment control table, rule-of-three confidence bounds",
+    "18-capability deterministic spec verifier module (ainie_accept_checks.py) wired into accept CLI"
+  ],
+  "scope": {
+    "engine": {
+      "path": "shared/cli/ainie_kb.py",
+      "sha256": "5ab39cfd6092818f9e7edf9c20c5124fc2f74c853d1c32cbf75e3680db641743"
+    },
+    "accept_checks": {
+      "path": "shared/cli/ainie_accept_checks.py",
+      "sha256": "34cfe33bce831357ad7fc771b3da80509f9820a7b35990e5f6f3a2ba7cb70ec7"
+    },
+    "capabilities_v2": {
+      "path": "kb/capabilities/AI-NIE_required_capabilities.jsonl",
+      "sha256": "c43f3f9e34074559ac95d74ff17b45762000624169b7198b2da6531b68c6788b"
+    },
+    "obligation_rules_v2": {
+      "path": "kb/rules/design_obligation_rules.json",
+      "sha256": "309fd2297a09f06bb394559b89b87cd2b316508fbc40a312e2ae2274d17ad438",
+      "version": "2.0.0"
+    },
+    "protocol_v02": {
+      "path": "research/protocols/EXPERT_GOLD_STANDARD_PROTOCOL_v0.2.md",
+      "sha256": "eac659012a2968d2c55b2c619bceebf9ed43463bc75558b0ca3956d59965bc43"
+    },
+    "knowledge_snapshot": {
+      "patterns": 59,
+      "views": 236,
+      "laws": 56,
+      "sqlite_sha256": "9c4770bf970a65b6af65f91db6d86a78f85460d36e3a43cd92ee2479f3f03adf"
+    }
+  },
+  "test_chain": {
+    "test_capabilities_v2": "PASS",
+    "test_obligation_rules": "PASS",
+    "test_obligation_rules_v2": "PASS(9 checks)",
+    "test_accept_checks": "PASS(18x5)",
+    "verify_expert_gold": "PASS(59 checks)",
+    "benchmark_262": "ActionAcc 100% all six sets"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "suite": "form_archetype_mutation_battery_v1",
+  "archetype": "multi_session_form",
+  "note": "GPT Round-9 machine-side scope: multi-session form cross-archetype validation + few critical defect tests",
+  "results": [
+    {
+      "mutant": "fbase",
+      "expected": null,
+      "verdict": "PASS",
+      "failed": [],
+      "outcome": "BASELINE_PASS"
+    },
+    {
+      "mutant": "MF1-draft-handle-silent-fail",
+      "expected": "F-DRAFT",
+      "verdict": "FAIL",
+      "failed": [
+        "F-DRAFT(saved=false kept=false focusStable=true ds= 21:40:40 ｜恢复句柄 #D-65A8)"
+      ],
+      "outcome": "DETECTED"
+    },
+    {
+      "mutant": "MF2-premature-validation",
+      "expected": "F4-NO-PREMATURE",
+      "verdict": "FAIL",
+      "failed": [
+        "F4-NO-PREMATURE(fi invalid)"
+      ],
+      "outcome": "DETECTED"
+    },
+    {
+      "mutant": "MF3-guard-bypass",
+      "expected": "F-GUARD",
+      "verdict": "FAIL",
+      "failed": [
+        "F-GUARD(blocked=false focus=true errs=0)",
+        "F-ERR-JUMP(panel-errors)"
+      ],
+      "outcome": "DETECTED"
+    },
+    {
+      "mutant": "MF4-conflict-suppressed",
+      "expected": "F-CONFLICT",
+      "verdict": "FAIL",
+      "failed": [
+        "F-CONFLICT(shown=false btns=0)"
+      ],
+      "outcome": "DETECTED"
+    }
+  ],
+  "summary": {
+    "mutants": 4,
+    "detected": 4,
+    "baseline": "BASELINE_PASS"
+  }
+}

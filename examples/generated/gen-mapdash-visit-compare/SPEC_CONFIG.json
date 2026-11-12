@@ -1,0 +1,253 @@
+{
+  "task_id": "gen-mapdash-visit-compare",
+  "spec_id": "spec-generated-gen-mapdash-visit-compare-v1",
+  "title": "gen-mapdash-visit-compare — AI-NIE 生成型地图方案对比看板（结构由义务编译器保证，语义槽位待宿主补全）",
+  "states": {
+    "loading": "panel-load",
+    "normal": "panel-map",
+    "empty": "panel-empty",
+    "validation_error": "panel-errors",
+    "permission_blocked": "panel-permission",
+    "success": "panel-success"
+  },
+  "flags": {
+    "scheme_compare": true,
+    "legend_sync": true,
+    "filter_sync": true,
+    "state_persistence": true,
+    "freshness_label": true,
+    "keyboard": true
+  },
+  "schemes": [
+    {
+      "id": "orig",
+      "label": "[AUTHORING] 原计划"
+    },
+    {
+      "id": "opt",
+      "label": "[AUTHORING] 优化方案"
+    }
+  ],
+  "weeks": [
+    "W1",
+    "W2",
+    "W3",
+    "W4",
+    "W5"
+  ],
+  "dows": [
+    "周一",
+    "周二",
+    "周三",
+    "周四",
+    "周五"
+  ],
+  "quality_tiers": [
+    {
+      "id": "ok",
+      "label": "[AUTHORING] 通过",
+      "color": "#188038"
+    },
+    {
+      "id": "minor",
+      "label": "[AUTHORING] 轻错漏",
+      "color": "#e8710a"
+    },
+    {
+      "id": "major",
+      "label": "[AUTHORING] 重错漏",
+      "color": "#d93025"
+    }
+  ],
+  "color_modes": [
+    "quality",
+    "week"
+  ],
+  "freshness_text": "[AUTHORING] 数据截至：模拟数据（演示口径）",
+  "ui_base": {
+    "spec_id": "UI-BASE-SPEC",
+    "version": "1.0.0",
+    "tokens": {
+      "color": {
+        "page_bg": "#F7F9FC",
+        "surface": "#FFFFFF",
+        "border_default": "#E4E7EC",
+        "border_strong": "#D0D5DD",
+        "text_primary": "#101828",
+        "text_secondary": "#667085",
+        "text_muted": "#98A2B3",
+        "primary": "#175CD3",
+        "primary_selected_bg": "#E8F1FB",
+        "primary_selected_border": "#B2CCFF",
+        "focus_outline": "#175CD3",
+        "semantic": {
+          "success": "#12B76A",
+          "warning": "#F79009",
+          "error": "#D93025"
+        },
+        "data_categorical_week": [
+          "#2E90FA",
+          "#E5484D",
+          "#12B76A",
+          "#9E77ED",
+          "#F79009"
+        ],
+        "rules": {
+          "contrast_text_min": 4.5,
+          "contrast_large_min": 3.0,
+          "contrast_graphic_min": 3.0,
+          "categorical_max": 6,
+          "high_saturation_reserved_for": "exception/alert"
+        }
+      },
+      "typography": {
+        "body_min_px": 13,
+        "body": "14px/22px",
+        "body_min_line_height": 1.45,
+        "scale_px": [
+          12,
+          13,
+          14,
+          16,
+          20,
+          24,
+          28
+        ],
+        "card_title": "16px/24px 600",
+        "section_title": "20px/28px 600",
+        "kpi_hero": {
+          "size": "28-32px",
+          "weight": 700,
+          "max_count_per_view": 2
+        },
+        "caption_meta": "12px/18px #667085",
+        "rule": {
+          "body_font_min": 13,
+          "hierarchy_levels_max": 3,
+          "monospace_numbers": "tabular-nums"
+        }
+      },
+      "spacing": {
+        "base_px": 8,
+        "min_step_px": 4,
+        "card_padding": "16-20px",
+        "card_gap": 16,
+        "page_margin": "20-24px",
+        "control_height": "32-40px",
+        "chip_height": "32-36px",
+        "rule": {
+          "multiple_of": 4,
+          "no_overflow": true
+        }
+      },
+      "layout": {
+        "design_width": 1100,
+        "breakpoints": {
+          "stack_below": 1100,
+          "two_col_above": 1280
+        },
+        "side_rail_min_width": 360,
+        "reading_order": [
+          "conclusion",
+          "delta",
+          "detail",
+          "action"
+        ],
+        "main_map_min_height": 520,
+        "rule": {
+          "duplicate_number_max_per_view": 2,
+          "primary_button_max": 1,
+          "elements_may_not_overflow": true
+        }
+      },
+      "attention": {
+        "metric_nature": "ENGINEERING_PROXY (VISUAL_ATTENTION_ALIGNMENT)",
+        "rules": {
+          "first_screen_has_conclusion": true,
+          "test_audit_info_not_in_first_screen": true,
+          "high_saturation_only_for_exception_alert": true,
+          "visual_weight_proportional_to_decision_relevance": true
+        }
+      }
+    }
+  },
+  "design_rationale": {
+    "spec_id": "DESIGN-RATIONALE",
+    "version": "1.0.0",
+    "note": "辅助设计系统核心能力：每个 UI 设计决策附带设计理由+实证定律+实测值，让人类理解 WHY 而不仅是 WHAT",
+    "regions": [
+      {
+        "id": "map-zone",
+        "short": "地图区",
+        "what": "120 家门店按质量分层着色的散点图，叠加长江示意线与城区边界",
+        "why": "空间分布让拜访主管直观看到门店地理聚集——比表格更快定位问题区域",
+        "law": "EMP-SARIKAYA-2019-DASHBOARDS：空间编码比表格检索快",
+        "measured": "120 个门店点"
+      },
+      {
+        "id": "scheme-verdict",
+        "short": "方案结论",
+        "what": "推荐结论行 + 口径标签（全周期/单日自适应）",
+        "why": "结论先行——主管第一眼看到决策，不需要自行从数字推导",
+        "law": "EMP-SARIKAYA-2019-DASHBOARDS：结论前置减少认知负荷",
+        "measured": "推荐文案 + 口径标签"
+      },
+      {
+        "id": "delta-rows",
+        "short": "差值行",
+        "what": "三项核心指标的前后对比：总距离/最大日负荷/覆盖异常",
+        "why": "方案对比的本质是差值——差值行把变化量（而非绝对值）作为主表达",
+        "law": "EMP-SARIKAYA-2019-DASHBOARDS：变化量编码优于绝对值编码",
+        "measured": "差值行数据由 AGG 实时重算"
+      },
+      {
+        "id": "filter-bar",
+        "short": "筛选栏",
+        "what": "拜访周期（周/星期）与视图设置（着色/视图/地图）语义分组 chip 行",
+        "why": "语义分组避免维度混杂——拜访周期是数据筛选，视图设置是展示控制",
+        "law": "EMP-MILLER-1956:7±2：分组降低认知负荷",
+        "measured": "拜访周期 12 chips + 视图设置 4 chips + 地图 2 chips"
+      },
+      {
+        "id": "route-banner",
+        "short": "路线锁日",
+        "what": "banner 标注当前锁定日期与口径限定",
+        "why": "路线是临时透镜——锁日必须显著标注（防用户误以为在看全周期）",
+        "law": "EMP-MARK-2008-INTERRUPTION-COST",
+        "measured": "banner 文案含仅展示所选日"
+      },
+      {
+        "id": "legend",
+        "short": "图例",
+        "what": "色板+标签+计数，与标记着色一一对应",
+        "why": "图例紧贴地图+计数==可见标记严格相等——消除视觉查找歧义",
+        "law": "LAW-WICKENS-2008-SEEV",
+        "measured": "计数==可见标记实时重算"
+      },
+      {
+        "id": "caliber-label",
+        "short": "口径标签",
+        "what": "全周期/单日口径自适应标签",
+        "why": "口径分离——GPT round-3 P1：不得混排",
+        "law": "EMP-MARK-2008-INTERRUPTION-COST",
+        "measured": ".dmeta 自适应切换"
+      },
+      {
+        "id": "constraint-row",
+        "short": "约束核验",
+        "what": "重错漏变化量 + 核验结论（✓/⚠）",
+        "why": "约束状态与核验结论分离——重错漏不增加=可采纳条件",
+        "law": "方案比对比核心约束",
+        "measured": "AGG 重算非硬编码"
+      },
+      {
+        "id": "action-btn",
+        "short": "主按钮",
+        "what": "查看排班预览（仅模拟，不会实际派班）",
+        "why": "主按钮每视图=1（UIV-004）；模拟提示防止误操作",
+        "law": "UIV-004 组件规格",
+        "measured": "btn-p min-width:144px height:40px"
+      }
+    ]
+  }
+}

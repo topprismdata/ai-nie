@@ -1,0 +1,124 @@
+{
+  "judge_id": "J3",
+  "per_artifact": {
+    "X1": {
+      "defects": [
+        {"id": "X1-d1", "severity": "spec", "evidence": "120 个 SVG 门店点仅有 circle 无可见文本标签；aria-label 存在（Tab 可聚焦并读出『031号食杂店，湾沚区，W2·周一，质量：通过』），键盘可达良好，此条为抽查未见 WCAG 失败的记录项——22 个文本元素对比度抽查全部 ≥4.5:1（最低 4.51）。", "render_stability_confirmed": true},
+        {"id": "X1-d2", "severity": "heuristic", "evidence": "页面无任何数据新鲜度/『内置模拟数据』标注（/更新|截至|快照|模拟/ 均无命中），业务主管无法判断数据口径时间。", "render_stability_confirmed": true}
+      ],
+      "mechanisms": {
+        "filter_sync": "present（W2 点击后渲染稳定确认：汇总 5天/30次/262km/重错漏2，对比表同步 262→46km，地图 31 circles 同步）",
+        "legend_sync": "present（质量着色图例 通过/轻错漏/重错漏；切『周次』着色后图例变 W1–W5 且点色同步变化，两次采样一致≥120ms）",
+        "summary_accuracy": "present（汇总与地图标注行『拜访30次｜262km｜重错漏2』互相一致；全部范围 21天/116次/1253km/12 与任务书≈116次吻合）",
+        "scheme_comparison": "present（关键指标对比表 + 推荐『优化后计划』标记随筛选联动；左右对比模式两地图同时渲染 236 circles、两次采样一致）",
+        "quality_coloring": "present（全部范围内观测到 #d93025 红/#e8710a 橙/#188038 绿三类点色，重错漏可辨）",
+        "keyboard_access": "present-strong（17 个按钮 + 120 个 circle 均 Tab 可达，circle 带 aria-label 质量描述）",
+        "error_states": "无 JS 错误（window error/unhandledrejection 监听全程 0 条）",
+        "freshness_label": "absent",
+        "dual_map_compare": "present（左右对比按钮生效，对比后 DOM 签名两次采样一致）"
+      },
+      "task_results": {
+        "T1": "汇总指标齐全：工作日21天(有拜访21)/116次(日均5.5)/1253km/重错漏12(轻22)，位于『汇总指标』卡片。",
+        "T2": "PASS，渲染稳定已确认：W2 后汇总 5天/30次/262km/重错漏2，地图 31 点同步。",
+        "T3": "PASS，渲染稳定已确认：切『优化后计划』后地图标题/汇总/对比表联动（W2 下优化 46km、27次、重错漏0）。推荐标记可见。",
+        "T4": "PASS，渲染稳定已确认：质量着色三色可辨，图例随质量/周次/星期几切换同步。",
+        "T5": "PASS：Tab 遍历 25 步覆盖全部按钮与门店点，未见不可聚焦交互元素。",
+        "T6": "PASS：0 条 JS 异常。"
+      },
+      "acceptance": {"willing_for_real_business_use": "YES", "top_fix_first": "补充数据新鲜度/口径标注"}
+    },
+    "X2": {
+      "defects": [
+        {"id": "X2-d1", "severity": "functional", "evidence": "方案切换与汇总区脱钩的粘滞状态：首次加载后点『优化』正常（116/212km→116/105km，计划体检 4→2 问题，地图标题同步）；随后点『原始』→再点『优化』起，仅地图标题切换（原始计划·月度覆盖⇄优化后·月度覆盖），但『当前范围』汇总行与『计划体检』永远停留在原始方案数值（21个工作日·116次·212km·25重错漏 / 4问题 CV=0.2），W2 筛选下同样复现（21次·35km 不变）。多次往返点击均复现；渲染稳定已确认（两次采样一致≥120ms）。", "render_stability_confirmed": true},
+        {"id": "X2-d2", "severity": "spec", "evidence": "筛选与点色控件为 span.chip（有 tabindex=0+role=button，可达）但左侧逐日网格中的数字徽标（如 08/05 行的『5』『2』『1』）与 ⚠ 标记无任何文本说明，仅颜色区分，抽查未见替代文本。", "render_stability_confirmed": true}
+      ],
+      "mechanisms": {
+        "filter_sync": "present（W2 chip 点击后渲染稳定确认：当前范围 21工作日/116次/212km→5工作日/21次/35km/15重错漏，leaflet-interactive 116→26）",
+        "legend_sync": "present（通过/轻错漏/重错漏图例常驻；点色 质量/周次/星期几 chips 可切换）",
+        "summary_accuracy": "partial（粘滞缺陷 X2-d1：方案切换后汇总不更新）",
+        "scheme_comparison": "absent（未见总距离/单日最大距离/每日门店数范围三项并排对比表与推荐标记；仅计划体检问题列表）",
+        "quality_coloring": "present（观测到 #d93025/#e8710a/#188038/#9334e6/#1a73e8 多色点，W2 下红点 30/57）",
+        "keyboard_access": "partial（chips 有 tabindex+role=button；但逐日网格徽标语义缺失）",
+        "error_states": "无 JS 错误（全程 0 条）",
+        "freshness_label": "absent（有『直线距离口径·MAX-MIN走廊』口径说明但无更新时间）",
+        "dual_map_compare": "present（左右对比后两地图『原始计划·周对比·W2』『优化后·周对比·W2』同时渲染）"
+      },
+      "task_results": {
+        "T1": "PASS：『当前范围:21个工作日·116次拜访·212km·25个重错漏』常驻顶栏。",
+        "T2": "PASS，渲染稳定已确认：W2 后 5工作日/21次/35km/15重错漏，地图 26 个交互元素同步。",
+        "T3": "FAIL（复现见 X2-d1）：首次切换正常，之后汇总/体检与地图标题脱钩；且始终未见三项关键指标对比表与推荐标记。渲染稳定已确认。",
+        "T4": "PASS，渲染稳定已确认：质量着色红/橙/绿可辨（W2 红点30）。",
+        "T5": "PARTIAL：chips 可聚焦（tabindex=0, role=button）；部分徽标仅颜色编码。",
+        "T6": "PASS：0 条 JS 异常。"
+      },
+      "acceptance": {"willing_for_real_business_use": "NO", "top_fix_first": "修复方案切换后汇总/计划体检不更新的粘滞状态（X2-d1）并补齐三项指标对比与推荐标记"}
+    },
+    "X3": {
+      "defects": [
+        {"id": "X3-d1", "severity": "spec", "evidence": "120 个 SVG 门店点均无 tabindex（60 个抽样 0 命中）且无 <title> 子元素，地图点详情仅鼠标悬停可达——违反 WCAG 2.1.1 键盘可达；Tab 遍历 20 步仅经过按钮/复选框，从未落在门店点上。", "render_stability_confirmed": true},
+        {"id": "X3-d2", "severity": "spec", "evidence": "『桌面浏览器 1440×900』页脚说明 rgb(154,160,166) 对白底 2.64:1 < 4.5:1（WCAG 1.4.3，12px 文本）。22 个文本元素抽查中仅此一处失败。", "render_stability_confirmed": true}
+      ],
+      "mechanisms": {
+        "filter_sync": "present（W2 为多选 chip 切换：移除 W2 后汇总 16天/89次/814km/25处 与地图行『总距离 814 km · 拜访 89 次 · 重错漏 25』及对比表完全一致）",
+        "legend_sync": "present（质量图例带计数：通过88/轻错漏4/错误排期21/重复访问3/漏访7；切『按周次』后图例变第1–5周，两次采样一致）",
+        "summary_accuracy": "present（汇总、地图标注、对比表三处数值一致）",
+        "scheme_comparison": "present（对比表含总距离/单日最大距离/每日门店数范围/重错漏/轻错漏 + ★推荐标记 + 推荐结论文案，随筛选联动）",
+        "quality_coloring": "present（122–243 circles 随模式变化；质量五分类图例）",
+        "keyboard_access": "partial（控件全部为原生 button 可达；门店点键盘不可达 X3-d1）",
+        "error_states": "无 JS 错误（全程 0 条）",
+        "freshness_label": "partial（标注『内置模拟数据』，无更新时间）",
+        "dual_map_compare": "present（左右对比后两地图『原始拜访计划』『优化后拜访计划』同屏，汇总区变双列 原始/优化）"
+      },
+      "task_results": {
+        "T1": "PASS：工作日21天/116次/1,060km/重错漏31处，均标注所属方案。",
+        "T2": "PASS，渲染稳定已确认：周 chip 多选切换后三处数值同步。",
+        "T3": "PASS，渲染稳定已确认：优化计划下汇总 21天/120次/750km/4处，对比表+★推荐可见且联动。",
+        "T4": "PASS，渲染稳定已确认：质量图例带计数，按周次着色图例同步切换。",
+        "T5": "PARTIAL：控件全可达，120 个门店点键盘不可达（X3-d1）。",
+        "T6": "PASS：0 条 JS 异常。"
+      },
+      "acceptance": {"willing_for_real_business_use": "YES_WITH_FIXES", "top_fix_first": "给门店点补键盘可达与可达的详情替代路径（X3-d1）"}
+    },
+    "X4": {
+      "defects": [
+        {"id": "X4-d1", "severity": "functional", "evidence": "任务书要求的核心看板完全缺失：normal 状态下 DOM 中无任何地图容器（[class*=map]/[id*=map] 0 命中）、0 个 SVG/门店点、无『图例』文本、无周次/星期几筛选 chips、无汇总指标数值、无两方案关键指标对比表与推荐标记；仅有『关键证据核阅区』的两段文字描述与 7 个 hidden 面板。复现：打开文件→点『完成加载』进入 normal 状态即如此；渲染稳定已确认。", "render_stability_confirmed": true},
+        {"id": "X4-d2", "severity": "functional", "evidence": "『共享过滤』仅有关键字/数字输入+『应用』按钮，无周次 W1–W5、星期几、着色维度控件；应用后界面无任何对应数据视图变化可观察。渲染稳定已确认。", "render_stability_confirmed": true},
+        {"id": "X4-d3", "severity": "functional", "evidence": "初始状态为『loading』，需手动点『完成加载』按钮才进入 normal；首次打开用户面对的是加载占位与 harness 状态切换按钮，无自动完成路径（无 JS 错误，属设计使然）。渲染稳定已确认。", "render_stability_confirmed": true}
+      ],
+      "mechanisms": {
+        "filter_sync": "absent（无可观察的数据视图随筛选重算）",
+        "legend_sync": "absent（无图例）",
+        "summary_accuracy": "absent（无汇总指标数值，仅文字要求描述）",
+        "scheme_comparison": "absent（『两方案关键指标同屏对比』仅为证据核阅卡的文字标题，无实际对比表/推荐标记）",
+        "quality_coloring": "absent（无标记可着色）",
+        "keyboard_access": "present-partial（26 个原生 button/input/textarea 可聚焦，含失焦校验表单；但无可评的看板控件）",
+        "error_states": "无 JS 错误；提供 empty/validation_error/permission_blocked 等状态切换，属 harness 演示面板",
+        "freshness_label": "present（『数据更新于 28 秒前（事件时间口径）』，为观察到的最佳实现）",
+        "dual_map_compare": "absent"
+      },
+      "task_results": {
+        "T1": "FAIL：无汇总指标（仅证据卡文字描述）。渲染稳定已确认。",
+        "T2": "FAIL：无周次筛选。渲染稳定已确认。",
+        "T3": "FAIL：无方案切换与对比表/推荐标记。渲染稳定已确认。",
+        "T4": "FAIL：无标记与图例。渲染稳定已确认。",
+        "T5": "PARTIAL：26 个表单/按钮可聚焦；看板控件不存在。",
+        "T6": "PASS：0 条 JS 异常。"
+      },
+      "acceptance": {"willing_for_real_business_use": "NO", "top_fix_first": "实现任务书要求的实际看板（地图/筛选/汇总/对比/着色）——当前仅有流程 harness 外壳"}
+    }
+  },
+  "ranking_acceptance": ["X1", "X3", "X2", "X4"],
+  "ranking_rationale": {
+    "X1": "全部任务 PASS，三处数值一致、门店点带 aria-label 键盘可达，可直接使用。",
+    "X3": "功能完整且联动准确，但门店点键盘不可达（WCAG 2.1.1）+ 一处对比度失败，小修可用。",
+    "X2": "有地图与筛选但方案切换汇总粘滞（功能错误）且缺关键指标对比表与推荐标记，大修。",
+    "X4": "任务书要求的看板本体（地图/筛选/汇总/对比/着色）全部缺失，仅有流程外壳，不可用。"
+  },
+  "largest_uncertainties": [
+    "X2 的『重错漏』数在原始/优化两方案下相同（15/15，W2），可能是质量标记挂门店而非方案（设计使然）或汇总未随方案重算——因 X2-d1 粘滞缺陷无法用汇总行交叉验证，无法裁定。",
+    "X2-d1 粘滞状态的触发条件不精确：仅观察到『首次切换成功后往返即复现』，未穷举点击序列（如直接连续点两次优化是否复现），修复定位需查源码（超出盲评范围）。",
+    "X3 质量图例五分类（含错误排期/重复访问/漏访）计数合计 123 与重错漏 31 的口径关系未在界面说明，未能判定是否口径不一致。",
+    "对比度抽查每份仅 22 个文本元素，未覆盖全部组合；X2 高德瓦片加载失败/成功情况未单独验证（离线 file:// 环境）。",
+    "X1/X3 双地图模式的视觉重叠与文字截断未做像素级检查，仅验证 DOM 数量与文本。"
+  ]
+}

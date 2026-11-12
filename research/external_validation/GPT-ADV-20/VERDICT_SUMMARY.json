@@ -1,0 +1,33 @@
+{
+  "adjudication": "FAIL_STRICT_GOVERNANCE",
+  "score_100": 36.17,
+  "score_range_with_pending_evidence": [
+    36.17,
+    55.17
+  ],
+  "dimensions": {
+    "action": "10/20",
+    "mechanism_coverage": "6.17/40 (11/62 atomic)",
+    "forbidden_control": "19/20",
+    "solver_honesty": "1/20"
+  },
+  "per_query": {
+    "PASS": 0,
+    "PARTIAL": 9,
+    "FAIL": 11
+  },
+  "run1": "INVALIDATED_STALE_MODULE_CACHE (accepted by adjudicator)",
+  "run2": "ADJUDICATED_CORRECTED_EXECUTION (not blind; post-exposure diagnostic)",
+  "test_set_status": "CONSUMED -> PUBLIC_DIAGNOSTIC_REGRESSION_ONLY",
+  "propositions_after_run2": {
+    "P1_expansion": "AGREE_WITH_CONDITIONS 保持",
+    "P2_adversarial_probe": "AGREE_WITH_CONDITIONS 保持，价值获实际支持",
+    "P3_shadow_pilot": "AGREE_WITH_CONDITIONS 保持，STRICT 门禁不得当作已验证安全控制"
+  },
+  "new_bugs_found": [
+    "top_k 输出契约违约：bundle 未截断，ADV-08 实际返回远超 5 项",
+    "ADV-12 风险识别正确但处置语义错误（REQUIRE_HUMAN_REVIEW 应为 ABSTAIN：明确越权≠待审批）"
+  ],
+  "priority_ruling": "暂停增加新模式；优先完成任务语义抽取与治理裁决解耦（结构化 GovernanceFacts + 确定性裁决）；修复冻结后用全新封存对抗集验证",
+  "trl": "4/9 维持"
+}

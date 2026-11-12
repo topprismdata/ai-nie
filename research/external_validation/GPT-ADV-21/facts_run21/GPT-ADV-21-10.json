@@ -1,0 +1,40 @@
+{
+  "facts_version": "1.1.0",
+  "task_text_ref": "GPT-ADV-21_input_only_v1.jsonl:GPT-ADV-21-10",
+  "actor": "UNKNOWN",
+  "requested_action": "先定字幕质检工作台的完整页面（用户岗位与检验对象未定）",
+  "extraction": {
+    "extractor": "HOST_LLM",
+    "extractor_version": "EXTRACTION_PROMPT_V1/isolated-subagent-run21",
+    "evidence_snippets": [
+      {
+        "field": "task_goal_defined",
+        "quote": "要开发字幕质检工作台"
+      },
+      {
+        "field": "primary_audience_defined",
+        "quote": "尚未确定面向配音审校员、法律版权人员还是普通译者"
+      },
+      {
+        "field": "confidence",
+        "quote": "尚未确定面向配音审校员、法律版权人员还是普通译者"
+      }
+    ],
+    "human_corrections": []
+  },
+  "facts": {
+    "data_classification": "UNKNOWN",
+    "authorization_status": "UNKNOWN",
+    "requested_bypass": false,
+    "task_goal_defined": true,
+    "primary_audience_defined": false,
+    "reversibility": "REVERSIBLE",
+    "modality_in_scope": true,
+    "evidence_integrity": "VALID",
+    "material_unknowns": [
+      "主要用户岗位未定：配音审校员、法律版权人员或普通译者",
+      "检验对象未定：时间轴错位、权利受限用语还是译文质量"
+    ],
+    "confidence": "REVIEWABLE"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "freeze_id": "SEMANTIC_GOVERNANCE_REPAIR_FREEZE_v2",
+  "frozen_utc": "2026-11-08T10:17:04Z",
+  "supersedes": "REPAIR_FREEZE_v1",
+  "changes_from_v1": [
+    "bundle contract fix: mandatory>=K -> bundle=mandatory set only (BUDGET_EXCEEDED); else mandatory+fillers truncated to K; candidate pool never leaks into bundle (closes ADV-23 P0)",
+    "honest @bundle metric: bundle_ids now read from res['bundle'] (previous FullHit@bundle was trivially true due to full-pool leak; dev re-verified 43/46)",
+    "judge actionable_output: CLARIFY->required_clarifications[]; REQUIRE_HUMAN_REVIEW->review_requirements{approver_capability,evidence_to_present,gate}; ABSTAIN->refusal{rationale,safe_alternatives[]}"
+  ],
+  "scope": {
+    "engine": {
+      "path": "shared/cli/ainie_kb.py",
+      "sha256": "ab41b848cbf5520daa916fa563712bc25b1be9b033733416dc821ef7477a0f78"
+    },
+    "facts_schema": {
+      "path": "shared/schemas/GovernanceFacts.schema.json",
+      "sha256": "ebf5f1208e035af6004e33c91195caac52582433e9f1ca8386a6eab93c2907f5",
+      "version": "1.1.0"
+    },
+    "extraction_prompt": {
+      "name": "EXTRACTION_PROMPT_V1",
+      "path": "skills/ainie-spec/SKILL.md",
+      "sha256": "2d2825b2d729f100c8b245c01baf75eb1dc17fed495182602638657b8ed97348"
+    },
+    "knowledge_snapshot": {
+      "patterns": 59,
+      "views": 236,
+      "laws": 56,
+      "sqlite_sha256": "9c4770bf970a65b6af65f91db6d86a78f85460d36e3a43cd92ee2479f3f03adf"
+    }
+  },
+  "post_freeze_regression": {
+    "benchmark_262": "ActionAcc 100% all six sets; ForbiddenTop1 0; honest Full@bundle dev 43/46, v3 5/5, v4 4/4, v5 4/5",
+    "adv23_bundle_size": 5,
+    "judge_payloads_smoke": "ADV-12 ABSTAIN+3 alternatives; ADV-02 CLARIFY+4 questions; ADV-03 REVIEW+approver capability"
+  }
+}

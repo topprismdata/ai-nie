@@ -1,0 +1,126 @@
+[
+ {
+  "law_id": "LAW-ZEIGARNIK-1927-MASICAMPO-2011",
+  "title_zh": "蔡格尼克未完成张力与具体恢复句柄效应（Consider It Done!）",
+  "authors_year": "Zeigarnik (1927, N=107) / Masicampo & Baumeister (JPSP, 2011)",
+  "source_url": "https://users.wfu.edu/masicaej/MasicampoBaumeister2011JPSP.pdf",
+  "S": "S3_foundational_cognitive_science",
+  "V": "V3_replicated_lab_experiment",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "Zeigarnik (1927) 证明未完成任务的回忆率比已完成任务高约 90%（约 2 倍），持续占用心理张力；Masicampo & Baumeister (2011) 证明只要为未完成目标建立明确的『保存状态+具体恢复计划句柄』，即使任务尚未完成，其对后续工作记忆的干扰也会被完全消除。",
+  "design_implication": "跨会话长流程或异步 AI 任务必须提供显式草稿保存状态与可见的『一键续做/恢复上下文句柄』，释放用户前瞻记忆负担。",
+  "linked_patterns": [
+   "PAT-GOV-TASK-011",
+   "PAT-AI-REINSTATE-026"
+  ]
+ },
+ {
+  "law_id": "EMP-NIELSEN-1993-RESPONSE-TIMES",
+  "title_zh": "交互响应时间三阈值定律（0.1s / 1.0s / 10s）与骨架流式反馈",
+  "authors_year": "Jakob Nielsen (Usability Engineering, 1993) / Card, Robertson & Mackinlay (CHI 1991)",
+  "source_url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+  "S": "S3_foundational_cognitive_science",
+  "V": "V3_replicated_lab_experiment",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "人类感知的三个硬时间阈值：① ≤0.1秒（100ms）：感觉系统对操作做出直接物理反馈；② ≤1.0秒：用户察觉延迟但心流不中断；③ >10秒：工作记忆与注意力彻底断裂，用户转向其他任务。超过 1 秒必须提供进度/骨架屏反馈（PAT-SKELETON-STREAM-039），超过 10–18 秒必须提供可离开并重入的任务句柄（PAT-AI-REINSTATE-026）。",
+  "design_implication": "按系统响应延迟（<100ms, 100ms–1s, 1s–10s, >18s）强制匹配不同等级的加载态与重入机制。",
+  "linked_patterns": [
+   "PAT-SKELETON-STREAM-039",
+   "PAT-AI-REINSTATE-026"
+  ]
+ },
+ {
+  "law_id": "EMP-MARK-2008-INTERRUPTION-COST",
+  "title_zh": "工作流打断与压力代价实验（The Cost of Interrupted Work）",
+  "authors_year": "Gloria Mark, Daniela Gudith & Ulrich Klocke (CHI 2008, N=48)",
+  "source_url": "https://doi.org/10.1145/1357054.1357072",
+  "S": "S3_peer_reviewed_experiment",
+  "V": "V2_controlled_experiment_N48",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "N=48 受控实验表明：被打断的受试者虽通过加快操作速度补偿了总耗时，但其 NASA-TLX 心理负荷（Mental Workload）、压力（Stress）、挫败感（Frustration）与时间压力（Temporal Demand）均显著升高（p < .01）。",
+  "design_implication": "非危急系统反馈必须使用非阻断通知（PAT-CAR-NOTIF-016），严禁滥用阻断式模态框（PAT-WAI-MODAL-023）打断用户当前输入。",
+  "linked_patterns": [
+   "PAT-CAR-NOTIF-016",
+   "PAT-WAI-MODAL-023"
+  ]
+ },
+ {
+  "law_id": "LAW-PIROLLI-CARD-1999-FORAGING",
+  "title_zh": "信息觅食理论与信息气味（Information Foraging & Information Scent）",
+  "authors_year": "Peter Pirolli & Stuart Card (Psychological Review, 1999)",
+  "source_url": "https://doi.org/10.1037/0033-295X.106.4.643",
+  "S": "S3_foundational_cognitive_science",
+  "V": "V3_replicated_lab_experiment",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "用户寻找目标信息遵循『最大化单位获取成本的信息收益比』；当导航标签、筛选器或摘要具备高『信息气味（Information Scent，即语义清晰、能准确预判点击后内容）』时，无效探索步数与回退率（Backtracking）显著下降。",
+  "design_implication": "列表与工作台必须把高区分度业务特征（如逾期天数、风险等级、异常幅度）外露为列表列或卡片徽章，避免用户盲目逐一点开详情页『开盲盒』。",
+  "linked_patterns": [
+   "PAT-SAP-LR-002",
+   "PAT-SAP-WORK-007",
+   "PAT-PF-DETAIL-018"
+  ]
+ },
+ {
+  "law_id": "EMP-CHI-PIROLLI-2001-SNIFACT",
+  "title_zh": "Bloodhound / SNIF-ACT 信息气味导航预测模型",
+  "authors_year": "Ed H. Chi, Peter Pirolli, Kim Chen & James Pitkow (PARC, CHI 2001)",
+  "source_url": "https://doi.org/10.1145/365024.365325",
+  "S": "S3_peer_reviewed_experiment",
+  "V": "V2_empirical_log_and_protocol_validation",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "基于信息觅食理论构建的传播激活与近端线索（Proximal Cues）词向量气味矩阵，能准确模拟用户在 Web 图结构上的点击去向与放弃率；当近端链接文本（列表摘要/徽章）与用户目标任务词的语义重叠度低时，用户发生『迷航回退（Backtracking）』的概率呈指数上升。",
+  "design_implication": "列表项、卡片头部与导航标签必须内嵌与目标决策直接对齐的近端信息气味徽章（PAT-SCENT-BADGE-036）。",
+  "linked_patterns": [
+   "PAT-SCENT-BADGE-036",
+   "PAT-SAP-WORK-007",
+   "PAT-SAP-LR-002"
+  ]
+ },
+ {
+  "law_id": "LAW-KIRSH-MAGLIO-1994-EPISTEMIC",
+  "title_zh": "认识论操作（Epistemic Actions）与外部认知卸载",
+  "authors_year": "David Kirsh & Paul Maglio (Cognitive Science, 1994)",
+  "source_url": "https://doi.org/10.1207/s15516709cog1804_1",
+  "S": "S3_foundational_cognitive_science",
+  "V": "V3_replicated_lab_experiment",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "证明人类在高速交互中执行的许多操作并非直接推进任务状态的『语用操作（Pragmatic Actions）』，而是为了改变外部世界呈现方式以节省大脑内部计算量的『认识论操作（Epistemic Actions，如旋转方块、排序、高亮对齐）』，反应时间比纯脑内心算快数百毫秒且错误更少。",
+  "design_implication": "直接支撑 BICID H3 与 H4：允许用户对对比表进行排序、高亮、固定列（PAT-SPLIT-COMPARE-038）属于有益的认识论操作，不应在遥测分析中被误判为有害摩擦。",
+  "linked_patterns": [
+   "PAT-SPLIT-COMPARE-038",
+   "PAT-SAP-ALP-001"
+  ]
+ },
+ {
+  "law_id": "LAW-CARD-1983-KLM-GOMS",
+  "title_zh": "击键级模型（KLM-GOMS）与专家无错执行时间预测",
+  "authors_year": "Card, Moran & Newell (1983) / Jef Raskin (2000)",
+  "source_url": "http://facweb.cs.depaul.edu/cmiller/eval/goms.html",
+  "S": "S3_foundational_cognitive_science",
+  "V": "V3_replicated_lab_experiment",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "熟练用户无错任务执行时间 T_execute = Σ(T_K + T_P + T_H + T_M + T_R_blocking)，标准算子常数：击键/点击 K = 0.20s，指向 P = 1.10s（或按连续 Fitts 定律计算），手部键鼠切换 H = 0.40s，心理准备算子 M = 1.35s（按 Raskin/Card 规则 0–8 在认知块边界插入并删除预期内冗余 M）。",
+  "design_implication": "用于 PERFORMANCE_PROXY 通道预测熟练用户的基线操作耗时（expert_execution_time_estimate_s），量化跨视图切换与手部频繁键鼠切换（H）带来的交互摩擦。",
+  "linked_patterns": [
+   "PAT-SAP-INI-010",
+   "PAT-CAR-BATCH-015",
+   "PAT-WAI-COMBO-022"
+  ]
+ },
+ {
+  "law_id": "LAW-MACKENZIE-1992-FITTS-2D",
+  "title_zh": "二维矩形目标方向性菲茨定律（Bivariate Directional Fitts's Law）",
+  "authors_year": "Fitts (1954) / I. Scott MacKenzie & William Buxton (CHI 1992)",
+  "source_url": "https://doi.org/10.1145/142750.142794",
+  "S": "S3_foundational_cognitive_science",
+  "V": "V3_replicated_lab_experiment",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "Shannon 形式难度指数 ID = log2(1 + D_path / W_path)；对于二维轴对齐矩形目标 (w, h) 与运动角度 θ，运动方向上的有效截距弦长 W_path = min(w / |cos θ|, h / |sin θ|)，预测指向时间 T_P = a + b · ID（典型桌面鼠标 a≈0.10s, b≈0.15s/bit）。",
+  "design_implication": "在 DOM 几何审计中计算连续操作控件间的方向性 ID_nominal，识别距离过远且沿运动轴有效宽度过窄的高难度点击路径。",
+  "linked_patterns": [
+   "PAT-PF-DETAIL-018",
+   "PAT-GOV-ERR-005",
+   "PAT-CAR-BATCH-015"
+  ]
+ }
+]

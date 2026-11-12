@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "crm-credit-review",
+  "revision": 2,
+  "status": "READY",
+  "intent": "授信审批专员从预分派待办队列中核阅企业客户授信额度调整申请，同屏核对三项关键财务与风控证据，通过认知强制函数解锁并评估 AI 风险评分（支持人工纠偏），经由提交前复核门禁完成模拟审批。",
+  "actor": {
+    "role": "credit_reviewer",
+    "experience": "INTERMEDIATE",
+    "permissions": [
+      "view_synthetic_credit_case",
+      "inspect_financial_evidence",
+      "override_ai_recommendation",
+      "submit_simulated_credit_decision"
+    ]
+  },
+  "objects": [
+    "credit_application_queue",
+    "customer_profile",
+    "receivable_aging_ledger",
+    "payment_history_12m",
+    "ai_risk_assessment"
+  ],
+  "inputs": [
+    "synthetic_credit_queue_v2"
+  ],
+  "allowed_actions": [
+    "select_workitem",
+    "filter_queue",
+    "inspect_evidence",
+    "record_provisional_judgment",
+    "reveal_ai_assessment",
+    "override_ai_suggestion",
+    "validate_field_on_blur",
+    "begin_review",
+    "review_confirm",
+    "simulate_submission"
+  ],
+  "dependencies": [
+    "load_case",
+    "inspect_required_evidence",
+    "provisional_or_evidence_gate_unlock_ai",
+    "begin_review",
+    "review_confirm"
+  ],
+  "success_criteria": [
+    "全部 3 项关键证据(ev-receivable, ev-history, ev-cashflow-covenant)在同一决策视区无需跨 Tab 记忆即可核阅 (BICID H2, Sweller 1992)",
+    "AI 风险建议须在核阅核心财务证据或给出初判后解锁，并允许人工覆写额度与理由 (Buçinca et al. CSCW 2021 CFF)",
+    "额度与审批意见输入框采用失焦校验(on-blur)且修复态实时消错，禁止聚焦首字符即闪红报错 (Wroblewski 2009)",
+    "任一关键证据未核阅或必填项无效时点击提交必须进入 validation_error 状态并将键盘焦点移入 Error Summary (GOV.UK GDS)",
+    "必须经过 review(Check Answers) 状态显式确认后方可进入 success 状态"
+  ],
+  "critical_evidence": [
+    {
+      "evidence_id": "ev-receivable",
+      "description": "应收账款账龄与 90 天以上逾期金额明细（当前逾期 ¥420,000，占授信比 28%）",
+      "required_at": [
+        "dp-submit"
+      ],
+      "freshness_rule": "T+0_realtime_ledger"
+    },
+    {
+      "evidence_id": "ev-history",
+      "description": "近 12 个月回款履约率与历史授信峰值记录（准时履约率 91.5%，Q3 曾展期 1 次）",
+      "required_at": [
+        "dp-submit"
+      ],
+      "freshness_rule": "rolling_12m_verified"
+    },
+    {
+      "evidence_id": "ev-cashflow-covenant",
+      "description": "经营性现金流覆盖倍数与担保物估值（DSCR = 1.42x，设备抵押净值 ¥2,100,000）",
+      "required_at": [
+        "dp-submit"
+      ],
+      "freshness_rule": "quarterly_audited"
+    }
+  ],
+  "risk_level": "HIGH",
+  "hard_constraints": [
+    "no_real_credit_approval",
+    "require_review_before_submit",
+    "forbid_cross_tab_evidence_splitting",
+    "require_cognitive_forcing_before_ai_anchor",
+    "no_premature_validation_on_focus"
+  ],
+  "context": {
+    "device": "DESKTOP",
+    "environment": "enterprise_intranet_workbench",
+    "accessibility_requirements": [
+      "WCAG_2_1_AA",
+      "keyboard_focus_on_error_summary",
+      "aria_live_status_updates"
+    ],
+    "frequency": "daily_40_workitems"
+  },
+  "unknowns": [],
+  "assumptions": [
+    "使用虚构授信数据集 synthetic_credit_queue_v2，仅做交互与认知摩擦受控验证，不触发真实核心银行账务接口"
+  ],
+  "source_refs": [
+    "PAT-SAP-WORK-007",
+    "PAT-PF-DETAIL-018",
+    "PAT-CFF-FORCE-024",
+    "PAT-HAX-EXPL-019",
+    "PAT-HAX-REC-006",
+    "PAT-FORM-INLINE-025",
+    "PAT-GOV-ERR-005",
+    "PAT-GOV-CHK-004",
+    "PAT-PF-EMPTY-017"
+  ],
+  "recommendation_decision": "RECOMMEND",
+  "execution_gate": "DESIGN_ONLY"
+}

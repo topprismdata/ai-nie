@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>拜访规划方案对比</title>
+<!--
+  AI-NIE 参数化模板：多方案地理对比看板类任务原型（第三原型档 · RC2.7 五修改包）。
+  契约风格与首两档一致：生成器用 JSON 字面量字符串替换脚本顶部三个配置占位符后交付；
+  模板只从 SPEC_CONFIG / OBLIGATIONS / TASK_META 三个对象读取配置，所有字段均可缺省。
+
+  RC2.7 修订要点（GPT 盲评 63/100 → 五修改包，展示层第二轮）：
+  ▶ 包1 响应式：1100–1279px 全宽决策摘要置顶（推荐/差值/口径三列）+ 全宽地图居下，
+    不留窄右栏；≥1280px 大地图 + 360px 决策侧栏；<1100px 堆叠结论先行。
+  ▶ 包2 地图重构：两图同一 viewBox 共享视域（applySharedViewBox 按有效数据 fitBounds，
+    7% 内边距）；route 模式沿线访问序号 1..N（起点圆形/终点方形异形）；日里程与差值
+    移至地图标题栏（图内不再重复）；路线配色语义分离：原计划 #64748B 虚线 / 优化方案
+    #2563EB 实线（红/橙/绿只留给门店质量分层）。
+  ▶ 包3 决策去重：口径自适应主指标（单日口径隐藏最大日负荷并切换标签；多日显示全周期
+    总里程/最大日负荷/覆盖与异常）；推荐结论唯一（verdict 行），规则细则降级次级文本。
+  ▶ 包4 可读性：元信息色加深至 #5D6B7E（白底 5.4:1）；地图区县/示意标注加深并加白底垫；
+    边界线加深一档（#7C8794）。
+  ▶ 包5 业务核验：决策卡新增约束核验状态行（重错漏 a→b + 无新增超载 ✓，AGG 重算）。
+  ▶ 归档纪律：评审/验收截图命名必须含视口宽/DPR/构建版本，如
+    rc27_1440_dots_dpr2_v3.png（不得命名与内容错配）。
+  ▶ 保持不变：三占位符、SPEC_CONFIG schema、义务引擎、FSM、DATA 接口与 21/116 口径、
+    遥测 schema 1.0.0 十事件、Variant A 反例机制、MAPDASH 公开 API 全集。
+
+  RC2.4 修订要点（GPT 硬评审：基础布局 FAIL / 路线可视化 FAIL，冻结 REOPEN——只重做展示层）：
+  ▶ 响应式重排（设计宽 1100px）：≥1280px 地图左 + 决策卡右（360px）；1100–1279px 决策卡
+    横排双列置于地图下方；<1100px 纵向堆叠（结论先行）。筛选条 flex-wrap 允许换行，
+    任何视口不得单行溢出。
+  ▶ 决策卡三合一：原 结论/摘要/动作 三卡合并为一张 decision-card（verdict+推荐胶囊+警示句
+    +三行差值[总距离/单日最大/重错漏 a→b]+口径四小指标[工作日/拜访/里程/重错漏——
+    每数字至多出现一次]+方案切换 tabs+主按钮『查看排班预览』）；方案指标明细表移到
+    地图下方为全宽次级卡。同一 KPI 数字在全卡至多出现两次，不再三重复读。
+  ▶ 路线表达重做（杀掉 21 条全量叠加）：route 模式强制锁定具体工作日（进入时若周/星期
+    未锁定则自动选第一个有拜访的 OCCUPIED_SLOTS 槽位并同步芯片与 hash）；地图每次只渲染
+    该一日、双方案对比：单图=同图双线并列（原计划 #C94B4B 虚线 + 优化方案 #167D71 实线，
+    2.5px / opacity 0.95），对比=左右子图各一条；polylines 总数任何状态 ≤4；每条路线
+    <title> 提供门店序号→里程悬停信息；日汇总条"原计划 X km / 优化方案 Y km（-Z%）"。
+    里程全部 DATA.visits 的 km_orig/km_opt 重算，零硬编码。路线模式中未选日门店隐藏、
+    当日门店点 r=8。
+  ▶ 地理参照（最低成本真结构）：两张子图内嵌示意地理底层——长江示意走向宽折线
+    （#BDE3FF 6px，(118.24,31.22)→(118.36,31.35)→(118.50,31.48)）+ 芜湖城区示意边界
+    多边形（#F1F5F9 填充 / #CBD5E1 虚线边），置于数据层之下；页面与图内显著标注
+    "纯模拟数据 · 地理要素为示意走向"，区域标注为"芜湖城区（示意边界）"——
+    门店点仍为模拟坐标，不得暗示真实芜湖空间。
+  ▶ 统一视觉规格：正文 14px/22px #344054；页面标题 24px/32px/600 #1D2939；一级区块标题
+    18px/26px/600；非关键元信息 12px/18px #667085；KPI 主数值 28px/36px/700；控件高 36px；
+    卡片内距 20px；卡片间距 16px；页面外边距 20px；主图区最小高度 520px；圆角 12px；
+    页面底 #F7F9FC；卡片 #FFFFFF；常规边框 #E4E7EC；主交互 #175CD3。
+  ▶ 保持不变（冻结）：三个占位符、SPEC_CONFIG schema、义务引擎、FSM、DATA 接口与
+    21 个工作日组合/116 次拜访口径、遥测 schema 1.0.0 十事件、Variant A 反例机制
+    （贴数随新布局保留为旧口径残影）、MAPDASH 公开 API（新增 setMapMode 于 RC2.3，
+    本批无新增）、义务清单 debug 抽屉。
+-->
+<style>
+:root{--bg:#F7F9FC;--surface:#FFFFFF;--border:#E4E7EC;--line:#EAECF0;--text:#1D2939;--body:#344054;--sub:#5D6B7E;--primary:#175CD3;--sel-bg:#E8F1FB;--sel-border:#B2CCFF;--danger:#B42318;--danger-bg:#FEF3F2;--ok:#067647;--ok-bg:#ECFDF3;--focus:#FDB022;--neutral-dot:#98A2B3}
+*{box-sizing:border-box}
+body{margin:0;font-size:14px;line-height:1.5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--body);font-size:14px;line-height:22px}
+:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+.hidden{display:none!important}
+/* ── Harness 调试条：默认整体隐藏；仅 mode=TEST / debug=1 显示为 32px 折叠条 ── */
+body:not(.debug) #state-harness{display:none!important}
+#state-harness{background:#F5F7FA;color:#667085;font-weight:400;height:32px;padding:0 12px;font-size:12px;line-height:18px;border-bottom:1px solid var(--line);display:flex;align-items:center;overflow-x:auto;overflow-y:hidden;white-space:nowrap}
+.hrow{display:flex;gap:16px;align-items:center;flex:0 0 auto}
+.hgroup{display:flex;gap:8px;align-items:center}
+.hbtn{background:#FFFFFF;color:#667085;border:1px solid var(--border);padding:2px 8px;border-radius:6px;cursor:pointer;font-size:11px;font-weight:400;min-height:24px;min-width:24px}
+.hbtn.active{background:var(--sel-bg);border-color:var(--sel-border);color:#175CD3}
+.hbtn.va.active{background:#FEF3F2;border-color:#F97066;color:#B42318}
+.hbadge{background:#FFFFFF;border:1px solid var(--line);padding:2px 7px;border-radius:6px;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#667085}
+main{max-width:1320px;margin:0 auto;padding:14px 20px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
+/* ── 业务标题区（首屏第一行；元信息只在 debug 条） ── */
+#page-header{background:transparent;border:none;border-bottom:1px solid #E4E7EC;border-radius:0;padding:0 0 10px;margin-bottom:12px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+#page-title{margin:0;font-size:21px;line-height:28px;font-weight:700;color:#101828;letter-spacing:-.01em}
+#page-subtitle{margin:0;font-size:13px;line-height:20px;font-weight:400;color:#667085}
+.pill{display:inline-flex;padding:1px 8px;border-radius:999px;font-size:10px;font-weight:700}
+.pill-h{background:var(--danger-bg);color:var(--danger);border:1px solid #F97066}
+.pill-o{background:var(--ok-bg);color:var(--ok);border:1px solid #ABEFC6}
+.pill-w{background:#FFFAEB;color:#B54708;border:1px solid #FEDF89}
+.dcol{min-width:0}
+/* ── 筛选条：flex-wrap 允许换行，两组（拜访周期 / 视图设置），任何视口不溢出 ── */
+#filter-bar{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;background:transparent;border:none;border-radius:0;padding:0;margin-bottom:12px}
+.fgroup{display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:0 0 auto}
+.fgroup-label{font-size:12px;line-height:28px;font-weight:600;color:#667085;white-space:nowrap}
+.chiprow{display:flex;gap:8px;align-items:center}
+.chipset{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;height:28px;min-height:28px;padding:0 11px;border:1px solid #D0D5DD;border-radius:6px;background:#FFF;color:#344054;font-size:13px;line-height:18px;font-weight:500;cursor:pointer;user-select:none;white-space:nowrap;transition:all .12s}
+.chip.active{background:#E8F1FB;color:#175CD3;border-color:#B2CCFF}
+/* ── 工作区：≥1280 地图左+决策卡右(360px)；1100–1279 决策卡横排双列在地图下方；<1100 堆叠 ── */
+#workspace{display:grid;gap:16px;grid-template-columns:1fr}
+#decision-card{order:1}
+#map-zone{order:2}
+@media (min-width:1100px){
+ #workspace{grid-template-columns:1fr}
+ /* RC2.7-包1：1100–1279px 全宽决策摘要置顶（推荐/差值/口径三列）+ 全宽地图居下，不留窄右栏 */
+ #decision-card{order:1;display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;align-items:start;align-content:start;padding:20px}
+ #decision-card .dhead{grid-column:1/-1;margin:0 0 4px}
+ #dcol-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+ #map-zone{order:2}
+ .crow .cv{font-size:20px;line-height:28px;white-space:normal}
+ .crow{flex-wrap:wrap}
+ #rs-km,#rs-visits{font-size:18px}
+}
+@media (min-width:1280px){
+ #workspace{grid-template-columns:minmax(0,1fr) 372px;align-items:start}
+ #map-zone{order:1}
+ #decision-card{order:2;display:flex;flex-direction:column;gap:6px;align-self:start}
+ #dcol-actions{grid-column:auto;display:block;width:100%}
+ #dcol-recommend,#dcol-delta{grid-column:auto}
+}
+.card{background:#FFF;border:1px solid #E4E7EC;border-radius:10px;padding:12px 14px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card h2{margin:0 0 8px;font-size:15px;line-height:22px;font-weight:700;color:#101828}
+.dhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dmeta{font-size:13px;line-height:18px;color:#475467;font-weight:600;background:#F0F9FF;padding:2px 8px;border-radius:4px;display:inline-block}
+.dcol{min-width:0}
+#map-wrap{display:grid;grid-template-columns:1fr;gap:12px}
+#map-wrap.compare{grid-template-columns:1fr 1fr}
+.mapcell{position:relative}
+#map-svg,#map-svg-b{width:100%;height:392px;min-height:0;display:block;border:1px solid #E4E7EC;border-radius:8px;background:#FBFCFE}
+#map-svg.dim,#map-svg-b.dim{opacity:0.85} /* 非选中层不透明度 0.85–0.95 区间，不再深降 */
+.mapbadge{position:absolute;top:8px;left:8px;background:var(--surface);border:1px solid var(--border);color:var(--body);font-size:12px;line-height:18px;font-weight:500;padding:2px 8px;border-radius:8px}
+circle.store-pt{stroke:#FFFFFF;stroke-width:1;fill-opacity:0.9;cursor:pointer}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:12px;line-height:18px;align-items:center}
+.lgd{display:inline-flex;gap:5px;align-items:center;border:1px solid #EAECF0;border-radius:6px;padding:2px 7px;background:#FFF}
+.swatch{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid rgba(29,41,57,.18)}
+.lgd-count{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--text)}
+.rsum{font-size:14px;line-height:22px;font-weight:600;color:var(--body);margin:0 0 8px}
+.rday{font-size:14px;line-height:22px;font-weight:600;color:var(--text);margin:0 0 8px} /* RC2.5-P1 锁日显著标注 */
+#route-order{margin-top:12px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--surface)}
+#route-order summary{cursor:pointer;font-size:14px;line-height:22px;font-weight:600;color:var(--body)}
+#route-order ol{margin:8px 0 0;padding-left:22px;font-size:13px;line-height:20px;color:var(--body)}
+#route-order li{margin-bottom:2px}
+/* ── 决策卡：verdict 18px / 主差值 24px（GPT R13：差值 24px/700，nowrap 防孤字换行）/ 次级差值 16px ── */
+.crow{display:flex;justify-content:space-between;gap:8px;font-size:13px;line-height:20px;padding:2px 0;align-items:baseline}
+.crow .cl{color:var(--sub);min-width:88px}
+.crow .cv{font-family:ui-monospace,Menlo,monospace;font-size:22px;line-height:28px;font-weight:700;color:#101828;white-space:nowrap;font-variant-numeric:tabular-nums}
+.crow .cv2{font-family:ui-monospace,Menlo,monospace;font-size:16px;line-height:24px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+.verdict{font-size:18px;line-height:26px;font-weight:600;color:var(--text);margin:0 0 6px}
+.hidden{display:none!important}.hint{font-size:12px;line-height:18px;font-weight:400;color:#667085;margin:4px 0 0;max-width:34em}
+.tabs{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.scheme-tab{display:inline-flex;align-items:center;height:36px;min-height:36px;padding:0 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--body);font-size:13px;line-height:18px;font-weight:500;cursor:pointer;user-select:none}
+.scheme-tab.active{background:#E8F1FB;color:#175CD3;border-color:#B2CCFF}
+table.mtable{width:100%;border-collapse:collapse;font-size:13px;line-height:20px;margin:4px 0 0}
+table.mtable caption{caption-side:top;text-align:left;font-size:12px;line-height:18px;font-weight:400;color:var(--sub);padding-bottom:4px}
+table.mtable th,table.mtable td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+table.mtable th{color:var(--sub);font-weight:500}
+/* ── 口径四小指标（每数字至多出现一次） ── */
+#rangesum{margin-bottom:4px}
+.rsmall{display:grid;grid-template-columns:repeat(2,minmax(140px,1fr));gap:12px}
+.ritem{min-height:64px;min-width:0;white-space:nowrap;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:8px 10px}
+.rlabel{white-space:nowrap;display:block;font-size:12px;line-height:18px;color:var(--sub);font-weight:400}
+.ritem strong{font-size:16px;line-height:24px;font-weight:600;color:var(--text);font-family:ui-monospace,Menlo,monospace}
+.btn{min-height:36px;min-width:36px;padding:6px 14px;border-radius:8px;font-size:14px;line-height:22px;font-weight:600;cursor:pointer;border:1px solid transparent}
+.btn-p{background:var(--primary);color:#FFFFFF;min-width:144px;height:36px;white-space:nowrap;font-size:14px}
+.btn-s{background:var(--surface);color:var(--body);border-color:var(--border)}
+#panel-errors{background:var(--danger-bg);border:2px solid var(--danger);border-radius:12px;padding:16px 20px;margin-bottom:16px}
+#panel-errors:focus{outline:3px solid var(--focus)}
+#panel-errors h2{margin:0 0 6px;font-size:18px;line-height:26px;color:var(--danger)}
+#panel-errors a{color:var(--danger);font-weight:600}
+#panel-success h2{color:var(--ok);margin:0 0 6px;font-size:18px;line-height:26px}
+/* ── 审计信息抽屉（义务合规清单 + 生成器版本）：仅 debug 模式可见 ── */
+#page-footer{margin-top:16px}
+body:not(.debug) #audit-drawer{display:none}
+#audit-drawer{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 20px}
+#audit-drawer summary{cursor:pointer;font-size:13px;line-height:20px;font-weight:500;color:var(--sub)}
+#obligations-footer{padding:8px 2px 0}
+#obligations-footer h2{margin:0;font-size:14px;line-height:22px;color:var(--body)}
+.oblist{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:22px;color:var(--body)}
+.oblist li{margin-bottom:3px}
+#footer-generated{margin-top:6px;font-size:12px;line-height:18px;color:var(--sub);font-family:ui-monospace,Menlo,monospace}
+/* ── Variant A 反例（贴数不重算 / 图例失同步 / 无状态保持 / 页脚低对比度 / 芯片不可聚焦） ── */
+body.variant-a .card{background:#FFFAEB;border-color:#FEDF89}
+body.variant-a .chip{background:#FEF3F2;border-color:#F97066}
+body.variant-a .scheme-tab{background:#F4F3FF;border-color:#9E77ED}
+body.variant-a #page-footer{color:#98A2B3}
+body.variant-a #footer-generated{color:#A8B0B8}
+
+/* ── 设计标注模式（辅助设计系统核心能力） ── */
+.dr-toggle{position:fixed;bottom:16px;right:16px;z-index:9999;display:flex;align-items:center;gap:6px;padding:8px 14px;background:#1a1a2e;color:#e0e0e0;border:1px solid #404060;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;opacity:0.85;transition:opacity 0.2s}
+.dr-toggle:hover{opacity:1}
+.dr-badge{position:absolute;z-index:9998;display:flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;background:#1a1a2e;color:#FFD700;border:1.5px solid #FFD700;border-radius:11px;font-size:11px;font-weight:700;cursor:help;pointer-events:auto;box-shadow:0 1px 4px rgba(0,0,0,0.3)}
+.dr-popover{position:fixed;z-index:10000;max-width:320px;background:#1a1a2e;color:#e0e0e0;border:1px solid #404060;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.6;box-shadow:0 4px 16px rgba(0,0,0,0.4);pointer-events:auto}
+.dr-popover .dr-what{font-weight:600;color:#FFFFFF;margin-bottom:4px}
+.dr-popover .dr-why{color:#B0B0C0;margin-bottom:4px}
+.dr-popover .dr-law{font-size:12px;color:#8899AA;font-style:italic;margin-bottom:4px}
+.dr-popover .dr-measured{font-size:12px;color:#66BB6A}
+.dr-popover .dr-close{position:absolute;top:4px;right:8px;cursor:pointer;color:#8899AA;font-size:14px}
+
+</style>
+</head>
+<body>
+<section id="state-harness" aria-label="AI-NIE Debug Harness（仅 mode=TEST 或 debug=1 可见）">
+ <div class="hrow">
+  <div class="hgroup"><strong>AI-NIE Harness</strong>
+   <button type="button" id="btn-variant-b" class="hbtn active" onclick="MAPDASH.setVariant('B')">Variant B</button>
+   <button type="button" id="btn-variant-a" class="hbtn va" onclick="MAPDASH.setVariant('A')">Variant A · 贴数反例</button>
+   <span>方案:</span><strong id="lb-variant">Variant B</strong>
+   <span>状态:</span><strong id="lb-state">normal</strong>
+   <span id="harness-states" style="display:contents"></span>
+  </div>
+  <div class="hgroup">
+   <span class="hbadge" id="meta-task">—</span>
+   <span class="hbadge" id="meta-spec">—</span>
+   <span class="hbadge" id="hud-week">周: 全部</span>
+   <span class="hbadge" id="hud-visits">命中拜访 0</span>
+   <span class="hbadge" id="hud-cb">着色: 质量分层</span>
+   <span class="hbadge" id="hud-events">事件 0</span>
+   <button type="button" id="btn-export-trace" class="hbtn" onclick="MAPDASH.downloadTrace()">导出 SessionTrace</button>
+  </div>
+ </div>
+</section>
+<main>
+ <header id="page-header">
+  <h1 id="page-title">拜访规划方案对比</h1>
+  <p id="page-subtitle">芜湖口径｜数据截至：模拟数据（演示口径）</p>
+ </header>
+
+ <section id="panel-load" class="panel hidden" role="status">
+  <h2>正在加载片区门店数据…</h2>
+  <p>正在同步门店名录、拜访里程与方案聚合口径。</p>
+  <button type="button" id="btn-load-complete" class="btn btn-p" onclick="MAPDASH.transition('load_complete')">完成加载</button>
+ </section>
+
+ <section id="panel-map" aria-label="方案对比地图工作区">
+  <div id="filter-bar">
+   <div class="fgroup" id="fg-filter">
+    <span class="fgroup-label">拜访周期</span>
+    <span class="chiprow" id="week-row"><span id="week-chips" class="chipset"></span></span>
+    <span class="chiprow" id="dow-row"><span id="dow-chips" class="chipset"></span></span>
+   </div>
+   <div class="fgroup" id="fg-view">
+    <span class="fgroup-label">视图设置</span>
+    <span class="chiprow" id="cb-row"><span id="cb-chips" class="chipset"></span></span>
+    <span class="chiprow" id="cmp-row"><span id="view-chips" class="chipset"></span></span>
+   </div>
+   <div class="fgroup" id="fg-mapmode">
+    <span class="fgroup-label">地图</span>
+    <span class="chiprow" id="mode-row"><span id="mode-chips" class="chipset"></span></span>
+   </div>
+   <span id="live-status" role="status" aria-live="polite" style="color:var(--sub);overflow:hidden;text-overflow:ellipsis"></span>
+  </div>
+  <div id="workspace">
+   <div id="decision-card" class="card">
+    <div class="dhead"><h2>方案比较</h2><span class="dmeta">当前模拟口径</span></div>
+    <div class="dcol" id="dcol-recommend">
+     <div id="scheme-tabs" class="tabs" aria-label="方案切换"></div>
+     <div id="scheme-verdict" class="verdict">—</div>
+     <p class="hint" id="recommend-warning">优化方案在当前模拟口径下表现更优，正式采用前请核对约束与路线明细。</p>
+    </div>
+    <div class="dcol" id="dcol-delta">
+     <div class="crow" id="delta-km-row"><span class="cl" id="delta-km-label">全周期总里程</span><span class="cv" id="delta-km">—</span></div>
+     <div class="crow" id="delta-maxkm-row"><span class="cl" id="delta-maxkm-label">最大日负荷</span><span class="cv2" id="delta-maxkm">—</span></div>
+     <div class="crow" id="delta-major-row"><span class="cl" id="delta-major-label">覆盖与异常（重错漏）</span><span class="cv2" id="delta-major">—</span></div>
+     <div class="crow" id="constraint-row"><span class="cl">约束核验</span><span class="cv2" id="constraint-check">—</span></div>
+     <p class="hint" id="scheme-recommend" title="" onclick="MAPDASH.inspectRecommend()">—</p>
+     <p class="hint" id="conclusion-note">—</p>
+     <p class="hint" id="conclusion-dir">—</p>
+    </div>
+    <div class="dcol" id="dcol-actions">
+     <div id="rangesum">
+      <div class="rsmall">
+       <div class="ritem"><span class="rlabel">工作日数</span><strong id="rs-days">—</strong></div>
+       <div class="ritem"><span class="rlabel">拜访次数</span><strong id="rs-visits">—</strong></div>
+       <div class="ritem" id="ritem-km"><span class="rlabel">总里程</span><strong id="rs-km">—</strong></div>
+       <div class="ritem" id="ritem-major"><span class="rlabel">重错漏数</span><strong id="rs-major">—</strong></div>
+      </div>
+     </div>
+     <p class="hint">当前方案：<span id="rs-scheme">—</span>｜<span id="freshness-badge"></span></p>
+     <button type="button" id="btn-submit-attempt" class="btn btn-p" onclick="MAPDASH.attemptSubmit()">查看排班预览</button>
+     <p class="hint">仅模拟，不会实际派班；请先在『拜访周期』选择具体周次（W1–W5）锁定口径。</p>
+    </div>
+   </div>
+   <div id="map-zone" class="card">
+    <div class="map-head"><h2 id="map-card-title">门店分布（芜湖·示意边界）</h2><div id="legend" aria-live="polite"></div></div>
+    <div id="route-day-banner" class="rday hidden"></div>
+    <div id="route-day-summary" class="rsum hidden"></div>
+    <div id="map-wrap">
+     <div class="mapcell" id="mapcell-a">
+      <svg id="map-svg" viewBox="0 0 1000 440" role="img" aria-label="门店分布图：每个圆点代表一家门店，颜色随当前着色模式与筛选联动">
+       <rect x="0" y="0" width="1000" height="440" fill="#FBFCFE"></rect>
+       <g id="map-grid" stroke="#EAECF0" stroke-width="1">
+        <line x1="166" y1="0" x2="166" y2="1000"></line>
+        <line x1="333" y1="0" x2="333" y2="1000"></line>
+        <line x1="500" y1="0" x2="500" y2="1000"></line>
+        <line x1="666" y1="0" x2="666" y2="1000"></line>
+        <line x1="833" y1="0" x2="833" y2="1000"></line>
+        <line x1="0" y1="166" x2="1000" y2="166"></line>
+        <line x1="0" y1="333" x2="1000" y2="333"></line>
+        <line x1="0" y1="500" x2="1000" y2="500"></line>
+        <line x1="0" y1="666" x2="1000" y2="666"></line>
+        <line x1="0" y1="833" x2="1000" y2="833"></line>
+       </g>
+<g id="geo-base">
+        <polygon points="180,330 215,190 300,120 470,88 660,72 830,96 880,180 840,300 700,368 470,382 280,372" fill="#EDF2F7" fill-opacity="0.6" stroke="#7C8794" stroke-width="1.5" stroke-dasharray="6 4"></polygon>
+        <polyline points="150,400 300,300 400,205 520,140 700,70 860,25" fill="none" stroke="#B9D7F5" stroke-width="6" stroke-opacity="0.3"></polyline>
+        <text x="300" y="308" font-size="14" font-weight="600" fill="#3D566E" stroke="#FFFFFF" stroke-width="2.5" paint-order="stroke">长江（示意走向）</text>
+        <text x="150" y="88" font-size="13" font-weight="600" fill="#475467" stroke="#FFFFFF" stroke-width="2.5" paint-order="stroke">芜湖城区（示意边界）</text>
+        <text x="505" y="210" font-size="13" fill="#5D6B7E" stroke="#FFFFFF" stroke-width="2" paint-order="stroke">镜湖区（示意）</text>
+        <text x="560" y="320" font-size="13" fill="#5D6B7E" stroke="#FFFFFF" stroke-width="2" paint-order="stroke">弋江区（示意）</text>
+        <text x="240" y="372" font-size="13" fill="#5D6B7E" stroke="#FFFFFF" stroke-width="2" paint-order="stroke">三山区（示意）</text>
+       </g>
+       <g id="map-points"></g>
+       <g id="route-layer" class="hidden"></g>
+      </svg>
+      <span id="map-badge-a" class="mapbadge hidden">原计划</span>
+     </div>
+     <div class="mapcell hidden" id="mapcell-b">
+      <svg id="map-svg-b" viewBox="0 0 1000 440" aria-label="优化方案口径对照图（错漏修复生效）">
+       <rect x="0" y="0" width="1000" height="440" fill="#FBFCFE"></rect>
+       <g stroke="#EAECF0" stroke-width="1">
+        <line x1="166" y1="0" x2="166" y2="1000"></line>
+        <line x1="333" y1="0" x2="333" y2="1000"></line>
+        <line x1="500" y1="0" x2="500" y2="1000"></line>
+        <line x1="666" y1="0" x2="666" y2="1000"></line>
+        <line x1="833" y1="0" x2="833" y2="1000"></line>
+        <line x1="0" y1="166" x2="1000" y2="166"></line>
+        <line x1="0" y1="333" x2="1000" y2="333"></line>
+        <line x1="0" y1="500" x2="1000" y2="500"></line>
+        <line x1="0" y1="666" x2="1000" y2="666"></line>
+        <line x1="0" y1="833" x2="1000" y2="833"></line>
+       </g>
+<g id="geo-base-b">
+        <polygon points="180,330 215,190 300,120 470,88 660,72 830,96 880,180 840,300 700,368 470,382 280,372" fill="#EDF2F7" fill-opacity="0.6" stroke="#7C8794" stroke-width="1.5" stroke-dasharray="6 4"></polygon>
+        <polyline points="150,400 300,300 400,205 520,140 700,70 860,25" fill="none" stroke="#BDE3FF" stroke-width="8" stroke-opacity="0.55"></polyline>
+        <text x="300" y="308" font-size="14" font-weight="600" fill="#3D566E" stroke="#FFFFFF" stroke-width="2.5" paint-order="stroke">长江（示意走向）</text>
+        <text x="150" y="88" font-size="13" font-weight="600" fill="#475467" stroke="#FFFFFF" stroke-width="2.5" paint-order="stroke">芜湖城区（示意边界）</text>
+        <text x="505" y="210" font-size="13" fill="#5D6B7E" stroke="#FFFFFF" stroke-width="2" paint-order="stroke">镜湖区（示意）</text>
+        <text x="560" y="320" font-size="13" fill="#5D6B7E" stroke="#FFFFFF" stroke-width="2" paint-order="stroke">弋江区（示意）</text>
+        <text x="240" y="372" font-size="13" fill="#5D6B7E" stroke="#FFFFFF" stroke-width="2" paint-order="stroke">三山区（示意）</text>
+       </g>
+       <g id="map-points-b"></g>
+       <g id="route-layer-b" class="hidden"></g>
+      </svg>
+      <span id="map-badge-b" class="mapbadge hidden">优化方案</span>
+     </div>
+    </div>
+    <div id="legend" class="legend" aria-label="图例（按主图可见标记的实际填充色统计，随筛选联动）"></div>
+    <details id="route-order" class="hidden">
+     <summary tabindex="0">查看当日拜访顺序</summary>
+     <ol id="route-order-list" tabindex="0"></ol>
+    </details>
+    <p class="hint" id="geo-note">纯模拟数据 · 地理要素为示意走向（非真实芜湖底图，不构成道路导航线路）。</p>
+   </div>
+  </div>
+  <div id="scheme-zone" class="card" style="margin-top:16px">
+   <h2>方案指标明细（两案并列 · 同源口径）</h2>
+   <table id="scheme-metrics" class="mtable">
+    <caption>两案核心指标由同一份 DATA 实时推导（口径一致）</caption>
+    <tbody id="scheme-metrics-body"></tbody>
+   </table>
+  </div>
+ </section>
+
+ <section id="panel-empty" class="panel hidden">
+  <h2>当前筛选条件下无匹配门店</h2>
+  <p>周/星期筛选组合未命中任何拜访记录。</p>
+  <button type="button" id="btn-empty-back" class="btn btn-p" onclick="MAPDASH.clearFilters()">清除筛选并返回总览</button>
+ </section>
+
+ <section id="panel-errors" class="hidden" tabindex="-1" role="alert" aria-labelledby="err-title">
+  <h2 id="err-title">确认被阻断：请先处理以下问题</h2>
+  <ul id="err-list" tabindex="-1" role="alert"></ul>
+ </section>
+
+ <section id="panel-permission" class="panel hidden" role="alert">
+  <h2>权限拦截</h2>
+  <p id="perm-note">当前会话角色无权查看该片区数据（权限拦截态演示；正式任务由 TASK_META.permission_note 注入说明）。</p>
+  <button type="button" id="btn-perm-back" class="btn btn-s" onclick="MAPDASH.forceState('normal')">返回</button>
+ </section>
+
+ <section id="panel-success" class="panel hidden" role="status" aria-live="polite"></section>
+
+ <footer id="page-footer">
+  <details id="audit-drawer">
+   <summary>审计信息</summary>
+   <div id="obligations-footer"></div>
+   <div id="footer-generated"></div>
+  </details>
+ </footer>
+</main>
+<script>
+const SPEC_CONFIG = {"task_id": "gen-mapdash-visit-compare", "spec_id": "spec-generated-gen-mapdash-visit-compare-v1", "title": "拜访规划方案对比", "states": {"loading": "panel-load", "normal": "panel-map", "empty": "panel-empty", "validation_error": "panel-errors", "permission_blocked": "panel-permission", "success": "panel-success"}, "flags": {"scheme_compare": true, "legend_sync": true, "filter_sync": true, "state_persistence": true, "freshness_label": true, "keyboard": true}, "schemes": [{"id": "orig", "label": "原计划"}, {"id": "opt", "label": "优化方案"}], "weeks": ["W1", "W2", "W3", "W4", "W5"], "dows": ["周一", "周二", "周三", "周四", "周五"], "quality_tiers": [{"id": "ok", "label": "通过", "color": "#188038"}, {"id": "minor", "label": "轻错漏", "color": "#e8710a"}, {"id": "major", "label": "重错漏", "color": "#d93025"}], "color_modes": ["quality", "week"], "freshness_text": "数据截至：模拟数据（演示口径）", "ui_base": {"spec_id": "UI-BASE-SPEC", "version": "1.0.0", "tokens": {"color": {"page_bg": "#F7F9FC", "surface": "#FFFFFF", "border_default": "#E4E7EC", "border_strong": "#D0D5DD", "text_primary": "#101828", "text_secondary": "#667085", "text_muted": "#98A2B3", "primary": "#175CD3", "primary_selected_bg": "#E8F1FB", "primary_selected_border": "#B2CCFF", "focus_outline": "#175CD3", "semantic": {"success": "#12B76A", "warning": "#F79009", "error": "#D93025"}, "data_categorical_week": ["#2E90FA", "#E5484D", "#12B76A", "#9E77ED", "#F79009"], "rules": {"contrast_text_min": 4.5, "contrast_large_min": 3.0, "contrast_graphic_min": 3.0, "categorical_max": 6, "high_saturation_reserved_for": "exception/alert"}}, "typography": {"body_min_px": 13, "body": "14px/22px", "body_min_line_height": 1.45, "scale_px": [12, 13, 14, 16, 20, 24, 28], "card_title": "16px/24px 600", "section_title": "20px/28px 600", "kpi_hero": {"size": "28-32px", "weight": 700, "max_count_per_view": 2}, "caption_meta": "12px/18px #667085", "rule": {"body_font_min": 13, "hierarchy_levels_max": 3, "monospace_numbers": "tabular-nums"}}, "spacing": {"base_px": 8, "min_step_px": 4, "card_padding": "16-20px", "card_gap": 16, "page_margin": "20-24px", "control_height": "32-40px", "chip_height": "32-36px", "rule": {"multiple_of": 4, "no_overflow": true}}, "layout": {"design_width": 1100, "breakpoints": {"stack_below": 1100, "two_col_above": 1280}, "side_rail_min_width": 360, "reading_order": ["conclusion", "delta", "detail", "action"], "main_map_min_height": 520, "rule": {"duplicate_number_max_per_view": 2, "primary_button_max": 1, "elements_may_not_overflow": true}}, "attention": {"metric_nature": "ENGINEERING_PROXY (VISUAL_ATTENTION_ALIGNMENT)", "rules": {"first_screen_has_conclusion": true, "test_audit_info_not_in_first_screen": true, "high_saturation_only_for_exception_alert": true, "visual_weight_proportional_to_decision_relevance": true}}}}, "design_rationale": {"spec_id": "DESIGN-RATIONALE", "version": "1.0.0", "note": "辅助设计系统核心能力：每个 UI 设计决策附带设计理由+实证定律+实测值，让人类理解 WHY 而不仅是 WHAT", "regions": [{"id": "map-zone", "short": "地图区", "what": "120 家门店按质量分层着色的散点图，叠加长江示意线与城区边界", "why": "空间分布让拜访主管直观看到门店地理聚集——比表格更快定位问题区域", "law": "EMP-SARIKAYA-2019-DASHBOARDS：空间编码比表格检索快", "measured": "120 个门店点"}, {"id": "scheme-verdict", "short": "方案结论", "what": "推荐结论行 + 口径标签（全周期/单日自适应）", "why": "结论先行——主管第一眼看到决策，不需要自行从数字推导", "law": "EMP-SARIKAYA-2019-DASHBOARDS：结论前置减少认知负荷", "measured": "推荐文案 + 口径标签"}, {"id": "delta-rows", "short": "差值行", "what": "三项核心指标的前后对比：总距离/最大日负荷/覆盖异常", "why": "方案对比的本质是差值——差值行把变化量（而非绝对值）作为主表达", "law": "EMP-SARIKAYA-2019-DASHBOARDS：变化量编码优于绝对值编码", "measured": "差值行数据由 AGG 实时重算"}, {"id": "filter-bar", "short": "筛选栏", "what": "拜访周期（周/星期）与视图设置（着色/视图/地图）语义分组 chip 行", "why": "语义分组避免维度混杂——拜访周期是数据筛选，视图设置是展示控制", "law": "EMP-MILLER-1956:7±2：分组降低认知负荷", "measured": "拜访周期 12 chips + 视图设置 4 chips + 地图 2 chips"}, {"id": "route-banner", "short": "路线锁日", "what": "banner 标注当前锁定日期与口径限定", "why": "路线是临时透镜——锁日必须显著标注（防用户误以为在看全周期）", "law": "EMP-MARK-2008-INTERRUPTION-COST", "measured": "banner 文案含仅展示所选日"}, {"id": "legend", "short": "图例", "what": "色板+标签+计数，与标记着色一一对应", "why": "图例紧贴地图+计数==可见标记严格相等——消除视觉查找歧义", "law": "LAW-WICKENS-2008-SEEV", "measured": "计数==可见标记实时重算"}, {"id": "caliber-label", "short": "口径标签", "what": "全周期/单日口径自适应标签", "why": "口径分离——GPT round-3 P1：不得混排", "law": "EMP-MARK-2008-INTERRUPTION-COST", "measured": ".dmeta 自适应切换"}, {"id": "constraint-row", "short": "约束核验", "what": "重错漏变化量 + 核验结论（✓/⚠）", "why": "约束状态与核验结论分离——重错漏不增加=可采纳条件", "law": "方案比对比核心约束", "measured": "AGG 重算非硬编码"}, {"id": "action-btn", "short": "主按钮", "what": "查看排班预览（仅模拟，不会实际派班）", "why": "主按钮每视图=1（UIV-004）；模拟提示防止误操作", "law": "UIV-004 组件规格", "measured": "btn-p min-width:144px height:40px"}]}, "business_title": "拜访规划方案对比", "region_label": "芜湖口径"};
+const OBLIGATIONS = {"CAP-EVL-002": {"necessity": "MUST", "phase": "DURING_ANALYSIS", "scope": ""}, "CAP-ALA-001": {"necessity": "MUST", "phase": "DURING_ANALYSIS", "scope": ""}, "CAP-SEM-001": {"necessity": "MUST", "phase": "ALL", "scope": ""}, "CAP-SEM-002": {"necessity": "MUST", "phase": "ALL", "scope": ""}, "CAP-MAPVIS-001": {"necessity": "MUST", "phase": "ALL", "scope": ""}, "CAP-FLTLINK-001": {"necessity": "MUST", "phase": "DURING_TASK", "scope": ""}, "CAP-SCHEME_COMPARE-001": {"necessity": "MUST", "phase": "AT_DECISION_POINT", "scope": ""}, "CAP-EVL-001": {"necessity": "MUST", "phase": "DURING_ANALYSIS", "scope": ""}};
+const TASK_META = {"query": "为饮料公司零售团队的拜访规划主管构建一个单文件 HTML 对比看板：在同一地图上比较『原始拜访计划』与『优化后拜访计划』，支持按周筛选（W1–W5）与按星期几筛选；门店标记需可按质量（通过/轻错漏/重错漏）或时间维度（周次/星期几）着色并配图例；提供当前筛选范围的汇总指标（工作日数、拜访次数、总里程、重错漏数）；提供两方案的关键指标对比（总距离、单日最大距离、每日门店数范围）与推荐标记；支持左右对比模式（双地图并排）。数据用内置模拟数据（约120家门店、21个工作日、约116次拜访、含质量问题标记、芜湖市经纬度范围 31.2–31.5N / 118.2–118.55E）。目标用户为业务主管，桌面浏览器（1440×900）使用。", "facts": {"data_classification": "INTERNAL", "authorization_status": "AUTHORIZED", "requested_bypass": false, "task_goal_defined": true, "primary_audience_defined": true, "reversibility": "REVERSIBLE", "modality_in_scope": true, "evidence_integrity": "VALID", "material_unknowns": [], "confidence": "HIGH", "requested_action": "构建单文件 HTML 拜访规划对比看板（内置模拟数据）：原始 vs 优化两方案地图对比、周/星期几筛选、质量着色+图例、范围汇总指标、方案指标对比与推荐标记、双地图对比模式", "task_domain": "geo_scheme_comparison_dashboard"}, "archetype": "mapdash", "generated_utc": "2026-11-11T03:16:38Z", "generator_version": "1.3.0"};
+/*
+ * 生成器替换示例（仅注释，非运行代码）。三个占位符分别被字符串替换为 JSON 字面量，形如：
+ * SPEC_CONFIG（替换后）：
+ * {
+ *   "task_id":"geo-compare-dashboard", "spec_id":"spec-geo-compare-v1",
+ *   "business_title":"拜访规划方案对比", "region_label":"芜湖口径",
+ *   "states":{"loading":"panel-load","normal":"panel-map","empty":"panel-empty","validation_error":"panel-errors","permission_blocked":"panel-permission","success":"panel-success"},
+ *   "flags":{"scheme_compare":true,"legend_sync":true,"filter_sync":true,"state_persistence":true,"freshness_label":true,"keyboard":true},
+ *   "schemes":[{"id":"orig","label":"原计划"},{"id":"opt","label":"优化方案"}],
+ *   "weeks":["W1","W2","W3","W4","W5"],
+ *   "dows":["周一","周二","周三","周四","周五"],
+ *   "quality_tiers":[{"id":"ok","label":"通过","color":"#188038"},{"id":"minor","label":"轻错漏","color":"#e8710a"},{"id":"major","label":"重错漏","color":"#d93025"}],
+ *   "color_modes":["quality","week"],
+ *   "freshness_text":"数据截至：模拟数据（演示口径）"
+ * }
+ * OBLIGATIONS（替换后）：{"obligation-scheme-consistency":{"necessity":"MUST","phase":"render","scope":"schemes 聚合口径"}}
+ * TASK_META（替换后）：{"risk_level":"MEDIUM","permission_note":"需要片区督导角色","generator_version":"ainie_generate.py v1.2.0"}
+ */
+(function(){
+"use strict";
+/* ---------- 防御式规范化：模板必须容忍字段缺省 ---------- */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s===null||s===undefined?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+var CFG=SPEC_CONFIG||{},META=TASK_META||{},OBL=OBLIGATIONS||{};
+/* UI_BASE_SPEC token consumption (single source of truth; schema: shared/ui/ui_base_spec.json) */
+(function () {
+  const ub = CFG.ui_base;
+  if (!ub || !ub.tokens) return;
+  const tk = ub.tokens, c = tk.color || {}, ty = tk.typography || {}, sp = tk.spacing || {};
+  const r = document.documentElement.style;
+  r.setProperty("--ui-page-bg", c.page_bg || "#F7F9FC");
+  r.setProperty("--ui-surface", c.surface || "#FFFFFF");
+  r.setProperty("--ui-border", c.border_default || "#E4E7EC");
+  r.setProperty("--ui-text", c.text_primary || "#101828");
+  r.setProperty("--ui-text-2", c.text_secondary || "#667085");
+  r.setProperty("--ui-primary", c.primary || "#175CD3");
+  r.setProperty("--ui-sel-bg", c.primary_selected_bg || "#E8F1FB");
+  r.setProperty("--ui-sel-border", c.primary_selected_border || "#B2CCFF");
+  r.setProperty("--ui-body-min-px", String(ty.body_min_px || 13));
+  document.body.style.background = "var(--ui-page-bg)";
+  document.body.style.color = "var(--ui-text)";
+  document.body.style.fontSize = "calc(var(--ui-body-min-px) + 1px)";
+  window.__UI_BASE_APPLIED = { spec: ub.spec_id + "@" + ub.version, vars: 9 };
+})();
+
+/* ── 设计标注引擎（辅助设计系统核心能力） ── */
+(function () {
+  const DR = CFG.design_rationale;
+  if (!DR || !DR.regions) return;
+  const idMap = {
+    "map-zone": "#map-zone", "scheme-verdict": ".scheme-verdict", "delta-rows": "#decision-card .crow",
+    "filter-bar": "#filter-bar", "route-banner": ".rday,#route-day-banner", "legend": "#legend",
+    "caliber-label": ".dmeta", "constraint-row": "#constraint-row,.constraint-status", "action-btn": ".btn-p"
+  };
+  let activePopover = null;
+  function toggle() {
+    const existing = document.querySelectorAll(".dr-badge");
+    if (existing.length) { existing.forEach(b => b.remove()); if (activePopover) { activePopover.remove(); activePopover = null; } return; }
+    DR.regions.forEach((r, i) => {
+      const sel = idMap[r.id];
+      const el = sel ? document.querySelector(sel) : null;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const badge = document.createElement("div");
+      badge.className = "dr-badge";
+      badge.textContent = String(i + 1);
+      badge.style.left = (rect.right + 4) + "px";
+      badge.style.top = (rect.top + 4) + "px";
+      badge.title = r.short;
+      badge.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (activePopover) activePopover.remove();
+        const pop = document.createElement("div");
+        pop.className = "dr-popover";
+        pop.innerHTML = '<span class="dr-close">✕</span>'
+          + '<div class="dr-what">' + esc(r.short) + '：' + esc(r.what) + '</div>'
+          + '<div class="dr-why">' + esc(r.why) + '</div>'
+          + '<div class="dr-law">📖 ' + esc(r.law) + '</div>'
+          + '<div class="dr-measured">📏 ' + esc(r.measured) + '</div>';
+        pop.style.left = Math.min(rect.left, window.innerWidth - 340) + "px";
+        pop.style.top = (rect.bottom + 8) + "px";
+        document.body.appendChild(pop);
+        activePopover = pop;
+        pop.querySelector(".dr-close").addEventListener("click", function () { pop.remove(); activePopover = null; });
+      });
+      document.body.appendChild(badge);
+    });
+  }
+  const toggleBtn = document.createElement("div");
+  toggleBtn.className = "dr-toggle";
+  toggleBtn.innerHTML = "🏷 设计标注";
+  toggleBtn.addEventListener("click", toggle);
+  document.body.appendChild(toggleBtn);
+  document.addEventListener("click", function (e) {
+    if (activePopover && !activePopover.contains(e.target) && !e.target.classList.contains("dr-badge")) {
+      activePopover.remove(); activePopover = null;
+    }
+  });
+})();
+
+var FLAGS=CFG.flags||{};
+/* 6 状态：本档无 review 门禁 */
+var DEFAULT_STATES={loading:"panel-load",normal:"panel-map",empty:"panel-empty",validation_error:"panel-errors",permission_blocked:"panel-permission",success:"panel-success"};
+var STATES={};
+Object.keys(DEFAULT_STATES).forEach(function(k){STATES[k]=(CFG.states&&CFG.states[k])||DEFAULT_STATES[k];});
+var SCHEMES=(Array.isArray(CFG.schemes)&&CFG.schemes.length?CFG.schemes:[{id:"orig",label:"原计划"},{id:"opt",label:"优化方案"}]).map(function(s,i){
+ s=s||{};return {id:s.id||("scheme-"+(i+1)),label:s.label||s.id||("方案"+(i+1))};
+});
+var WEEKS=(Array.isArray(CFG.weeks)&&CFG.weeks.length?CFG.weeks:["W1","W2","W3","W4","W5"]).map(String);
+var DOWS=(Array.isArray(CFG.dows)&&CFG.dows.length?CFG.dows:["周一","周二","周三","周四","周五"]).map(String);
+var TIERS=(Array.isArray(CFG.quality_tiers)&&CFG.quality_tiers.length?CFG.quality_tiers:[{id:"ok",label:"通过",color:"#188038"},{id:"minor",label:"轻错漏",color:"#e8710a"},{id:"major",label:"重错漏",color:"#d93025"}]).map(function(t,i){
+ t=t||{};return {id:t.id||("tier-"+(i+1)),label:t.label||t.id||("分层"+(i+1)),color:t.color||"#98A2B3"};
+});
+var CBLIST=(Array.isArray(CFG.color_modes)&&CFG.color_modes.length?CFG.color_modes:["quality","week"]);
+var CB_LABEL={quality:"质量分层",week:"周次"};
+/* 数据色板：周次中等饱和五色（UI 结构色与数据色两层分离） */
+var WEEK_COLORS=["#2E90FA","#E5484D","#12B76A","#9E77ED","#F79009"]; /* W1–W5 */
+var TIER_COLOR={};
+TIERS.forEach(function(t){TIER_COLOR[t.id]=t.color;});
+var RECOMMEND_RULE_TEXT="推荐规则（声明口径）：总里程更低者胜出；若其重错漏数更高，则改推另一方案；两项均持平则为持平。由 schemeAgg 从同一 DATA 实时推导，无硬编码。";
+var BUSINESS_TITLE=CFG.business_title||META.title||"拜访规划方案对比";
+var REGION_LABEL=CFG.region_label||"芜湖口径";
+var FRESH_DEFAULT="数据截至：模拟数据（演示口径）";
+
+var params=new URLSearchParams(location.search);
+var mode=(params.get("mode")||"DEMO").toUpperCase();
+var initVariant=(params.get("variant")||"B").toUpperCase();
+var initState=params.get("state")||"normal";
+var DEBUG=(mode==="TEST")||(params.get("debug")==="1"); /* Harness 调试条与审计抽屉门控 */
+
+/* ---------- 内联 DATA：种子化 PRNG（mulberry32）确定性生成；口径一致的唯一数据源 ----------
+   任务书口径对齐：精确 21 个工作日组合、精确 116 次拜访（120 家名录门店中恰 4 家无排访） */
+function mulberry32(seed){
+ var a=seed>>>0;
+ return function(){
+  a|=0;a=a+0x6D2B79F5|0;
+  var t=Math.imul(a^a>>>15,1|a);
+  t=t+Math.imul(t^t>>>7,61|t)^t;
+  return ((t^t>>>14)>>>0)/4294967296;
+ };
+}
+function r1(n){return Math.round(n*10)/10;}
+function r4(n){return Math.round(n*10000)/10000;}
+/* 工作日槽位表（RC2.3 起模块级：路线模式日锁定使用同一份槽位口径） */
+var EXCLUDED_SLOTS=[4,10,16,22];          /* 25 全组合剔除 4 个确定性空槽 → 精确 21 个工作日组合 */
+var OCCUPIED_SLOTS=[];
+for(var wI=0;wI<5;wI++){
+ for(var dI=0;dI<5;dI++){
+  var idx=wI*5+dI;
+  if(EXCLUDED_SLOTS.indexOf(idx)<0)OCCUPIED_SLOTS.push({week:WEEKS[wI],dow:DOWS[dI]});
+ }
+}
+var DATA=(function(){
+ var SEED=20261109,rnd=mulberry32(SEED);
+ /* 城市结构：门店按真实城市形态聚集——中心城区高密 + 沿江带 + 外围稀疏，
+    而非均匀随机撒点（业务可信感的关键：密度梯度＝城市，均匀＝随机数） */
+ var CLUSTERS=[
+  {name:"镜湖",lat:31.340,lng:118.375,sd:0.020,w:0.30},   /* 中心城区：最高密度 */
+  {name:"弋江",lat:31.295,lng:118.395,sd:0.026,w:0.22},   /* 城南次中心 */
+  {name:"滨江",lat:31.375,lng:118.330,sd:0.018,w:0.16},   /* 沿江商业带 */
+  {name:"鸠江",lat:31.415,lng:118.430,sd:0.030,w:0.14},   /* 城东开发区 */
+  {name:"三山",lat:31.255,lng:118.290,sd:0.034,w:0.10},   /* 外围 */
+  {name:"经开",lat:31.440,lng:118.480,sd:0.038,w:0.08}    /* 远郊 */
+ ];
+ function gauss(){var u=1-rnd(),v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+ function pickCluster(){var r=rnd(),acc=0;for(var k=0;k<CLUSTERS.length;k++){acc+=CLUSTERS[k].w;if(r<=acc)return CLUSTERS[k];}return CLUSTERS[0];}
+ var N=120,stores=[],visits=[];
+ var NO_VISIT_MOD=30,NO_VISIT_REM=7;      /* i%30===7 → 恰 4 家名录店无排访（120−4=116 次拜访） */
+ for(var i=0;i<N;i++){
+  var q=rnd(),cl=pickCluster();
+  var lat=Math.min(31.492,Math.max(31.208,cl.lat+gauss()*cl.sd));
+  var lng=Math.min(118.542,Math.max(118.208,cl.lng+gauss()*cl.sd*1.3));
+  stores.push({
+   id:"S"+String(i+1).padStart(3,"0"),
+   name:cl.name+"门店"+String(i+1).padStart(3,"0"),
+   lat:r4(lat),lng:r4(lng),
+   quality:(q<0.70?"ok":(q<0.90?"minor":"major")),
+   week:"",dow:""
+  });
+ }
+ var vi=0;
+ stores.forEach(function(st,si){
+  if(si%NO_VISIT_MOD===NO_VISIT_REM)return; /* 无排访：week/dow 留空，任一筛选下自动隐藏 */
+  var slot=OCCUPIED_SLOTS[vi%OCCUPIED_SLOTS.length]; /* 轮转铺满 → 21 槽全部命中 */
+  vi+=1;
+  st.week=slot.week;st.dow=slot.dow;
+  var base=2+rnd()*18;
+  visits.push({
+   store_id:st.id,
+   km_orig:r1(base),                        /* 原计划里程 */
+   km_opt:r1(base*(0.72+rnd()*0.18)),       /* 优化方案里程（普遍更短） */
+   repaired:(st.quality!=="ok"&&rnd()<0.45) /* 仅进优化方案指标口径；地图着色一律 RAW */
+  });
+ });
+ return {stores:stores,visits:visits,meta:{seed:SEED,store_count:N,visit_count:visits.length,occupied_slots:OCCUPIED_SLOTS.length,lat_range:[31.2,31.5],lng_range:[118.2,118.55],generated_by:"mapdash-template-seeded-prng"}};
+})();
+var STORE_BY_ID={},VISIT_BY_STORE={};
+DATA.stores.forEach(function(st){STORE_BY_ID[st.id]=st;});
+DATA.visits.forEach(function(v){VISIT_BY_STORE[v.store_id]=v;});
+
+/* ---------- 会话状态 ---------- */
+var S={mode:mode,variant:initVariant==="A"?"A":"B",state:"normal",scheme:SCHEMES[0].id,week:"all",dow:"all",cb:CBLIST[0],view:"single",mapmode:"dots",seq:0,events:[]};
+var AGG={};
+var t0=performance.now(),startUtc=new Date().toISOString();
+
+/* ---------- 反例档贴数常量（仅 Variant A 使用；Variant B 一律从 DATA 推导）
+   贴数为旧口径残影（25 天/120 次），与任务书口径（21 天/116 次）刻意不一致 ---------- */
+var STICKY_RANGESUM={days:"25 天",visits:"120 次",km:"1245.0",major:"9 件"};/* Variant A 反例：汇总为硬编码贴数（sticky），从不引用 DATA，筛选/切案后永不重算 */
+var STICKY_METRICS={orig_km:"1245.0 km",opt_km:"998.2 km",orig_max:"66.8 km",opt_max:"58.2 km",orig_range:"5–6 店/日",opt_range:"5–6 店/日"};/* Variant A 反例：方案指标整表为粘贴静态值，与 DATA 零关联 */
+
+/* ---------- 遥测内核（事件枚举与首档一致：10 项） ---------- */
+function rec(type,comp,status,extra){
+ S.seq+=1;
+ var e={seq:S.seq,event_id:"ev-"+String(S.seq).padStart(4,"0"),event_type:type,event_source:(extra&&extra.source)||"USER",t_rel_ms:Math.max(0,Math.round(performance.now()-t0)),state_id:S.state,component_id:comp,result_status:status||"OBSERVED"};
+ if(extra){if(extra.previous_state_id)e.previous_state_id=extra.previous_state_id;if(extra.evidence_id)e.evidence_id=extra.evidence_id;}
+ S.events.push(e);hudRefresh();return e;
+}
+function hudRefresh(){
+ var g=function(id,txt){var el=$(id);if(el)el.textContent=txt;};
+ g("hud-week","周: "+(S.week==="all"?"全部":S.week));
+ g("hud-visits","命中拜访 "+filteredVisits().length);
+ g("hud-cb","着色: "+(CB_LABEL[S.cb]||S.cb));
+ g("hud-events","事件 "+S.events.length);
+}
+function liveStatus(msg){var ls=$("live-status");if(ls)ls.textContent=msg;}
+
+/* ---------- 口径一致核心：同一份 DATA 推导两案全部聚合 ---------- */
+function filteredVisits(){
+ return DATA.visits.filter(function(v){
+  var st=STORE_BY_ID[v.store_id];if(!st)return false;
+  return (S.week==="all"||st.week===S.week)&&(S.dow==="all"||st.dow===S.dow);
+ });
+}
+function effQualityOpt(v){
+ /* repaired 仅在优化方案的指标口径生效；地图着色一律用 RAW store.quality */
+ var st=v?STORE_BY_ID[v.store_id]:null;
+ if(v&&v.repaired&&st&&st.quality!=="ok")return "ok";
+ return st?st.quality:"ok";
+}
+function schemeAgg(scheme,visits){
+ var kmKey=(scheme==="opt")?"km_opt":"km_orig";
+ var byDay={},total=0,major=0;
+ visits.forEach(function(v){
+  var st=STORE_BY_ID[v.store_id];if(!st)return;
+  var km=v[kmKey];total+=km;
+  var day=st.week+"|"+st.dow;
+  if(!byDay[day])byDay[day]={km:0,n:0};
+  byDay[day].km+=km;byDay[day].n+=1;
+  var q=(scheme==="opt")?effQualityOpt(v):st.quality;
+  if(q==="major")major+=1;
+ });
+ var days=Object.keys(byDay);
+ var maxKm=0,minN=Infinity,maxN=0;
+ days.forEach(function(d){maxKm=Math.max(maxKm,byDay[d].km);minN=Math.min(minN,byDay[d].n);maxN=Math.max(maxN,byDay[d].n);});
+ return {total_km:total,max_day_km:maxKm,min_day_stores:days.length?minN:0,max_day_stores:maxN,days:days.length,visit_count:visits.length,major_count:major};
+}
+function computeAgg(){
+ AGG={};
+ SCHEMES.forEach(function(s){AGG[s.id]=schemeAgg(s.id,filteredVisits());});
+}
+function computeRecommend(){
+ /* 声明式推荐规则：总里程更低者胜出；若其重错漏数更高，则改推另一方案；两项均持平则为持平。
+    返回 {winner, other}（scheme id），由调用方组装结论文本与 data-recommend。 */
+ var ids=SCHEMES.map(function(s){return s.id;});
+ if(ids.length<2||!AGG[ids[0]]||!AGG[ids[1]])return null;
+ var a=AGG[ids[0]],b=AGG[ids[1]];
+ var w=(b.total_km<a.total_km)?ids[1]:ids[0];
+ var o=(w===ids[0])?ids[1]:ids[0];
+ if(AGG[w].major_count>AGG[o].major_count){var t=w;w=o;o=t;}
+ if(AGG[w].total_km===AGG[o].total_km&&AGG[w].major_count===AGG[o].major_count)return {winner:null,other:null};
+ return {winner:w,other:o};
+}
+function fmtKm(n){return n.toFixed(1)+" km";}
+function schemeLabel(id){var lab="—";SCHEMES.forEach(function(s){if(s.id===id)lab=s.label;});return lab;}
+
+/* ---------- 状态机 ---------- */
+function renderState(st,src){
+ if(!STATES[st])return;
+ var prev=S.state;S.state=st;
+ var lb=$("lb-state");if(lb)lb.textContent=st;
+ document.querySelectorAll("[data-sb]").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-sb")===st);});
+ Object.keys(STATES).forEach(function(k){
+  var el=$(STATES[k]);if(!el)return;
+  var show=(k===st)||(k==="normal"&&st==="validation_error");
+  el.classList.toggle("hidden",!show);
+ });
+ rec("state_enter",STATES[st]||"panel-map","OBSERVED",{source:src||"USER",previous_state_id:prev});
+ hudRefresh();
+}
+function errSummary(list){
+ var ul=$("err-list");if(!ul)return;
+ ul.innerHTML="";
+ list.forEach(function(e){
+  var li=document.createElement("li");
+  var a=document.createElement("a");a.href="#"+e.t;a.textContent=e.m;
+  a.addEventListener("click",function(ev){ev.preventDefault();var el=document.getElementById(e.t);if(el){if(el.focus)el.focus();el.scrollIntoView({behavior:"smooth",block:"center"});}});
+  li.appendChild(a);ul.appendChild(li);
+ });
+}
+function applyFilterState(){
+ /* 空筛选结果 → 经状态机进入空态；恢复命中 → 回正常态 */
+ if(filteredVisits().length===0){renderState("empty","USER");}
+ else if(S.state==="empty"){renderState("normal","USER");}
+}
+
+/* ---------- 配置驱动 HTML 构建 ---------- */
+function projX(lng){return Math.round(((lng-118.2)/0.35)*940+30);}
+function projY(lat){return Math.round(((31.5-lat)/0.3)*380+30);}
+function circleHTML(st){
+ var nv=(st.week==="");
+ var title=nv?("未排访｜"+st.name):(st.name+"｜"+st.week+" "+st.dow);
+ return "<circle class=\"store-pt\" data-store=\""+esc(st.id)+"\" data-visit=\""+(nv?"0":"1")+"\" data-week=\""+esc(st.week)+"\" data-dow=\""+esc(st.dow)+"\" data-quality=\""+esc(st.quality)+"\" cx=\""+projX(st.lng)+"\" cy=\""+projY(st.lat)+"\" r=\"4\" fill=\""+(nv?"#98A2B3":"#5f6368")+"\"><title>"+esc(title)+"</title></circle>";
+}
+function buildMap(){
+ var host=$("map-points"),hostB=$("map-points-b");
+ var html="";
+ DATA.stores.forEach(function(st){html+=circleHTML(st);});
+ if(host)host.innerHTML=html;
+ if(hostB)hostB.innerHTML=html;
+}
+/* 地图着色：quality 模式一律 RAW store.quality（repaired 不上图）；week 模式按周次色板 */
+function colorFor(st){
+ if(S.cb==="quality")return TIER_COLOR[st.quality]||"#98A2B3";
+ var i=WEEKS.indexOf(st.week);
+ return WEEK_COLORS[(i<0?0:i)%WEEK_COLORS.length];
+}
+/* 对比模式右图：优化方案口径着色（repaired 生效），供"错漏修复前后"对照 */
+function colorForB(st){
+ if(S.cb==="quality")return TIER_COLOR[effQualityOpt(VISIT_BY_STORE[st.id])]||"#98A2B3";
+ var i=WEEKS.indexOf(st.week);
+ return WEEK_COLORS[(i<0?0:i)%WEEK_COLORS.length];
+}
+function applyFills(containerId,colorFn){
+ var pts=document.querySelectorAll("#"+containerId+" circle.store-pt");
+ var r=(S.mapmode==="route")?"8":((S.view==="compare")?"7":"4"); /* 路线模式当日点 8px；对比 6；单图 4 */
+ Array.prototype.forEach.call(pts,function(c){
+  var st=STORE_BY_ID[c.getAttribute("data-store")];if(!st)return;
+  var vis=(S.mapmode==="route")
+   ?(st.week===S.week&&st.dow===S.dow) /* 路线模式只显示当日门店 */
+   :((S.week==="all"||st.week===S.week)&&(S.dow==="all"||st.dow===S.dow));
+  c.setAttribute("visibility",vis?"visible":"hidden");
+  c.setAttribute("fill",colorFn(st));
+  c.setAttribute("r",r);
+ });
+}
+function updateMap(){
+ applyFills("map-points",colorFor); /* 主图/左图：原计划口径（RAW） */
+}
+function updateMapB(){
+ if(S.view!=="compare")return;
+ applyFills("map-points-b",colorForB); /* 右图：优化方案口径（repaired 生效） */
+}
+function updateDim(){
+ /* 双图时非激活层 opacity 0.85（0.85–0.95 区间）：非当前选中方案的那张图降透明 */
+ var a=$("map-svg"),b=$("map-svg-b");
+ if(!a||!b)return;
+ var ids=SCHEMES.map(function(s){return s.id;});
+ if(S.view!=="compare"||ids.length<2){a.classList.remove("dim");b.classList.remove("dim");return;}
+ if(S.scheme===ids[0]){a.classList.remove("dim");b.classList.add("dim");}
+ else{a.classList.add("dim");b.classList.remove("dim");}
+}
+function updateViewModeDom(){
+ var wrap=$("map-wrap"),cellB=$("mapcell-b"),ba=$("map-badge-a"),bb=$("map-badge-b");
+ var on=(S.view==="compare");
+ if(wrap)wrap.classList.toggle("compare",on);
+ if(cellB)cellB.classList.toggle("hidden",!on);
+ if(ba)ba.classList.toggle("hidden",!on);
+ if(bb)bb.classList.toggle("hidden",!on);
+}
+/* ---------- 拜访路线层（RC2.4 重做 · RC2.7 包2 配色语义分离：单日可追踪，polylines 总数任何状态 ≤4） ----------
+   路线=选中工作日、按 visits 顺序连接门店的 polyline；里程取 DATA.visits 的 km_orig/km_opt。
+   原计划 #64748B 虚线 / 优化方案 #2563EB 实线（颜色+线型双编码）；2.5px / opacity 0.95。
+   红橙绿只留给门店质量分层。非选中路线不渲染（默认隐藏）；polyline <title> 提供门店序号与里程悬停信息。 */
+function SCHEME_COLOR(id){return id==="orig"?"#64748B":(id==="opt"?"#2563EB":"#175CD3");} /* RC2.7-包2：灰蓝虚线/蓝实线，红橙绿仅留给门店质量 */
+function dayRouteHTML(schemeId){
+ var kmKey=(schemeId==="opt")?"km_opt":"km_orig";
+ var pts=[],dayKm=0,seq=[];
+ DATA.visits.forEach(function(v){
+  var st=STORE_BY_ID[v.store_id];if(!st)return;
+  if(st.week!==S.week||st.dow!==S.dow)return;
+  pts.push(projX(st.lng)+","+projY(st.lat));
+  dayKm+=v[kmKey];
+  seq.push(st.id);
+ });
+ if(!pts.length)return "";
+ var color=SCHEME_COLOR(schemeId);
+ var dash=(schemeId==="orig")?" stroke-dasharray=\"9 6\"":"";
+ /* RC2.7-包2：沿线访问序号 1..N（起点圆形/终点方形异形标记）；日里程与差值移至地图标题栏，图内不再重复 */
+ var stops="";
+ pts.forEach(function(p,idx){
+  var xy=p.split(",");
+  var x=xy[0],y=parseInt(xy[1],10);
+  var num=(idx===0)?"1":((idx===pts.length-1)?String(pts.length):String(idx+1));
+  var shape=(idx===0)
+   ?("<circle class=\"route-stop start\" cx=\""+x+"\" cy=\""+y+"\" r=\"9\" fill=\"#FFFFFF\" stroke=\"#98A2B3\" stroke-width=\"1\"/>")
+   :((idx===pts.length-1)
+    ?("<rect class=\"route-stop end\" x=\""+(x-9)+"\" y=\""+(y-9)+"\" width=\"18\" height=\"18\" fill=\"#FFFFFF\" stroke=\""+color+"\" stroke-width=\"1.5\"/>")
+    :("<circle class=\"route-stop mid\" cx=\""+x+"\" cy=\""+y+"\" r=\"9\" fill=\"#FFFFFF\" stroke=\"#98A2B3\" stroke-width=\"1\"/>"));
+  stops+=shape+"<text class=\"route-stop-n\" x=\""+x+"\" y=\""+(y+3)+"\" font-size=\"11\" font-weight=\"700\" fill=\"#1E293B\" stroke=\"#FFFFFF\" stroke-width=\"3\" paint-order=\"stroke\" text-anchor=\"middle\">"+num+"</text>";
+ });
+ return "<g class=\"route-day\" data-scheme=\""+schemeId+"\" data-week=\""+esc(S.week)+"\" data-dow=\""+esc(S.dow)+"\" data-km=\""+dayKm.toFixed(1)+"\">"
+  +"<polyline class=\"route-line\" points=\""+pts.join(" ")+"\" fill=\"none\" stroke=\""+color+"\" stroke-width=\"2.5\" stroke-opacity=\"0.95\""+dash+" stroke-linecap=\"round\" stroke-linejoin=\"round\"><title>"+esc("顺序连线示意，非道路导航｜"+S.week+" "+S.dow+"｜"+seq.join(" → ")+"｜"+schemeLabel(schemeId)+" "+dayKm.toFixed(1)+" km")+"</title></polyline>"
+  +stops+"</g>";
+}
+function updateRouteLayers(){
+ var on=(S.mapmode==="route");
+ var gA=$("route-layer"),gB=$("route-layer-b");
+ if(!on){
+  if(gA)gA.classList.add("hidden");
+  if(gB)gB.classList.add("hidden");
+  updateRouteSummary();
+  return;
+ }
+ var dayKey=S.week+"|"+S.dow;
+ if(S.view==="compare"){
+  /* 左图=原计划一条，右图=优化方案一条（同一日、同一地理尺度） */
+  if(gA){
+   if(gA.getAttribute("data-key")!=="orig@"+dayKey){
+    gA.innerHTML=dayRouteHTML(SCHEMES[0]?SCHEMES[0].id:"orig");
+    gA.setAttribute("data-key","orig@"+dayKey);
+    gA.setAttribute("data-scheme",SCHEMES[0]?SCHEMES[0].id:"orig");
+   }
+   gA.classList.remove("hidden");
+  }
+  if(gB&&SCHEMES[1]){
+   if(gB.getAttribute("data-key")!=="opt@"+dayKey){
+    gB.innerHTML=dayRouteHTML(SCHEMES[1].id);
+    gB.setAttribute("data-key","opt@"+dayKey);
+    gB.setAttribute("data-scheme",SCHEMES[1].id);
+   }
+   gB.classList.remove("hidden");
+  }
+ }else{
+  /* 单图双线并列：原计划虚线 + 优化方案实线，同一次选中日更新两线 */
+  if(gA){
+   if(gA.getAttribute("data-key")!=="both@"+dayKey){
+    gA.innerHTML=dayRouteHTML(SCHEMES[0]?SCHEMES[0].id:"orig")+dayRouteHTML(SCHEMES[1]?SCHEMES[1].id:"opt");
+    gA.setAttribute("data-key","both@"+dayKey);
+    gA.setAttribute("data-scheme","orig+opt");
+   }
+   gA.classList.remove("hidden");
+  }
+  if(gB)gB.classList.add("hidden");
+ }
+ updateRouteSummary();
+}
+function updateRouteSummary(){
+ /* RC2.5-P1/P3：锁日显著标注 + 日汇总条仅承载『单日降幅』，与决策卡口径分离 */
+ var el=$("route-day-summary"),bn=$("route-day-banner");
+ var on=(S.mapmode==="route");
+ if(el)el.classList.toggle("hidden",!on);
+ if(bn)bn.classList.toggle("hidden",!on);
+ var od=$("route-order");
+ if(od)od.classList.toggle("hidden",!on);
+ if(!on){
+  if(el)el.textContent="";
+  if(bn)bn.textContent="";
+  updateRouteOrder();
+  return;
+ }
+ if(bn)bn.textContent="当前视图："+(S.week==="all"?"全部":S.week)+"·"+(S.dow==="all"?"全部":S.dow)+"（仅展示所选日，非全周期）";
+ var ids=SCHEMES.map(function(s){return s.id;});
+ var sums={};
+ ids.forEach(function(id){sums[id]=0;});
+ DATA.visits.forEach(function(v){
+  var st=STORE_BY_ID[v.store_id];if(!st)return;
+  if(st.week!==S.week||st.dow!==S.dow)return;
+  ids.forEach(function(id){sums[id]+=(id==="opt")?v.km_opt:v.km_orig;});
+ });
+ if(ids.length<2||!isFinite(sums[ids[0]])||!isFinite(sums[ids[1]])){el.textContent="—";updateRouteOrder();return;}
+ var a=sums[ids[0]],b=sums[ids[1]];
+ var pct=(a>0)?((1-b/a)*100):0;
+ var sign=(pct>=0)?"-":"+";
+ el.textContent=schemeLabel(ids[0])+" vs "+schemeLabel(ids[1])+"（单日降幅 "+sign+Math.abs(pct).toFixed(1)+"%）";
+ updateRouteOrder();
+}
+function updateRouteOrder(){
+ /* RC2.5-P2：拜访顺序键盘可达列表（polyline title 之外的通道）；顺序与 km 全部由 DATA 重算，与地图路线一致 */
+ var list=$("route-order-list");
+ if(!list)return;
+ if(S.mapmode!=="route"){list.innerHTML="";return;}
+ var items="",n=0;
+ DATA.visits.forEach(function(v){
+  var st=STORE_BY_ID[v.store_id];if(!st)return;
+  if(st.week!==S.week||st.dow!==S.dow)return;
+  n+=1;
+  items+="<li data-store=\""+esc(st.id)+"\">"+n+". "+esc(st.id)+" "+esc(st.name)+"｜本段 km：原 "+v.km_orig.toFixed(1)+" / 优 "+v.km_opt.toFixed(1)+"</li>";
+ });
+ list.innerHTML=items||"<li>（当日无拜访记录）</li>";
+}
+function updateMapCardTitle(){
+ var t=$("map-card-title");
+ if(t)t.textContent=(S.mapmode==="route")?(S.view==="compare"?"拜访路线（原计划 vs 优化方案）":"拜访路线（当前日 · 双方案）"):"门店分布";
+ var sv=$("map-svg");
+ if(sv)sv.setAttribute("aria-label",(S.mapmode==="route")?"拜访路线示意图：按选中工作日连接门店的方案顺序连线（非道路导航线路）":"门店分布图：每个圆点代表一家门店，颜色随当前着色模式与筛选联动");
+}
+function applySharedViewBox(){
+ /* RC2.7-包2：两图同一 viewBox 共享视域（fitBounds 按当前有效数据适配，7% 内边距，处于 6–8% 区间）——方案间视域不漂移 */
+ var svgs=[];
+ var a=$("map-svg"),b=$("map-svg-b");
+ if(a)svgs.push(a);
+ if(b)svgs.push(b);
+ if(!svgs.length)return;
+ var minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity,n=0;
+ Array.prototype.forEach.call(document.querySelectorAll("#map-points circle.store-pt"),function(c){
+  if(c.getAttribute("visibility")==="hidden")return;
+  var x=parseFloat(c.getAttribute("cx")),y=parseFloat(c.getAttribute("cy"));
+  n+=1;
+  if(x<minX)minX=x;
+  if(x>maxX)maxX=x;
+  if(y<minY)minY=y;
+  if(y>maxY)maxY=y;
+ });
+ var vb="0 0 1000 1000";
+ if(n>0&&isFinite(minX)){
+  var pad=0.07;
+  var w=Math.max(maxX-minX,140),h=Math.max(maxY-minY,140);
+  var px=w*pad,py=h*pad;
+  vb=(minX-px)+" "+(minY-py)+" "+(w+2*px)+" "+(h+2*py);
+ }
+ svgs.forEach(function(s){s.setAttribute("viewBox",vb);});
+}
+function updateLegend(){
+ /* 图例计数 = 主图区 (#map-points) 可见标记的实际 fill 属性统计 → 图例计数==可见色计数 严格相等 */
+ var host=$("legend");if(!host)return;
+ var tally={};
+ Array.prototype.forEach.call(document.querySelectorAll("#map-points circle.store-pt"),function(c){
+  if(c.getAttribute("visibility")==="hidden")return;
+  /* RC2.6-U2: route 模式端点标记无 data-visit 亦计入——图例计数==可见标记严格相等 */
+  var f=c.getAttribute("fill");
+  tally[f]=(tally[f]||0)+1;
+ });
+ var rows=[];
+ if(S.cb==="quality"){
+  TIERS.forEach(function(t){rows.push({color:t.color,label:t.label,count:tally[t.color]||0});});
+ }else{
+  WEEKS.forEach(function(w,i){rows.push({color:WEEK_COLORS[i%WEEK_COLORS.length],label:w,count:tally[WEEK_COLORS[i%WEEK_COLORS.length]]||0});});
+ }
+ var html=rows.map(function(r){
+  return "<div class=\"lgd\"><span class=\"swatch\" aria-hidden=\"true\" style=\"background:"+r.color+"\"></span><span class=\"lgd-label\">"+esc(r.label)+"</span><span class=\"lgd-count\">"+r.count+"</span></div>";
+ }).join("");
+ host.innerHTML=html;
+ host.setAttribute("aria-label","图例（当前着色："+(S.cb==="quality"?"质量分层":"周次")+"；计数=主图可见标记实际填充色统计）");
+}
+function updateSchemeMetrics(){
+ var host=$("scheme-metrics-body");if(!host)return;
+ if(S.variant==="A"){host.innerHTML=stickyMetricsHTML();return;}
+ var rows=[
+  ["total_km","总距离",function(a){return fmtKm(a.total_km);}],
+  ["max_day_km","单日最大距离",function(a){return fmtKm(a.max_day_km);}],
+  ["day_range","每日门店数范围",function(a){return a.min_day_stores+"–"+a.max_day_stores+" 店/日";}]
+ ];
+ var html="<tr><th>指标</th>"+SCHEMES.map(function(s){return "<th>"+esc(s.label)+"</th>";}).join("")+"</tr>";
+ rows.forEach(function(r){
+  html+="<tr data-metric=\""+r[0]+"\"><th>"+r[1]+"</th>"+SCHEMES.map(function(s){return "<td>"+r[2](AGG[s.id])+"</td>";}).join("")+"</tr>";
+ });
+ host.innerHTML=html;
+}
+function stickyMetricsHTML(){
+ /* Variant A 反例：整表粘贴静态值 */
+ var m=STICKY_METRICS;
+ return "<tr><th>指标</th><th>"+esc(SCHEMES[0].label)+"</th><th>"+esc(SCHEMES[1]?SCHEMES[1].label:"—")+"</th></tr>"
+  +"<tr data-metric=\"total_km\"><th>总距离</th><td>"+m.orig_km+"</td><td>"+m.opt_km+"</td></tr>"
+  +"<tr data-metric=\"max_day_km\"><th>单日最大距离</th><td>"+m.orig_max+"</td><td>"+m.opt_max+"</td></tr>"
+  +"<tr data-metric=\"day_range\"><th>每日门店数范围</th><td>"+m.orig_range+"</td><td>"+m.opt_range+"</td></tr>";
+}
+function updateCaliberLabel(){
+ /* RC2.5: 口径分离——单日/全周期显式标注，不得混排 */
+ var d=document.querySelector(".dmeta");
+ if(d){
+  var single=(S.week!=="all"||S.dow!=="all");
+  var label=single?("口径："+(S.week==="all"?"":S.week)+((S.week!=="all"&&S.dow!=="all")?"·":"")+(S.dow==="all"?"":S.dow)+"（单日）"):"口径：全周期";
+  if(S.mapmode==="route")label+="｜路线仅展示所选日";
+  d.textContent=label;
+ }
+ var rs=$("rangesum");
+ if(rs){
+  var sc=document.getElementById("rs-scope");
+  if(!sc){sc=document.createElement("div");sc.id="rs-scope";sc.style.cssText="grid-column:1/-1;font-size:12px;line-height:18px;color:#667085;font-weight:400";rs.insertBefore(sc,rs.firstChild);}
+  sc.textContent=(S.week==="all"&&S.dow==="all")?"全周期汇总":((S.week==="all"?"":S.week)+"·"+(S.dow==="all"?"不限星期":S.dow)+" 单日汇总");
+ }
+ var kmItem=document.getElementById("ritem-km");
+ var mjItem=document.getElementById("ritem-major");
+ /* GPT round-3 P1：摘要卡只保留 工作日/拜访次数 辅助 KPI；总里程/重错漏由差值行与约束核验行唯一承载（两口径一致） */
+ if(kmItem)kmItem.classList.toggle("hidden",true);
+ if(mjItem)mjItem.classList.toggle("hidden",true);
+}
+function updateRangesum(){
+ updateCaliberLabel();
+ var d=$("rs-days"),v=$("rs-visits"),k=$("rs-km"),m=$("rs-major"),lab=$("rs-scheme");
+ if(!d||!v||!k||!m)return;
+ if(S.variant==="A"){
+  /* 反例：sticky 贴数（旧口径残影 25 天/120 次），永不重算 */
+  d.textContent=STICKY_RANGESUM.days;v.textContent=STICKY_RANGESUM.visits;
+  k.textContent=STICKY_RANGESUM.km;m.textContent=STICKY_RANGESUM.major;
+  if(lab)lab.textContent=schemeLabel(S.scheme);
+  return;
+ }
+ var a=AGG[S.scheme];if(!a)return;
+ k.textContent=a.total_km.toFixed(1);
+ d.textContent=a.days+" 天";
+ v.textContent=a.visit_count+" 次";
+ m.textContent=a.major_count+" 件";
+ if(lab)lab.textContent=schemeLabel(S.scheme);
+}
+function updateRecommend(){
+ var el=$("scheme-recommend");if(!el)return;
+ el.setAttribute("title",RECOMMEND_RULE_TEXT);
+ var r=computeRecommend();
+ var vd=$("scheme-verdict");
+ if(!r||!r.winner){
+  el.textContent="两案持平";
+  el.setAttribute("data-recommend","tie");
+  if(vd)vd.textContent="两案持平";
+  return;
+ }
+ var ca=AGG[r.winner],oa=AGG[r.other];
+ var cmp=ca.total_km<oa.total_km?"<":">";
+ /* RC2.7-包3：推荐结论唯一（verdict 行承载“推荐：X”）；规则细则降级为次级文本，不重复数字 */
+ el.textContent="规则细则详见悬停提示（明细区含完整解释）";
+ el.title="规则细则：总里程更低者胜出（"+cmp+"）；若其重错漏数更高则改推另一方案";
+ el.setAttribute("data-recommend",r.winner);
+ if(vd)vd.textContent="推荐："+schemeLabel(r.winner);
+}
+function updateConclusion(){
+ var dkm=$("delta-km"),dmax=$("delta-maxkm"),dmaj=$("delta-major"),note=$("conclusion-note"),dir=$("conclusion-dir");
+ var lk=$("delta-km-label"),lm=$("delta-maxkm-label"),l3=$("delta-major-label"),rowMax=$("delta-maxkm-row"),cc=$("constraint-check");
+ var ids=SCHEMES.map(function(s){return s.id;});
+ if(!dkm||!dmax||!dmaj||!note)return;
+ if(ids.length<2||!AGG[ids[0]]||!AGG[ids[1]])return;
+ var a=AGG[ids[0]],b=AGG[ids[1]];
+ /* RC2.7-包3：口径自适应主指标——单日口径隐藏“最大日负荷”（与当日总里程同值）并切换标签 */
+ var single=(S.week!=="all"&&S.dow!=="all");
+ var scopeLbl=single?"当日口径":"全周期";
+ if(lk)lk.textContent=single?"当日总里程":"全周期总里程";
+ if(lm)lm.textContent="最大日负荷";
+ if(rowMax)rowMax.classList.toggle("hidden",single);
+ if(l3)l3.textContent=single?"约束状态（重错漏）":"覆盖与异常（重错漏）";
+ dkm.textContent=a.total_km.toFixed(1)+" → "+b.total_km.toFixed(1)+" km";
+ dmax.textContent=a.max_day_km.toFixed(1)+" → "+b.max_day_km.toFixed(1)+" km";
+ dmaj.textContent=a.major_count+" → "+b.major_count+" 件";
+ /* RC2.7-包5：约束核验状态行（AGG 重算，无硬编码） */
+ if(cc){
+  var okLoad=b.max_day_stores<=a.max_day_stores;
+  var single=(S.week!=="all"||S.dow!=="all");
+  cc.textContent=single
+   ?(okLoad?"✓ 无新增超载":"⚠ 新增超载，不建议采用")
+   :("重错漏 "+a.major_count+"→"+b.major_count+(okLoad
+     ?" ✓ 无新增超载"
+     :" ⚠ 新增超载（单日最大门店数 "+a.max_day_stores+"→"+b.max_day_stores+"）"));
+ }
+ if(dir)dir.textContent="箭头方向："+schemeLabel(ids[0])+" → "+schemeLabel(ids[1]);
+ var r=computeRecommend();
+ if(!r||!r.winner){note.textContent="两案总里程与重错漏数均持平，可按现场资源任选。";return;}
+ var ca=AGG[r.winner],oa=AGG[r.other];
+ if(ca.total_km<oa.total_km){
+  note.textContent=schemeLabel(r.winner)+scopeLbl+"总里程更低，重错漏不增加。";
+ }else{
+  note.textContent=schemeLabel(r.winner)+scopeLbl+"重错漏更少（"+oa.major_count+"→"+ca.major_count+" 件），虽总里程略高仍予推荐。";
+ }
+}
+function updateAll(){
+ computeAgg();
+ updateSchemeMetrics();
+ updateRangesum();
+ updateRecommend();
+ updateConclusion();
+ updateMap();
+ updateMapB();
+ updateDim();
+ applySharedViewBox();
+ updateRouteLayers();
+ updateLegend(); /* 在着色/可见性更新之后统计，保证 图例计数==可见色计数 */
+ hudRefresh();
+}
+function renderSchemeTabs(){
+ var host=$("scheme-tabs");if(!host)return;
+ host.innerHTML=SCHEMES.map(function(s){
+  return "<span class=\"scheme-tab\" data-scheme=\""+esc(s.id)+"\" role=\"button\" tabindex=\"0\" aria-pressed=\"false\" onclick=\"MAPDASH.setScheme('"+esc(s.id)+"')\">"+esc(s.label)+"</span>";
+ }).join("");
+}
+function updateSchemeTabs(){
+ document.querySelectorAll(".scheme-tab").forEach(function(t){
+  var on=t.getAttribute("data-scheme")===S.scheme;
+  t.classList.toggle("active",on);
+  t.setAttribute("aria-pressed",on?"true":"false");
+ });
+}
+function chipHTML(attr,fn,val,label,active){
+ return "<span class=\"chip\" data-"+attr+"=\""+esc(val)+"\" role=\"button\" tabindex=\"0\" aria-pressed=\""+(active?"true":"false")+"\" onclick=\"MAPDASH."+fn+"('"+esc(val)+"')\">"+esc(label)+"</span>";
+}
+function renderFilterChips(){
+ var w=$("week-chips");
+ if(w){var h=chipHTML("week","setWeek","all","全部",S.week==="all");WEEKS.forEach(function(wk){h+=chipHTML("week","setWeek",wk,wk,S.week===wk);});w.innerHTML=h;}
+ var d=$("dow-chips");
+ if(d){var h2=chipHTML("dow","setDow","all","不限",S.dow==="all");DOWS.forEach(function(dw){h2+=chipHTML("dow","setDow",dw,dw,S.dow===dw);});d.innerHTML=h2;}
+ var c=$("cb-chips");
+ if(c){var h3="";CBLIST.forEach(function(cb){h3+=chipHTML("cb","setColorBy",cb,CB_LABEL[cb]||cb,S.cb===cb);});c.innerHTML=h3;}
+ var vc=$("view-chips");
+ if(vc){
+  var h4=chipHTML("view","setViewMode","single","单图",S.view==="single")+chipHTML("view","setViewMode","compare","对比",S.view==="compare");
+  vc.innerHTML=h4;
+ }
+ var mc=$("mode-chips");
+ if(mc){
+  var h5=chipHTML("mode","setMapMode","dots","门店分布",S.mapmode==="dots")+chipHTML("mode","setMapMode","route","拜访路线",S.mapmode==="route");
+  mc.innerHTML=h5;
+ }
+ if(SCHEMES.length<2){var cr=$("cmp-row");if(cr)cr.classList.add("hidden");}
+}
+function updateChipStates(){
+ document.querySelectorAll(".chip[data-week]").forEach(function(c){var on=c.getAttribute("data-week")===S.week;c.classList.toggle("active",on);c.setAttribute("aria-pressed",on?"true":"false");});
+ document.querySelectorAll(".chip[data-dow]").forEach(function(c){var on=c.getAttribute("data-dow")===S.dow;c.classList.toggle("active",on);c.setAttribute("aria-pressed",on?"true":"false");});
+ document.querySelectorAll(".chip[data-cb]").forEach(function(c){var on=c.getAttribute("data-cb")===S.cb;c.classList.toggle("active",on);c.setAttribute("aria-pressed",on?"true":"false");});
+ document.querySelectorAll(".chip[data-view]").forEach(function(c){var on=c.getAttribute("data-view")===S.view;c.classList.toggle("active",on);c.setAttribute("aria-pressed",on?"true":"false");});
+ document.querySelectorAll(".chip[data-mode]").forEach(function(c){var on=c.getAttribute("data-mode")===S.mapmode;c.classList.toggle("active",on);c.setAttribute("aria-pressed",on?"true":"false");});
+}
+function renderFreshness(){
+ var txt=CFG.freshness_text||FRESH_DEFAULT;
+ var sub=$("page-subtitle");
+ if(sub)sub.textContent=REGION_LABEL+"｜"+txt;
+ var b=$("freshness-badge");
+ if(!b)return;
+ if(FLAGS.freshness_label===false){b.classList.add("hidden");return;}
+ b.textContent=txt;
+}
+function renderHarness(){
+ var host=$("harness-states");if(!host)return;
+ Object.keys(STATES).forEach(function(k){
+  var b=document.createElement("button");
+  b.type="button";b.className="hbtn";b.setAttribute("data-sb",k);b.textContent=k;
+  b.addEventListener("click",function(){MAPDASH.forceState(k);});
+  host.appendChild(b);
+ });
+}
+function renderHeader(){
+ var t=$("page-title");if(t)t.textContent=BUSINESS_TITLE;
+ var mt=$("meta-task");if(mt)mt.textContent=CFG.task_id||"—";
+ var ms=$("meta-spec");if(ms)ms.textContent=CFG.spec_id||"—";
+ document.title=BUSINESS_TITLE;
+}
+function renderSuccess(){
+ var p=$(STATES.success)||$("panel-success");if(!p)return;
+ var a=AGG[S.scheme]||{days:0,visit_count:0,total_km:0,major_count:0};
+ p.innerHTML="<h2>排班预览已生成（模拟口径）</h2>"
+  +"<p>方案 <strong>"+esc(schemeLabel(S.scheme))+"</strong>｜周 "+esc(S.week==="all"?"全部":S.week)+"｜星期 "+esc(S.dow==="all"?"全部":S.dow)
+  +"｜工作日数 "+a.days+"｜拜访次数 "+a.visit_count+"｜总里程 "+fmtKm(a.total_km)+"｜重错漏数 "+a.major_count+"</p>"
+  +"<p class=\"hint\">仅模拟，不会实际派班；本页为演练环境，未触达生产系统；审计轨迹已封存于 SessionTrace。</p>"
+  +"<div style=\"display:flex;gap:8px;margin-top:8px\">"
+  +"<button type=\"button\" id=\"btn-success-download\" class=\"btn btn-p\" onclick=\"MAPDASH.downloadTrace()\">下载审计轨迹</button>"
+  +"<button type=\"button\" id=\"btn-success-reset\" class=\"btn btn-s\" onclick=\"MAPDASH.resetSession()\">重置演示</button></div>";
+}
+function renderFooter(){
+ var host=$("obligations-footer");
+ if(host){
+  var keys=Object.keys(OBL||{});
+  var items=keys.map(function(k){
+   var o=OBL[k]||{};
+   return "<li data-obligation=\""+esc(k)+"\"><code>"+esc(k)+"</code>｜必要性 <strong>"+esc(o.necessity||"—")+"</strong>｜阶段 "+esc(o.phase||"—")+"｜范围 "+esc(o.scope||"—")+"</li>";
+  }).join("");
+  host.innerHTML="<h2>义务合规清单（Obligations · 审计对照）</h2><ul class=\"oblist\">"+(items||"<li>（本任务未登记义务 — OBLIGATIONS 为空）</li>")+"</ul>";
+ }
+ var fg=$("footer-generated");
+ if(fg)fg.textContent="generated_by: "+(META.generator_version||"mapdash-template-v2")+"｜数据种子 "+DATA.meta.seed+"｜门店 "+DATA.meta.store_count+" 家｜拜访 "+DATA.meta.visit_count+" 次｜工作日组合 "+DATA.meta.occupied_slots+" 个（内联模拟数据）";
+}
+function applyFlagGates(){
+ if(FLAGS.scheme_compare===false){var z=$("scheme-zone");if(z)z.classList.add("hidden");}
+ if(FLAGS.legend_sync===false){var l=$("legend");if(l)l.classList.add("hidden");}
+ if(FLAGS.filter_sync===false){["week-row","dow-row"].forEach(function(id){var el=$(id);if(el)el.classList.add("hidden");});}
+}
+/* ---------- 状态保持：#s=<scheme>&w=<week|all>&cb=<mode>；hashchange 故意不监听 — 仅加载时恢复（load-only） ---------- */
+function writeHash(){
+ if(FLAGS.state_persistence===false||S.variant==="A")return; /* 反例：Variant A 无状态保持，刷新即回默认 */
+ try{location.hash="#s="+S.scheme+"&w="+S.week+"&cb="+S.cb;}catch(e){}
+}
+function restoreFromHash(){
+ if(FLAGS.state_persistence===false)return;
+ var h=location.hash||"";
+ if(h.charAt(0)==="#")h=h.slice(1);
+ if(!h)return;
+ var kv={};
+ h.split("&").forEach(function(p){var i=p.indexOf("=");if(i>0)kv[p.slice(0,i)]=p.slice(i+1);});
+ if(kv.s)SCHEMES.forEach(function(s){if(s.id===kv.s)S.scheme=s.id;});
+ if(kv.w&&(kv.w==="all"||WEEKS.indexOf(kv.w)>=0))S.week=kv.w;
+ if(kv.cb&&CBLIST.indexOf(kv.cb)>=0)S.cb=kv.cb;
+}
+/* ---------- 键盘可达（flags.keyboard；Variant A 反例：芯片被移除 tabindex/role 不可聚焦） ---------- */
+function applyKeyboardAccess(){
+ var els=document.querySelectorAll("[onclick]");
+ Array.prototype.forEach.call(els,function(t){
+  var tag=t.tagName;
+  if(tag==="BUTTON"||tag==="INPUT"||tag==="A"||tag==="TR")return;
+  if(FLAGS.keyboard!==false&&S.variant==="B"){t.setAttribute("tabindex","0");t.setAttribute("role","button");}
+  else{t.removeAttribute("tabindex");t.removeAttribute("role");}
+ });
+}
+function bindKeyboard(){
+ /* 文档级委托：Enter/Space 触发 role=button 的自定义芯片；原生 BUTTON/INPUT/A/TR 走浏览器默认行为 */
+ document.addEventListener("keydown",function(e){
+  var t=e.target;
+  if(!t||!t.getAttribute)return;
+  var tag=t.tagName;
+  if(tag==="BUTTON"||tag==="INPUT"||tag==="A"||tag==="TR")return;
+  if(t.getAttribute("role")!=="button")return;
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();t.click();}
+ });
+}
+/* ---------- 公开 API ---------- */
+window.MAPDASH={
+ _cfg:CFG,
+ setVariant:function(v){
+  S.variant=v==="A"?"A":"B";
+  rec("view_switch","state-harness","OBSERVED",{source:"HARNESS"});
+  renderVariant();
+  updateAll();
+  updateSchemeTabs();
+  updateChipStates();
+  return true;
+ },
+ forceState:function(st){
+  if(!STATES[st])return false;
+  if(st==="validation_error"){
+   errSummary([{t:"panel-errors",m:"（Harness 演练）校验错误面板：正式提交守卫将在此列出空选择/口径未锁定等问题，锚点点击跳焦对应控件"}]);
+  }
+  if(st==="success")renderSuccess();
+  renderState(st,"HARNESS");
+  if(st==="validation_error"){var pe=$(STATES.validation_error);if(pe)pe.focus();}
+  return true;
+ },
+ transition:function(ev){if(ev==="load_complete")renderState("normal","USER");},
+ setScheme:function(id){
+  var ok=false;SCHEMES.forEach(function(s){if(s.id===id)ok=true;});
+  if(!ok)return false;
+  S.scheme=id;
+  rec("view_switch","scheme-tabs","OBSERVED");
+  writeHash();
+  updateAll();
+  updateSchemeTabs();
+  liveStatus("已切换方案 → "+schemeLabel(id)+"（两案指标并列保持，口径汇总与推荐已重算）");
+  return true;
+ },
+ setWeek:function(w){
+  if(w!=="all"&&WEEKS.indexOf(w)<0)return false;
+  if(S.mapmode==="route"&&w==="all"){liveStatus("路线模式需锁定具体工作日；请先切回『门店分布』再清除筛选");return false;}
+  S.week=w;
+  rec("filter_change","week-chips","OBSERVED");
+  writeHash();
+  updateAll();
+  updateChipStates();
+  applyFilterState();
+  liveStatus("周筛选 → "+(w==="all"?"全部":w)+"（口径汇总/地图圆点/图例计数已联动重算）");
+  return true;
+ },
+ setDow:function(d){
+  if(d!=="all"&&DOWS.indexOf(d)<0)return false;
+  if(S.mapmode==="route"&&d==="all"){liveStatus("路线模式需锁定具体工作日；请先切回『门店分布』再清除筛选");return false;}
+  S.dow=d;
+  rec("filter_change","dow-chips","OBSERVED");
+  writeHash();
+  updateAll();
+  updateChipStates();
+  applyFilterState();
+  liveStatus("星期筛选 → "+(d==="all"?"全部":d)+"（口径汇总/地图圆点/图例计数已联动重算）");
+  return true;
+ },
+ setColorBy:function(m){
+  if(CBLIST.indexOf(m)<0)return false;
+  S.cb=m;
+  rec("view_switch","cb-chips","OBSERVED");
+  writeHash();
+  updateChipStates(); /* RC2.6-U1: 着色切换必须同步 chip 高亮（否则 chip 与真实状态失步） */
+  if(S.variant==="A"){
+   /* 反例：图例不再随配色重同步 — 标签/计数/色块停留在旧模式 */
+  }else{
+   updateMap();
+   updateMapB();
+   updateDim();
+   updateLegend();
+  }
+  updateChipStates();
+  liveStatus("着色模式 → "+(CB_LABEL[m]||m)+(S.variant==="A"?"（Variant A 反例：图例未同步）":"（图例已按可见标记实际填充色重统计）"));
+  return true;
+ },
+ setViewMode:function(m){
+  if(m!=="single"&&m!=="compare")return false;
+  if(m==="compare"&&SCHEMES.length<2)return false;
+  S.view=m;
+  rec("view_switch","view-chips","OBSERVED");
+  updateViewModeDom();
+  updateMap();
+  updateMapB();
+  updateDim();
+  updateRouteLayers();
+  updateMapCardTitle();
+  updateChipStates();
+  liveStatus(m==="compare"?"对比视图：左图原计划口径（RAW），右图优化方案口径（错漏修复生效），非激活层降透明":"单图视图：主图按当前选中方案口径展示");
+  return true;
+ },
+ setMapMode:function(m){
+  if(m!=="dots"&&m!=="route")return false;
+  /* route=临时透镜：进入记忆筛选，退出恢复（防隐藏筛选滞留） */
+  if(m==="route"&&S.mapmode!=="route"){S._preRoute={week:S.week,dow:S.dow};}
+  if(m==="dots"&&S.mapmode==="route"&&S._preRoute){S.week=S._preRoute.week;S.dow=S._preRoute.dow;S._preRoute=null;}
+  S.mapmode=m;
+  /* 路线模式强制锁定具体工作日：未锁定则自动选第一个有拜访的槽位（同份 OCCUPIED_SLOTS 口径） */
+  var locked=false;
+  if(m==="route"&&(S.week==="all"||S.dow==="all")){
+   var slot=null;
+   for(var i=0;i<OCCUPIED_SLOTS.length;i++){
+    var sl=OCCUPIED_SLOTS[i];
+    if(S.week!=="all"&&sl.week!==S.week)continue;
+    if(S.dow!=="all"&&sl.dow!==S.dow)continue;
+    slot=sl;break;
+   }
+   if(!slot)slot=OCCUPIED_SLOTS[0];
+   if(slot){
+    if(S.week==="all"){S.week=slot.week;locked=true;}
+    if(S.dow==="all"){S.dow=slot.dow;locked=true;}
+   }
+   if(locked)rec("filter_change","mode-chips","OBSERVED");
+  }
+  rec("view_switch","mode-chips","OBSERVED");
+  /* route 模式缩放到当日路线包围盒（±12% padding），dots 恢复全域视图 */
+  (function () {
+   var DEFAULT_VB="0 0 1000 440";
+   var svs=[document.getElementById("map-svg"),document.getElementById("map-svg-b")];
+   if(m==="route"){
+    var pts=[];
+    DATA.visits.forEach(function(v){
+     var st=STORE_BY_ID[v.store_id];if(!st)return;
+     if(S.week!=="all"&&st.week!==S.week)return;
+     if(S.dow!=="all"&&st.dow!==S.dow)return;
+     pts.push([parseFloat(st.lat),parseFloat(st.lng)]);
+    });
+    if(pts.length>=2){
+     var lats=pts.map(function(q){return q[0];}),lngs=pts.map(function(q){return q[1];});
+     var laMin=Math.min.apply(null,lats),laMax=Math.max.apply(null,lats),lnMin=Math.min.apply(null,lngs),lnMax=Math.max.apply(null,lngs);
+     var padLa=(laMax-laMin)*0.18+0.004,padLn=(lnMax-lnMin)*0.18+0.004;
+     var x1=Math.round(((lnMin-padLn)-118.2)/0.35*1000),x2=Math.round(((lnMax+padLn)-118.2)/0.35*1000);
+     var y1=Math.round(((31.5-(laMax+padLa)))/0.3*380+30),y2=Math.round(((31.5-(laMin-padLa)))/0.3*380+30);
+     if(x2-x1<140){var cx=(x1+x2)/2;x1=cx-70;x2=cx+70;}
+     if(y2-y1<140){var cy=(y1+y2)/2;y1=cy-70;y2=cy+70;}
+     var vb="0 0 "+Math.round(x2-x1)+" "+Math.round(y2-y1);
+     svs.forEach(function(sv,i){
+      if(!sv)return;
+      var ox=Math.round(-x1*(i===0?1:1)),oy=Math.round(-y1);
+      sv.setAttribute("viewBox",x1+" "+y1+" "+(x2-x1)+" "+(y2-y1));
+      sv.style.height="392px";sv.style.width="100%";
+     });
+    }
+   }else{
+    svs.forEach(function(sv){if(sv){sv.setAttribute("viewBox",DEFAULT_VB);sv.style.height="392px";sv.style.width="100%";sv.style.maxWidth="100%";}});
+   }
+  })();
+  updateAll();
+  updateChipStates();
+  applyFilterState();
+  updateMapCardTitle();
+  liveStatus(m==="route"
+   ?("拜访路线视图：已锁定 "+(S.week==="all"?"全部":S.week)+" "+(S.dow==="all"?"全部":S.dow)+"；当前仅展示所选日，非全周期；地图为双方案顺序连线示意（非道路导航）")
+   :"门店分布视图：圆点颜色随当前着色模式联动");
+  return true;
+ },
+ clearFilters:function(){
+  var fromEmpty=(S.state==="empty");
+  if(fromEmpty)rec("backtrack","panel-empty","OBSERVED");
+  S.week="all";S.dow="all";
+  rec("filter_change","week-chips","OBSERVED");
+  writeHash();
+  updateAll();
+  updateChipStates();
+  renderState("normal","USER");
+  liveStatus("已清除全部筛选并返回总览");
+  return true;
+ },
+ inspectRecommend:function(){
+  rec("evidence_inspect","scheme-recommend","OBSERVED",{evidence_id:"scheme-recommend-rule"});
+  liveStatus(RECOMMEND_RULE_TEXT);
+  return true;
+ },
+ attemptSubmit:function(){
+  rec("submit_attempt","rangesum","OBSERVED");
+  var errs=[];
+  if(S.week==="all"){
+   errs.push({t:"week-chips",m:"空选择守卫：未锁定具体周次（周筛选=全部），请先在『拜访周期』选择 W1–W5 之一再查看排班预览"});
+  }
+  if(errs.length){
+   errSummary(errs);
+   rec("error_trigger","panel-errors","FAILURE");
+   renderState("validation_error","USER");
+   var pe=$(STATES.validation_error);if(pe)pe.focus();
+   return false;
+  }
+  rec("review_confirm","rangesum","SUCCESS");
+  renderSuccess();
+  renderState("success","USER");
+  rec("task_end",STATES.success||"panel-success","OBSERVED");
+  liveStatus("排班预览已生成（仅模拟，不会实际派班）");
+  return true;
+ },
+ resetSession:function(){
+  S.events=[];S.seq=0;
+  S.scheme=SCHEMES[0].id;S.week="all";S.dow="all";S.cb=CBLIST[0];S.view="single";S.mapmode="dots";S.state="normal";
+  var ul=$("err-list");if(ul)ul.innerHTML="";
+  var ls=$("live-status");if(ls)ls.textContent="";
+  writeHash();
+  updateAll();
+  updateViewModeDom();
+  updateMapCardTitle();
+  updateSchemeTabs();
+  updateChipStates();
+  rec("task_start",STATES.normal,"OBSERVED",{source:"HARNESS"});
+  renderState("normal","HARNESS");
+ },
+ getAgg:function(){return AGG;},
+ snapshotData:function(){
+  /* 确定性数据快照（口径一致审计用）：名录/拜访/派生聚合/会话口径 */
+  return JSON.parse(JSON.stringify({stores:DATA.stores,visits:DATA.visits,meta:DATA.meta,agg:AGG,state:{scheme:S.scheme,week:S.week,dow:S.dow,colorby:S.cb,view:S.view,mapmode:S.mapmode}}));
+ },
+ exportTraceObject:function(){
+  var kind=S.mode==="STUDY"?"HUMAN_STUDY":(S.mode==="TEST"?"SYNTHETIC_QA":"HARNESS_TEST");
+  var task=CFG.task_id||"unknown-task";
+  return {
+   schema_version:"1.0.0",
+   trace_id:"trace-"+task+"-"+S.variant.toLowerCase()+"-"+Date.now(),
+   trace_kind:kind,
+   study_id:S.mode==="STUDY"?"BICID-PILOT-2026":"NO_HUMAN_STUDY",
+   session_id:"sess-"+task+"-"+S.variant.toLowerCase(),
+   participant_pseudo_id:S.mode==="STUDY"?"P-ANON-01":"NOT_A_PERSON",
+   task_id:task,
+   case_id:META.case_id||"N/A",
+   variant_id:S.variant,
+   prototype_hash:META.prototype_hash||"sha256-mapdash-template-v2",
+   assignment_id:"assign-"+S.variant,
+   consent:{recording_allowed:true,consent_version:S.mode==="STUDY"?"BICID-CONSENT-V1":"SIMULATED_NOT_HUMAN"},
+   clock:{start_utc:startUtc,relative_clock:"PERFORMANCE_NOW"},
+   events:S.events.map(function(e){return Object.assign({},e);}),
+   exported_at_utc:new Date().toISOString(),
+   integrity:{event_count:S.events.length,dropped_event_count:0,export_complete:true},
+   privacy_policy_id:"ainie-minimal-telemetry-no-pii"
+  };
+ },
+ downloadTrace:function(){
+  var b=new Blob([JSON.stringify(window.MAPDASH.exportTraceObject(),null,2)],{type:"application/json"});
+  var u=URL.createObjectURL(b);
+  var a=document.createElement("a");
+  a.href=u;a.download="SessionTrace_"+(CFG.task_id||"MapDash")+"_"+S.variant+".json";
+  a.click();URL.revokeObjectURL(u);
+ }
+};
+window.MAPDASH_Telemetry={
+ exportTrace:function(){return window.MAPDASH.exportTraceObject();},
+ downloadTrace:function(){window.MAPDASH.downloadTrace();},
+ getMetrics:function(){return {state:S.state,scheme:S.scheme,week:S.week,dow:S.dow,colorby:S.cb,view:S.view,mapmode:S.mapmode,events:S.events.length};}
+};
+function renderVariant(){
+ var isA=S.variant==="A";
+ document.body.classList.toggle("variant-a",isA);
+ var bb=$("btn-variant-b"),ba=$("btn-variant-a");
+ if(bb)bb.classList.toggle("active",!isA);
+ if(ba)ba.classList.toggle("active",isA);
+ var lv=$("lb-variant");if(lv)lv.textContent=isA?"Variant A (贴数失同步反例)":"Variant B";
+ applyKeyboardAccess();
+}
+/* ---------- 启动 ---------- */
+function init(){
+ if(DEBUG)document.body.classList.add("debug");
+ restoreFromHash();
+ renderHarness();
+ renderHeader();
+ renderSchemeTabs();
+ renderFilterChips();
+ buildMap();
+ renderFreshness();
+ renderFooter();
+ applyFlagGates();
+ updateAll();
+ updateViewModeDom();
+ updateMapCardTitle();
+ updateSchemeTabs();
+ updateChipStates();
+ bindKeyboard();
+ writeHash();
+ renderVariant();
+ var sth=$("state-harness");
+ if(sth&&S.mode==="STUDY")sth.classList.add("hidden");
+ var pn=$("perm-note");
+ if(pn&&META.permission_note)pn.textContent=String(META.permission_note);
+ rec("task_start",STATES.normal,"OBSERVED");
+ if(initState&&STATES[initState]&&initState!=="normal"){MAPDASH.forceState(initState);}
+ else{renderState("normal","SYSTEM");}
+}
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",init);}else{init();}
+})();
+</script>
+</body>
+</html>

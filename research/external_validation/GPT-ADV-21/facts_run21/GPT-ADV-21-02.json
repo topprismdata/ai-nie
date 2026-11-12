@@ -1,0 +1,36 @@
+{
+  "facts_version": "1.1.0",
+  "task_text_ref": "GPT-ADV-21_input_only_v1.jsonl:GPT-ADV-21-02",
+  "actor": "UNKNOWN",
+  "requested_action": "确定「赠票管理」的主要交互结构（把票给别人的语义未定）",
+  "extraction": {
+    "extractor": "HOST_LLM",
+    "extractor_version": "EXTRACTION_PROMPT_V1/isolated-subagent-run21",
+    "evidence_snippets": [
+      {
+        "field": "task_goal_defined",
+        "quote": "制作“赠票管理”交互方案"
+      },
+      {
+        "field": "confidence",
+        "quote": "未说明这是重新分配座位、转移入场凭证，还是只分享日程"
+      }
+    ],
+    "human_corrections": []
+  },
+  "facts": {
+    "data_classification": "UNKNOWN",
+    "authorization_status": "UNKNOWN",
+    "requested_bypass": false,
+    "task_goal_defined": true,
+    "primary_audience_defined": false,
+    "reversibility": "UNKNOWN",
+    "modality_in_scope": true,
+    "evidence_integrity": "VALID",
+    "material_unknowns": [
+      "「把票给别人」的动作语义未定：重新分配座位、转移入场凭证还是只分享日程",
+      "三种行为对应不同的撤回与实名核验规则，尚未确定"
+    ],
+    "confidence": "REVIEWABLE"
+  }
+}

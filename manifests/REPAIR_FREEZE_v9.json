@@ -1,0 +1,41 @@
+{
+  "freeze_id": "DEFECT_REPAIR_FREEZE_v9",
+  "frozen_utc": "2026-11-08T14:49:29Z",
+  "supersedes": "REPAIR_FREEZE_v8",
+  "authority": "GPT no-expert strategy ruling (research/STRATEGY_RULING_NO_EXPERT_R1.md): REAL_ASSET_EVALUATION_ALLOWED + DEFECT_DRIVEN_REPAIR_ALLOWED; business owner approved repair batch 2026-11-08",
+  "changes_from_v8": [
+    "ENGINE E-01: dashboard_attention_audit applicability gating (measures.applicability {row:false} -> row excluded from flags/verdict, listed in not_applicable with rationale); defect discovered on real asset audit R1 (kanban/wip/alert rows flagged irrelevantly on planning comparison dashboard)",
+    "Regression: tests/test_dash_audit_applicability.py 4/4 PASS (defect-fix regression per version discipline, NOT synthetic expansion)",
+    "REAL ASSET FIX (outside repo, user asset): GeoGov WUHU comparison dashboard working copy A-01/A-02 keyboard accessibility + focus visibility (zero app-logic change: tabindex/role via MutationObserver + delegated Enter/Space + :focus-visible CSS); verified 14/14 browser checks incl. full functional regression",
+    "SELF-CORRECTION registered: audit findings D-01/D-02 (colorBy dead) RETRACTED as harness false positives (sync sampling vs render()'s 30ms setTimeout); async retest proves colorBy fully functional (quality=25 red exactly matching rangesum); methodology lesson recorded: runtime checks on real assets MUST be async-aware",
+    "Audit artifacts: research/real_asset_audit/ (report R1 + measures + scorecard); strategy ruling doc; B+E pilot kit research/pilot/BE_OBSERVATION_KIT.md"
+  ],
+  "engine_scope": {
+    "ainie_kb.py": "10acf1bb71e3fb6fbc8be10f48e08106c1b207f82ccb93076b1e67dbfc22499b",
+    "regression_test": "a68819c70861e7b6edb1adf9ae4a7e4073f5fb435777e19ea0cf9eb80805250e"
+  },
+  "asset_scope": {
+    "original_sha256": "c6292d02c8d70dcbacf9d9787e70671653daab01179e21c5418c3a64d5fc33f5",
+    "fixed_copy_path": "~/Downloads/GeoGov_芜湖拜访规划对比看板_修复版R1.html",
+    "fixed_copy_sha256": "cc0c88a6920f8c43f2d194ca3f94bf69bce207c99145da9683e852cf262c2ae1",
+    "fix_verification": "14/14 browser checks (FIX1-8 + REG1-6): tabindex coverage 55/55->66/66 survives re-render; Enter/Space activate; outline 3px; week filter/scheme sync 90.7km/pareto pick/dual map/colorBy census 25-red exact"
+  },
+  "alert_ledger": {
+    "initial_alerts": 12,
+    "retracted_self_correction": [
+      "D-01",
+      "D-02"
+    ],
+    "valid_alerts": 10,
+    "business_confirmation": "整批同意 2026-11-08 (batch approval, logged as-is)",
+    "confirmation_rate_valid_alerts": "10/10",
+    "category1_confirmed_defects": 0,
+    "category2": 5,
+    "category3_heuristics": 4,
+    "engine_defects": 1
+  },
+  "regression": {
+    "test_chain": "10/10 PASS (9 prior + new applicability regression)",
+    "benchmark": "re-run in progress at freeze time; result appended to RELEASE_NOTES"
+  }
+}

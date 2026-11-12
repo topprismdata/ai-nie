@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0.0",
+  "spec_id": "spec-credit-review-v1",
+  "task_ref": {
+    "task_id": "crm-credit-review",
+    "revision": 1
+  },
+  "variant_id": "A",
+  "knowledge_snapshot_id": "kb-v2.2-patterns-23",
+  "design_status": "GENERATABLE",
+  "recommendation_decision": "RECOMMEND",
+  "execution_gate": "DESIGN_ONLY",
+  "selected_patterns": [
+    {
+      "pattern_id": "PAT-GOV-CHK-004",
+      "layer": "FLOW",
+      "selection_reason": "模拟提交前关键证据复核",
+      "source_claim_ids": []
+    }
+  ],
+  "excluded_pattern_ids": [],
+  "conflict_checks": [
+    {
+      "rule_id": "no-real-approval",
+      "status": "PASS",
+      "disposition": "仅模拟提交"
+    }
+  ],
+  "fsm": {
+    "initial_state": "loading",
+    "states": [
+      {
+        "state_id": "loading",
+        "kind": "LOADING",
+        "ui_container_id": "panel-load",
+        "fixture_id": "f-loading"
+      },
+      {
+        "state_id": "normal",
+        "kind": "NORMAL",
+        "ui_container_id": "panel-case",
+        "fixture_id": "f-normal"
+      },
+      {
+        "state_id": "empty",
+        "kind": "EMPTY",
+        "ui_container_id": "panel-empty",
+        "fixture_id": "f-empty"
+      },
+      {
+        "state_id": "validation_error",
+        "kind": "VALIDATION_ERROR",
+        "ui_container_id": "panel-errors",
+        "fixture_id": "f-validation"
+      },
+      {
+        "state_id": "permission_blocked",
+        "kind": "PERMISSION_BLOCKED",
+        "ui_container_id": "panel-permission",
+        "fixture_id": "f-permission"
+      },
+      {
+        "state_id": "review",
+        "kind": "REVIEW",
+        "ui_container_id": "panel-review",
+        "fixture_id": "f-review"
+      },
+      {
+        "state_id": "success",
+        "kind": "SUCCESS",
+        "ui_container_id": "panel-success",
+        "fixture_id": "f-success"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "loading",
+        "event": "load_complete",
+        "to": "normal",
+        "guard": "fixture_exists && authorized",
+        "action": "render_case"
+      },
+      {
+        "from": "loading",
+        "event": "load_empty",
+        "to": "empty",
+        "guard": "no_fixture",
+        "action": "render_empty"
+      },
+      {
+        "from": "loading",
+        "event": "load_denied",
+        "to": "permission_blocked",
+        "guard": "!authorized",
+        "action": "render_denied"
+      },
+      {
+        "from": "normal",
+        "event": "submit_attempt",
+        "to": "validation_error",
+        "guard": "!required_evidence_reviewed",
+        "action": "show_error_summary"
+      },
+      {
+        "from": "normal",
+        "event": "begin_review",
+        "to": "review",
+        "guard": "required_evidence_reviewed",
+        "action": "show_evidence_summary"
+      },
+      {
+        "from": "review",
+        "event": "review_confirm",
+        "to": "success",
+        "guard": "all_required_evidence_present",
+        "action": "simulate_submit"
+      }
+    ],
+    "unreachable_by_design": []
+  },
+  "critical_evidence_bindings": [
+    {
+      "evidence_id": "ev-receivable",
+      "state_ids": [
+        "normal",
+        "review"
+      ],
+      "ui_container_id": "evidence-receivable",
+      "decision_point_id": "dp-submit",
+      "access_policy": "REVIEW_GATE",
+      "test_rule": "visible_before_review_confirm",
+      "review_required": true
+    },
+    {
+      "evidence_id": "ev-history",
+      "state_ids": [
+        "normal",
+        "review"
+      ],
+      "ui_container_id": "evidence-history",
+      "decision_point_id": "dp-submit",
+      "access_policy": "REVIEW_GATE",
+      "test_rule": "visible_before_review_confirm",
+      "review_required": true
+    }
+  ],
+  "decision_points": [
+    {
+      "decision_point_id": "dp-submit",
+      "state_id": "review",
+      "risk_level": "HIGH",
+      "required_evidence_ids": [
+        "ev-receivable",
+        "ev-history"
+      ],
+      "requires_explicit_review": true
+    }
+  ],
+  "trace_contract": {
+    "event_types": [
+      "view_switch",
+      "evidence_inspect",
+      "error_trigger",
+      "review_confirm",
+      "submit_attempt",
+      "state_enter"
+    ],
+    "component_ids": [
+      "panel-case",
+      "panel-errors",
+      "panel-review",
+      "evidence-receivable",
+      "evidence-history"
+    ],
+    "trace_schema_version": "1.0.0"
+  },
+  "responsive_rules": [
+    "desktop_first",
+    "no_horizontal_text_loss"
+  ],
+  "a11y_requirements": [
+    "keyboard_focus_on_error_summary",
+    "visible_review_evidence"
+  ],
+  "source_claims": [],
+  "open_questions": []
+}

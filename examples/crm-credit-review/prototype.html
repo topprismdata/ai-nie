@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>企业客户授信额度复核工作台 — AI-NIE V1.0 Flagship Prototype</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --border: #cbd5e1;
+      --border-strong: #64748b;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --focus: #ffdd00;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    :focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+    /* Top State Harness & Telemetry HUD */
+    #state-harness {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 18px;
+      border-bottom: 2px solid #334155;
+      font-size: 13px;
+    }
+    .harness-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .harness-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .harness-badge {
+      background: #1e293b;
+      border: 1px solid #475569;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+    .harness-btn {
+      min-height: 28px;
+      min-width: 28px;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #64748b;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .harness-btn:hover { background: #334155; }
+    .harness-btn.active {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+    .harness-btn.variant-a.active {
+      background: #b45309;
+      border-color: #fbbf24;
+    }
+    /* Main Container */
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 6px 14px 12px;
+    }
+    header.app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      margin-bottom: 6px;
+    }
+    header.app-header h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .header-meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pill-high { background: var(--danger-bg); color: var(--danger); border: 1px solid #fca5a5; }
+    .pill-ok { background: var(--success-bg); color: var(--success); border: 1px solid #86efac; }
+    .pill-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #fcd34d; }
+
+    /* Error Summary (PAT-GOV-ERR-005) */
+    #panel-errors {
+      background: var(--danger-bg);
+      border: 3px solid var(--danger);
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 6px;
+    }
+    #panel-errors:focus {
+      outline: 3px solid var(--focus);
+      box-shadow: 0 0 0 4px var(--danger);
+    }
+    #panel-errors h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--danger);
+    }
+    #panel-errors ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    #panel-errors li { margin-bottom: 6px; }
+    #panel-errors a {
+      color: var(--danger);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* State Panels */
+    .state-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+      margin-bottom: 6px;
+    }
+    .hidden { display: none !important; }
+
+    /* Master-Detail Layout (PAT-SAP-WORK-007 + PAT-PF-DETAIL-018) */
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .worklist-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .worklist-card h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .filter-row input {
+      flex: 1;
+      padding: 6px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .workitem {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      background: var(--surface-muted);
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      color: var(--text);
+    }
+    .workitem.selected {
+      border: 2px solid var(--primary);
+      background: #eff6ff;
+    }
+    .workitem-title {
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .workitem-scent {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Detail Workspace */
+    .detail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+    .case-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 6px;
+    }
+    .case-banner h2 {
+      margin: 0 0 4px;
+      font-size: 18px;
+    }
+    .case-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Variant B Co-Visible 3-Chunk Evidence Grid (Sweller 1992 + Cowan 2001) */
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .evidence-box {
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      background: var(--surface-muted);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .evidence-box.inspected {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+    .evidence-box h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .evidence-metric {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 4px 0;
+      color: var(--text);
+    }
+    .evidence-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    /* Variant A Counter-Example Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 4px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      background: var(--surface-muted);
+      cursor: pointer;
+      font-weight: 600;
+      border-radius: 6px 6px 0 0;
+      color: var(--text-secondary);
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      border-top: 3px solid var(--primary);
+    }
+
+    /* Cognitive Forcing Function + AI Panel (PAT-CFF-FORCE-024 + PAT-HAX-EXPL-019 + PAT-HAX-REC-006) */
+    #cff-ai-panel {
+      border: 1px solid #93c5fd;
+      background: #f8fafc;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 6px;
+    }
+    #cff-ai-panel h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+    .cff-gate-box {
+      background: var(--warn-bg);
+      border: 1px solid #f59e0b;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .ai-factors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0;
+      font-size: 13px;
+    }
+    .factor-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px 10px;
+    }
+
+    /* Form Controls with On-Blur Inline Validation (PAT-FORM-INLINE-025) */
+    .decision-form {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+    .form-row {
+      margin-bottom: 8px;
+    }
+    .form-row label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .form-hint {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    .input-with-feedback {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .form-input {
+      padding: 8px 10px;
+      border: 2px solid var(--border-strong);
+      border-radius: 4px;
+      font-size: 14px;
+      width: 260px;
+    }
+    .form-textarea {
+      padding: 8px 10px;
+      border: 2px solid var(--border-strong);
+      border-radius: 4px;
+      font-size: 14px;
+      width: 100%;
+      max-width: 560px;
+      min-height: 48px;
+    }
+    .form-input.invalid, .form-textarea.invalid {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .form-input.valid, .form-textarea.valid {
+      border-color: var(--success);
+    }
+    .inline-msg {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .inline-msg.error { color: var(--danger); }
+    .inline-msg.ok { color: var(--success); }
+
+    /* Buttons */
+    .btn {
+      min-height: 34px;
+      min-width: 34px;
+      padding: 8px 14px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+      border-color: #94a3b8;
+    }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    /* Check Answers Table (PAT-GOV-CHK-004) */
+    table.summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 14px;
+    }
+    table.summary-table th, table.summary-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    table.summary-table th {
+      width: 240px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top State Harness & Live BICID Telemetry HUD (Hidden in STUDY mode) -->
+  <section id="state-harness" aria-label="AI-NIE 状态调试与认知遥测面板">
+    <div class="harness-row">
+      <div class="harness-group">
+        <strong>AI-NIE Harness</strong>
+        <span>方案对比：</span>
+        <button type="button" id="btn-variant-b" class="harness-btn active" onclick="window.AINIE_App.setVariant('B')">
+          Variant B · AI-NIE 四层同屏+CFF (推荐)
+        </button>
+        <button type="button" id="btn-variant-a" class="harness-btn variant-a" onclick="window.AINIE_App.setVariant('A')">
+          Variant A · 传统跨Tab+直出AI (反例基线)
+        </button>
+        <span>状态机切换：</span>
+        <button type="button" class="harness-btn" data-state-btn="loading" onclick="window.AINIE_App.forceState('loading')">loading</button>
+        <button type="button" class="harness-btn active" data-state-btn="normal" onclick="window.AINIE_App.forceState('normal')">normal</button>
+        <button type="button" class="harness-btn" data-state-btn="empty" onclick="window.AINIE_App.forceState('empty')">empty</button>
+        <button type="button" class="harness-btn" data-state-btn="validation_error" onclick="window.AINIE_App.forceState('validation_error')">validation_error</button>
+        <button type="button" class="harness-btn" data-state-btn="permission_blocked" onclick="window.AINIE_App.forceState('permission_blocked')">permission_blocked</button>
+        <button type="button" class="harness-btn" data-state-btn="review" onclick="window.AINIE_App.forceState('review')">review</button>
+        <button type="button" class="harness-btn" data-state-btn="success" onclick="window.AINIE_App.forceState('success')">success</button>
+      </div>
+      <div class="harness-group">
+        <span class="harness-badge" id="hud-pingpong">Ping-Pong切换: 0</span>
+        <span class="harness-badge" id="hud-coverage">证据覆盖率: 0/3 (0%)</span>
+        <span class="harness-badge" id="hud-premature">未核抢提: 0</span>
+        <span class="harness-badge" id="hud-friction">有害认知摩擦指数: 2.00</span>
+        <button type="button" id="btn-export-trace" class="harness-btn" onclick="window.AINIE_App.downloadTrace()">
+          导出 SessionTrace.json
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <header class="app-header">
+      <div>
+        <h1>企业客户授信额度复核工作台</h1>
+        <div class="header-meta">
+          <span>任务契约：<code>crm-credit-review (v2)</code></span>
+          <span>当前模式：<strong id="label-current-variant">Variant B (AI-NIE 四层同屏 + 认知强制函数)</strong></span>
+          <span>状态：<strong id="label-current-state">normal</strong></span>
+        </div>
+      </div>
+      <div>
+        <span class="pill pill-high">风险等级：HIGH（仅模拟复核 DESIGN_ONLY）</span>
+      </div>
+    </header>
+
+    <!-- 1. LOADING STATE -->
+    <section id="panel-load" class="state-panel hidden" role="status" aria-live="polite">
+      <h2>正在加载授信复核工作台与实时账龄证据…</h2>
+      <p>正在同步应收逾期台账（T+0）、12 个月回款履约记录及抵押物审计估值。</p>
+      <button type="button" class="btn btn-primary" onclick="window.AINIE_App.transition('load_complete')">
+        完成加载进入工作台
+      </button>
+    </section>
+
+    <!-- 2. EMPTY STATE (PAT-PF-EMPTY-017) -->
+    <section id="panel-empty" class="state-panel hidden" aria-labelledby="empty-title">
+      <h2 id="empty-title">当前筛选条件下无匹配的待办授信申请</h2>
+      <p>您输入的筛选词未命中任何预分配待办工单。请清除筛选条件以恢复您的 40 条今日待办队列。</p>
+      <button type="button" id="btn-reset-filter" class="btn btn-primary" onclick="window.AINIE_App.resetFilter()">
+        清除筛选并恢复待办队列
+      </button>
+    </section>
+
+    <!-- 3. PERMISSION BLOCKED STATE -->
+    <section id="panel-permission" class="state-panel hidden" role="alert">
+      <h2>权限拦截：当前角色无权执行超限额授信审批</h2>
+      <p>该笔授信申请超过单笔 ¥5,000,000 专员权限上限，需由具备 <code>senior_credit_committee</code> 权限的风控委员复核。</p>
+      <button type="button" class="btn btn-secondary" onclick="window.AINIE_App.forceState('normal')">
+        返回待办工作台
+      </button>
+    </section>
+
+    <!-- 4. ERROR SUMMARY COMPONENT (PAT-GOV-ERR-005, visible in validation_error state) -->
+    <section id="panel-errors" class="hidden" tabindex="-1" role="alert" aria-labelledby="error-summary-title">
+      <h2 id="error-summary-title">提交前复核被阻断：请先修正以下问题</h2>
+      <ul id="error-summary-list"></ul>
+    </section>
+
+    <!-- 5. NORMAL WORKBENCH STATE (also stays visible under validation_error so user can fix issues) -->
+    <section id="panel-case" aria-label="授信案件核阅工作区">
+      <div class="workbench-grid">
+        <!-- Left: Worklist (PAT-SAP-WORK-007) -->
+        <aside class="worklist-card" aria-label="预分派待办授信队列">
+          <h2>待办授信队列 (3/40)</h2>
+          <div class="filter-row">
+            <label for="input-queue-filter" class="hidden">筛选客户或编号</label>
+            <input id="input-queue-filter" type="text" placeholder="输入客户名筛选 (输 NONE 测空状态)" aria-label="筛选待办工单" />
+            <button type="button" id="btn-apply-filter" class="btn btn-secondary" onclick="window.AINIE_App.applyFilter()">筛选</button>
+          </div>
+          <div id="worklist-items">
+            <button type="button" class="workitem selected" data-case-id="CASE-2026-089" onclick="window.AINIE_App.selectCase('CASE-2026-089')">
+              <div class="workitem-title">
+                <span>华东精密制造有限公司</span>
+                <span class="pill pill-high">高风险</span>
+              </div>
+              <div class="workitem-scent">申请额度：¥1,500,000｜90天+逾期：¥420,000 (28%)</div>
+            </button>
+            <button type="button" class="workitem" data-case-id="CASE-2026-092" onclick="window.AINIE_App.selectCase('CASE-2026-092')">
+              <div class="workitem-title">
+                <span>北辰冷链物流股份公司</span>
+                <span class="pill pill-warn">中风险</span>
+              </div>
+              <div class="workitem-scent">申请额度：¥800,000｜90天+逾期：¥0 (履约率 96%)</div>
+            </button>
+            <button type="button" class="workitem" data-case-id="CASE-2026-104" onclick="window.AINIE_App.selectCase('CASE-2026-104')">
+              <div class="workitem-title">
+                <span>南粤新材料科技集团</span>
+                <span class="pill pill-ok">正常</span>
+              </div>
+              <div class="workitem-scent">申请额度：¥1,200,000｜DSCR 2.15x｜抵押充足</div>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Right: Primary-Detail Co-Visible Workspace (PAT-PF-DETAIL-018) -->
+        <div class="detail-card">
+          <div class="case-banner">
+            <div>
+              <h2 id="case-title">申请单 CASE-2026-089：华东精密制造有限公司</h2>
+              <div class="case-sub">
+                现有额度：¥1,000,000 → 申请调增至：<strong>¥1,500,000</strong>｜行业：工业数控机床｜负责审批员：credit_reviewer
+              </div>
+            </div>
+            <div>
+              <span class="pill pill-warn" id="badge-evidence-progress">已核阅关键证据：0 / 3</span>
+            </div>
+          </div>
+
+          <!-- Variant A Tab Bar (Only shown when Variant A Counter-Example is active) -->
+          <div id="variant-a-tabs" class="tab-bar hidden" role="tablist" aria-label="证据分页标签(反例模式)">
+            <button type="button" class="tab-btn active" id="tab-btn-receivable" onclick="window.AINIE_App.switchTab('ev-receivable')">
+              Tab 1: 应收与逾期明细
+            </button>
+            <button type="button" class="tab-btn" id="tab-btn-history" onclick="window.AINIE_App.switchTab('ev-history')">
+              Tab 2: 12个月回款历史
+            </button>
+            <button type="button" class="tab-btn" id="tab-btn-cashflow" onclick="window.AINIE_App.switchTab('ev-cashflow-covenant')">
+              Tab 3: 现金流与抵押物
+            </button>
+          </div>
+
+          <!-- Critical Evidence Section (Co-visible 3 columns in Variant B; single active tab in Variant A) -->
+          <div id="evidence-container-grid" class="evidence-grid">
+            <!-- Evidence 1: ev-receivable -->
+            <article id="evidence-receivable" class="evidence-box" aria-labelledby="ev1-title">
+              <div>
+                <h3 id="ev1-title">
+                  <span>1. 应收账龄与逾期 (ev-receivable)</span>
+                  <span class="pill pill-high" id="status-ev-receivable">待核阅</span>
+                </h3>
+                <div class="evidence-metric">逾期 90天+：¥420,000</div>
+                <div class="evidence-desc">
+                  总应收 ¥1,480,000，其中 90 天以上逾期占当前授信额度 <strong>28.0%</strong>（超 15% 风控警戒线）。最近一笔逾期发生于 42 天前。
+                </div>
+              </div>
+              <button type="button" id="btn-inspect-ev-receivable" class="btn btn-secondary" onclick="window.AINIE_App.inspectEvidence('ev-receivable')">
+                标记「应收逾期证据」已核阅
+              </button>
+            </article>
+
+            <!-- Evidence 2: ev-history -->
+            <article id="evidence-history" class="evidence-box" aria-labelledby="ev2-title">
+              <div>
+                <h3 id="ev2-title">
+                  <span>2. 12个月回款历史 (ev-history)</span>
+                  <span class="pill pill-high" id="status-ev-history">待核阅</span>
+                </h3>
+                <div class="evidence-metric">准时履约率：91.5%</div>
+                <div class="evidence-desc">
+                  过去 12 个月累计结算 ¥8,600,000；2026Q3 因下游主机厂验收延迟申请展期 1 次（已结清本息），历史最高授信峰值 ¥1,200,000。
+                </div>
+              </div>
+              <button type="button" id="btn-inspect-ev-history" class="btn btn-secondary" onclick="window.AINIE_App.inspectEvidence('ev-history')">
+                标记「回款历史证据」已核阅
+              </button>
+            </article>
+
+            <!-- Evidence 3: ev-cashflow-covenant -->
+            <article id="evidence-cashflow" class="evidence-box" aria-labelledby="ev3-title">
+              <div>
+                <h3 id="ev3-title">
+                  <span>3. 现金流与担保物 (ev-cashflow-covenant)</span>
+                  <span class="pill pill-high" id="status-ev-cashflow-covenant">待核阅</span>
+                </h3>
+                <div class="evidence-metric">DSCR 1.42x｜抵押 ¥2.1M</div>
+                <div class="evidence-desc">
+                  经营性现金流偿债覆盖倍数 1.42x（合格线 ≥1.20x）；已办妥五轴加工中心设备抵押登记，第三方评估清算净值 ¥2,100,000。
+                </div>
+              </div>
+              <button type="button" id="btn-inspect-ev-cashflow-covenant" class="btn btn-secondary" onclick="window.AINIE_App.inspectEvidence('ev-cashflow-covenant')">
+                标记「现金流与担保」已核阅
+              </button>
+            </article>
+          </div>
+
+          <!-- Cognitive Forcing Function + AI Explanation & Recovery (PAT-CFF-FORCE-024 + PAT-HAX-EXPL-019 + PAT-HAX-REC-006) -->
+          <section id="cff-ai-panel" aria-labelledby="cff-title">
+            <h3 id="cff-title">AI 授信风险评估与可解释因子（PAT-CFF-FORCE-024 认知强制门禁）</h3>
+
+            <!-- CFF Gate Lock Box -->
+            <div id="cff-lock-box" class="cff-gate-box">
+              <strong>认知强制防偏见门禁（Buçinca et al., CSCW 2021）：</strong>
+              为防止 System 1 锚定效应与自动化偏见，请先在上方核阅全部 3 项关键财务证据，或先选择您的独立初步判断以解锁 AI 建议：
+              <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" id="btn-provisional-cautious" class="btn btn-secondary" onclick="window.AINIE_App.unlockAI('谨慎缩减额度')">
+                  我的初判：逾期偏高，应缩减/维持原额度
+                </button>
+                <button type="button" id="btn-provisional-approve" class="btn btn-secondary" onclick="window.AINIE_App.unlockAI('担保充足可条件批复')">
+                  我的初判：抵押充足，可附条件部分批复
+                </button>
+              </div>
+            </div>
+
+            <!-- Revealed AI Detail -->
+            <div id="ai-revealed-content" class="hidden">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <div>
+                  <strong>AI 模型建议额度：¥1,350,000</strong>（风险评分：68/100 中高风险｜模型历史校准置信度：74%）
+                </div>
+                <span class="pill pill-warn">注意：AI 解释仅展示模型权重，不等于结论正确 (PAT-HAX-EXPL-019)</span>
+              </div>
+              <div class="ai-factors">
+                <div class="factor-card">
+                  <strong>正向支持因子：</strong>
+                  设备抵押净值 ¥2.1M 覆盖申请额度 140% (+0.31)；DSCR 1.42x 达标 (+0.18)。
+                </div>
+                <div class="factor-card">
+                  <strong>负向风险因子（模型盲区提示）：</strong>
+                  90天+逾期占比达 28% (-0.42)。<em>警告：AI 未计入该客户下月即将到期的 ¥500,000 票据兑付压力！</em>
+                </div>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
+                <button type="button" id="btn-adopt-ai" class="btn btn-secondary" onclick="window.AINIE_App.applyDecisionPreset(1350000, '采纳AI模型建议额度135万，要求抵押物足额覆盖')">
+                  采纳 AI 建议 (¥1,350,000)
+                </button>
+                <button type="button" id="btn-override-ai" class="btn btn-primary" onclick="window.AINIE_App.applyDecisionPreset(1000000, '人工覆写：鉴于90天以上逾期达28%且有近期票据兑付压力，驳回增额，维持原额度100万并限期清收逾期')">
+                  人工覆写纠偏：维持 ¥1,000,000 严控逾期 (PAT-HAX-REC-006)
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Decision Input Form with Delayed On-Blur Inline Validation (PAT-FORM-INLINE-025) -->
+          <div class="decision-form">
+            <div class="form-row">
+              <label for="input-approved-limit">核准授信额度（元，必填，范围 100,000 – 1,500,000）</label>
+              <div class="form-hint">遵循 Wroblewski (2009) 失焦校验准则：首次输入仅在离开字段（on-blur）时校验；处于错误修复态时实时消错。</div>
+              <div class="input-with-feedback">
+                <input
+                  id="input-approved-limit"
+                  class="form-input"
+                  type="number"
+                  min="100000"
+                  max="1500000"
+                  step="50000"
+                  placeholder="例如：1000000"
+                  aria-describedby="msg-approved-limit"
+                />
+                <span id="msg-approved-limit" class="inline-msg" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="input-rationale">风控审批依据与风控条件说明（必填，至少 12 个字符）</label>
+              <div class="form-hint">请明确说明对 90 天以上逾期（¥420,000）及担保物覆盖率的处置意见。</div>
+              <div>
+                <textarea
+                  id="input-rationale"
+                  class="form-textarea"
+                  placeholder="请输入审批依据与贷后管理要求…"
+                  aria-describedby="msg-rationale"
+                ></textarea>
+                <div id="msg-rationale" class="inline-msg" aria-live="polite" style="margin-top:4px;"></div>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:12px; align-items:center; margin-top:8px;">
+              <button type="button" id="btn-submit-attempt" class="btn btn-primary" onclick="window.AINIE_App.attemptSubmit()">
+                进入提交前复核 (Check Answers)
+              </button>
+              <span style="font-size:12px; color:var(--text-secondary);">
+                保护性门禁：必须核阅全部 3 项关键证据并通过字段校验后，方可进入提交前复核态。
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CHECK ANSWERS REVIEW GATE STATE (PAT-GOV-CHK-004) -->
+    <section id="panel-review" class="state-panel hidden" aria-labelledby="review-title">
+      <h2 id="review-title">提交前最终复核（Check Answers — PAT-GOV-CHK-004）</h2>
+      <p>本操作属于高风险授信额度变更（HIGH RISK）。请在最终提交前逐项核对以下关键证据与审批参数：</p>
+
+      <table class="summary-table" aria-label="授信复核汇总表">
+        <tbody>
+          <tr>
+            <th scope="row">目标客户与申请单号</th>
+            <td id="rev-case-name">CASE-2026-089｜华东精密制造有限公司（申请 ¥1,500,000）</td>
+            <td><button type="button" class="btn btn-secondary" onclick="window.AINIE_App.backToEdit()">返回修改</button></td>
+          </tr>
+          <tr>
+            <th scope="row">关键证据 1：应收与逾期 (ev-receivable)</th>
+            <td id="rev-ev-receivable">逾期 90天+ ¥420,000（占授信比 28.0%）— 已核阅</td>
+            <td><span class="pill pill-ok">已核验</span></td>
+          </tr>
+          <tr>
+            <th scope="row">关键证据 2：12个月回款历史 (ev-history)</th>
+            <td id="rev-ev-history">准时履约率 91.5%，2026Q3 展期 1 次 — 已核阅</td>
+            <td><span class="pill pill-ok">已核验</span></td>
+          </tr>
+          <tr>
+            <th scope="row">关键证据 3：现金流与担保 (ev-cashflow-covenant)</th>
+            <td id="rev-ev-cashflow">DSCR 1.42x，设备抵押评估净值 ¥2,100,000 — 已核阅</td>
+            <td><span class="pill pill-ok">已核验</span></td>
+          </tr>
+          <tr>
+            <th scope="row">AI 建议 vs. 最终核准授信额度</th>
+            <td id="rev-limit-compare">AI 建议：¥1,350,000 ｜ <strong>最终核准：¥1,000,000（人工覆写纠偏）</strong></td>
+            <td><button type="button" class="btn btn-secondary" onclick="window.AINIE_App.backToEdit()">修改额度</button></td>
+          </tr>
+          <tr>
+            <th scope="row">风控审批依据与附加条件</th>
+            <td id="rev-rationale-text">—</td>
+            <td><button type="button" class="btn btn-secondary" onclick="window.AINIE_App.backToEdit()">修改理由</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="background:var(--surface-muted); border:1px solid var(--border); padding:12px 14px; border-radius:6px; margin-bottom:16px;">
+        <label style="display:flex; align-items:center; gap:8px; font-weight:700; cursor:pointer;">
+          <input type="checkbox" id="chk-confirm-review" checked />
+          <span>本人已完整核对上述三项关键财务证据，确认该模拟授信批复符合风控合规要求（DESIGN_ONLY 沙箱演练）。</span>
+        </label>
+      </div>
+
+      <div style="display:flex; gap:12px;">
+        <button type="button" id="btn-review-confirm" class="btn btn-success" onclick="window.AINIE_App.confirmReview()">
+          确认无误并完成模拟审批提交
+        </button>
+        <button type="button" id="btn-review-back" class="btn btn-secondary" onclick="window.AINIE_App.backToEdit()">
+          返回工作台继续调整
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. SUCCESS STATE (PAT-GOV-CONF-012) -->
+    <section id="panel-success" class="state-panel hidden" role="status" aria-live="polite" aria-labelledby="success-title">
+      <h2 id="success-title" style="color:var(--success);">模拟授信复核已完成（DESIGN_ONLY 演练回执）</h2>
+      <p>回执编号：<strong>SIM-CREDIT-20261108-089</strong>｜全部 3 项关键证据核阅轨迹与认知复核日志已封存。</p>
+      <p id="success-summary-line"></p>
+      <div style="display:flex; gap:12px; margin-top:8px;">
+        <button type="button" class="btn btn-primary" onclick="window.AINIE_App.downloadTrace()">
+          下载本次会话 SessionTrace.json
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="window.AINIE_App.resetSession()">
+          重置状态演示下一笔工单
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const runMode = (params.get("mode") || "DEMO").toUpperCase();
+      const initialVariant = (params.get("variant") || "B").toUpperCase();
+      const initialState = params.get("state") || "normal";
+
+      if (runMode === "STUDY") {
+        document.getElementById("state-harness").classList.add("hidden");
+      }
+
+      const startUtc = new Date().toISOString();
+      const t0 = performance.now();
+
+      const state = {
+        mode: runMode,
+        variant: initialVariant === "A" ? "A" : "B",
+        currentState: "normal",
+        currentCaseId: "CASE-2026-089",
+        activeTab: "ev-receivable",
+        inspected: {
+          "ev-receivable": false,
+          "ev-history": false,
+          "ev-cashflow-covenant": false
+        },
+        aiUnlocked: false,
+        provisionalJudgment: "",
+        limitTouchedInvalid: false,
+        rationaleTouchedInvalid: false,
+        events: [],
+        seq: 0
+      };
+
+      function recordEvent(eventType, componentId, resultStatus, extra) {
+        state.seq += 1;
+        const ev = {
+          seq: state.seq,
+          event_id: "ev-" + String(state.seq).padStart(4, "0"),
+          event_type: eventType,
+          event_source: extra && extra.source ? extra.source : (state.mode === "STUDY" ? "USER" : "USER"),
+          t_rel_ms: Math.max(0, Math.round(performance.now() - t0)),
+          state_id: state.currentState,
+          component_id: componentId,
+          result_status: resultStatus || "OBSERVED"
+        };
+        if (extra && extra.previous_state_id) ev.previous_state_id = extra.previous_state_id;
+        if (extra && extra.evidence_id) ev.evidence_id = extra.evidence_id;
+        state.events.push(ev);
+        updateHUD();
+        return ev;
+      }
+
+      function computeLiveMetrics() {
+        const viewsSeq = [];
+        const inspectedSet = new Set();
+        let prematureSubmits = 0;
+        let viewSwitches = 0;
+        let filterChanges = 0;
+        let evInspects = 0;
+        let backtracks = 0;
+        const reqIds = ["ev-receivable", "ev-history", "ev-cashflow-covenant"];
+
+        for (const ev of state.events) {
+          if (ev.event_type === "view_switch") {
+            viewSwitches += 1;
+            viewsSeq.push(ev.component_id);
+          } else if (ev.event_type === "filter_change") {
+            filterChanges += 1;
+          } else if (ev.event_type === "backtrack") {
+            backtracks += 1;
+          } else if (ev.event_type === "evidence_inspect") {
+            evInspects += 1;
+            inspectedSet.add(ev.evidence_id || ev.component_id);
+          } else if (ev.event_type === "submit_attempt") {
+            const allIn = reqIds.every((id) => inspectedSet.has(id));
+            if (!allIn) prematureSubmits += 1;
+          }
+        }
+        let pingPong = 0;
+        for (let i = 0; i < viewsSeq.length - 2; i++) {
+          if (viewsSeq[i] === viewsSeq[i + 2] && viewsSeq[i] !== viewsSeq[i + 1]) {
+            pingPong += 1;
+          }
+        }
+        const covRatio = inspectedSet.size / 3.0;
+        const totalNav = viewSwitches + filterChanges + evInspects;
+        const foragingEff = evInspects / Math.max(1, totalNav);
+        const friction = (
+          2.5 * pingPong +
+          3.0 * prematureSubmits +
+          1.5 * backtracks +
+          2.0 * (1.0 - covRatio) +
+          1.0 * (1.0 - foragingEff)
+        ).toFixed(2);
+        return {
+          pingPong,
+          inspectedCount: inspectedSet.size,
+          covPct: Math.round(covRatio * 100),
+          prematureSubmits,
+          friction
+        };
+      }
+
+      function updateHUD() {
+        const m = computeLiveMetrics();
+        const elPP = document.getElementById("hud-pingpong");
+        const elCov = document.getElementById("hud-coverage");
+        const elPre = document.getElementById("hud-premature");
+        const elFric = document.getElementById("hud-friction");
+        if (elPP) elPP.textContent = `Ping-Pong切换: ${m.pingPong}`;
+        if (elCov) elCov.textContent = `证据覆盖率: ${m.inspectedCount}/3 (${m.covPct}%)`;
+        if (elPre) elPre.textContent = `未核抢提: ${m.prematureSubmits}`;
+        if (elFric) elFric.textContent = `有害认知摩擦指数: ${m.friction}`;
+      }
+
+      function validateLimitField(isBlurOrSubmit) {
+        const input = document.getElementById("input-approved-limit");
+        const msg = document.getElementById("msg-approved-limit");
+        const raw = (input.value || "").trim();
+        const val = Number(raw);
+        const valid = raw !== "" && !Number.isNaN(val) && val >= 100000 && val <= 1500000;
+        if (!valid) {
+          if (isBlurOrSubmit || state.limitTouchedInvalid) {
+            state.limitTouchedInvalid = true;
+            input.classList.add("invalid");
+            input.classList.remove("valid");
+            msg.className = "inline-msg error";
+            msg.textContent = "请输入 100,000 至 1,500,000 之间的有效授信额度";
+          }
+          return false;
+        } else {
+          input.classList.remove("invalid");
+          input.classList.add("valid");
+          msg.className = "inline-msg ok";
+          msg.textContent = `格式有效：¥${val.toLocaleString("zh-CN")}`;
+          return true;
+        }
+      }
+
+      function validateRationaleField(isBlurOrSubmit) {
+        const input = document.getElementById("input-rationale");
+        const msg = document.getElementById("msg-rationale");
+        const raw = (input.value || "").trim();
+        const valid = raw.length >= 12;
+        if (!valid) {
+          if (isBlurOrSubmit || state.rationaleTouchedInvalid) {
+            state.rationaleTouchedInvalid = true;
+            input.classList.add("invalid");
+            input.classList.remove("valid");
+            msg.className = "inline-msg error";
+            msg.textContent = `审批依据至少需 12 个字符（当前 ${raw.length} 字符），需说明逾期与抵押处置条件`;
+          }
+          return false;
+        } else {
+          input.classList.remove("invalid");
+          input.classList.add("valid");
+          msg.className = "inline-msg ok";
+          msg.textContent = `已填写有效风控依据（${raw.length} 字符）`;
+          return true;
+        }
+      }
+
+      // Bind Wroblewski (2009) On-Blur + Live-When-Invalid listeners
+      const limitEl = document.getElementById("input-approved-limit");
+      const ratEl = document.getElementById("input-rationale");
+      limitEl.addEventListener("blur", function () { validateLimitField(true); });
+      limitEl.addEventListener("input", function () {
+        if (state.limitTouchedInvalid) validateLimitField(false);
+      });
+      ratEl.addEventListener("blur", function () { validateRationaleField(true); });
+      ratEl.addEventListener("input", function () {
+        if (state.rationaleTouchedInvalid) validateRationaleField(false);
+      });
+
+      function renderVariantLayout() {
+        const isA = state.variant === "A";
+        document.getElementById("btn-variant-b").classList.toggle("active", !isA);
+        document.getElementById("btn-variant-a").classList.toggle("active", isA);
+        document.getElementById("label-current-variant").textContent = isA
+          ? "Variant A (传统跨Tab分页 + 直出AI建议 — 暴露跨页记忆摩擦)"
+          : "Variant B (AI-NIE 四层同屏 + 认知强制函数)";
+
+        const tabBar = document.getElementById("variant-a-tabs");
+        const grid = document.getElementById("evidence-container-grid");
+        const ev1 = document.getElementById("evidence-receivable");
+        const ev2 = document.getElementById("evidence-history");
+        const ev3 = document.getElementById("evidence-cashflow");
+
+        if (isA) {
+          tabBar.classList.remove("hidden");
+          grid.style.gridTemplateColumns = "1fr";
+          ev1.classList.toggle("hidden", state.activeTab !== "ev-receivable");
+          ev2.classList.toggle("hidden", state.activeTab !== "ev-history");
+          ev3.classList.toggle("hidden", state.activeTab !== "ev-cashflow-covenant");
+          // Variant A shows AI recommendation immediately without CFF gate
+          document.getElementById("cff-lock-box").classList.add("hidden");
+          document.getElementById("ai-revealed-content").classList.remove("hidden");
+        } else {
+          tabBar.classList.add("hidden");
+          grid.style.gridTemplateColumns = "repeat(3, 1fr)";
+          ev1.classList.remove("hidden");
+          ev2.classList.remove("hidden");
+          ev3.classList.remove("hidden");
+          const allInspected = Object.values(state.inspected).every(Boolean);
+          if (state.aiUnlocked || allInspected) {
+            document.getElementById("cff-lock-box").classList.add("hidden");
+            document.getElementById("ai-revealed-content").classList.remove("hidden");
+          } else {
+            document.getElementById("cff-lock-box").classList.remove("hidden");
+            document.getElementById("ai-revealed-content").classList.add("hidden");
+          }
+        }
+      }
+
+      function renderState(targetState, eventSource) {
+        const prev = state.currentState;
+        state.currentState = targetState;
+        document.getElementById("label-current-state").textContent = targetState;
+
+        document.querySelectorAll("[data-state-btn]").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-state-btn") === targetState);
+        });
+
+        const panels = {
+          loading: document.getElementById("panel-load"),
+          empty: document.getElementById("panel-empty"),
+          permission_blocked: document.getElementById("panel-permission"),
+          validation_error: document.getElementById("panel-errors"),
+          normal: document.getElementById("panel-case"),
+          review: document.getElementById("panel-review"),
+          success: document.getElementById("panel-success")
+        };
+
+        panels.loading.classList.toggle("hidden", targetState !== "loading");
+        panels.empty.classList.toggle("hidden", targetState !== "empty");
+        panels.permission_blocked.classList.toggle("hidden", targetState !== "permission_blocked");
+        panels.validation_error.classList.toggle("hidden", targetState !== "validation_error");
+        // Keep workbench visible during normal AND validation_error so user can click error summary links to jump to fields
+        panels.normal.classList.toggle("hidden", !(targetState === "normal" || targetState === "validation_error"));
+        panels.review.classList.toggle("hidden", targetState !== "review");
+        panels.success.classList.toggle("hidden", targetState !== "success");
+
+        const containerMap = {
+          loading: "panel-load",
+          normal: "panel-case",
+          empty: "panel-empty",
+          validation_error: "panel-errors",
+          permission_blocked: "panel-permission",
+          review: "panel-review",
+          success: "panel-success"
+        };
+
+        recordEvent("state_enter", containerMap[targetState] || "panel-case", "OBSERVED", {
+          source: eventSource || "USER",
+          previous_state_id: prev
+        });
+      }
+
+      function populateErrorSummary(errors) {
+        const list = document.getElementById("error-summary-list");
+        list.innerHTML = "";
+        errors.forEach((err) => {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = "#" + err.targetId;
+          a.textContent = err.message;
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            const target = document.getElementById(err.targetId);
+            if (target) {
+              target.focus();
+              target.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+          });
+          li.appendChild(a);
+          list.appendChild(li);
+        });
+      }
+
+      window.AINIE_App = {
+        setVariant: function (v) {
+          state.variant = v === "A" ? "A" : "B";
+          recordEvent("view_switch", "panel-case", "OBSERVED", { source: "HARNESS" });
+          renderVariantLayout();
+        },
+        forceState: function (st) {
+          if (st === "validation_error") {
+            populateErrorSummary([
+              { targetId: "btn-inspect-ev-receivable", message: "请先核阅关键证据 1：应收账龄与 90 天以上逾期金额明细 (ev-receivable)" },
+              { targetId: "input-approved-limit", message: "请输入有效的核准授信额度（100,000 – 1,500,000 元）" }
+            ]);
+          }
+          renderState(st, "HARNESS");
+          if (st === "validation_error") {
+            document.getElementById("panel-errors").focus();
+          }
+        },
+        transition: function (evName) {
+          if (evName === "load_complete") {
+            renderState("normal", "USER");
+          }
+        },
+        switchTab: function (evId) {
+          state.activeTab = evId;
+          document.getElementById("tab-btn-receivable").classList.toggle("active", evId === "ev-receivable");
+          document.getElementById("tab-btn-history").classList.toggle("active", evId === "ev-history");
+          document.getElementById("tab-btn-cashflow").classList.toggle("active", evId === "ev-cashflow-covenant");
+          const compMap = {
+            "ev-receivable": "evidence-receivable",
+            "ev-history": "evidence-history",
+            "ev-cashflow-covenant": "evidence-cashflow"
+          };
+          recordEvent("view_switch", compMap[evId] || "panel-case", "OBSERVED");
+          renderVariantLayout();
+        },
+        selectCase: function (caseId) {
+          state.currentCaseId = caseId;
+          document.querySelectorAll(".workitem").forEach((el) => {
+            el.classList.toggle("selected", el.getAttribute("data-case-id") === caseId);
+          });
+          recordEvent("view_switch", "panel-case", "OBSERVED");
+        },
+        applyFilter: function () {
+          const val = (document.getElementById("input-queue-filter").value || "").trim().toUpperCase();
+          recordEvent("filter_change", "panel-case", "OBSERVED");
+          if (val === "NONE" || val === "ZERO") {
+            renderState("empty", "USER");
+          }
+        },
+        resetFilter: function () {
+          document.getElementById("input-queue-filter").value = "";
+          recordEvent("filter_change", "panel-empty", "OBSERVED");
+          renderState("normal", "USER");
+        },
+        inspectEvidence: function (evId) {
+          state.inspected[evId] = true;
+          const boxMap = {
+            "ev-receivable": "evidence-receivable",
+            "ev-history": "evidence-history",
+            "ev-cashflow-covenant": "evidence-cashflow"
+          };
+          const box = document.getElementById(boxMap[evId]);
+          if (box) box.classList.add("inspected");
+          const badge = document.getElementById("status-" + evId);
+          if (badge) {
+            badge.className = "pill pill-ok";
+            badge.textContent = "已核阅";
+          }
+          const btn = document.getElementById("btn-inspect-" + evId);
+          if (btn) {
+            btn.textContent = "✓ 证据已核阅";
+          }
+          const count = Object.values(state.inspected).filter(Boolean).length;
+          document.getElementById("badge-evidence-progress").textContent = `已核阅关键证据：${count} / 3`;
+          if (count === 3) {
+            document.getElementById("badge-evidence-progress").className = "pill pill-ok";
+            state.aiUnlocked = true;
+          }
+          recordEvent("evidence_inspect", boxMap[evId] || "panel-case", "OBSERVED", { evidence_id: evId });
+          renderVariantLayout();
+        },
+        unlockAI: function (judgment) {
+          state.provisionalJudgment = judgment;
+          state.aiUnlocked = true;
+          recordEvent("evidence_inspect", "cff-ai-panel", "OBSERVED");
+          renderVariantLayout();
+        },
+        applyDecisionPreset: function (limitVal, rationaleText) {
+          const lim = document.getElementById("input-approved-limit");
+          const rat = document.getElementById("input-rationale");
+          lim.value = String(limitVal);
+          rat.value = rationaleText;
+          validateLimitField(true);
+          validateRationaleField(true);
+        },
+        attemptSubmit: function () {
+          recordEvent("submit_attempt", "panel-case", "OBSERVED");
+          const errors = [];
+          if (!state.inspected["ev-receivable"]) {
+            errors.push({
+              targetId: "btn-inspect-ev-receivable",
+              message: "关键证据 1 未核阅：请核阅『应收账龄与逾期金额明细 (ev-receivable)』"
+            });
+          }
+          if (!state.inspected["ev-history"]) {
+            errors.push({
+              targetId: "btn-inspect-ev-history",
+              message: "关键证据 2 未核阅：请核阅『12个月回款履约率与历史记录 (ev-history)』"
+            });
+          }
+          if (!state.inspected["ev-cashflow-covenant"]) {
+            errors.push({
+              targetId: "btn-inspect-ev-cashflow-covenant",
+              message: "关键证据 3 未核阅：请核阅『经营性现金流与抵押物估值 (ev-cashflow-covenant)』"
+            });
+          }
+          if (!validateLimitField(true)) {
+            errors.push({
+              targetId: "input-approved-limit",
+              message: "核准授信额度无效：请输入 100,000 至 1,500,000 之间的数值"
+            });
+          }
+          if (!validateRationaleField(true)) {
+            errors.push({
+              targetId: "input-rationale",
+              message: "风控审批依据过短：请输入至少 12 个字符的处置说明"
+            });
+          }
+
+          if (errors.length > 0) {
+            populateErrorSummary(errors);
+            recordEvent("error_trigger", "panel-errors", "FAILURE");
+            renderState("validation_error", "USER");
+            const errPanel = document.getElementById("panel-errors");
+            errPanel.focus();
+            return;
+          }
+
+          // All checks passed -> transition to Check Answers Review Gate
+          const limVal = Number(document.getElementById("input-approved-limit").value);
+          const ratText = document.getElementById("input-rationale").value.trim();
+          const modeLabel = limVal === 1350000 ? "采纳 AI 建议额度" : "人工覆写纠偏 (PAT-HAX-REC-006)";
+          document.getElementById("rev-limit-compare").innerHTML =
+            `AI 建议：¥1,350,000 ｜ <strong>最终核准：¥${limVal.toLocaleString("zh-CN")}（${modeLabel}）</strong>`;
+          document.getElementById("rev-rationale-text").textContent = ratText;
+          renderState("review", "USER");
+        },
+        backToEdit: function () {
+          recordEvent("backtrack", "panel-review", "OBSERVED");
+          renderState("normal", "USER");
+        },
+        confirmReview: function () {
+          const chk = document.getElementById("chk-confirm-review");
+          if (!chk.checked) {
+            populateErrorSummary([
+              { targetId: "chk-confirm-review", message: "请勾选复核确认声明后再提交" }
+            ]);
+            recordEvent("error_trigger", "panel-errors", "FAILURE");
+            renderState("validation_error", "USER");
+            document.getElementById("panel-errors").focus();
+            return;
+          }
+          recordEvent("review_confirm", "panel-review", "SUCCESS");
+          const limVal = Number(document.getElementById("input-approved-limit").value || 1000000);
+          document.getElementById("success-summary-line").textContent =
+            `客户：华东精密制造有限公司｜核准授信额度：¥${limVal.toLocaleString("zh-CN")}｜三项关键财务证据已全部核验留痕。`;
+          renderState("success", "USER");
+          recordEvent("task_end", "panel-success", "OBSERVED");
+        },
+        resetSession: function () {
+          state.events = [];
+          state.seq = 0;
+          state.inspected["ev-receivable"] = false;
+          state.inspected["ev-history"] = false;
+          state.inspected["ev-cashflow-covenant"] = false;
+          state.aiUnlocked = false;
+          ["ev-receivable", "ev-history", "ev-cashflow-covenant"].forEach((id) => {
+            const boxMap = {
+              "ev-receivable": "evidence-receivable",
+              "ev-history": "evidence-history",
+              "ev-cashflow-covenant": "evidence-cashflow"
+            };
+            document.getElementById(boxMap[id]).classList.remove("inspected");
+            const b = document.getElementById("status-" + id);
+            b.className = "pill pill-high";
+            b.textContent = "待核阅";
+          });
+          document.getElementById("badge-evidence-progress").textContent = "已核阅关键证据：0 / 3";
+          document.getElementById("badge-evidence-progress").className = "pill pill-warn";
+          renderVariantLayout();
+          recordEvent("task_start", "panel-case", "OBSERVED", { source: "HARNESS" });
+          renderState("normal", "HARNESS");
+        },
+        exportTraceObject: function () {
+          const traceKind = state.mode === "STUDY" ? "HUMAN_STUDY" : (state.mode === "TEST" ? "SYNTHETIC_QA" : "HARNESS_TEST");
+          return {
+            schema_version: "1.0.0",
+            trace_id: `trace-crm-credit-${state.variant.toLowerCase()}-${Date.now()}`,
+            trace_kind: traceKind,
+            study_id: state.mode === "STUDY" ? "BICID-PILOT-2026" : "NO_HUMAN_STUDY",
+            session_id: `sess-${state.variant.toLowerCase()}-001`,
+            participant_pseudo_id: state.mode === "STUDY" ? "P-ANON-01" : "NOT_A_PERSON",
+            task_id: "crm-credit-review",
+            case_id: state.currentCaseId,
+            variant_id: state.variant,
+            prototype_hash: "sha256-crm-credit-review-v2",
+            assignment_id: `assign-${state.variant}`,
+            consent: {
+              recording_allowed: true,
+              consent_version: state.mode === "STUDY" ? "BICID-CONSENT-V1" : "SIMULATED_NOT_HUMAN"
+            },
+            clock: {
+              start_utc: startUtc,
+              relative_clock: "PERFORMANCE_NOW"
+            },
+            events: state.events.map(function (e) { return Object.assign({}, e); }),
+            exported_at_utc: new Date().toISOString(),
+            integrity: {
+              event_count: state.events.length,
+              dropped_event_count: 0,
+              export_complete: true
+            },
+            privacy_policy_id: "ainie-minimal-telemetry-no-pii"
+          };
+        },
+        downloadTrace: function () {
+          const obj = window.AINIE_App.exportTraceObject();
+          const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `SessionTrace_Variant_${state.variant}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+        }
+      };
+
+      window.AINIE_Telemetry = {
+        exportTrace: window.AINIE_App.exportTraceObject,
+        getMetrics: computeLiveMetrics
+      };
+
+      // Initialize
+      recordEvent("task_start", "panel-case", "OBSERVED");
+      renderVariantLayout();
+      if (initialState !== "normal") {
+        window.AINIE_App.forceState(initialState);
+      } else {
+        updateHUD();
+      }
+    })();
+  </script>
+</body>
+</html>

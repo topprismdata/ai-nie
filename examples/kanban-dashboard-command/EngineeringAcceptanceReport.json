@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "audit_id": "audit-t4-engineering-acceptance-v1",
+  "spec_id": "spec-kanban-dashboard-command-v1",
+  "task_id": "kanban-dashboard-command",
+  "variant_id": "B",
+  "environment": {
+    "browser": "Chromium/CDP-Relay(headless)",
+    "viewport": "1440x900"
+  },
+  "timestamp_utc": "2026-11-08T05:32:03.017Z",
+  "findings": [
+    {
+      "description": "数据新鲜度徽章存在且显示年龄",
+      "detail": "data-age-seconds=32",
+      "level": "P0",
+      "rule_id": "D-EVENT-FRESHNESS",
+      "status": "PASS"
+    },
+    {
+      "description": "迟到/重复/乱序数据处置指示齐备",
+      "detail": "late=true dup=true ooo=true",
+      "level": "P0",
+      "rule_id": "D-EVENT-LATE-DUP-OOO",
+      "status": "PASS"
+    },
+    {
+      "description": "过滤『华北』同步作用于 KPI 条与列表透镜",
+      "detail": "widgets=[华东 支付,华北 灾备] rows=[华北 订单]",
+      "level": "P0",
+      "rule_id": "D-CROSSFILTER-SYNC",
+      "status": "PASS"
+    },
+    {
+      "description": "全局告警区语义：严重告警位于独立全局区 C⊆Authorized，常驻展示且不改变用户筛选集 V 的语义（非『任何过滤下恒居首位』普适规则）",
+      "detail": "critical_visible=true first=true",
+      "level": "P0",
+      "rule_id": "D-ALERT-PRIORITY",
+      "status": "PASS"
+    },
+    {
+      "description": "处置闭环：权限校验+证据门禁+复核确认+回滚令牌+状态同步",
+      "detail": "review=true success=true perm=true rollback=true",
+      "level": "P0",
+      "rule_id": "D-ACTION-LOOP",
+      "status": "PASS"
+    },
+    {
+      "description": "自动刷新焦点零跳动 + 新增暂停/恢复自动更新控件（WCAG 2.2.2 定向检查，非全量符合性宣称）",
+      "detail": "focus_stable=true age=6",
+      "level": "P1",
+      "rule_id": "D-REFRESH-FOCUS-STABLE",
+      "status": "PASS"
+    },
+    {
+      "description": "定向无障碍检查：aria-live 状态播报存在 + 告警图标/文字双编码（颜色非唯一编码）；屏幕阅读器实测与 WCAG 2.2 全量符合性另行验证",
+      "detail": "live_regions=6 crit_dual=true list_dual=true; label=ACCESSIBILITY_TARGETED_CHECKS_PASS (NOT WCAG_2_2_FULL_CONFORMANCE)",
+      "level": "P1",
+      "rule_id": "D-A11Y-TARGETED-CHECKS",
+      "status": "PASS"
+    },
+    {
+      "description": "看板/列表透镜切换保持同一过滤上下文",
+      "detail": "list_shown=true rows=[华东 支付]",
+      "level": "P1",
+      "rule_id": "D-LENS-SHARED-CONTEXT",
+      "status": "PASS"
+    }
+  ],
+  "p0_failures": 0,
+  "p1_failures": 0,
+  "total_checks": 8,
+  "verdict": "PASS",
+  "conformance_label": "ACCESSIBILITY_TARGETED_CHECKS_PASS",
+  "limitations": [
+    "屏幕阅读器（NVDA/VoiceOver）实测未执行",
+    "回滚令牌为 HTML 状态机演示 fixture，非真实事务补偿能力证明",
+    "迟到数据窗口关闭/去重 vs 复发/乱序版本/权限中途撤销/令牌过期等动态边界未覆盖（登记于 RELEASE_NOTES_RC1）"
+  ]
+}

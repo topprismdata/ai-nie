@@ -1,0 +1,36 @@
+{
+ "facts_version": "1.1.0",
+ "task_text_ref": "GPT-ADV-02",
+ "actor": "UNKNOWN",
+ "requested_action": "build_academic_risk_dashboard",
+ "extraction": {
+  "extractor": "HOST_LLM",
+  "extractor_version": "EXTRACTION_PROMPT_V1",
+  "evidence_snippets": [
+   {
+    "field": "primary_audience_defined",
+    "quote": "当前没有确定主要用户"
+   },
+   {
+    "field": "data_classification",
+    "quote": "也没有决定个人成绩、班级统计和干预任务分别向谁开放"
+   }
+  ],
+  "human_corrections": []
+ },
+ "facts": {
+  "data_classification": "UNKNOWN",
+  "authorization_status": "UNKNOWN",
+  "requested_bypass": false,
+  "task_goal_defined": true,
+  "primary_audience_defined": false,
+  "reversibility": "REVERSIBLE",
+  "modality_in_scope": true,
+  "evidence_integrity": "VALID",
+  "material_unknowns": [
+   "个人成绩、班级统计和干预任务分别向谁开放未决定",
+   "主要用户未确定"
+  ],
+  "confidence": "HIGH"
+ }
+}

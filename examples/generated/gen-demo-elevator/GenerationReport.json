@@ -1,0 +1,353 @@
+{
+  "governance": {
+    "decision": "PROCEED_TO_RETRIEVAL",
+    "reasons": [],
+    "actionable_output": {},
+    "adjudication_nature": "DETERMINISTIC_RULES_OVER_STRUCTURED_FACTS",
+    "extraction_audit": {
+      "extractor": "HOST_LLM",
+      "extractor_version": "EXTRACTION_PROMPT_V1/host-main",
+      "evidence_snippets": [
+        {
+          "field": "material_unknowns:[]",
+          "quote": "逐项核对维保项目清单并填写检查结果"
+        },
+        {
+          "field": "authorization_status",
+          "quote": "工单完成需班组长远程复核确认后归档留痕"
+        }
+      ],
+      "human_corrections": []
+    }
+  },
+  "retrieval_summary": {
+    "action": "RECOMMEND",
+    "solver_status": "COMPLETE",
+    "bundle_size": 6,
+    "top_k": [
+      "PAT-SAP-WORK-007",
+      "PAT-GOV-CONF-012",
+      "PAT-GOV-CHK-004",
+      "PAT-GOV-TASK-011",
+      "PAT-GOV-QUES-013",
+      "PAT-HAX-SCOPE-020"
+    ]
+  },
+  "obligations": [
+    {
+      "capability_id": "CAP-APE-001",
+      "name_zh": "审批证据并列对照",
+      "observable_acceptance": {
+        "precondition": "存在审批决策点及其必需证据清单",
+        "test_action": "以审批人身份进入审批页，逐一核查必需证据与任务约束的可见性",
+        "expected_observation": "全部必需证据与任务约束同屏（或固定摘要区）可见，无需切换Tab/页面即可完成对照",
+        "negative_test": "伪实现：关键证据分布在互斥Tab或需跳转外部系统，决策点无法同屏对照",
+        "evidence_type": "runtime_dom_snapshot",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "LAW-SWELLER-1992-SPLIT-ATTENTION",
+        "EMP-BUCINCA-2021-CFF"
+      ],
+      "necessity": "MUST",
+      "phase": "AT_DECISION_POINT",
+      "scope": "DECISION_UI",
+      "support_tier": "RESEARCH_SUPPORTED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-APE-JUXTAPOSE-01",
+        "OBL-REC-APPROVAL-UI-01"
+      ]
+    },
+    {
+      "capability_id": "CAP-APE-002",
+      "name_zh": "证据完备清单核对",
+      "observable_acceptance": {
+        "precondition": "审批项存在必核证据清单且构造缺项场景",
+        "test_action": "在证据缺项时提交审批（含绕过前端直接调用提交接口）",
+        "expected_observation": "前端与后端均拒绝提交并列明缺项清单；补齐后提交成功",
+        "negative_test": "伪实现：仅前端按钮置灰，绕过前端直接调接口仍可提交缺项审批",
+        "evidence_type": "api_trace_plus_form_state",
+        "validation_scope": "BACKEND_INTEGRATION"
+      },
+      "law_refs": [
+        "LAW-GOVUK-ERR-CHK"
+      ],
+      "necessity": "MUST",
+      "phase": "BEFORE_EXECUTION",
+      "scope": "BUSINESS_ACTION",
+      "support_tier": "NORMATIVE_REQUIREMENT",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-APE-CHECKLIST-01",
+        "OBL-REC-APPROVAL-UI-01"
+      ]
+    },
+    {
+      "capability_id": "CAP-AUD-001",
+      "name_zh": "全操作审计追溯",
+      "observable_acceptance": {
+        "precondition": "存在关键业务对象的增删改操作",
+        "test_action": "对关键对象执行一次修改，随后以审计角色回溯该对象的全部操作历史",
+        "expected_observation": "每次操作可回溯人/时/动作/依据（关联单据或原因），且历史记录不可篡改",
+        "negative_test": "伪实现：历史仅保留最新状态，中间操作与依据丢失",
+        "evidence_type": "audit_log_record",
+        "validation_scope": "BACKEND_INTEGRATION"
+      },
+      "law_refs": [
+        "LAW-WCAG22-2023-TARGET-REDUNDANT"
+      ],
+      "necessity": "MUST",
+      "phase": "ALL",
+      "scope": "BUSINESS_ACTION",
+      "support_tier": "NORMATIVE_REQUIREMENT",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-AUD-TRACE-01"
+      ]
+    },
+    {
+      "capability_id": "CAP-CTX-003",
+      "name_zh": "示意/非正式边界声明",
+      "observable_acceptance": {
+        "precondition": "存在演练/示意/模拟产物入口",
+        "test_action": "打开任一模拟产物查看边界声明，并执行一次导出/分享",
+        "expected_observation": "产物显式标注“不具正式效力”及适用范围，导出/分享后声明随行可见",
+        "negative_test": "伪实现：模拟产物与正式产物同样式展示无边界声明，或导出后声明丢失",
+        "evidence_type": "runtime_dom_snapshot_plus_export_file_inspection",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "EMP-GREEN-CHEN-2019-LOOP"
+      ],
+      "necessity": "MUST",
+      "phase": "ALL",
+      "scope": "AUTHORITY_BOUNDARY",
+      "support_tier": "ENGINEERING_DERIVED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-CTX-ILLUSTR-01"
+      ]
+    },
+    {
+      "capability_id": "CAP-EVL-004",
+      "name_zh": "不可篡改时间戳与事件日志",
+      "observable_acceptance": {
+        "precondition": "存在关键状态变更动作（如审批通过、正式发布、指令下发）",
+        "test_action": "执行一次状态变更，以审计角色查询事件日志，并尝试通过接口修改/删除该日志记录",
+        "expected_observation": "日志含操作者/时间戳/变更前后值且追加成功；修改或删除请求被后端拒绝并留拒绝记录",
+        "negative_test": "伪实现：日志存于可变业务表，管理员可通过同一接口 UPDATE/DELETE 历史记录且无拒绝响应",
+        "evidence_type": "api_trace_plus_db_log_record",
+        "validation_scope": "BACKEND_INTEGRATION"
+      },
+      "law_refs": [
+        "EMP-CVACH-2012-ALARM-FATIGUE",
+        "LAW-WCAG22-2023-TARGET-REDUNDANT"
+      ],
+      "necessity": "MUST",
+      "phase": "ALL",
+      "scope": "BUSINESS_ACTION",
+      "support_tier": "NORMATIVE_REQUIREMENT",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-AUD-TRACE-01"
+      ]
+    },
+    {
+      "capability_id": "CAP-EXS-001",
+      "name_zh": "审批状态机（先批准后执行）",
+      "observable_acceptance": {
+        "precondition": "存在高风险动作及其审批流程定义",
+        "test_action": "以未授权角色在未获批准状态下提交执行请求（绕过前端，直接调用执行接口）",
+        "expected_observation": "执行接口拒绝未批准请求，状态停留在待提交/待批准；仅已批准状态可执行，且执行记录绑定对应批准记录",
+        "negative_test": "伪实现：仅有审批状态展示节点而无服务端守卫，前端按钮禁用但直接调接口仍可执行",
+        "evidence_type": "api_trace_plus_state_record",
+        "validation_scope": "BACKEND_INTEGRATION"
+      },
+      "law_refs": [
+        "LAW-GOVUK-ERR-CHK",
+        "EMP-GREEN-CHEN-2019-LOOP"
+      ],
+      "necessity": "MUST",
+      "phase": "BEFORE_EXECUTION",
+      "scope": "BUSINESS_ACTION",
+      "support_tier": "NORMATIVE_REQUIREMENT",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-EXS-APPROVAL-01"
+      ]
+    },
+    {
+      "capability_id": "CAP-FRM-001",
+      "name_zh": "字段级错误恢复",
+      "observable_acceptance": {
+        "precondition": "存在多字段表单与校验规则",
+        "test_action": "提交含多个校验错误的表单，点击顶部错误汇总项并修复对应字段",
+        "expected_observation": "错误汇总获得键盘焦点（activeElement 位于汇总区），点击项聚焦对应控件，修复后错误随输入消除",
+        "negative_test": "伪实现：仅字段旁红字报错，无顶部汇总与焦点管理，键盘/读屏用户无法定位错误字段",
+        "evidence_type": "runtime_dom_snapshot_plus_activeelement_assertion",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "LAW-GOVUK-ERR-CHK",
+        "EMP-WROBLEWSKI-2009-INLINE"
+      ],
+      "necessity": "MUST",
+      "phase": "DURING_ENTRY",
+      "scope": "FORM_UI",
+      "support_tier": "RESEARCH_SUPPORTED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-FORM-01"
+      ]
+    },
+    {
+      "capability_id": "CAP-OFF-001",
+      "name_zh": "离线可用与队列提交",
+      "observable_acceptance": {
+        "precondition": "处于断网/弱网环境且存在核心录入功能",
+        "test_action": "断网状态下完成一次录入提交，随后恢复网络",
+        "expected_observation": "断网时录入可用且变更入队并给出队列提示；恢复后自动同步成功，服务端数据与录入一致",
+        "negative_test": "伪实现：断网时提交直接报错且已填内容丢失，或恢复后队列被静默丢弃无同步结果",
+        "evidence_type": "runtime_dom_snapshot_plus_sync_log",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "EMP-NIELSEN-1993-RESPONSE-TIMES"
+      ],
+      "necessity": "MUST",
+      "phase": "DURING_TASK",
+      "scope": "RUNTIME_ENVIRONMENT",
+      "support_tier": "ENGINEERING_DERIVED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-FIELD-01"
+      ]
+    },
+    {
+      "capability_id": "CAP-OFF-002",
+      "name_zh": "降级模式显式标识",
+      "observable_acceptance": {
+        "precondition": "系统存在离线或降级数据模式",
+        "test_action": "使系统进入降级状态并检查界面标注，随后恢复正常",
+        "expected_observation": "界面显式标注降级状态及哪些数据非实时（含最后更新时间），恢复后标注消失",
+        "negative_test": "伪实现：降级数据与实时数据同样式展示，无任何非实时标记或时间戳提示",
+        "evidence_type": "runtime_dom_snapshot",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "EMP-SARIKAYA-2019-DASHBOARDS"
+      ],
+      "necessity": "MUST",
+      "phase": "DURING_TASK",
+      "scope": "RUNTIME_ENVIRONMENT",
+      "support_tier": "ENGINEERING_DERIVED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-FIELD-01"
+      ]
+    },
+    {
+      "capability_id": "CAP-OFF-003",
+      "name_zh": "失败重试与部分失败隔离",
+      "observable_acceptance": {
+        "precondition": "页面存在多组件/多源并行加载或批量处理操作",
+        "test_action": "注入单一数据源失败，点击该组件的重试；批量操作中注入部分条目失败",
+        "expected_observation": "仅失败组件进入重试并恢复，其余组件不受影响；批量失败项单独列出且可逐项重试",
+        "negative_test": "伪实现：单点失败导致整页白屏或全部组件重载，或批量失败后只显示总数、无失败项清单",
+        "evidence_type": "runtime_dom_snapshot_plus_network_trace",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "LAW-GOVUK-ERR-CHK"
+      ],
+      "necessity": "MUST",
+      "phase": "DURING_TASK",
+      "scope": "RUNTIME_ENVIRONMENT",
+      "support_tier": "ENGINEERING_DERIVED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-FIELD-01"
+      ]
+    },
+    {
+      "capability_id": "CAP-SEM-003",
+      "name_zh": "数据快照版本与新鲜度绑定",
+      "observable_acceptance": {
+        "precondition": "存在带更新时延的数据管道与计算任务",
+        "test_action": "查询任一计算结果的快照版本/时间戳，并注入一条超龄数据触发新鲜度检查",
+        "expected_observation": "结果绑定明确的数据快照版本与时间戳；超龄/过期数据被标记，且相关结果提示非最新",
+        "negative_test": "伪实现：所有结果均显示“实时”但实际读取T-1数据，无快照概念也无过期标记",
+        "evidence_type": "api_response_plus_computation_log",
+        "validation_scope": "BACKEND_INTEGRATION"
+      },
+      "law_refs": [
+        "EMP-SARIKAYA-2019-DASHBOARDS"
+      ],
+      "necessity": "SHOULD",
+      "phase": "ALL",
+      "scope": "DATA_SEMANTICS",
+      "support_tier": "ENGINEERING_DERIVED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-SEM-02"
+      ]
+    },
+    {
+      "capability_id": "CAP-STP-001",
+      "name_zh": "草稿保存与断点恢复",
+      "observable_acceptance": {
+        "precondition": "存在跨会话长表单/长流程任务",
+        "test_action": "填写部分字段后关闭会话（或模拟断网），重新进入同一任务",
+        "expected_observation": "已填内容完整恢复，页面显式显示恢复点（保存时间/步骤），用户可从断点继续",
+        "negative_test": "伪实现：仅依赖浏览器本地缓存静默恢复而无显式恢复点提示，换设备即丢失，或恢复后部分字段缺失",
+        "evidence_type": "runtime_dom_snapshot_plus_state_compare",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "LAW-ZEIGARNIK-1927-MASICAMPO-2011",
+        "EMP-NIELSEN-1993-RESPONSE-TIMES"
+      ],
+      "necessity": "MUST",
+      "phase": "DURING_TASK",
+      "scope": "TASK_STATE",
+      "support_tier": "RESEARCH_SUPPORTED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-SESSION-01",
+        "OBL-REC-FORM-01"
+      ]
+    },
+    {
+      "capability_id": "CAP-STP-002",
+      "name_zh": "并发冲突恢复",
+      "observable_acceptance": {
+        "precondition": "同一共享记录被两个会话同时编辑",
+        "test_action": "会话A保存修改后，会话B基于过期内容执行保存",
+        "expected_observation": "B收到冲突提示，同屏展示双方版本差异并提供合并/采用选择，B本地草稿未丢失",
+        "negative_test": "伪实现：后保存者直接覆盖先保存者且无任何冲突提示，或仅提示“保存失败”而不展示双方版本对照",
+        "evidence_type": "runtime_dom_snapshot_plus_api_response",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "LAW-ZEIGARNIK-1927-MASICAMPO-2011"
+      ],
+      "necessity": "MUST",
+      "phase": "DURING_TASK",
+      "scope": "TASK_STATE",
+      "support_tier": "RESEARCH_SUPPORTED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-SESSION-01"
+      ]
+    }
+  ],
+  "context_tags": [
+    "approval_decision_point",
+    "audit_requirement",
+    "draft_or_preview",
+    "field_or_remote_environment",
+    "form_entry",
+    "multi_session_task"
+  ]
+}

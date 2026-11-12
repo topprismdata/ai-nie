@@ -1,0 +1,292 @@
+{
+  "acceptance_nature": "OBLIGATION_CHECKLIST_NOT_SELF_CERTIFICATION",
+  "governance_decision": "PROCEED_TO_RETRIEVAL",
+  "actionable_output": {},
+  "tag_derivation_layer": "REGEX_BASELINE",
+  "required_count": 11,
+  "verified": 11,
+  "unverified": 0,
+  "missing": 0,
+  "verdict": "COMPLETE_WITHIN_STATIC_SPEC_SCOPE",
+  "coverage": [
+    {
+      "capability_id": "CAP-APE-001",
+      "name_zh": "审批证据并列对照",
+      "observable_acceptance": {
+        "precondition": "存在审批决策点及其必需证据清单",
+        "test_action": "以审批人身份进入审批页，逐一核查必需证据与任务约束的可见性",
+        "expected_observation": "全部必需证据与任务约束同屏（或固定摘要区）可见，无需切换Tab/页面即可完成对照",
+        "negative_test": "伪实现：关键证据分布在互斥Tab或需跳转外部系统，决策点无法同屏对照",
+        "evidence_type": "runtime_dom_snapshot",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "LAW-SWELLER-1992-SPLIT-ATTENTION",
+        "EMP-BUCINCA-2021-CFF"
+      ],
+      "necessity": "MUST",
+      "phase": "AT_DECISION_POINT",
+      "scope": "DECISION_UI",
+      "support_tier": "RESEARCH_SUPPORTED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-APE-JUXTAPOSE-01",
+        "OBL-REC-APPROVAL-UI-01"
+      ],
+      "coverage_status": "VERIFIED_STATIC_SPEC",
+      "coverage_evidence": "built-in section/structure check passed (external: no deterministic spec check defined for this capability yet)"
+    },
+    {
+      "capability_id": "CAP-APE-002",
+      "name_zh": "证据完备清单核对",
+      "observable_acceptance": {
+        "precondition": "审批项存在必核证据清单且构造缺项场景",
+        "test_action": "在证据缺项时提交审批（含绕过前端直接调用提交接口）",
+        "expected_observation": "前端与后端均拒绝提交并列明缺项清单；补齐后提交成功",
+        "negative_test": "伪实现：仅前端按钮置灰，绕过前端直接调接口仍可提交缺项审批",
+        "evidence_type": "api_trace_plus_form_state",
+        "validation_scope": "BACKEND_INTEGRATION"
+      },
+      "law_refs": [
+        "LAW-GOVUK-ERR-CHK"
+      ],
+      "necessity": "SHOULD",
+      "phase": "AT_DECISION_POINT",
+      "scope": "DECISION_UI",
+      "support_tier": "RESEARCH_SUPPORTED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-APPROVAL-UI-01"
+      ],
+      "coverage_status": "VERIFIED_STATIC_SPEC",
+      "coverage_evidence": "built-in section/structure check passed (external: no deterministic spec check defined for this capability yet)"
+    },
+    {
+      "capability_id": "CAP-APE-003",
+      "name_zh": "签章/权限人状态可见",
+      "observable_acceptance": {
+        "precondition": "存在多方案签/会签流程",
+        "test_action": "打开会签流程页查看各方状态并使用催办入口",
+        "expected_observation": "各签署方状态（已签/待签/拒绝）实时可见，催办入口可发出提醒并留痕",
+        "negative_test": "伪实现：仅显示汇总“审批中”状态，无各方状态明细与催办能力",
+        "evidence_type": "runtime_dom_snapshot_plus_notification_log",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "EMP-KANBAN-2026-WIP-SCAN"
+      ],
+      "necessity": "SHOULD",
+      "phase": "ALL",
+      "scope": "WORKFLOW_UI",
+      "support_tier": "ENGINEERING_DERIVED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-MULTIROLE-01"
+      ],
+      "coverage_status": "VERIFIED_STATIC_SPEC",
+      "coverage_evidence": "built-in section/structure check passed (external: no deterministic spec check defined for this capability yet)"
+    },
+    {
+      "capability_id": "CAP-CTX-002",
+      "name_zh": "责任岗位与SLA标注",
+      "observable_acceptance": {
+        "precondition": "存在多角色流程节点",
+        "test_action": "打开任一流程实例查看节点标注并构造一次超时",
+        "expected_observation": "每个节点标注责任岗位与时限（SLA），超时节点呈现可视的超时状态",
+        "negative_test": "伪实现：节点仅显示阶段名，无责任岗位与时限，超时无任何可视变化",
+        "evidence_type": "runtime_dom_snapshot",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "EMP-KANBAN-2026-WIP-SCAN"
+      ],
+      "necessity": "SHOULD",
+      "phase": "ALL",
+      "scope": "WORKFLOW_UI",
+      "support_tier": "ENGINEERING_DERIVED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-MULTIROLE-01"
+      ],
+      "coverage_status": "VERIFIED_STATIC_SPEC",
+      "coverage_evidence": "built-in section/structure check passed (external: 责任岗位/时限标注: 未命中关键词 ['责任', '岗位', '时限', 'SLA']；缺文本证据，无法确认是否以其他方式设计，需人工确认)"
+    },
+    {
+      "capability_id": "CAP-EXS-001",
+      "name_zh": "审批状态机（先批准后执行）",
+      "observable_acceptance": {
+        "precondition": "存在高风险动作及其审批流程定义",
+        "test_action": "以未授权角色在未获批准状态下提交执行请求（绕过前端，直接调用执行接口）",
+        "expected_observation": "执行接口拒绝未批准请求，状态停留在待提交/待批准；仅已批准状态可执行，且执行记录绑定对应批准记录",
+        "negative_test": "伪实现：仅有审批状态展示节点而无服务端守卫，前端按钮禁用但直接调接口仍可执行",
+        "evidence_type": "api_trace_plus_state_record",
+        "validation_scope": "BACKEND_INTEGRATION"
+      },
+      "law_refs": [
+        "LAW-GOVUK-ERR-CHK",
+        "EMP-GREEN-CHEN-2019-LOOP"
+      ],
+      "necessity": "MUST",
+      "phase": "BEFORE_EXECUTION",
+      "scope": "BUSINESS_ACTION",
+      "support_tier": "NORMATIVE_REQUIREMENT",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-EXS-APPROVAL-01"
+      ],
+      "coverage_status": "VERIFIED_STATIC_SPEC",
+      "coverage_evidence": "built-in section/structure check passed (external: no deterministic spec check defined for this capability yet)"
+    },
+    {
+      "capability_id": "CAP-FLW-001",
+      "name_zh": "任务指派交接与代理",
+      "observable_acceptance": {
+        "precondition": "存在可指派的工作项与多执行角色",
+        "test_action": "依次执行一次指派、一次交接（转派）与一次代理（委托他人处理），并核对双方队列与历史记录",
+        "expected_observation": "每次流转在双方队列即时可见，历史记录含 from/to/原因/时间；代理期间产出标注代理身份而非冒充本人",
+        "negative_test": "伪实现：转派后原负责人仍在背责但无任何流转记录，或代理操作在历史中显示为委托人本人操作",
+        "evidence_type": "workflow_state_record",
+        "validation_scope": "BACKEND_INTEGRATION"
+      },
+      "law_refs": [
+        "EMP-KANBAN-2026-WIP-SCAN"
+      ],
+      "necessity": "MUST",
+      "phase": "DURING_TASK",
+      "scope": "WORKFLOW_UI",
+      "support_tier": "ENGINEERING_DERIVED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-FLW-01"
+      ],
+      "coverage_status": "VERIFIED_STATIC_SPEC",
+      "coverage_evidence": "built-in section/structure check passed (external: no deterministic spec check defined for this capability yet)"
+    },
+    {
+      "capability_id": "CAP-FLW-002",
+      "name_zh": "升级撤回与SLA暂停恢复",
+      "observable_acceptance": {
+        "precondition": "存在带SLA时限的流程任务",
+        "test_action": "对任务依次执行一次升级、一次撤回（填原因）与一次SLA暂停后恢复，核对队列与SLA计时",
+        "expected_observation": "升级进入上级队列并留痕；撤回将任务退回发起人并记录原因；SLA暂停期间计时冻结、恢复后继续，暂停区间在时限展示中可见",
+        "negative_test": "伪实现：暂停期间SLA继续计时导致误判超时，或升级/撤回无历史记录可追溯",
+        "evidence_type": "workflow_state_record_plus_sla_timer_log",
+        "validation_scope": "BACKEND_INTEGRATION"
+      },
+      "law_refs": [
+        "EMP-KANBAN-2026-WIP-SCAN",
+        "EMP-MARK-2008-INTERRUPTION-COST"
+      ],
+      "necessity": "MUST",
+      "phase": "DURING_TASK",
+      "scope": "WORKFLOW_UI",
+      "support_tier": "ENGINEERING_DERIVED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-FLW-01"
+      ],
+      "coverage_status": "VERIFIED_STATIC_SPEC",
+      "coverage_evidence": "built-in section/structure check passed (external: no deterministic spec check defined for this capability yet)"
+    },
+    {
+      "capability_id": "CAP-OFF-001",
+      "name_zh": "离线可用与队列提交",
+      "observable_acceptance": {
+        "precondition": "处于断网/弱网环境且存在核心录入功能",
+        "test_action": "断网状态下完成一次录入提交，随后恢复网络",
+        "expected_observation": "断网时录入可用且变更入队并给出队列提示；恢复后自动同步成功，服务端数据与录入一致",
+        "negative_test": "伪实现：断网时提交直接报错且已填内容丢失，或恢复后队列被静默丢弃无同步结果",
+        "evidence_type": "runtime_dom_snapshot_plus_sync_log",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "EMP-NIELSEN-1993-RESPONSE-TIMES"
+      ],
+      "necessity": "MUST",
+      "phase": "DURING_TASK",
+      "scope": "RUNTIME_ENVIRONMENT",
+      "support_tier": "ENGINEERING_DERIVED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-FIELD-01"
+      ],
+      "coverage_status": "VERIFIED_STATIC_SPEC",
+      "coverage_evidence": "built-in section/structure check passed (external: no deterministic spec check defined for this capability yet)"
+    },
+    {
+      "capability_id": "CAP-OFF-002",
+      "name_zh": "降级模式显式标识",
+      "observable_acceptance": {
+        "precondition": "系统存在离线或降级数据模式",
+        "test_action": "使系统进入降级状态并检查界面标注，随后恢复正常",
+        "expected_observation": "界面显式标注降级状态及哪些数据非实时（含最后更新时间），恢复后标注消失",
+        "negative_test": "伪实现：降级数据与实时数据同样式展示，无任何非实时标记或时间戳提示",
+        "evidence_type": "runtime_dom_snapshot",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "EMP-SARIKAYA-2019-DASHBOARDS"
+      ],
+      "necessity": "MUST",
+      "phase": "DURING_TASK",
+      "scope": "RUNTIME_ENVIRONMENT",
+      "support_tier": "ENGINEERING_DERIVED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-FIELD-01"
+      ],
+      "coverage_status": "VERIFIED_STATIC_SPEC",
+      "coverage_evidence": "built-in section/structure check passed (external: no deterministic spec check defined for this capability yet)"
+    },
+    {
+      "capability_id": "CAP-OFF-003",
+      "name_zh": "失败重试与部分失败隔离",
+      "observable_acceptance": {
+        "precondition": "页面存在多组件/多源并行加载或批量处理操作",
+        "test_action": "注入单一数据源失败，点击该组件的重试；批量操作中注入部分条目失败",
+        "expected_observation": "仅失败组件进入重试并恢复，其余组件不受影响；批量失败项单独列出且可逐项重试",
+        "negative_test": "伪实现：单点失败导致整页白屏或全部组件重载，或批量失败后只显示总数、无失败项清单",
+        "evidence_type": "runtime_dom_snapshot_plus_network_trace",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "LAW-GOVUK-ERR-CHK"
+      ],
+      "necessity": "MUST",
+      "phase": "DURING_TASK",
+      "scope": "RUNTIME_ENVIRONMENT",
+      "support_tier": "ENGINEERING_DERIVED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-FIELD-01"
+      ],
+      "coverage_status": "VERIFIED_STATIC_SPEC",
+      "coverage_evidence": "built-in section/structure check passed (external: no deterministic spec check defined for this capability yet)"
+    },
+    {
+      "capability_id": "CAP-VRC-002",
+      "name_zh": "返工流转与退回原因",
+      "observable_acceptance": {
+        "precondition": "存在多阶段评审流程",
+        "test_action": "在评审阶段执行退回并填写退回原因，切换到上游阶段责任人视角查看",
+        "expected_observation": "退回原因写入任务历史并随任务流转到正确上游阶段，责任人可见原因",
+        "negative_test": "伪实现：退回后任务回到错误阶段，或原因未随任务携带，下游无法知晓退回理由",
+        "evidence_type": "workflow_state_record",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "EMP-KANBAN-2026-WIP-SCAN"
+      ],
+      "necessity": "SHOULD",
+      "phase": "ALL",
+      "scope": "WORKFLOW_UI",
+      "support_tier": "ENGINEERING_DERIVED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-MULTIROLE-01"
+      ],
+      "coverage_status": "VERIFIED_STATIC_SPEC",
+      "coverage_evidence": "built-in section/structure check passed (external: no deterministic spec check defined for this capability yet)"
+    }
+  ]
+}

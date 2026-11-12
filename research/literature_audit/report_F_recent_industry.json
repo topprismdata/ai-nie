@@ -1,0 +1,177 @@
+{
+  "group": "F_recent_industry",
+  "verified_at": "2026-11-12",
+  "items": [
+    {
+      "law_id": "EMP-KANBAN-2026-WIP-SCAN",
+      "doi_resolves": "unknown",
+      "citation_correct": false,
+      "actual_citation": "SaaSUI.Design (Rakesh Mondal 等), 'SaaS Kanban & Board View UX: Real Screenshots & UX Patterns (2026)', saasui.design 博客, 发布于 2026-07-12。无作者署名于该页（同博客其他文署名 Rakesh Mondal, 'Ai Native SaaS UX UI Product Designer'）。无 DOI，非学术出版物。",
+      "claim_verdict": "OVERSTATED",
+      "actual_findings": "页面真实存在（直接访问 403，经文本代理取到全文，发布时间 2026-07-12），定性内容与 KB claim 高度吻合：列头承载 count/WIP limit（'5 / 5' 式计数+超限颜色/警告信号）、卡片老化(aging)标记、blocked 标记、可折叠空泳道、键盘 Move-to 配对拖拽、看板/列表同源数据切换——①②③三组模式逐条对应。但全文是纯定性模式指南+真实产品截图（Linear/Jira/Asana），【无任何实验、基准、样本量或量化数据】。关键点：原文对卡片面只说 'a small set of high-signal metadata (assignee avatar, priority/status marker, due date when it matters, an identifier), and one or two labels'——【完全没有 '≤4 组块' 或任何 4-chunk 数字，也未引用 Cowan】。'4 组块扫描预算'是我方将 Cowan (2001) 外推到看板的产物，不能归因于该来源。文末为设计服务营销 CTA（'Browse... in the SaaSUI.Design library'），属设计代理商获客内容。",
+      "discrepancy": "① 把来源标注为 'SaaS Kanban UX Benchmark'——该文章不是 benchmark，无任何量化数据；② '成熟看板严格将卡片面限制在 ≤4 个高信号组块'原文不存在，≤4 是 Cowan 外推；③ 其余模式（WIP/计数/老化/泳道折叠/键盘移动）与原文吻合。",
+      "corrected_claim_zh": "看板卡片面密度规则为【设计候选模板，非实证定律】：'卡片正面仅保留标题+少量高信号元数据（负责人/优先级/到期/编号）+1–2 个分类标签，阻塞/超期等实时状态以一致样式轻量呈现'——此为 saasui.design (2026) 对 Linear/Jira/Asana 等成熟产品的定性归纳，原文无任何量化阈值；任何 '≤N 组块' 上限均源自 Cowan (2001) 短时记忆容量的外推，该定律不适用于可见 UI 卡片（Cowan 判定对象是需脑内保持的无外部支持单元）。列头 Count/WIP 上限+超限高亮、老化标记、泳道折叠、键盘 Move To、看板/列表同源切换保留为工程规范（与原文吻合）。",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "三条新条目判定：【真实存在，营销/模式内容】——页面真实、内容与 KB 描述吻合，但属设计代理商定性获客文，无实验/基准数据，'4 组块'数字不存在于原文。不能作为实证 MUST 门控依据；卡片密度应作为生成期默认候选（SHOULD），密度合理性须按 KB 自己的备注以任务扫视实验校准。列头 Count/WIP 等可另行按工程规范（NORMATIVE_STANDARD 授权路径）单独设门，但授权依据是 Kanban 工程惯例而非本文的实证效力。该条在 KB 被引 9 次，建议降权并把引用改为'定性模式归纳'。",
+      "transfer_boundary": "原始验证域=设计代理商对 Linear/Jira/Asana/Trello 等项目管理产品的截图归纳（无用户数据）→ 企业 Web 控制台迁移时无实证护栏；工作流看板与控制台任务域差异进一步放大不确定性。",
+      "sources": [
+        {
+          "url": "https://www.saasui.design/blog/saas-kanban-board-ux-patterns",
+          "kind": "vendor_doc",
+          "note": "原文全文经文本代理获取（直接访问 403）；发布 2026-07-12；纯定性模式指南，无量化数据，无 '≤4 组块' 表述，文末为设计服务营销 CTA"
+        },
+        {
+          "url": "https://www.saasui.design/blog/saas-drag-and-drop-reordering-ux-patterns",
+          "kind": "vendor_doc",
+          "note": "同站姊妹文，同为定性模式内容，佐证该博客性质"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-BAYMARD-2025-FIELDS",
+      "doi_resolves": "unknown",
+      "citation_correct": true,
+      "actual_citation": "Baymard Institute. '40+ UX Statistics (from 200,000 hours of UX Research)', Christian Holst, 2022-03-09 发布、2026-06-08 更新（baymard.com/learn/ux-statistics）；'Ecommerce Checkout UX Guide'（baymard.com/learn/checkout-flow-ux-optimization，真实存在，2026-04-23 更新）；'5 Ways to Minimize Form Fields in Checkout'（2024-06-26）；'E-Commerce Checkouts Need to Mark Both Required Fields and Optional Fields Explicitly (Only 14% Do So)'；'Usability Testing of Inline Form Validation: 31% Don't Have It, 4% Get It Wrong'。",
+      "claim_verdict": "CONFIRMED",
+      "actual_findings": "Baymard 官方页逐字确认全部数字：【70.22%】'the average cart abandonment rate is 70.22%'——注意其为【50 项外部行业研究（SaleCycle/IBM 等，2012–2015 年份居多）的平均值】，非 Baymard 自测数据；【23.48 与 12–14】baymard.com/learn/ux-statistics 原文：'Our checkout usability testing indicated that an ideal checkout flow can be as short as 12 to 14 form elements, but our ecommerce UX benchmarking indicates that the average U.S. ecommerce checkout flow contains 23.48 default form elements'（单位为 form elements 含下拉/复选等，非纯文本字段）；【字段数比步数更重要】2024 官方文逐字确认：'the length of checkout in steps has less impact on overall checkout performance than the total number of form fields'；【14%】必填+选填同时显式标注：2012 年 9%、2016 年 14%、2021 基准仍 14%（文章标题即为 Only 14% Do So）；【31% / 4%】内联校验缺失 31%、过早报错 4%（文章标题 '31% Don't Have It, 4% Get It Wrong'）。方法与规模：Baymard 称 200,000+ 小时研究（每年新增 20,000+ 小时），对美/欧 top-grossing 电商（60 家量级）做基准评审+真实用户可用性测试（如 REI 支付步 32 名被试注视轨迹）；单条 guideline 详情（如 #668 Number of Form Fields）在付费墙内，但上述头条数字均公开可验。另注意 Baymard 2024 新口径：平均结账 5.1 步、11.3 个 form fields（2019:12.7→2021:11.8→2024:11.3），多数站点仅需 8 个——与 23.48 是不同统计单位/年份的两套口径并存。",
+      "discrepancy": "基本无差异。两点需注明：① '23.48 个表单字段'应为 '23.48 default form elements'（元素口径，含非文本输入）；同一 Baymard 2024 文以 'form fields' 口径给出 11.3 平均/8 个理想，引用时应注明口径，避免两套数字打架；② 70.22% 是 50 项外部研究的聚合均值，不宜表述为 Baymard 实验测量值。",
+      "corrected_claim_zh": "Baymard 官方基准（200,000+ 小时研究，美/欧头部电商 60 家量级）：结账流程平均含 23.48 个默认表单元素（form elements 口径；2024 年新口径下平均 11.3 个纯字段、多数站点仅需 8 个），其可用性测试表明理想流程仅需 12–14 个元素；决定弃单与认知畏惧的核心是可见表单字段总数而非分步步数（原文确认）。行业平均购物车放弃率 70.22%（50 项外部研究聚合）。仅 14% 站点同时显式标注必填与选填；31% 缺失内联校验、4% 实现过早报错。设计上通过默认折叠选填项（Address Line 2、Billing=Shipping、Coupon Code）、地址自动带出、单 Name 字段等手段可将默认展示字段缩减 20–60%。",
+      "gate_eligibility": "SHOULD_ONLY",
+      "gate_rationale": "三条新条目判定：【真实可核验】——来源为 Baymard 官方研究机构（非营销博客），全部数字在其公开页面逐字核实。不判 MUST_GATE_OK 的原因：(a) 核心数字是电商结账域的基准统计量，非因果实验；阈值 12–14/23.48 的口径（form elements）与年份需随其基准轮换漂移；(b) 迁移到企业控制台表单有失真——弃单/畏惧动机结构不同（企业用户无法弃单）；(c) '≤14 字段'可作为生成期静态阈值默认值，但证据等级是行业基准，按从严判据归 SHOULD_ONLY。其派生工程规则（必填/选填双标注、on-blur 内联校验、错误后保留输入）可静态判定，可走 NORMATIVE_STANDARD 路径单独设门。",
+      "transfer_boundary": "原始验证域=欧美头部电商结账流程（消费者、可弃单、转化导向）→ 企业 Web 控制台：字段总数/认知畏惧机制可迁移，弃单率与 23.48/12–14 具体数值不可直接迁移；建议在企业域以自身任务完成时间/漏检率校准阈值。",
+      "sources": [
+        {
+          "url": "https://baymard.com/learn/ux-statistics",
+          "kind": "vendor_doc",
+          "note": "一手原文：23.48 default form elements、理想 12–14 form elements、70.22%（50 项研究聚合）、20%–60% 默认字段可缩减——逐字核实（经文本代理获取全文）"
+        },
+        {
+          "url": "https://baymard.com/learn/checkout-flow-ux-optimization",
+          "kind": "vendor_doc",
+          "note": "claim 的 source_url 真实存在（Ecommerce Checkout UX Guide，2026-04-23 更新）；含 70.22% 与内联校验指引"
+        },
+        {
+          "url": "https://baymard.com/research-articles/checkout-flow-average-form-fields",
+          "kind": "vendor_doc",
+          "note": "2024 官方文：步数影响小于字段总数（逐字确认）；5.1 步、11.3 字段均值、理想 8 字段、单 Name 89%、Address Line 2 75% 等新口径"
+        },
+        {
+          "url": "https://baymard.com/research-articles/required-optional-form-fields",
+          "kind": "vendor_doc",
+          "note": "标题即 '(Only 14% Do So)'；2012:9%→2016:14%→2021:14%"
+        },
+        {
+          "url": "https://baymard.com/blog/inline-form-validation",
+          "kind": "vendor_doc",
+          "note": "'Usability Testing of Inline Form Validation: 31% Don't Have It, 4% Get It Wrong'——31%/4% 出处（checkout 指南页引用其标题确认）"
+        }
+      ]
+    },
+    {
+      "law_id": "LAW-NNG-2024-TABS-MEMORY",
+      "doi_resolves": "unknown",
+      "citation_correct": true,
+      "actual_citation": "Evan Sunwall, 'Tabs, Used Right', Nielsen Norman Group, 2024-08-02 发布、2026-09-02 last reviewed；文首注明 'This is an updated version of an article written by Jakob Nielsen in 2007'。官方指南，无 DOI。",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "NN/g 官方原文全文核验（三条新条目判定：【真实可核验】）。① 跨 Tab 对照问题为原文实质内容，但表述是【使用条件】而非禁令：'When users don't need to simultaneously see information presented under different tabs... Otherwise, users must repeatedly switch between tabs to compare or reference information. In that situation, a tab-based design taxes users' short-term memory, increases cognitive load and interaction cost, and lowers usability compared to a design that puts everything on one big page.'——短期记忆损耗/交互成本/不如单页 均为原文；'禁止跨 Tab 比对'是我方对使用条件的规定化强化；【'Ping-Pong Switching' 一词不在原文中】【'漏检率'不在原文中】；原文无任何量化数据（无样本量/效应量）。② '选中态至少 2 种视觉指示器'为原文逐字规则：'Use at least two selection indicators to enhance the visual salience of the selected tab'（并说明仅两个 tab 时尤其关键）。③ 多行堆叠为原文规则：'Use Only One Row of Tabs... Stacking... destroys spatial memory and makes it impossible for users to remember which tabs they have already visited'——'destroys spatial memory' 为原文，但原文措辞是 'Websites and simple apps should avoid stacking'（should avoid，且理由含指示器歧义定位），'严禁'为我方强化；原文以 Amazon 2000 年导航 tab 为例。",
+      "discrepancy": "① 原文是'当用户需跨 Tab 同时对照时，Tab 设计损害短期记忆/交互成本/可用性'的使用条件，非'禁止'字面规定；② 'Ping-Pong Switching' 与 '漏检率' 两词为 KB 自造，原文不含；③ 全文为可用性指南，无实验数据，KB 标注 'V2_usability_lab_synthesis' 亦属拔高（NN/g 未给样本量）。",
+      "corrected_claim_zh": "NN/g 选项卡准则（Sunwall 2024，Nielsen 2007 更新版）：仅当『用户不需要同时查看不同 Tab 下的信息』时使用 Tab；若任务需跨 Tab 对照，原文明确指出反复切换损耗短期记忆、抬高认知负荷与交互成本，可用性低于单页呈现（措辞为使用条件而非禁令，'Ping-Pong Switching'/'漏检率'等词非原文，应删除）。选中 Tab 必须使用至少 2 种视觉指示器（原文逐字规则）；Tab 控件内应避免多行堆叠（原文：破坏空间记忆，且指示器定位歧义）。",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "三条新条目判定：【真实可核验】——NN/g 官方一手文章全文逐字核验，两条视觉规则（≥2 指示器、单行）为原文明文，可对生成产物静态判定，且 NN/g 官方指南属 NORMATIVE_STANDARD 授权路径，可支撑 MUST 门控。跨 Tab 对照子规则同样可静态判定，但前提是 spec 携带 required_at / critical_evidence 元数据（若 spec 无该标注则运行时不可判，降为 SHOULD）；修正表述后（去禁令化措辞、删自造术语）即可设门。",
+      "transfer_boundary": "原始验证域=NN/g 官方 Web/App 通用可用性指南（无量化实验）→ 企业 Web 控制台直接适用（同域，无失真）；唯一限制是跨 Tab 规则依赖 spec 决策点标注，且原文未给出堆叠/指示器的量化阈值。",
+      "sources": [
+        {
+          "url": "https://www.nngroup.com/articles/tabs-used-right/",
+          "kind": "vendor_doc",
+          "note": "NN/g 官方原文全文读取：使用条件段、'Use at least two selection indicators'、'Use Only One Row of Tabs... destroys spatial memory' 均逐字核实；作者 Evan Sunwall 2024-08-02，last reviewed 2026-09-02，Nielsen 2007 更新版"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-WROBLEWSKI-2009-INLINE",
+      "doi_resolves": "unknown",
+      "citation_correct": true,
+      "actual_citation": "Luke Wroblewski, 'Inline Validation in Web Forms', A List Apart, Issue No. 291, 2009-09-01（与伦敦可用性公司 Etre 合作，Aramys Miranda 开发被测表单）。无 DOI。",
+      "claim_verdict": "CONFIRMED",
+      "actual_findings": "A List Apart 原文全文核验——【真有实验数据：是】。这是一次真实受控实验：22 名普通用户（22 average users，年龄 21–49），6 种注册表单变体（1 个提交后才报错的 control + 5 种内联校验变体），表单顺序随机化（within-subjects），测量成功率、错误率、完成时间、满意度与标准眼动指标。最佳内联校验组相对 control：成功率 +22%、错误 −22%、满意度 +31%、完成时间 −42%、注视次数 −47%——五个数字与 KB claim【逐字一致】。时机对比：'After'（on-blur）方法在前半表单比 'While'/'Before and while' 快 7–10 秒（原文：'participants completed the form seven to ten seconds faster than when we used the while and before and while methods respectively'）；'Before and while'（聚焦即校验+边打字边报错）完成时间更长、错误率更高、满意度更差（原文确认）。另有发现：仅 30–50% 被试注意到前半（简单字段）的校验消息，后半（用户名/密码）为 80–100%；持久消息优于消隐消息；字段内嵌消息无显著收益。注意：原文报告的是百分比与秒差，【无推断统计（无 p 值/CI）】；读者评论区（David Hamill 等）批评其 within-subjects 设计存在学习效应，样本量 22 偏小。",
+      "discrepancy": "轻微：① '眼动随机对照实验'措辞拔高——是【随机呈现的 within-subjects 对照实验】，非 RCT，且无推断统计；② KB 未提及方法学局限。核心数字与方向全部与原文一致，无方向性偏差。",
+      "corrected_claim_zh": "Luke Wroblewski 与 Etre（A List Apart, 2009-09-01）N=22（21–49 岁）within-subjects 随机呈现对照实验（6 变体注册表单，含眼动指标）：最佳失焦后（After/on-blur）持久内联校验组相对提交后报错 control 组：成功率 +22%、错误 −22%、满意度 +31%、完成时间 −42%、注视次数 −47%（原文数字，无推断统计）。'Before and while'（聚焦即校验/边打字边报错）导致完成时间比 After 慢 7–10 秒、错误率更高、满意度更差。开放输入字段应在 on-blur 首次校验；仅对已处于 invalid 修复态的字段切换 on-input 实时消错。证据等级注记：单一小样本行业实验，数字作方向性引用而非精确效应量（与 Baymard Guideline #718 'flags errors after a user finishes a field, rather than while they are still typing' 相互印证）。",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "三条新条目判定之外的本条焦点问题：【真有实验数据——是】（N=22、6 变体、成功率/错误率/完成时间/满意度/眼动五类实测指标，全部数字在原文逐字核实；局限是无推断统计、within-subjects 学习效应被读者指摘）。门控判据：on-blur 首校验/invalid 态才 on-input 是生成期可对代码与 spec 静态判定的规则（字段事件时序），域与 Web 表单直接同源，且获 Baymard #718 独立佐证——MUST_GATE_OK 成立；但 KB 中百分比应标注为方向性证据（单研究、N=22、无 p 值）。",
+      "transfer_boundary": "原始验证域=单个 Web 注册表单（约 8 字段，含用户名/密码类难判字段）→ 企业控制台表单直接同域迁移；限制：被试为 'hunt and peck' 打字者占比高的普通用户群体、无推断统计、百分比是组间比而非因果效应量；对极简表单（<5 字段）或纯自动填充场景收益会缩小。",
+      "sources": [
+        {
+          "url": "https://alistapart.com/article/inline-validation-in-web-forms/",
+          "kind": "author_pdf",
+          "note": "一手原文全文读取（作者本人撰文）：N=22、6 变体、五项百分比、7–10 秒差、30–50%/80–100% 注意率、持久消息结论均逐字核实；发布 2009-09-01，Issue 291"
+        },
+        {
+          "url": "https://baymard.com/guidelines/718-real-time-validation-of-user-input",
+          "kind": "vendor_doc",
+          "note": "Baymard Guideline #718 独立佐证：'flags errors after a user finishes a field, rather than while they are still typing'（checkout 指南页可见引用）"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-CXL-2016-SINGLE-COLUMN-FORM",
+      "doi_resolves": "unknown",
+      "citation_correct": false,
+      "actual_citation": "Ben Labay, 'Should You Use Single or Multi-Column Forms? [Study]', Speero（原 CXL 机构，实验经 CXL Institute 田测），2016-10-17 发布（实验 2016-06 田测，2026 年更新并补发完整统计量）。作者为 Ben Labay（Speero CEO，前 UT Austin 研究科学家），非 Peep Laja。原 URL cxl.com/blog/single-vs-multi-column-forms/ 已 404，内容迁移至 speero.com。",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_findings": "【真有实验数据——是，且统计量完整可复核】。真实受控实验：2016-06 在真实问卷内做单变量对照，702 名桌面被试（单列 356 vs 多列 346），两样本 t 检验：单列均值 102.338s（95%CI 95.009–109.667）、多列均值 117.791s（95%CI 110.188–125.395）、均值差 15.453s（SE 5.369，p=0.00412；两 CI 不重叠但相距仅 0.521s）。原始 write-up 报告 15.4s（KB 数字与之吻合），精确值 15.453s。效应=完成时间快 13%。关键澄清：该实验【只测完成时间，无任何眼动测量】——所有被试都完成了表单，无错误/漏填数据，无放弃率数据；'漏填右列字段与频繁横向眼跳'机制来自 Baymard 定性可用性结论（'columns draw users' attention in multiple directions'），Speero 明确引述为'机制有文档但未被本实验测量'。2026 更新版自陈局限：效应量 95% CI 约 5–26 秒（幅度高度不确定）、表单约 2 分钟基线、desktop-only、只测完成时间（放弃者不可见，系统性地低估多列成本）。",
+      "discrepancy": "① 作者误标：'Peep Laja et al.' 应为 Ben Labay；② 标题'眼动与完成速度实验'错误——该研究无眼动；③ '漏填右列字段与频繁横向眼跳'不是本实验的测量结果，是借自 Baymard 定性结论的机制解释；④ 原 URL 已失效（404），应改引 Speero 页；⑤ 15.4s 为原报告舍入值（精确 15.453s）。核心数字（N=702、15.4s、p<0.05）全部正确。",
+      "corrected_claim_zh": "Ben Labay（Speero / CXL Institute，2016-06 田测、2016-10 发布）：702 名桌面被试单变量对照实验（356 单列 vs 346 多列，两样本 t 检验），单列表单完成时间快 15.453s（102.3s vs 117.8s，快 13%，p=0.00412）。该实验仅测量完成时间（无眼动、无错误率、无放弃率数据）；机制解释（阅读顺序歧义、漏扫整列）来自 Baymard 定性可用性研究。设计上录入表单主体采用单列垂直流（PAT-FORM-1COL-032）。证据注记：desktop-only、约 2 分钟基线表单、效应幅度 CI 宽（约 5–26s）但方向明确、迁移成本低（纯 CSS 级变更）；原 URL 已迁移至 speero.com。",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "三条新条目判定之外的本条焦点问题：【真有实验数据——是】：N=702、均值/SE/p 值/CI 完整、原始统计输出图已随 2026 更新转为文本可复核（方法=真实问卷内单变量 A/B，复现路径清晰）。门控判据：'表单主体单列垂直排布'可对生成布局静态判定，desktop 桌面表单域与控制台录入场景同源，合规成本近乎为零，方向证据明确且是该问题下唯一有实质样本量的量化研究——MUST_GATE_OK 成立；但 KB 必须改引 Speero/Labay、删去'眼动'表述，并把 15.4s 标注为方向性证据（CI 5–26s）。",
+      "transfer_boundary": "原始验证域=2016 年桌面端约 2 分钟的调研表单（7 字段级，含并排字段）→ 企业控制台：同域（桌面录入表单）迁移顺；限制：desktop-only（移动端单列本为视口所迫）、效应幅度随表单时长摊薄（4 分钟表单上 15.5s 仅占 6%）、完成时间≠转化/放弃率（该实验对放弃者不可见）。",
+      "sources": [
+        {
+          "url": "https://speero.com/post/form-field-usability-should-you-use-single-or-multi-column-forms-original-research",
+          "kind": "vendor_doc",
+          "note": "一手全文读取：702 人（356/346）、102.338 vs 117.791s、15.453s、SE 5.369、p=0.00412、原始统计输出图转写；作者 Ben Labay 2016-10-17；明确无眼动/无错误测量；Baymard 16% 结账仍多列"
+        },
+        {
+          "url": "https://cxl.com/blog/single-vs-multi-column-forms/",
+          "kind": "vendor_doc",
+          "note": "KB 所引 URL 实测 HTTP 404——内容已迁移至 speero.com，引用需更新"
+        }
+      ]
+    },
+    {
+      "law_id": "EMP-DUAN-2024-UICRIT-RICO",
+      "doi_resolves": true,
+      "citation_correct": true,
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "actual_citation": "Peitong Duan, Chin-Yi Cheng, Gang Li, Björn Hartmann, Yang Li. 'UICrit: Enhancing Automated Design Evaluation with a UI Critique Dataset.' Proceedings of the 37th Annual ACM Symposium on User Interface Software and Technology (UIST '24), ACM, 2024-10. DOI: 10.1145/3654777.3676381. arXiv:2407.08850。Rico: Deka et al., UIST 2017。",
+      "actual_findings": "DOI 经 CrossRef 解析成功：UIST '24（37th ACM UIST，2024-10-11 出版），venue 确认为 UIST 2024 ✓。数据集规模（论文一手数字）：3,059 条自然语言设计评审 + 对应 BoundingBox + 质量 rating，覆盖【983 个不同的移动 UI 屏幕】（从 CLAY/Rico 随机抽 1,000 个标注，983 个有完整干净标注；GitHub 公开版描述为 '1,000 mobile UIs from RICO'，含比论文更大的三标注员扩充版）。标注方式：7 名有专业设计经验者（1–16 年经验，外包公司招募），依据 NN/g 10 启发式 + CrowdCrit + Apple HIG 三套指南、按 Sadler(1989) 反馈格式撰写；每屏一人标注（为覆盖面优化）；辅以 Gemini Pro Vision 预生成评审供人工有效性筛选（仅 13.1% 有效）。rating 维度：美感/可用性（learnability、efficiency 用 5 级 Likert，其余 10 级）。核心结果：基于该数据集的 few-shot + visual prompting 使 LLM 生成的 UI 反馈较 zero-shot 提升 55%，经设计专家用户研究确认。Rico 关系表述：论文原文 'RICO... contains over 66k mobile UI screenshots and view hierarchies from 9.3k Android apps' + 随机探索交互轨迹——KB 的 '9,300+ 应用 / 66,000+ 屏幕/视图树/轨迹' 与之吻合 ✓；UICrit 每条记录含 RICO ID 可回溯截图与 Android view hierarchy。",
+      "discrepancy": "① 屏幕数：论文口径为 983 个 distinct screens（抽样 1,000、983 干净），KB 写 '1,000 个'——与 GitHub 公开版（1,000 UIs）对得上但与论文正文数字差 17；② '与 DOM/BoundingBox 精确绑定'不准确：绑定的是【截图上的 BoundingBox】，可经 Rico ID 关联 Android view hierarchy（XML），不存在 DOM；③ '证明 bbox 锚定比整屏泛泛点评显著提升自动化 UI 审计准确率'是对实验的改写：论文实测的是'带 bbox 锚定评审数据集的 few-shot+visual prompting 使 LLM 反馈质量较 zero-shot 提升 55%（专家用户研究确认）'，并未做'锚定 vs 整屏点评'的直接对比实验，也未以'审计准确率'为指标；④ '专家与多标注员'应精确为 7 名职业设计师、每屏单人标注（一致性仅靠评分 rubric 控制，LLM 注释有效率仅 13.1%）。",
+      "corrected_claim_zh": "UICrit（UIST '24，Duan, Cheng, Li, Hartmann, Li；DOI 10.1145/3654777.3676381）：对从 Rico 抽样的 1,000 个移动 UI 屏幕中的 983 个完成标注，产出 3,059 条自然语言设计评审，每条绑定截图 BoundingBox 并附美感/可用性/总体质量评分；由 7 名职业设计师按 NN/g 启发式+CrowdCrit+Apple HIG 及 Sadler 反馈格式撰写，每屏单人标注，Gemini 预生成评审经人工筛选（仅 13.1% 有效）。经 Rico ID 可关联 Android view hierarchy 定位组件几何。核心实证：用该 bbox 锚定数据集做 few-shot+视觉提示，使多模态 LLM 生成的 UI 反馈较 zero-shot 提升 55%（专家用户研究确认）；zero-shot LLM 评审仅 13.1% 有效——支持『自动化 UI 审计输出必须锚定到具体组件区域坐标』。Rico（Deka et al., UIST 2017）：9.3k Android 应用、66k+ 屏幕/视图层次树及随机探索交互轨迹。",
+      "gate_eligibility": "MUST_GATE_OK",
+      "gate_rationale": "一手来源确认（CrossRef+arXiv 全文+官方 GitHub）、venue 确认 UIST 2024。设计 implication『每条审计缺陷必须绑定 container_id 与 BoundingBox 坐标』是对我们审计输出 schema 的要求，可在生成前静态校验（输出结构必填字段），有实证支撑（bbox 锚定数据使 LLM 反馈质量 +55%、zero-shot 有效率仅 13.1%），故 MUST_GATE_OK 成立；但 KB 量化表述需改为论文精确口径（983 屏/3,059 条/55% 提升），并把'比整屏点评提升审计准确率'的因果改写修正为'few-shot 锚定数据提升 LLM 反馈质量 55%'。",
+      "transfer_boundary": "原始验证域=Android 移动 App 静态单屏（Google Play 消费级应用、截图级评审、LLM=Gemini Pro Vision 时代）→ 企业 Web 控制台：'缺陷绑定组件坐标'的输出规范可直接迁移，但证据本身未测 Web DOM/桌面端表单；标注一致性有限（每屏单人、LLM 注释筛选 κ=0.30 量级的公平一致性）、评分与 Google Play 应用评分几乎零相关（r≈0.007–0.023），不能把 UICrit 评分当作绝对质量基准迁移。",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1145/3654777.3676381",
+          "kind": "doi",
+          "note": "CrossRef 解析成功：UIST '24 论文集、作者五人、2024-10-11 出版"
+        },
+        {
+          "url": "https://arxiv.org/html/2407.08850",
+          "kind": "author_pdf",
+          "note": "论文全文：3,059 critiques/983 UIs（抽 1,000 干净 983）、7 名标注员表、13.1% LLM 注释有效率、55% few-shot 提升、专家用户研究确认、Rico '66k screens/view hierarchies from 9.3k apps' 原文"
+        },
+        {
+          "url": "http://people.eecs.berkeley.edu/~bjoern/papers/duan-uicrit-uist2024.pdf",
+          "kind": "author_pdf",
+          "note": "作者官方 PDF 摘要句：'3,059 design critiques... 983 distinct UI screens'"
+        },
+        {
+          "url": "https://github.com/google-research-datasets/uicrit",
+          "kind": "author_pdf",
+          "note": "官方数据集仓库：'1,000 mobile UIs from RICO'（公开版口径），含三标注员扩充版"
+        }
+      ]
+    }
+  ],
+  "group_summary": "本组 6 条来源全部真实存在（无一虚构条目），但可信度分层明显。三条 2025/2026 新条目判定：① EMP-KANBAN-2026-WIP-SCAN【营销/模式内容】——saasui.design 文章真实存在（2026-07）且模式描述吻合，但纯定性设计代理商获客文，无任何实验/基准数据，'≤4 组块'数字不存在于原文（系 Cowan 外推），判 OVERSTATED/SHOULD_ONLY，被引 9 次应降权；② EMP-BAYMARD-2025-FIELDS【真实可核验】——Baymard 官方页逐字确认 23.48/12–14/70.22%/14%/31%/4%，但 23.48 为 form elements 口径且 2024 新口径并存（11.3 字段/理想 8），70.22% 系 50 项外部研究聚合；③ LAW-NNG-2024-TABS-MEMORY【真实可核验】——NN/g 原文逐字确认 ≥2 指示器与单行规则，但『禁止跨 Tab 比对』是我方对原文使用条件的规定化，'Ping-Pong Switching'与'漏检率'为自造词须删。两个实验类条目均【真有实验数据】：Wroblewski N=22 真实眼动对照实验（五个百分比逐字核实，但无推断统计）；CXL/Speero N=702 实验统计量完整可复核（p=0.00412），但作者应为 Ben Labay 非 Peep Laja、原 URL 已 404、且无任何眼动测量（KB 标题错误）。UICrit 为真实 UIST 2024 论文，精确口径 983 屏/3,059 条/55% 提升，'DOM 绑定'应修正为 BoundingBox+Rico view hierarchy。最重要的发现：本组真正的实证硬通货只有 Wroblewski 与 Speero 两个实验和 UICrit 数据集；两个'基准'条目（Baymard、saasui）是统计聚合/定性归纳，不宜冠以实证定律身份，其数值引用必须带口径与年份标注。"
+}

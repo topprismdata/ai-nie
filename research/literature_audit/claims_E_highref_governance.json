@@ -1,0 +1,81 @@
+[
+ {
+  "law_id": "EMP-GREEN-CHEN-2019-LOOP",
+  "title_zh": "算法在环决策的原则与边界",
+  "authors_year": "Ben Green & Yiling Chen (CSCW 2019, 社会服务与保释双领域现场研究)",
+  "source_url": "https://doi.org/10.1145/3359221",
+  "S": "S3_peer_reviewed_field_study",
+  "V": "V2_field_study_two_domains",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "两个真实高风险领域现场研究：算法工具并未系统性提升决策质量；一线人员以多样化（常非设计者预期的）方式使用工具，自由裁量权与组织流程决定实际效果。",
+  "design_implication": "高风险 AI 辅助设计必须建模组织流程与裁量实践；实验室指标不能直接外推到现场效果。",
+  "linked_patterns": [
+   "PAT-HAX-SCOPE-020",
+   "PAT-CFF-FORCE-024",
+   "PAT-GOV-CHK-004"
+  ]
+ },
+ {
+  "law_id": "LAW-GOVUK-ERR-CHK",
+  "title_zh": "GOV.UK 错误汇总焦点管理与提交前复核规范",
+  "authors_year": "UK Government Digital Service (GDS Usability Research)",
+  "source_url": "https://design-system.service.gov.uk/components/error-summary/",
+  "S": "S3_official_guideline",
+  "V": "V2_multi_service_usability_testing",
+  "R": "R3_open_government_licence",
+  "quantitative_findings": "多轮跨部门无障碍与可用性测试表明：表单报错时若不在页面顶部展示汇总框并自动将键盘焦点移入（tabindex='-1'），屏幕阅读器与键盘用户极易迷失；同时必须同时展示顶部汇总锚点与字段旁内联错误。在具有错误成本的提交前展示 Check Answers 汇总页可显著提高用户自主发现录入错误的比例。",
+  "design_implication": "L2 原型契约门禁强制使用 Playwright 断言：触发校验错误时 activeElement 必须位于 Error Summary，点击错误项必须聚焦目标控件；高风险提交必须经过 Check Answers 态。",
+  "linked_patterns": [
+   "PAT-GOV-ERR-005",
+   "PAT-GOV-CHK-004"
+  ]
+ },
+ {
+  "law_id": "EMP-LAI-2021-SCIENCE-HAI",
+  "title_zh": "人机决策科学：五项元设计原则（Lai et al. CSCW 2021）",
+  "authors_year": "Vivian Lai, Lisa Patel, Chenhao Tan, Danai Koutra, Nithum Parikh et al. (CSCW 2021)",
+  "source_url": "https://doi.org/10.1145/3449212",
+  "S": "S3_peer_reviewed_experiment",
+  "V": "V2_multisite_controlled",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "系统评估人-AI 决策研究的方法学缺陷，提出五项元设计原则：真实任务动机、生态有效的 AI 能力、真实用户群体、多轮交互、以及区分『与AI一致』和『决策正确』的评价。发现大量既有研究高估了人机团队收益。",
+  "design_implication": "L3 真人实验协议必须满足五原则；『用户采纳了AI建议』不得作为设计有效性证据。",
+  "linked_patterns": [
+   "PAT-CFF-FORCE-024",
+   "PAT-HAX-REC-006",
+   "PAT-XAI-ADAPT-027"
+  ]
+ },
+ {
+  "law_id": "EMP-LAI-TAN-2019-XAI-LIMITS",
+  "title_zh": "解释未必改善人类+AI 决策（Lai & Tan CHI 2019）",
+  "authors_year": "Vivian Lai & Chenhao Tan (CHI 2019, 欺骗性评论检测任务)",
+  "source_url": "https://doi.org/10.1145/3290605.3300559",
+  "S": "S3_peer_reviewed_experiment",
+  "V": "V2_controlled_experiment_N_large",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "大规模受控实验：相比仅展示模型预测，添加解释并未显著提升人类+AI 团队总体准确率；解释提升了对 AI 的顺从度（正确与错误建议皆然），存在过度依赖风险。",
+  "design_implication": "『有解释』不是设计终点：解释必须与强制核验/认知强制函数/置信度展示组合，否则只增加顺从。",
+  "linked_patterns": [
+   "PAT-HAX-EXPL-019",
+   "PAT-CFF-FORCE-024",
+   "PAT-XAI-ADAPT-027"
+  ]
+ },
+ {
+  "law_id": "LAW-NIELSEN-2026-ARTICULATION-SLOWAI",
+  "title_zh": "AI 交互三大新认知账单：表达负荷、重入账单与核验账单",
+  "authors_year": "Jakob Nielsen (UX Tigers, Aug 2026)",
+  "source_url": "https://www.uxtigers.com/post/cognitive-load",
+  "S": "S3_expert_synthesis",
+  "V": "V1_theoretical_and_observational",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "AI 消除了传统软件的『执行负荷（Execution Load）』，但转移为三项新负荷：① 表达负荷（Articulation Load：纯空白 Prompt 框是把召回强加于识别，OECD 约半数成年人难以凭空写出精确规格，需用混合 UI 控件与示例模板化解）；② 上下文重入账单（Reinstatement Bill：异步/慢速 AI 任务跨越数分钟至数小时，远超 18 秒工作记忆衰减窗）；③ 核验账单（Verification Bill：检验 AI 产物的真伪需内联溯源与 Diff 视图）。",
+  "design_implication": "AI 界面不应只有单一聊天框，必须结合结构化控件/模板、任务契约回显、内联证据引用与修改前后的 Diff 对照视图。",
+  "linked_patterns": [
+   "PAT-AI-REINSTATE-026",
+   "PAT-HAX-EXPL-019",
+   "PAT-HAX-REC-006"
+  ]
+ }
+]

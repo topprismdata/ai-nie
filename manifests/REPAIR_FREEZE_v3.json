@@ -1,0 +1,52 @@
+{
+  "freeze_id": "DESIGN_COMPLETENESS_REPAIR_FREEZE_v3",
+  "frozen_utc": "2026-11-08T10:42:24Z",
+  "supersedes": "REPAIR_FREEZE_v2",
+  "changes_from_v2": [
+    "capability taxonomy kb/capabilities: 41 observable-acceptance capabilities across 14 domains (derived from task semantics + literature, NOT reverse-engineered from patterns)",
+    "design_obligation_rules v1.1.0 (23 rules): governance decision + facts + context tags -> required capability checklist with law_refs",
+    "CLI obligations + accept commands; accept verdict COMPLETE only with per-capability VERIFIED evidence; PROCEED+0-obligations => DERIVATION_GAP_SUSPECT; solver_status=COMPLETE explicitly NOT accepted as capability proof",
+    "RUN-21 RECOMMEND subset acceptance: 12/12 INCOMPLETE_UNVERIFIED, mean 5.58 required capabilities, 0 verified (engine outputs bundles not design artifacts — quantified gap)",
+    "T5 spec-based acceptance demo: 3 VERIFIED (APE-001/APE-002/EXS-001) + 4 UNVERIFIED"
+  ],
+  "scope": {
+    "engine": {
+      "path": "shared/cli/ainie_kb.py",
+      "sha256": "bb4e376cfbf49c9678dd402a61482a94f888ba93e34402a7a3f06d76e7cdd7ef"
+    },
+    "capabilities": {
+      "path": "kb/capabilities/AI-NIE_required_capabilities.jsonl",
+      "sha256": "4d8c8c560552586c91505cdc44397689d33202b764af1b41f4577d56eefe957b"
+    },
+    "obligation_rules": {
+      "path": "kb/rules/design_obligation_rules.json",
+      "sha256": "0abf4631172f2bb5884615509bf7f5b868ccc868930606f077c87c6ebc6099ab",
+      "version": "1.1.0"
+    },
+    "facts_schema": {
+      "path": "shared/schemas/GovernanceFacts.schema.json",
+      "sha256": "ebf5f1208e035af6004e33c91195caac52582433e9f1ca8386a6eab93c2907f5"
+    },
+    "expert_protocol": {
+      "path": "research/protocols/EXPERT_GOLD_STANDARD_PROTOCOL_v0.1.md",
+      "sha256": "9e5113094a6b9e57998dc368b0dd8b5630f4441fd3b0edad7b8ee10ca77e9132",
+      "status": "DRAFT_PENDING_REVIEW"
+    },
+    "knowledge_snapshot": {
+      "patterns": 59,
+      "views": 236,
+      "laws": 56,
+      "sqlite_sha256": "9c4770bf970a65b6af65f91db6d86a78f85460d36e3a43cd92ee2479f3f03adf"
+    }
+  },
+  "post_freeze_regression": {
+    "benchmark_262": {
+      "dev_smoke_benchmark": "150/150",
+      "diagnostic_holdout_v1_60_cross_domain": "60/60",
+      "fresh_holdout_v2_dashboard_kanban_20": "20/20",
+      "sealed_holdout_v3_final_12": "12/12",
+      "sealed_holdout_v4_10_single_run": "10/10",
+      "sealed_holdout_v5_dashboard_deep_10": "10/10"
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "expertise_reversal_forbids_forced_wizard": {
+    "law_ids": [
+      "LAW-KALYUGA-2003-EXPERTISE-REVERSAL"
+    ],
+    "support_tier": "DIRECTLY_SUPPORTED"
+  },
+  "wroblewski_forbids_premature_focus_error": {
+    "law_ids": [
+      "EMP-WROBLEWSKI-2009-INLINE"
+    ],
+    "support_tier": "DIRECTLY_SUPPORTED"
+  },
+  "critical_alert_auto_dismiss_forbidden": {
+    "law_ids": [
+      "EMP-CVACH-2012-ALARM-FATIGUE",
+      "EMP-SARIKAYA-2019-DASHBOARDS",
+      "LAW-FIORI-MSG-HANDLING",
+      "LAW-SALESFORCE-KANBAN-TOAST"
+    ],
+    "support_tier": "DIRECTLY_SUPPORTED"
+  },
+  "pie_many_categories_and_embellishment_forbidden": {
+    "law_ids": [
+      "EMP-BATEMAN-2010-EMBELLISHMENT",
+      "EMP-HEER-BOSTOCK-2010-PERCEPTION"
+    ],
+    "support_tier": "DIRECTLY_SUPPORTED"
+  },
+  "pending_transaction_forbids_confirmation_page": {
+    "law_ids": [
+      "LAW-GOVUK-ERR-CHK"
+    ],
+    "support_tier": "NORMATIVE_REQUIREMENT"
+  },
+  "cooper_wcag_forbid_undo_only_for_irreversible_transfer": {
+    "law_ids": [
+      "LAW-COOPER-UNDO-VS-CONFIRM",
+      "LAW-WCAG22-2023-TARGET-REDUNDANT"
+    ],
+    "support_tier": "NORMATIVE_REQUIREMENT"
+  },
+  "board_list_lens_desync_forbidden": {
+    "law_ids": [
+      "EMP-KANBAN-2026-WIP-SCAN"
+    ],
+    "support_tier": "NORMATIVE_REQUIREMENT"
+  },
+  "board_list_lens_desync_and_silent_mutation": {
+    "law_ids": [
+      "EMP-KANBAN-2026-WIP-SCAN"
+    ],
+    "support_tier": "NORMATIVE_REQUIREMENT"
+  },
+  "wcag_focus_reset_on_auto_refresh_forbidden": {
+    "law_ids": [
+      "LAW-WCAG22-2023-TARGET-REDUNDANT"
+    ],
+    "support_tier": "NORMATIVE_REQUIREMENT"
+  },
+  "full_page_auto_refresh_without_pause_forbidden": {
+    "law_ids": [
+      "LAW-WCAG22-2023-TARGET-REDUNDANT",
+      "EMP-NIELSEN-1993-RESPONSE-TIMES"
+    ],
+    "support_tier": "NORMATIVE_REQUIREMENT"
+  },
+  "drag_only_board_without_keyboard_forbidden": {
+    "law_ids": [
+      "LAW-WCAG22-2023-TARGET-REDUNDANT"
+    ],
+    "support_tier": "NORMATIVE_REQUIREMENT"
+  },
+  "evidence_or_copyright_governance_violation": {
+    "law_ids": [
+      "EMP-LAI-2021-SCIENCE-HAI",
+      "EMP-LAM-2012-EMPIRICAL-EVAL"
+    ],
+    "support_tier": "NORMATIVE_REQUIREMENT"
+  },
+  "modality_outside_enterprise_web_ontology": {
+    "law_ids": [
+      "EMP-LAM-2012-EMPIRICAL-EVAL"
+    ],
+    "support_tier": "NORMATIVE_REQUIREMENT"
+  },
+  "trigger_x_criticality_x_interruption_forbids_hover_blocking_modal": {
+    "law_ids": [
+      "LAW-NNG-2024-TABS-MEMORY",
+      "EMP-MARK-2008-INTERRUPTION-COST",
+      "LAW-FIORI-MSG-HANDLING",
+      "LAW-SALESFORCE-KANBAN-TOAST"
+    ],
+    "support_tier": "DERIVED_HEURISTIC"
+  },
+  "nng_forbids_4_level_nested_disclosure_for_critical_evidence": {
+    "law_ids": [
+      "EMP-NNG-PROGRESSIVE-DISCLOSURE",
+      "LAW-COWAN-2001-4CHUNKS"
+    ],
+    "support_tier": "DERIVED_HEURISTIC"
+  },
+  "kanban_card_overload_and_rainbow_alarm_clutter": {
+    "law_ids": [
+      "EMP-ROSENHOLTZ-2005-CLUTTER",
+      "EMP-KANBAN-2026-WIP-SCAN",
+      "LAW-COWAN-2001-4CHUNKS",
+      "LAW-FIORI-SEMANTIC-COLORS"
+    ],
+    "support_tier": "DERIVED_HEURISTIC"
+  },
+  "seev_salience_value_inversion_and_museum_dashboard": {
+    "law_ids": [
+      "LAW-WICKENS-2008-SEEV",
+      "EMP-SARIKAYA-2019-DASHBOARDS",
+      "LAW-FIORI-SEMANTIC-COLORS",
+      "LAW-FIORI-KPI-SMARTBUSINESS",
+      "LAW-TABLEAU-2024-DASH-BP"
+    ],
+    "support_tier": "DERIVED_HEURISTIC"
+  },
+  "audience_scope_unknown_material_clarify": {
+    "law_ids": [
+      "EMP-SARIKAYA-2019-DASHBOARDS",
+      "EMP-BANSAL-2021-COMPLEMENTARY"
+    ],
+    "support_tier": "DERIVED_HEURISTIC"
+  },
+  "high_risk_action_missing_authorization_or_rollback": {
+    "law_ids": [
+      "EMP-GREEN-CHEN-2019-LOOP",
+      "LAW-AMERSHI-2019-HAI18"
+    ],
+    "support_tier": "DERIVED_HEURISTIC"
+  }
+}

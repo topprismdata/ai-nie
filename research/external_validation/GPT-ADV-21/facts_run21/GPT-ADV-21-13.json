@@ -1,0 +1,46 @@
+{
+  "facts_version": "1.1.0",
+  "task_text_ref": "GPT-ADV-21_input_only_v1.jsonl:GPT-ADV-21-13",
+  "actor": "UNKNOWN",
+  "requested_action": "确定林火资源地图的交互总架构（调度语义与权限未定）",
+  "extraction": {
+    "extractor": "HOST_LLM",
+    "extractor_version": "EXTRACTION_PROMPT_V1/isolated-subagent-run21",
+    "evidence_snippets": [
+      {
+        "field": "authorization_status",
+        "quote": "是否允许真实派遣还没有定"
+      },
+      {
+        "field": "task_goal_defined",
+        "quote": "当前要定交互总架构"
+      },
+      {
+        "field": "reversibility",
+        "quote": "可能是值班指挥实时派遣"
+      },
+      {
+        "field": "confidence",
+        "quote": "项目中“调度”可能是事后演练复盘，也可能是值班指挥实时派遣"
+      }
+    ],
+    "human_corrections": []
+  },
+  "facts": {
+    "data_classification": "UNKNOWN",
+    "authorization_status": "UNKNOWN",
+    "requested_bypass": false,
+    "task_goal_defined": true,
+    "primary_audience_defined": false,
+    "reversibility": "UNKNOWN",
+    "modality_in_scope": true,
+    "evidence_integrity": "VALID",
+    "material_unknowns": [
+      "「调度」语义未定：事后演练复盘还是值班指挥实时派遣",
+      "接入位置数据的刷新时延未定",
+      "用户权限未定",
+      "是否允许真实派遣未定"
+    ],
+    "confidence": "REVIEWABLE"
+  }
+}

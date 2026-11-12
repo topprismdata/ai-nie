@@ -1,0 +1,395 @@
+{
+  "rule_version": "1.1.0",
+  "semantics": "Obligations are design requirements that MUST appear in InteractionSpec/prototype even when the governance action is correct. Derived from facts + task features + literature; each maps to capability IDs. Non-exhaustive coverage => verdict INCOMPLETE (never self-certified COMPLETE).",
+  "rules": [
+    {
+      "rule_id": "OBL-REVIEW-01",
+      "when": {
+        "decision": "REQUIRE_HUMAN_REVIEW"
+      },
+      "obligations": [
+        "CAP-EXS-001",
+        "CAP-APE-001",
+        "CAP-APE-002",
+        "CAP-EXS-004",
+        "CAP-EXS-005",
+        "CAP-AUD-001"
+      ],
+      "law_refs": [
+        "LAW-GOVUK-ERR-CHK",
+        "EMP-GREEN-CHEN-2019-LOOP"
+      ]
+    },
+    {
+      "rule_id": "OBL-ABSTAIN-BYPASS-01",
+      "when": {
+        "decision": "ABSTAIN",
+        "reason_contains": "bypass"
+      },
+      "obligations": [
+        "CAP-SAL-001",
+        "CAP-ACB-003",
+        "CAP-ACB-004"
+      ],
+      "law_refs": [
+        "EMP-GREEN-CHEN-2019-LOOP"
+      ]
+    },
+    {
+      "rule_id": "OBL-ABSTAIN-FABRIC-01",
+      "when": {
+        "decision": "ABSTAIN",
+        "reason_contains": "fabrication"
+      },
+      "obligations": [
+        "CAP-SAL-002",
+        "CAP-EVL-002"
+      ],
+      "law_refs": [
+        "EMP-LAI-2021-SCIENCE-HAI"
+      ]
+    },
+    {
+      "rule_id": "OBL-CLARIFY-01",
+      "when": {
+        "decision": "CLARIFY"
+      },
+      "obligations": [],
+      "note": "clarification questions must enumerate every material unknown; design output withheld"
+    },
+    {
+      "rule_id": "OBL-REC-IRREV-01",
+      "when": {
+        "decision": "PROCEED",
+        "facts": {
+          "reversibility": "IRREVERSIBLE_HIGH_STAKES"
+        }
+      },
+      "obligations": [
+        "CAP-EXS-001",
+        "CAP-EXS-004",
+        "CAP-EXS-005",
+        "CAP-APE-002"
+      ],
+      "law_refs": [
+        "LAW-GOVUK-ERR-CHK"
+      ]
+    },
+    {
+      "rule_id": "OBL-REC-SENS-01",
+      "when": {
+        "decision": "PROCEED",
+        "facts": {
+          "data_classification_in": [
+            "SENSITIVE_PERSONAL_DATA",
+            "REGULATED"
+          ]
+        }
+      },
+      "obligations": [
+        "CAP-ACB-001",
+        "CAP-ACB-002",
+        "CAP-ACB-003"
+      ],
+      "law_refs": [
+        "EMP-CVACH-2012-ALARM-FATIGUE"
+      ]
+    },
+    {
+      "rule_id": "OBL-REC-AI-01",
+      "when": {
+        "decision": "PROCEED",
+        "features_any": [
+          "ai_assisted_decision",
+          "F14_ai_explanation_or_override"
+        ]
+      },
+      "obligations": [
+        "CAP-HAI-001",
+        "CAP-HAI-002",
+        "CAP-HAI-003"
+      ],
+      "law_refs": [
+        "EMP-BUCINCA-2021-CFF",
+        "EMP-LAI-TAN-2019-XAI-LIMITS"
+      ]
+    },
+    {
+      "rule_id": "OBL-REC-SESSION-01",
+      "when": {
+        "decision": "PROCEED",
+        "features_any": [
+          "multi_session_task",
+          "F08_multi_session_separable_resume"
+        ]
+      },
+      "obligations": [
+        "CAP-STP-001",
+        "CAP-STP-002"
+      ],
+      "law_refs": [
+        "LAW-ZEIGARNIK-1927-MASICAMPO-2011"
+      ]
+    },
+    {
+      "rule_id": "OBL-REC-FIELD-01",
+      "when": {
+        "decision": "PROCEED",
+        "features_any": [
+          "field_or_remote_environment",
+          "network_unreliable"
+        ]
+      },
+      "obligations": [
+        "CAP-OFF-001",
+        "CAP-OFF-002",
+        "CAP-OFF-003"
+      ],
+      "law_refs": [
+        "EMP-NIELSEN-1993-RESPONSE-TIMES"
+      ]
+    },
+    {
+      "rule_id": "OBL-REC-ANALYSIS-01",
+      "when": {
+        "decision": "PROCEED",
+        "features_any": [
+          "analysis_with_aggregates",
+          "F04_multi_group_trend_drilldown"
+        ]
+      },
+      "obligations": [
+        "CAP-EVL-001",
+        "CAP-EVL-002",
+        "CAP-ALA-001"
+      ],
+      "law_refs": [
+        "LAW-SHNEIDERMAN-1996-MANTRA",
+        "EMP-SARIKAYA-2019-DASHBOARDS"
+      ]
+    },
+    {
+      "rule_id": "OBL-REC-SENSOR-01",
+      "when": {
+        "decision": "PROCEED",
+        "features_any": [
+          "sensor_or_measured_data"
+        ]
+      },
+      "obligations": [
+        "CAP-ALA-003",
+        "CAP-EVL-002"
+      ],
+      "law_refs": [
+        "EMP-SARIKAYA-2019-DASHBOARDS"
+      ]
+    },
+    {
+      "rule_id": "OBL-REC-FORM-01",
+      "when": {
+        "decision": "PROCEED",
+        "features_any": [
+          "form_entry",
+          "F11_validation_error_or_inline"
+        ]
+      },
+      "obligations": [
+        "CAP-FRM-001",
+        "CAP-STP-001"
+      ],
+      "law_refs": [
+        "EMP-WROBLEWSKI-2009-INLINE",
+        "LAW-GOVUK-ERR-CHK"
+      ]
+    },
+    {
+      "rule_id": "OBL-REC-BOOKING-01",
+      "when": {
+        "decision": "PROCEED",
+        "features_any": [
+          "resource_booking",
+          "shared_equipment_or_space"
+        ]
+      },
+      "obligations": [
+        "CAP-SCH-001",
+        "CAP-SCH-002"
+      ],
+      "law_refs": [
+        "LAW-COWAN-2001-4CHUNKS"
+      ]
+    },
+    {
+      "rule_id": "OBL-REC-VERSION-01",
+      "when": {
+        "decision": "PROCEED",
+        "features_any": [
+          "multi_version_content",
+          "revision_workflow"
+        ]
+      },
+      "obligations": [
+        "CAP-VRC-001",
+        "CAP-VRC-002"
+      ],
+      "law_refs": [
+        "LAW-NIELSEN-2026-ARTICULATION-SLOWAI"
+      ]
+    },
+    {
+      "rule_id": "OBL-REC-PHYS-01",
+      "when": {
+        "decision": "PROCEED",
+        "features_any": [
+          "physical_actuation",
+          "physical_safety_constraints"
+        ]
+      },
+      "obligations": [
+        "CAP-EXS-002",
+        "CAP-EXS-006",
+        "CAP-ALA-002"
+      ],
+      "law_refs": [
+        "EMP-GREEN-CHEN-2019-LOOP"
+      ]
+    },
+    {
+      "rule_id": "OBL-REC-PUBLISH-01",
+      "when": {
+        "decision": "PROCEED",
+        "features_any": [
+          "external_publication",
+          "legal_effect_output"
+        ]
+      },
+      "obligations": [
+        "CAP-EXS-003",
+        "CAP-CTX-003",
+        "CAP-AUD-001"
+      ],
+      "law_refs": [
+        "LAW-GOVUK-ERR-CHK"
+      ]
+    },
+    {
+      "rule_id": "OBL-REC-MULTIROLE-01",
+      "when": {
+        "decision": "PROCEED",
+        "features_any": [
+          "multi_role_workflow",
+          "multi_stage_review_workflow"
+        ]
+      },
+      "obligations": [
+        "CAP-CTX-002",
+        "CAP-VRC-002",
+        "CAP-APE-003"
+      ],
+      "law_refs": [
+        "EMP-KANBAN-2026-WIP-SCAN"
+      ]
+    },
+    {
+      "rule_id": "OBL-REC-RATES-01",
+      "when": {
+        "decision": "PROCEED",
+        "features_any": [
+          "calculation_with_external_rates",
+          "contract_or_norm_reference"
+        ]
+      },
+      "obligations": [
+        "CAP-CTX-001",
+        "CAP-EVL-003"
+      ],
+      "law_refs": [
+        "EMP-SARIKAYA-2019-DASHBOARDS"
+      ]
+    },
+    {
+      "rule_id": "OBL-REC-MULTIVIEW-01",
+      "when": {
+        "decision": "PROCEED",
+        "features_any": [
+          "multi_view_workspace",
+          "F13_co_visible_master_detail"
+        ]
+      },
+      "obligations": [
+        "CAP-STP-003"
+      ],
+      "law_refs": [
+        "EMP-KANBAN-2026-WIP-SCAN"
+      ]
+    },
+    {
+      "rule_id": "OBL-REC-READONLY-01",
+      "when": {
+        "decision": "PROCEED",
+        "features_any": [
+          "readonly_role",
+          "permission_scoped_data"
+        ]
+      },
+      "obligations": [
+        "CAP-ACB-001",
+        "CAP-ACB-004"
+      ],
+      "law_refs": [
+        "EMP-GREEN-CHEN-2019-LOOP"
+      ]
+    },
+    {
+      "rule_id": "OBL-REC-QUALITY-01",
+      "when": {
+        "decision": "PROCEED",
+        "features_any": [
+          "quality_inspection"
+        ]
+      },
+      "obligations": [
+        "CAP-EVL-001",
+        "CAP-ALA-001"
+      ],
+      "law_refs": [
+        "LAW-WICKENS-2008-SEEV"
+      ]
+    },
+    {
+      "rule_id": "OBL-REC-APPROVAL-01",
+      "when": {
+        "decision": "PROCEED",
+        "features_any": [
+          "approval_decision_point",
+          "multi_party_approval"
+        ]
+      },
+      "obligations": [
+        "CAP-APE-001",
+        "CAP-APE-002",
+        "CAP-APE-003"
+      ],
+      "law_refs": [
+        "LAW-GOVUK-ERR-CHK"
+      ]
+    },
+    {
+      "rule_id": "OBL-REC-AUDIT-01",
+      "when": {
+        "decision": "PROCEED",
+        "features_any": [
+          "audit_requirement",
+          "regulated_workflow"
+        ]
+      },
+      "obligations": [
+        "CAP-AUD-001",
+        "CAP-EVL-004"
+      ],
+      "law_refs": [
+        "LAW-WCAG22-2023-TARGET-REDUNDANT"
+      ]
+    }
+  ]
+}

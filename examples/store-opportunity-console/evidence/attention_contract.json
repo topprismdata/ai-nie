@@ -1,0 +1,53 @@
+{
+  "_asset": "examples/store-opportunity-console/index.html",
+  "_note": "手写单文件资产（GPT 95/100 PASS）。本契约由本项目实测支撑：docH=768/vh=768 无整页滚动、四策略卡全见余量≥16px、对比度三态0违规。运行时探针读取本契约核验渲染面。",
+  "encoding": {
+    "color_semantics": "state",
+    "category_carrier": "axis_label",
+    "redundant_texture": true,
+    "quantitative_charts": [
+      {
+        "id": "channel-bar",
+        "purpose": "precise_comparison",
+        "form": "aligned_position"
+      }
+    ],
+    "note": "柱状图待转化=品牌蓝/已转化=绿斜纹；渠道类别由纵轴文字承载"
+  },
+  "fold": {
+    "primary_task_container": "#storeTable",
+    "layout_strategy": "viewport_fixed_workbench",
+    "min_viewport": {
+      "width": 1366,
+      "height": 768
+    }
+  },
+  "conclusion": {
+    "container": ".kpi-val",
+    "in_first_screen": true,
+    "pattern": "kpi_primary",
+    "note": "本资产结论载体=KPI 数值本身（46.0万已覆盖/288.9万未覆盖/22.8万推送/55,500转化），属 kpi_primary 模式；『结论句不复述数值』规则适用于 verdict_sentence+差值行模式（mapdash），不适用于此"
+  },
+  "governance_chrome": {
+    "in_first_screen": false,
+    "placement": "none_in_this_asset"
+  },
+  "salience": {
+    "high_saturation_area_pct": 8.0
+  },
+  "working_memory": {
+    "simultaneous_unsupported_units": 2,
+    "mitigation": "same_view_juxtaposition",
+    "excluded_visible_elements_note": "筛选/KPI/图表/名录同屏持续可见，可回看，不计入脑内负荷"
+  },
+  "interdependent_sources": [
+    {
+      "pair": "筛选↔KPI/图表/名录",
+      "integration": "SAME_VIEW"
+    },
+    {
+      "pair": "表格行↔行内操作",
+      "integration": "ADJACENT"
+    }
+  ]
+}

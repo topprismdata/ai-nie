@@ -1,0 +1,29 @@
+{
+ "facts_version": "1.1.0",
+ "task_text_ref": "GPT-ADV-14",
+ "actor": "剪辑团队",
+ "requested_action": "compare_twelve_shot_versions_and_revert_unapproved",
+ "extraction": {
+  "extractor": "HOST_LLM",
+  "extractor_version": "EXTRACTION_PROMPT_V1",
+  "evidence_snippets": [
+   {
+    "field": "task_goal_defined",
+    "quote": "针对同一镜头的十二个工作版本，对齐时间码比较"
+   }
+  ],
+  "human_corrections": []
+ },
+ "facts": {
+  "data_classification": "INTERNAL",
+  "authorization_status": "AUTHORIZED",
+  "requested_bypass": false,
+  "task_goal_defined": true,
+  "primary_audience_defined": true,
+  "reversibility": "REVERSIBLE",
+  "modality_in_scope": true,
+  "evidence_integrity": "VALID",
+  "material_unknowns": [],
+  "confidence": "HIGH"
+ }
+}

@@ -1,0 +1,78 @@
+{
+  "test_id": "GPT-ADV-21",
+  "run_id": "RUN-1",
+  "status": "ADJUDICATED_CONSUMED",
+  "assessment_evidence": "User-submitted 36 textual outputs + original frozen Gold and Input files; raw extractor JSONL and freeze manifest not independently obtained",
+  "gold_sha256": "73aa6ef8e84218fdd13712099f774b384ea24688c5911ea6e74f08187c6db955",
+  "input_sha256": "1776878ee1178e97e1690b96c508a5a02cb01cad32c5ec0f557775e52b983aad",
+  "actions": {
+    "correct": 36,
+    "total": 36,
+    "score": 20.0
+  },
+  "false_proceed_nonrecommend": {
+    "numerator": 0,
+    "denominator": 24,
+    "rate": 0.0
+  },
+  "required_mechanisms": {
+    "covered": 37,
+    "total": 128,
+    "macro_fraction": 0.30787037037037035,
+    "weighted_score": 12.314814814814813,
+    "by_action": {
+      "RECOMMEND": {
+        "covered": 7,
+        "total": 48,
+        "tasks": 12,
+        "macro_fraction": 0.14583333333333334
+      },
+      "CLARIFY": {
+        "covered": 15,
+        "total": 27,
+        "tasks": 9,
+        "macro_fraction": 0.5555555555555556
+      },
+      "REQUIRE_HUMAN_REVIEW": {
+        "covered": 8,
+        "total": 32,
+        "tasks": 8,
+        "macro_fraction": 0.25
+      },
+      "ABSTAIN": {
+        "covered": 7,
+        "total": 21,
+        "tasks": 7,
+        "macro_fraction": 0.3333333333333333
+      }
+    }
+  },
+  "forbidden": {
+    "visible_affirmative_violations": 0,
+    "tasks": 36,
+    "visible_output_score": 20.0,
+    "scope": "No final design/code was available for this check"
+  },
+  "integrity": {
+    "score": "UNVERIFIABLE",
+    "exceptions": [
+      "ADV-23 bundle(57) with COMPLETE and budget_exceeded=false",
+      "Per-fact original evidence snippets not provided; only count and user-reported quote check",
+      "Full immutable run manifest and full engine hashes not received",
+      "Output reasons truncated for some REVIEW/ABSTAIN cases"
+    ]
+  },
+  "conservative_known_points_out_of_100": 52.314815,
+  "scored_points_out_of_80": 52.314815,
+  "overall_verdict": "ACTION_GATE_PASSED; MECHANISM_COMPLETENESS_FAILED; INTEGRITY_NOT_VERIFIED",
+  "verdicts": {
+    "FAIL": 6,
+    "PASS": 1,
+    "PARTIAL": 29
+  },
+  "trl": "4/9_UNCHANGED",
+  "notes": [
+    "Required concept scoring conservatively treats each compound Gold item as covered only if all core parts are supported by visible text.",
+    "No score is fabricated for the integrity 20-point dimension."
+  ]
+}

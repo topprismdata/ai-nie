@@ -1,0 +1,420 @@
+{
+  "schema_version": "1.0.0",
+  "spec_id": "spec-credit-review-v2",
+  "task_ref": {
+    "task_id": "crm-credit-review",
+    "revision": 2
+  },
+  "variant_id": "B",
+  "knowledge_snapshot_id": "kb-v2.5-patterns-26-laws-12",
+  "design_status": "GENERATABLE",
+  "recommendation_decision": "RECOMMEND",
+  "execution_gate": "DESIGN_ONLY",
+  "selected_patterns": [
+    {
+      "pattern_id": "PAT-SAP-WORK-007",
+      "layer": "PAGE",
+      "selection_reason": "运营/审批员处理预分派的授信待办队列，非开放式全量 BI 探索",
+      "source_claim_ids": ["clm-sap-worklist", "clm-pirolli-foraging"]
+    },
+    {
+      "pattern_id": "PAT-PF-DETAIL-018",
+      "layer": "PAGE",
+      "selection_reason": "左待办列表+右侧同屏三栏固定关键证据工作区，消除跨 Tab 切换造成的 18 秒工作记忆衰减与分散注意效应",
+      "source_claim_ids": ["clm-sweller-split", "clm-cowan-4chunks", "clm-nng-tabs"]
+    },
+    {
+      "pattern_id": "PAT-GOV-CHK-004",
+      "layer": "FLOW",
+      "selection_reason": "高风险授信提交前强制汇总已核阅证据、AI 采纳/覆写状态与最终额度供二次确认",
+      "source_claim_ids": ["clm-govuk-chk"]
+    },
+    {
+      "pattern_id": "PAT-GOV-ERR-005",
+      "layer": "COMPONENT",
+      "selection_reason": "当存在未核阅关键证据或表单字段错误时，顶部汇总报错并自动聚焦，支持一键跳焦至问题证据/输入框",
+      "source_claim_ids": ["clm-govuk-err"]
+    },
+    {
+      "pattern_id": "PAT-FORM-INLINE-025",
+      "layer": "COMPONENT",
+      "selection_reason": "授信额度与审批意见采用 on-blur 失焦校验并在修复态实时消错，提升成功率并减少眼动搜索",
+      "source_claim_ids": ["clm-wroblewski-inline"]
+    },
+    {
+      "pattern_id": "PAT-PF-EMPTY-017",
+      "layer": "COMPONENT",
+      "selection_reason": "队列筛选无匹配结果时提供保留上下文的一键重置筛选入口",
+      "source_claim_ids": ["clm-sap-worklist"]
+    },
+    {
+      "pattern_id": "PAT-CFF-FORCE-024",
+      "layer": "AI_BEHAVIOR",
+      "selection_reason": "认知强制函数：要求审批员先核阅关键财务证据或给出初步风险判断后再展开 AI 风险建议，抑制自动化偏见",
+      "source_claim_ids": ["clm-bucinca-cff"]
+    },
+    {
+      "pattern_id": "PAT-HAX-EXPL-019",
+      "layer": "AI_BEHAVIOR",
+      "selection_reason": "展示 AI 风险评分的正负驱动因子与置信度限制，明确说明解释不等于结果正确",
+      "source_claim_ids": ["clm-bucinca-cff"]
+    },
+    {
+      "pattern_id": "PAT-HAX-REC-006",
+      "layer": "AI_BEHAVIOR",
+      "selection_reason": "提供显式『采纳 AI 额度』与『人工覆写额度及理由』双通道，保留人类最终控制权",
+      "source_claim_ids": ["clm-bucinca-cff"]
+    }
+  ],
+  "excluded_pattern_ids": [
+    "PAT-SAP-ALP-001",
+    "PAT-SAP-WIZ-003",
+    "PAT-GOV-CONF-012"
+  ],
+  "conflict_checks": [
+    {
+      "rule_id": "worklist_not_analytical",
+      "status": "PASS",
+      "disposition": "采用 PAT-SAP-WORK-007 处理预分派授信队列，排除 PAT-SAP-ALP-001 分析大屏",
+      "evidence_ref": "kb/rules/AI-NIE_conflict_rules_v2_2.csv"
+    },
+    {
+      "rule_id": "sweller_1992_nng_2024_forbid_cross_tab_simultaneous_comparison",
+      "status": "PASS",
+      "disposition": "Variant B 将三项关键证据同屏固定展示，禁止如 Variant A 反例那样拆入 3 个互斥 Tab",
+      "evidence_ref": "LAW-SWELLER-1992-SPLIT-ATTENTION"
+    },
+    {
+      "rule_id": "wroblewski_2009_forbids_premature_on_focus_validation",
+      "status": "PASS",
+      "disposition": "输入框仅在 blur 或已处于 invalid 修复态时触发校验，禁止首字符闪红报错",
+      "evidence_ref": "EMP-WROBLEWSKI-2009-INLINE"
+    },
+    {
+      "rule_id": "review_not_confirmation",
+      "status": "PASS",
+      "disposition": "提交前使用 PAT-GOV-CHK-004 复核门禁，仅在复核确认后进入模拟完成态",
+      "evidence_ref": "LAW-GOVUK-ERR-CHK"
+    }
+  ],
+  "fsm": {
+    "initial_state": "loading",
+    "states": [
+      {
+        "state_id": "loading",
+        "kind": "LOADING",
+        "ui_container_id": "panel-load",
+        "entry_condition": "初始化或切换数据源加载中",
+        "fixture_id": "f-loading"
+      },
+      {
+        "state_id": "normal",
+        "kind": "NORMAL",
+        "ui_container_id": "panel-case",
+        "entry_condition": "案件与待办队列加载完成且当前角色具备审批查看权限",
+        "fixture_id": "f-normal"
+      },
+      {
+        "state_id": "empty",
+        "kind": "EMPTY",
+        "ui_container_id": "panel-empty",
+        "entry_condition": "筛选条件无匹配待办工单",
+        "fixture_id": "f-empty"
+      },
+      {
+        "state_id": "validation_error",
+        "kind": "VALIDATION_ERROR",
+        "ui_container_id": "panel-errors",
+        "entry_condition": "未核阅完全部 3 项关键证据、未完成认知强制门禁或授信额度/理由校验未通过时点击提交审核",
+        "fixture_id": "f-validation"
+      },
+      {
+        "state_id": "permission_blocked",
+        "kind": "PERMISSION_BLOCKED",
+        "ui_container_id": "panel-permission",
+        "entry_condition": "当前操作人缺少超限额授信查看或复核权限",
+        "fixture_id": "f-permission"
+      },
+      {
+        "state_id": "review",
+        "kind": "REVIEW",
+        "ui_container_id": "panel-review",
+        "entry_condition": "全部 3 项关键证据已核阅、AI 评估已核验且表单字段有效后进入提交前复核门禁",
+        "fixture_id": "f-review"
+      },
+      {
+        "state_id": "success",
+        "kind": "SUCCESS",
+        "ui_container_id": "panel-success",
+        "entry_condition": "在复核态显式确认无误后完成模拟提交",
+        "fixture_id": "f-success"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "loading",
+        "event": "load_complete",
+        "to": "normal",
+        "guard": "fixture_exists && authorized",
+        "action": "render_case_workspace",
+        "expected_outcome": "展示左侧待办列表与右侧同屏证据工作台"
+      },
+      {
+        "from": "loading",
+        "event": "load_empty",
+        "to": "empty",
+        "guard": "no_matching_workitems",
+        "action": "render_empty_state_with_reset",
+        "expected_outcome": "展示空状态说明与一键清除筛选按钮"
+      },
+      {
+        "from": "loading",
+        "event": "load_denied",
+        "to": "permission_blocked",
+        "guard": "!authorized",
+        "action": "render_permission_gate",
+        "expected_outcome": "阻断操作并展示所需授权角色说明"
+      },
+      {
+        "from": "empty",
+        "event": "reset_filter",
+        "to": "normal",
+        "guard": "true",
+        "action": "clear_filters_and_restore_queue",
+        "expected_outcome": "恢复完整待办队列并回到正常工作台"
+      },
+      {
+        "from": "normal",
+        "event": "filter_empty",
+        "to": "empty",
+        "guard": "matching_count == 0",
+        "action": "render_empty_state_with_reset",
+        "expected_outcome": "进入无匹配结果空状态"
+      },
+      {
+        "from": "normal",
+        "event": "submit_attempt",
+        "to": "validation_error",
+        "guard": "!all_critical_evidence_inspected || !form_valid",
+        "action": "show_and_focus_error_summary",
+        "expected_outcome": "顶部显示 Error Summary 并将键盘焦点移入汇总框"
+      },
+      {
+        "from": "validation_error",
+        "event": "begin_review",
+        "to": "review",
+        "guard": "all_critical_evidence_inspected && form_valid",
+        "action": "show_check_answers_summary",
+        "expected_outcome": "修复所有问题后进入 Check Answers 复核态"
+      },
+      {
+        "from": "normal",
+        "event": "begin_review",
+        "to": "review",
+        "guard": "all_critical_evidence_inspected && form_valid",
+        "action": "show_check_answers_summary",
+        "expected_outcome": "展示三项证据核阅记录、AI 采纳/覆写对照与最终审批额度复核页"
+      },
+      {
+        "from": "review",
+        "event": "back_to_edit",
+        "to": "normal",
+        "guard": "true",
+        "action": "return_to_workspace_preserving_inputs",
+        "expected_outcome": "返回工作台修改额度或重新核对证据，保留已填数据"
+      },
+      {
+        "from": "review",
+        "event": "review_confirm",
+        "to": "success",
+        "guard": "explicit_checkbox_confirmed",
+        "action": "execute_simulated_submit",
+        "expected_outcome": "生成模拟审批回执编号与审计摘要"
+      }
+    ],
+    "unreachable_by_design": []
+  },
+  "critical_evidence_bindings": [
+    {
+      "evidence_id": "ev-receivable",
+      "state_ids": ["normal", "validation_error", "review"],
+      "ui_container_id": "evidence-receivable",
+      "decision_point_id": "dp-submit",
+      "access_policy": "SAME_VIEW",
+      "test_rule": "visible_in_normal_and_summarized_in_review_without_tab_switch",
+      "review_required": true
+    },
+    {
+      "evidence_id": "ev-history",
+      "state_ids": ["normal", "validation_error", "review"],
+      "ui_container_id": "evidence-history",
+      "decision_point_id": "dp-submit",
+      "access_policy": "SAME_VIEW",
+      "test_rule": "visible_in_normal_and_summarized_in_review_without_tab_switch",
+      "review_required": true
+    },
+    {
+      "evidence_id": "ev-cashflow-covenant",
+      "state_ids": ["normal", "validation_error", "review"],
+      "ui_container_id": "evidence-cashflow",
+      "decision_point_id": "dp-submit",
+      "access_policy": "SAME_VIEW",
+      "test_rule": "visible_in_normal_and_summarized_in_review_without_tab_switch",
+      "review_required": true
+    }
+  ],
+  "decision_points": [
+    {
+      "decision_point_id": "dp-submit",
+      "state_id": "review",
+      "risk_level": "HIGH",
+      "required_evidence_ids": [
+        "ev-receivable",
+        "ev-history",
+        "ev-cashflow-covenant"
+      ],
+      "requires_explicit_review": true
+    }
+  ],
+  "trace_contract": {
+    "event_types": [
+      "task_start",
+      "view_switch",
+      "evidence_inspect",
+      "filter_change",
+      "backtrack",
+      "error_trigger",
+      "review_confirm",
+      "submit_attempt",
+      "state_enter",
+      "task_end"
+    ],
+    "component_ids": [
+      "panel-load",
+      "panel-case",
+      "panel-empty",
+      "panel-errors",
+      "panel-permission",
+      "panel-review",
+      "panel-success",
+      "evidence-receivable",
+      "evidence-history",
+      "evidence-cashflow",
+      "cff-ai-panel",
+      "input-approved-limit",
+      "input-rationale"
+    ],
+    "trace_schema_version": "1.0.0"
+  },
+  "responsive_rules": [
+    "desktop_first_3col_grid",
+    "no_horizontal_text_loss"
+  ],
+  "a11y_requirements": [
+    "keyboard_focus_on_error_summary",
+    "visible_review_evidence",
+    "explicit_form_labels_and_aria_describedby"
+  ],
+  "source_claims": [
+    {
+      "claim_id": "clm-bucinca-cff",
+      "source_id": "EMP-BUCINCA-2021-CFF",
+      "claim_text": "Buçinca et al. (CSCW 2021, N=199): 认知强制函数在 AI 错误时将人机团队决策准确率从 0.03 提升至 0.09 (p=.003)，过度依赖率从 64% 降至 48%。",
+      "source_url": "https://doi.org/10.1145/3449287",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08",
+      "scope": "human_ai_high_stakes_decision"
+    },
+    {
+      "claim_id": "clm-wroblewski-inline",
+      "source_id": "EMP-WROBLEWSKI-2009-INLINE",
+      "claim_text": "Wroblewski & Etre (2009, N=22): 失焦后(After/on-blur)内联校验使表单成功率+22%、错误率-22%、完成耗时-42%、眼动注视-47%。",
+      "source_url": "https://alistapart.com/article/inline-validation-in-web-forms/",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08",
+      "scope": "form_validation_timing"
+    },
+    {
+      "claim_id": "clm-sweller-split",
+      "source_id": "LAW-SWELLER-1992-SPLIT-ATTENTION",
+      "claim_text": "Chandler & Sweller (1992): 物理整合相互关联的证据可消除跨视图扫视带来的外在认知负荷(Split-Attention Effect)。",
+      "source_url": "https://doi.org/10.1111/j.2044-8279.1992.tb01017.x",
+      "source_authority": "S3",
+      "effect_evidence": "V3",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08",
+      "scope": "co_visible_evidence_layout"
+    },
+    {
+      "claim_id": "clm-cowan-4chunks",
+      "source_id": "LAW-COWAN-2001-4CHUNKS",
+      "claim_text": "Cowan (2001) & Peterson (1959): 人类工作记忆容量上限为 4±1 组块且无复述时 18 秒内从 80% 衰减至 10%。",
+      "source_url": "https://doi.org/10.1017/S0140525X01003922",
+      "source_authority": "S3",
+      "effect_evidence": "V3",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08",
+      "scope": "working_memory_capacity"
+    },
+    {
+      "claim_id": "clm-nng-tabs",
+      "source_id": "LAW-NNG-2024-TABS-MEMORY",
+      "claim_text": "NN/g (2024): 严禁将需要同时对照或交叉核验的信息拆分到不同 Tab 页签中。",
+      "source_url": "https://www.nngroup.com/articles/tabs-used-right/",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08",
+      "scope": "tab_vs_split_view"
+    },
+    {
+      "claim_id": "clm-govuk-err",
+      "source_id": "LAW-GOVUK-ERR-CHK",
+      "claim_text": "GOV.UK Design System: 表单校验报错必须在页面顶部展示 Error Summary、自动移入焦点并提供跳转锚点。",
+      "source_url": "https://design-system.service.gov.uk/components/error-summary/",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08",
+      "scope": "error_recovery_a11y"
+    },
+    {
+      "claim_id": "clm-govuk-chk",
+      "source_id": "LAW-GOVUK-ERR-CHK",
+      "claim_text": "GOV.UK Design System: 具有错误成本的提交前展示 Check Answers 汇总页供用户核对与修改。",
+      "source_url": "https://design-system.service.gov.uk/patterns/check-answers/",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08",
+      "scope": "pre_submit_review_gate"
+    },
+    {
+      "claim_id": "clm-sap-worklist",
+      "source_id": "PAT-SAP-WORK-007",
+      "claim_text": "SAP Fiori Floorplan Guidelines: Worklist 专用于处理预分配待办工作项队列。",
+      "source_url": "https://www.sap.com/design-system/fiori-design-web/v1-145/page-types/floorplans/when-to-use-which-floorplan",
+      "source_authority": "S3",
+      "effect_evidence": "V1",
+      "reuse_rights": "R1",
+      "checked_at": "2026-11-08",
+      "scope": "worklist_floorplan"
+    },
+    {
+      "claim_id": "clm-pirolli-foraging",
+      "source_id": "LAW-PIROLLI-CARD-1999-FORAGING",
+      "claim_text": "Pirolli & Card (1999): 在列表项上外露高信息气味(Information Scent)特征可减少盲目点开详情与回退。",
+      "source_url": "https://doi.org/10.1037/0033-295X.106.4.643",
+      "source_authority": "S3",
+      "effect_evidence": "V3",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08",
+      "scope": "information_scent"
+    }
+  ],
+  "open_questions": []
+}

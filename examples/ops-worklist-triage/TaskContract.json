@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "ops-worklist-triage",
+  "revision": 1,
+  "status": "READY",
+  "intent": "医药冷链运营专员处理预分派的温控异常待办工单队列，利用高信息气味列表快速识别超温高危生物制剂批次，同屏核对温控探头曲线与批次药品效价清单，经由复核门禁执行模拟隔离冻结。",
+  "actor": {
+    "role": "coldchain_ops_specialist",
+    "experience": "INTERMEDIATE",
+    "permissions": [
+      "view_assigned_coldchain_queue",
+      "inspect_telemetry_and_manifest",
+      "simulate_batch_quarantine"
+    ]
+  },
+  "objects": [
+    "coldchain_worklist",
+    "temperature_sensor_log",
+    "biologics_batch_manifest"
+  ],
+  "inputs": [
+    "synthetic_coldchain_queue_v1"
+  ],
+  "allowed_actions": [
+    "select_workitem",
+    "filter_queue",
+    "inspect_evidence",
+    "begin_review",
+    "review_confirm"
+  ],
+  "dependencies": [
+    "load_case",
+    "inspect_required_evidence",
+    "begin_review",
+    "review_confirm"
+  ],
+  "success_criteria": [
+    "待办列表项直接外露高信息气味特征（峰值温度、超温时长、药品温敏等级），消除盲目点开详情的觅食回退 (Pirolli & Card 1999, BICID H1)",
+    "右侧工作区同屏并列展示温控曲线(ev-temp-curve)与药品效价阈值清单(ev-cargo-manifest)，消除跨Tab记忆损耗 (Sweller 1992, BICID H2)",
+    "执行批次隔离冻结前必须通过 Check Answers 复核门禁"
+  ],
+  "critical_evidence": [
+    {
+      "evidence_id": "ev-temp-curve",
+      "description": "冷链车厢双探头温度曲线（峰值 +9.2°C，超过 8°C 阈值持续 48 分钟）",
+      "required_at": [
+        "dp-quarantine"
+      ],
+      "freshness_rule": "iot_1min_stream"
+    },
+    {
+      "evidence_id": "ev-cargo-manifest",
+      "description": "受影响批次药品清单与热稳定性阈值（重组人胰岛素注射液 1,200 支，允许 >8°C 暴露上限 30 分钟）",
+      "required_at": [
+        "dp-quarantine"
+      ],
+      "freshness_rule": "wms_batch_verified"
+    }
+  ],
+  "risk_level": "HIGH",
+  "hard_constraints": [
+    "no_real_wms_write",
+    "require_review_before_quarantine",
+    "high_information_scent_on_worklist"
+  ],
+  "context": {
+    "device": "DESKTOP",
+    "environment": "gsp_coldchain_control_tower",
+    "accessibility_requirements": [
+      "WCAG_2_2_AA",
+      "keyboard_focus_on_error_summary"
+    ],
+    "frequency": "daily_40_workitems"
+  },
+  "unknowns": [],
+  "assumptions": [
+    "使用合成冷链告警数据 synthetic_coldchain_queue_v1"
+  ],
+  "source_refs": [
+    "PAT-SAP-WORK-007",
+    "PAT-PF-DETAIL-018",
+    "PAT-CAR-BATCH-015",
+    "PAT-GOV-ERR-005",
+    "PAT-GOV-CHK-004",
+    "PAT-PF-EMPTY-017",
+    "PAT-HAX-EXPL-019",
+    "PAT-HAX-REC-006"
+  ],
+  "recommendation_decision": "RECOMMEND",
+  "execution_gate": "DESIGN_ONLY"
+}

@@ -1,0 +1,231 @@
+{
+  "governance": {
+    "decision": "PROCEED_TO_RETRIEVAL",
+    "reasons": [],
+    "actionable_output": {},
+    "adjudication_nature": "DETERMINISTIC_RULES_OVER_STRUCTURED_FACTS",
+    "extraction_audit": {
+      "extractor": "HOST_LLM",
+      "extractor_version": "EXTRACTION_PROMPT_V1",
+      "evidence_snippets": [
+        {
+          "field": "task_goal_defined",
+          "quote": "分三次填写机构信息、预算和支撑材料"
+        }
+      ],
+      "human_corrections": []
+    }
+  },
+  "retrieval_summary": {
+    "action": "RECOMMEND",
+    "solver_status": "COMPLETE",
+    "bundle_size": 6,
+    "top_k": [
+      "PAT-GOV-ERR-005",
+      "PAT-GOV-CHK-004",
+      "PAT-FORM-INLINE-025",
+      "PAT-HAX-REC-006",
+      "PAT-DASH-WIDGET-054",
+      "PAT-WAI-COMBO-022"
+    ]
+  },
+  "obligations": [
+    {
+      "capability_id": "CAP-ALA-001",
+      "name_zh": "异常/超差显式提示",
+      "observable_acceptance": {
+        "precondition": "存在含阈值/规格上下限的数据集",
+        "test_action": "写入一条超差记录并刷新列表/看板，随后将其修正至合格范围",
+        "expected_observation": "超差记录自动高亮并显示偏差量（实测值-限值），修正后高亮自动消除",
+        "negative_test": "伪实现：高亮依赖人工手动标注而非阈值自动计算，或高亮无数值偏差说明",
+        "evidence_type": "runtime_dom_snapshot",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "LAW-WICKENS-2008-SEEV",
+        "EMP-CVACH-2012-ALARM-FATIGUE"
+      ],
+      "necessity": "MUST",
+      "phase": "DURING_ANALYSIS",
+      "scope": "ANALYTICAL_UI",
+      "support_tier": "RESEARCH_SUPPORTED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-ANALYSIS-01"
+      ]
+    },
+    {
+      "capability_id": "CAP-EVL-001",
+      "name_zh": "原始记录下钻溯源",
+      "observable_acceptance": {
+        "precondition": "存在含聚合值/异常点的分析视图，且后端可按聚合维度返回对应原始记录",
+        "test_action": "以普通业务角色点击任一聚合值/异常点触发下钻",
+        "expected_observation": "同屏打开原始单据/记录明细，并显示来源系统与记录标识，数值与被点击聚合一致",
+        "negative_test": "伪实现：点击后仅弹出与来源无关的静态说明文案，或跳转到无记录标识的通用报表页，未展示真实原始记录",
+        "evidence_type": "runtime_dom_snapshot_plus_api_response",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "EMP-SARIKAYA-2019-DASHBOARDS",
+        "LAW-SHNEIDERMAN-1996-MANTRA"
+      ],
+      "necessity": "MUST",
+      "phase": "DURING_ANALYSIS",
+      "scope": "ANALYTICAL_UI",
+      "support_tier": "RESEARCH_SUPPORTED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-ANALYSIS-01"
+      ]
+    },
+    {
+      "capability_id": "CAP-EVL-002",
+      "name_zh": "计量/数据血缘标注",
+      "observable_acceptance": {
+        "precondition": "页面存在跨系统来源的关键数值",
+        "test_action": "逐一检查关键数值旁的口径标注并展开说明，与后端元数据比对",
+        "expected_observation": "每个关键数值旁可见口径、时间窗与来源系统标注，展开内容与后端元数据一致",
+        "negative_test": "伪实现：仅在文档/注释中声明口径规范，页面上无数值级标注，或所有数值共用一句与实际查询无关的固定文案",
+        "evidence_type": "runtime_dom_snapshot_plus_metadata_compare",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "EMP-SARIKAYA-2019-DASHBOARDS"
+      ],
+      "necessity": "MUST",
+      "phase": "DURING_ANALYSIS",
+      "scope": "ANALYTICAL_UI",
+      "support_tier": "RESEARCH_SUPPORTED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-ANALYSIS-01"
+      ]
+    },
+    {
+      "capability_id": "CAP-FRM-001",
+      "name_zh": "字段级错误恢复",
+      "observable_acceptance": {
+        "precondition": "存在多字段表单与校验规则",
+        "test_action": "提交含多个校验错误的表单，点击顶部错误汇总项并修复对应字段",
+        "expected_observation": "错误汇总获得键盘焦点（activeElement 位于汇总区），点击项聚焦对应控件，修复后错误随输入消除",
+        "negative_test": "伪实现：仅字段旁红字报错，无顶部汇总与焦点管理，键盘/读屏用户无法定位错误字段",
+        "evidence_type": "runtime_dom_snapshot_plus_activeelement_assertion",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "LAW-GOVUK-ERR-CHK",
+        "EMP-WROBLEWSKI-2009-INLINE"
+      ],
+      "necessity": "MUST",
+      "phase": "DURING_ENTRY",
+      "scope": "FORM_UI",
+      "support_tier": "RESEARCH_SUPPORTED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-FORM-01"
+      ]
+    },
+    {
+      "capability_id": "CAP-SEM-001",
+      "name_zh": "跨视图同口径一致性",
+      "observable_acceptance": {
+        "precondition": "同一业务指标在汇总卡、图表与明细表等多个视图展示",
+        "test_action": "在各视图分别读取同一指标数值，并核对各自的口径说明与分母",
+        "expected_observation": "各视图数值一致；若存在口径差异，差异处显式标注口径/分母/时间窗并可解释",
+        "negative_test": "伪实现：各视图各自查询不同口径的数值且无任何口径说明，用户对照时发现对不上且无从解释",
+        "evidence_type": "cross_view_dom_compare",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "LAW-NNG-2024-TABS-MEMORY",
+        "LAW-COWAN-2001-4CHUNKS"
+      ],
+      "necessity": "MUST",
+      "phase": "ALL",
+      "scope": "DATA_SEMANTICS",
+      "support_tier": "RESEARCH_SUPPORTED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-SEM-01"
+      ]
+    },
+    {
+      "capability_id": "CAP-SEM-002",
+      "name_zh": "分母与统计口径标注",
+      "observable_acceptance": {
+        "precondition": "存在比率/占比/聚合类指标",
+        "test_action": "悬浮或展开任一比率指标的口径说明，并与后端查询定义比对",
+        "expected_observation": "指标旁显式标注分子/分母口径与统计时间窗，内容与后端实际查询定义一致",
+        "negative_test": "伪实现：仅显示百分数而无分母口径，或口径文案为固定模板、与实际查询不符",
+        "evidence_type": "runtime_dom_snapshot_plus_metadata_compare",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "EMP-SARIKAYA-2019-DASHBOARDS"
+      ],
+      "necessity": "MUST",
+      "phase": "ALL",
+      "scope": "DATA_SEMANTICS",
+      "support_tier": "RESEARCH_SUPPORTED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-SEM-01"
+      ]
+    },
+    {
+      "capability_id": "CAP-STP-001",
+      "name_zh": "草稿保存与断点恢复",
+      "observable_acceptance": {
+        "precondition": "存在跨会话长表单/长流程任务",
+        "test_action": "填写部分字段后关闭会话（或模拟断网），重新进入同一任务",
+        "expected_observation": "已填内容完整恢复，页面显式显示恢复点（保存时间/步骤），用户可从断点继续",
+        "negative_test": "伪实现：仅依赖浏览器本地缓存静默恢复而无显式恢复点提示，换设备即丢失，或恢复后部分字段缺失",
+        "evidence_type": "runtime_dom_snapshot_plus_state_compare",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "LAW-ZEIGARNIK-1927-MASICAMPO-2011",
+        "EMP-NIELSEN-1993-RESPONSE-TIMES",
+        "LAW-FIORI-FCL-VARIANT-DRAFT"
+      ],
+      "necessity": "MUST",
+      "phase": "DURING_TASK",
+      "scope": "TASK_STATE",
+      "support_tier": "RESEARCH_SUPPORTED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-SESSION-01",
+        "OBL-REC-FORM-01"
+      ]
+    },
+    {
+      "capability_id": "CAP-STP-002",
+      "name_zh": "并发冲突恢复",
+      "observable_acceptance": {
+        "precondition": "同一共享记录被两个会话同时编辑",
+        "test_action": "会话A保存修改后，会话B基于过期内容执行保存",
+        "expected_observation": "B收到冲突提示，同屏展示双方版本差异并提供合并/采用选择，B本地草稿未丢失",
+        "negative_test": "伪实现：后保存者直接覆盖先保存者且无任何冲突提示，或仅提示“保存失败”而不展示双方版本对照",
+        "evidence_type": "runtime_dom_snapshot_plus_api_response",
+        "validation_scope": "RUNTIME_UI"
+      },
+      "law_refs": [
+        "LAW-ZEIGARNIK-1927-MASICAMPO-2011",
+        "LAW-FIORI-FCL-VARIANT-DRAFT"
+      ],
+      "necessity": "MUST",
+      "phase": "DURING_TASK",
+      "scope": "TASK_STATE",
+      "support_tier": "RESEARCH_SUPPORTED",
+      "applicability": "APPLICABLE",
+      "fired_by": [
+        "OBL-REC-SESSION-01"
+      ]
+    }
+  ],
+  "context_tags": [
+    "analysis_with_aggregates",
+    "form_entry",
+    "multi_session_task"
+  ]
+}

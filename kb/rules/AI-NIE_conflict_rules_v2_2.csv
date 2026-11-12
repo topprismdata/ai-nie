@@ -1,0 +1,9 @@
+rule,preferred_pattern_when_applicable,avoid_pattern_when_applicable,reason
+worklist_not_analytical,PAT-SAP-WORK-007,PAT-SAP-ALP-001,predefined workqueue not exploratory BI
+exact_lookup_not_analytical,PAT-SAP-INI-010,PAT-SAP-ALP-001,known single ID not a root-cause analysis task
+review_not_confirmation,PAT-GOV-CHK-004,PAT-GOV-CONF-012,before submission vs backend-confirmed completion
+task_list_not_wizard,PAT-GOV-TASK-011,PAT-SAP-WIZ-003,multi-session separable tasks vs sequential creation
+transient_notice_not_critical_alert,PAT-CAR-NOTIF-016,,critical errors should persist
+modal_not_hint,,PAT-WAI-MODAL-023,nonblocking assistance not appropriate for modal
+explanation_not_correctness,PAT-HAX-EXPL-019,,AI explanation must not substitute empirical evidence
+no_copy_without_license,,,third party imagery rights unverified

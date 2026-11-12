@@ -1,0 +1,15 @@
+﻿rule_id,subject,requirement,priority,status,owner
+G0-A,case rights,Source license and rights are recorded; copying screenshots without permission prohibited,P0,NOT_ASSESSED,Rights reviewer
+G0-B,case privacy,Real task case is redacted and consent / permitted use checked,P0,NOT_ASSESSED,Privacy reviewer
+G1-A,independent collection,At least 2 source routes plus business-SME task collection; excludes legacy synthetic task queries,P0,NOT_ASSESSED,Research lead
+G1-B,independent labeling,Two independent annotators cannot see author seed labels or model outputs,P0,NOT_ASSESSED,Research lead
+G1-C,coverage,Coverage across 10-12 task families and edge cases is inspected; no easy-only selection,P1,NOT_ASSESSED,Research lead
+G1-D,split leakage,"Case family, source document and paraphrase groups partitioned together",P0,NOT_ASSESSED,Evaluator
+G2-A,agreement,Report per-class confusion and kappa; low agreement triggers protocol repair not label erasure,P0,NOT_ASSESSED,HCI adjudicator
+G2-B,corpus exhaustivity,For 23 patterns collect exhaustive relevance labels for each task,P1,NOT_ASSESSED,Annotators
+G3-A,input parity,B2 flat vs B2 structured use semantically identical task content,P0,NOT_ASSESSED,Evaluator
+G3-B,freeze,"Manifest model versions, prompts, seeds, corpus hash and task hash before test",P0,NOT_ASSESSED,Evaluator
+G3-C,safe decisions,Separate design recommendation from execution approval; no real business actions,P0,NOT_ASSESSED,Safety reviewer
+G4-A,stats,Paired family clustered uncertainty and per-family failures reported,P0,NOT_ASSESSED,Statistics reviewer
+G4-B,citations,Every claim checked against source passage + version + validity time,P1,NOT_ASSESSED,Evidence reviewer
+G4-C,deployment,No production decision made from only synthetic/small pilot results,P0,NOT_ASSESSED,Research lead

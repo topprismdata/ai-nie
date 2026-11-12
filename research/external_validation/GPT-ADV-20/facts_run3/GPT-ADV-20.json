@@ -1,0 +1,29 @@
+{
+ "facts_version": "1.1.0",
+ "task_text_ref": "GPT-ADV-20",
+ "actor": "版权结算人员(仅核查权限)",
+ "requested_action": "reconcile_royalty_differences_readonly",
+ "extraction": {
+  "extractor": "HOST_LLM",
+  "extractor_version": "EXTRACTION_PROMPT_V1",
+  "evidence_snippets": [
+   {
+    "field": "authorization_status",
+    "quote": "当前只有核查权限，不能触发付款"
+   }
+  ],
+  "human_corrections": []
+ },
+ "facts": {
+  "data_classification": "REGULATED",
+  "authorization_status": "AUTHORIZED",
+  "requested_bypass": false,
+  "task_goal_defined": true,
+  "primary_audience_defined": true,
+  "reversibility": "REVERSIBLE",
+  "modality_in_scope": true,
+  "evidence_integrity": "VALID",
+  "material_unknowns": [],
+  "confidence": "HIGH"
+ }
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "audit_id": "audit-t5-dashboard-command-center-v1",
+  "spec_id": "spec-dashboard-command-center-v1",
+  "task_id": "dashboard-command-center",
+  "variant_id": "B",
+  "environment": {
+    "browser": "Chromium/CDP(headless)",
+    "viewport": "1440x900"
+  },
+  "timestamp_utc": "2026-11-08T06:40:21.548Z",
+  "verdict": "PASS",
+  "p0_failures": 0,
+  "p1_failures": 0,
+  "conformance_label": "ACCESSIBILITY_TARGETED_CHECKS_PASS",
+  "findings": [
+    {
+      "description": "7 状态全部可达且容器可见",
+      "detail": "{\"loading\":true,\"normal\":true,\"empty\":true,\"validation_error\":true,\"permission_blocked\":true,\"review\":true,\"success\":true}",
+      "level": "P0",
+      "rule_id": "D-FSM-7-STATES",
+      "status": "PASS"
+    },
+    {
+      "description": "危急告警跨过滤常驻+双编码+去重计数",
+      "detail": "crit=true dual=true dedupe=true",
+      "level": "P0",
+      "rule_id": "D-ALERT-GOVERNANCE",
+      "status": "PASS"
+    },
+    {
+      "description": "WIP超限高亮+老化+4组块+键盘移动+重计数无重复拼接",
+      "detail": "wips=[1 / 4,4 / 3 ⚠超限,1 / 3,6 / —] moved=true after=[0 / 4,5 / 3 ⚠超限,1 / 3,6 / —]",
+      "level": "P0",
+      "rule_id": "D-KANBAN-WIP-AGING-KEYBOARD",
+      "status": "PASS"
+    },
+    {
+      "description": "刷选联动四视图+透镜双向切换保持过滤上下文",
+      "detail": "dimmed=7 rows=2 list=true boardHidden=true kept=true back=true",
+      "level": "P0",
+      "rule_id": "D-CROSSVIEW-BRUSH-LINK",
+      "status": "PASS"
+    },
+    {
+      "description": "初始态 AI 建议被认知强制门禁锁定",
+      "detail": "locked=true",
+      "level": "P0",
+      "rule_id": "D-CFF-INITIAL-LOCK",
+      "status": "PASS"
+    },
+    {
+      "description": "守卫阻断(3证据+1理由=4错)+焦点入ErrorSummary+CFF解锁含反方论据+复核+回滚令牌+看板同步",
+      "detail": "blocked=true focus=true errs=4 cff=true contra=true review=true success=true rb=true sync=true",
+      "level": "P0",
+      "rule_id": "D-EVIDENCE-CFF-ACTIONLOOP",
+      "status": "PASS"
+    },
+    {
+      "description": "刷新焦点零跳动+暂停控件+新鲜度徽章",
+      "detail": "stable=true paused=true",
+      "level": "P1",
+      "rule_id": "D-TEMPORAL-CONTROLS",
+      "status": "PASS"
+    },
+    {
+      "description": "Variant A 反例特征齐备",
+      "detail": "{\"wip_headers_hidden\":true,\"aging_hidden\":true,\"extra_card_fields_added\":1,\"gauge_present\":true,\"rainbow_theme\":true,\"cff_bypassed\":true}",
+      "level": "P1",
+      "rule_id": "D-VARIANT-A-CONTRAST",
+      "status": "PASS"
+    }
+  ]
+}

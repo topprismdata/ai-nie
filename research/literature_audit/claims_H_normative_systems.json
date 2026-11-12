@@ -1,0 +1,199 @@
+[
+ {
+  "law_id": "LAW-FIORI-FCL-VARIANT-DRAFT",
+  "title_zh": "SAP Fiori FCL 多列布局 / Variant Management / Draft Handling 三件套",
+  "authors_year": "SAP Fiori Design Guidelines — Flexible Column Layout / Variant Management / Draft Handling (experience.sap.com fiori-design-web)",
+  "source_url": "https://experience.sap.com/fiori-design-web/flexible-column-layout/",
+  "S": "S3_normative_design_system",
+  "V": "V1_normative_guideline",
+  "R": "R1_guideline_citation",
+  "quantitative_findings": "FCL：主-从多列布局（一/二/三列锚定与扩展），列表选择在旁列展开详情、不丢失列表上下文；Variant Management：用户保存/共享过滤与视图配置（视图即资产）；Draft Handling：编辑自动存草稿、断点续编、并发编辑同一对象时冲突警示——企业级『状态持久+并发冲突』的规范实现。",
+  "design_implication": "为 CAP-STP-001/002（草稿续作+冲突双版本）、CAP-CNC-001（乐观锁冲突呈现）、CAP-SRC-001（保存查询/过滤痕迹）、PAT-PF-DETAIL-018（同屏主从）提供产业规范先例；生成器的 draft_policy/concurrency/search_workbench 章节语义与其对齐。",
+  "linked_patterns": [
+   "PAT-PF-DETAIL-018",
+   "PAT-GOV-TASK-011",
+   "PAT-AI-REINSTATE-026"
+  ]
+ },
+ {
+  "law_id": "LAW-FIORI-SEMANTIC-COLORS",
+  "title_zh": "SAP Fiori 语义色纪律：色彩只编码价值状态，不做装饰与类别",
+  "authors_year": "SAP Fiori Design Guidelines — Using Semantic and Industry-Specific Colors (v1-136)",
+  "source_url": "https://www.sap.com/design-system/fiori-design-web/v1-136/foundations/best-practices/ui-elements/how-to-use-semantic-colors",
+  "S": "S3_normative_design_system",
+  "V": "V1_normative_guideline",
+  "R": "R1_guideline_citation",
+  "quantitative_findings": "语义色（good/bad/warning/information）在所有上下文中保持同一含义（红绿灯约定），仅用于业务数据的价值状态可视化；图表色板为 12 色×9 阶梯度，且顺序色阶用于多度量时建议 ≤6 档。类别区分优先用位置/标签而非高饱和色相。",
+  "design_implication": "为『显著性色彩预算』提供产业规范佐证：高饱和语义色是稀缺资源，专属价值状态（告警/超阈）；给类别或装饰涂语义色=制造 Rosenholtz 特征拥挤与 SEEV 显著性-价值错位。双编码要求（图标+文字）与 message strip 四态图标一致。",
+  "linked_patterns": [
+   "PAT-DASH-SEEV-045",
+   "PAT-VIS-BAR-029",
+   "PAT-KANBAN-SCAN-041",
+   "PAT-DASH-ALERT-051"
+  ]
+ },
+ {
+  "law_id": "LAW-FIORI-MSG-HANDLING",
+  "title_zh": "SAP Fiori 消息处理四级控件分类（按打断度与持久性选型）",
+  "authors_year": "SAP Fiori Design Guidelines — Message Handling Overview (v1-151, sap.com)",
+  "source_url": "https://www.sap.com/design-system/fiori-design-web/v1-151/foundations/best-practices/global-patterns/messaging/messaging",
+  "S": "S3_normative_design_system",
+  "V": "V1_normative_guideline",
+  "R": "R1_guideline_citation",
+  "quantitative_findings": "Fiori 规范将消息控件按打断度/持久性分为六类：message box（阻断式打断，仅限必须中断用户的场景）、message popover（多消息聚合、不打断当前动作）、message view（消息清单页）、message toast（瞬态非阻断）、message strip（持久内联，Negative/Critical/Positive/Information 四态+标准图标）、message page。消息类型语义：Success=动作无误完成；Information=非关键补充、处理不被阻断；Warning/Error 分级升级。",
+  "design_implication": "与本库 trigger×criticality×interruption_cost 通用规则同构并互证：悬停帮助=低关键性×高打断→禁 message box；关键失败=高关键性→持久 message strip/页内汇总而非 2 秒 toast；Error Summary 对应 message view+锚点跳焦。告警治理（去重聚合=message popover/view 语义）。",
+  "linked_patterns": [
+   "PAT-CAR-NOTIF-016",
+   "PAT-DASH-ALERT-051",
+   "PAT-WAI-MODAL-023",
+   "PAT-GOV-ERR-005"
+  ]
+ },
+ {
+  "law_id": "LAW-FIORI-KPI-SMARTBUSINESS",
+  "title_zh": "SAP Smart Business KPI 模型：实际值+目标+阈值+趋势+criticality 计算",
+  "authors_year": "SAP Help Portal — Creating a KPI (S/4HANA Smart Business) + KPI Tile",
+  "source_url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6b356c79dea443c4bbeeaf0865e04207/fd638ce2b59c4a1bba87750183e658cf.html",
+  "S": "S3_normative_design_system",
+  "V": "V1_normative_guideline",
+  "R": "R1_guideline_citation",
+  "quantitative_findings": "Fiori KPI 的标准数据模型：数值+单位、目标值（target）、刻度（scale）、阈值区间与趋势箭头（delta/trend indicator）、criticality 由数据点计算驱动颜色语义；KPI tile 为高管入口的原子单元。无目标的数值不构成 KPI。",
+  "design_implication": "印证子弹图/目标对照为 KPI 正解（Few 与 Fiori 双源一致）：dashboard 上任何『英雄指标』必须携带目标+阈值+趋势三元组，否则降级为普通数值；criticality 驱动语义色与告警预算联动。",
+  "linked_patterns": [
+   "PAT-VIS-BULLET-050",
+   "PAT-DASH-EXEC-059",
+   "PAT-DASH-EXCEPT-044",
+   "PAT-SCENT-BADGE-036"
+  ]
+ },
+ {
+  "law_id": "LAW-SALESFORCE-EINSTEIN-TRUST",
+  "title_zh": "Salesforce Einstein Trust Layer 与可信生成式 AI 五原则",
+  "authors_year": "Salesforce Agentforce Developer Guide — Trust Layer (current)",
+  "source_url": "https://developer.salesforce.com/docs/ai/agentforce/guide/trust.html",
+  "S": "S3_normative_design_system",
+  "V": "V1_normative_guideline",
+  "R": "R1_guideline_citation",
+  "quantitative_findings": "企业级 AI 信任层的五项机制：① CRM 数据 grounding 保准确；② 敏感数据（如 SSN）自动脱敏；③ 生成内容毒性检测；④ 审计轨迹+用户反馈通道；⑤ 与第三方 LLM 的零数据留存协议。五原则：Accuracy（回答附解释与来源，**多数场景建议人工先审再发**）、Safety（偏见/毒性检测缓解）、Transparency（尊重数据溯源）、Empowerment（增强而非替代人）、Sustainability。明文：『生成式 AI 不替代人类判断，对外分享的 LLM 产出由组织负最终责任；用户应能直接编辑或重新生成』。",
+  "design_implication": "与 Buçinca CFF（先核阅后采纳）、Lai & Tan（解释≠改善）、Amershi G9/G11（纠偏+解释）三源互证：AI 辅助界面必须内建 grounding 来源展示、人工先审门禁、编辑/重生成通道、审计留痕、敏感字段脱敏——已全部对应本库 CAP-HAI-001/002/003、CAP-AUD-001、CAP-ACB-002 与 CFF/EXPL/REC 模式。产业界最大 CRM 厂商的规范性承诺，佐证这些不是学术偏好而是企业采购预期。",
+  "linked_patterns": [
+   "PAT-HAX-EXPL-019",
+   "PAT-HAX-REC-006",
+   "PAT-CFF-FORCE-024",
+   "PAT-XAI-VISUAL-028",
+   "PAT-XAI-ADAPT-027"
+  ]
+ },
+ {
+  "law_id": "LAW-SALESFORCE-KANBAN-TOAST",
+  "title_zh": "Salesforce Kanban 视图拖拽语义与 SLDS Toast 瞬态反馈规范",
+  "authors_year": "Salesforce Help — Kanban View (stage sort order) + Lightning Design System — Toast (current)",
+  "source_url": "https://help.salesforce.com/s/articleView?id=000383749&language=en_US&type=1",
+  "S": "S3_normative_design_system",
+  "V": "V1_normative_guideline",
+  "R": "R1_guideline_citation",
+  "quantitative_findings": "Sales Cloud Kanban 视图：卡片按销售阶段列排布（列序=流程阶段排序），**拖拽卡片跨列=修改记录的阶段字段**（拖拽是业务写操作而非视图整理），列头聚合金额/计数；SLDS Toast 定义为瞬态、非阻断的轻量确认反馈（与 Fiori message toast 同级），不承担关键错误持久告知职责。",
+  "design_implication": "PAT-KANBAN-DRAG-057『后果透明』的最强产业实例：跨列拖拽改状态（stage 写操作）vs 列内排序改优先级，必须视觉与确认语义分离——与本库 WCAG 2.5.7 + 静默改值禁令完全一致；Toast 瞬态定位与 Cvach 告警疲劳治理互证（关键告警必须持久 message strip/汇总，不得仅 toast）。",
+  "linked_patterns": [
+   "PAT-KANBAN-DRAG-057",
+   "PAT-KANBAN-WIP-042",
+   "PAT-CAR-NOTIF-016",
+   "PAT-DASH-ALERT-051"
+  ]
+ },
+ {
+  "law_id": "LAW-TABLEAU-ACTIONS-LINKAGE",
+  "title_zh": "Tableau Actions 联动规范：过滤动作/高亮动作/控制视图免疫规则",
+  "authors_year": "Tableau Official Help — Actions and Dashboards (current)",
+  "source_url": "https://help.tableau.com/current/pro/desktop/en-us/actions_dashboards.htm",
+  "S": "S3_normative_design_system",
+  "V": "V1_normative_guideline",
+  "R": "R1_guideline_citation",
+  "quantitative_findings": "多视图看板联动的官方机制与规则：① Use as Filter——选中一个视图的标记即过滤其余视图（跨数据源用参数）；② 控制视图必须 Ignore Actions（控制者不被自己的联动反噬，主从关系不对称且稳定）；③ Go to Sheet 导航动作实现按需详情（select/menu 触发，单选防误导航）；④ URL 动作支持字段参数化（<Country>）把上下文带入外部页面；⑤ 高亮动作跨视图着色关联数据。触发方式区分 hover/select/menu。",
+  "design_implication": "PAT-DASH-BRUSH-052 的工程细化标准：共享过滤上下文必须显式声明控制视图集合与免疫规则（防止循环联动与状态漂移）；Go to Sheet=按需详情层（对应 Mantra 第三级）；URL 参数化=跨系统上下文保持。CAP-STP-003（过滤/视图状态保持）的验收应对照此规则集。",
+  "linked_patterns": [
+   "PAT-DASH-BRUSH-052",
+   "PAT-DASH-MANTRA-046",
+   "PAT-KANBAN-SWIM-043",
+   "PAT-PF-DETAIL-018"
+  ]
+ },
+ {
+  "law_id": "LAW-TABLEAU-2024-DASH-BP",
+  "title_zh": "Tableau 官方 Dashboard 最佳实践：目的-受众优先、左上注意力位、2–3 视图上限、按最终显示尺寸设计",
+  "authors_year": "Tableau Official Help — Best Practices for Effective Dashboards (current)",
+  "source_url": "https://help.tableau.com/current/pro/desktop/en-us/dashboards_best_practices.htm",
+  "S": "S3_normative_design_system",
+  "V": "V1_normative_guideline",
+  "R": "R1_guideline_citation",
+  "quantitative_findings": "官方规范四条硬规则：① 设计前必须回答『目的+受众』（受众专业度决定提示线索）；② 最重要视图占据或跨越左上角（网页扫视起点）；③ 单看板视图数一般限 2–3 个——『视图过多时，清晰性与大局会淹没在细节中』且损害发布后性能，超出应拆分为多个看板；④ 按最终显示尺寸设计（固定尺寸/Range/设备专用布局），避免缩放导致的挤压与滚动条。",
+  "design_implication": "为 DASH-EXEC-059（受众分级）与 DASH-SEEV-045（注意力分配）提供产业规范锚点：左上=最高注意力预算位，放 SA Level-1 异常条与英雄 KPI；2–3 视图上限与 Few『超出单屏』反模式、Reinecke 视觉复杂度模型三源互证；生成器布局编译应遵守视图数与左上优先约束。",
+  "linked_patterns": [
+   "PAT-DASH-EXEC-059",
+   "PAT-DASH-SEEV-045",
+   "PAT-DASH-EXCEPT-044",
+   "PAT-PROG-DISCLOSE-035",
+   "PAT-DASH-MANTRA-046"
+  ]
+ },
+ {
+  "law_id": "EMP-TUFTE-FEW-DATA-INK",
+  "title_zh": "数据墨水比与高密度微趋势表（Sparklines & Bullet Graphs）",
+  "authors_year": "Edward Tufte (1983) / Stephen Few (Information Dashboard Design, 2006/2013)",
+  "source_url": "https://www.perceptualedge.com/articles/misc/Bullet_Graph_Design_Spec.pdf",
+  "S": "S3_expert_guideline",
+  "V": "V2_domain_standard",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "在列表行或摘要卡片中内嵌紧凑的目标基准子弹图（Bullet Graph）或微折线（Sparkline），可在不增加页面跳转的前提下将单屏有效信息气味密度提升 3–5 倍；删除无信息量的 3D 装饰网格与冗余图例。",
+  "design_implication": "Worklist 与 Overview Page 列表项应内联展示目标阈值对比（如『逾期 28% / 警戒线 15%』），支撑一瞥分诊。",
+  "linked_patterns": [
+   "PAT-SCENT-BADGE-036",
+   "PAT-VIS-BAR-029"
+  ]
+ },
+ {
+  "law_id": "LAW-FEW-2013-DASHBOARD",
+  "title_zh": "Few 仪表盘十三宗罪与子弹图规范",
+  "authors_year": "Stephen Few (Information Dashboard Design 2006/2013; Common Pitfalls 2013)",
+  "source_url": "https://www.perceptualedge.com/articles/Whitepapers/Common_Pitfalls.pdf",
+  "S": "S3_expert_guideline",
+  "V": "V2_domain_standard",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "13 类高频反模式：超出单屏、供给过多细节、无效高亮、无意义变化、低效突出（仪表盘/3D）、数据块碎片化等；子弹图以约 1/10 空间承载实际值+目标+定性区间。",
+  "design_implication": "运营看板审计清单直接引用：表盘→子弹图；一屏塞不下→分层；无阈值高亮→加基准线。",
+  "linked_patterns": [
+   "PAT-VIS-BULLET-050",
+   "PAT-DASH-EXEC-059",
+   "PAT-DASH-EXCEPT-044"
+  ]
+ },
+ {
+  "law_id": "EMP-NNG-PROGRESSIVE-DISCLOSURE",
+  "title_zh": "渐进披露两级上限准则（Progressive Disclosure）",
+  "authors_year": "Jakob Nielsen (NN/g, 1995 / 2006 / 2024)",
+  "source_url": "https://www.nngroup.com/articles/progressive-disclosure/",
+  "S": "S3_official_guideline",
+  "V": "V2_usability_lab_synthesis",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "将 80% 场景使用的核心字段/证据置于主视图（Primary View），将 20% 罕见高级参数折叠在具备高信息气味标签的二级展开区（Secondary View）可显著提升新手上手速度并减少错误；但一旦超过 2 层渐进披露（3 层及以上嵌套折叠），用户迷航率急剧上升。",
+  "design_implication": "采用 PAT-PROG-DISCLOSE-035 时最多允许 1 层折叠展开（主视图 + 二级抽屉/展开区），严禁 3 层以上套娃折叠。",
+  "linked_patterns": [
+   "PAT-PROG-DISCLOSE-035",
+   "PAT-PF-DETAIL-018"
+  ]
+ },
+ {
+  "law_id": "EMP-LAM-2012-EMPIRICAL-EVAL",
+  "title_zh": "信息可视化实证评估方法学分类",
+  "authors_year": "Heidi Lam, Enrico Bertini, Petra Isenberg, Catherine Plaisant, Sheelagh Carpendale (JVIS 2012)",
+  "source_url": "https://doi.org/10.1109/TVCG.2011.187",
+  "S": "S3_peer_reviewed_survey",
+  "V": "V3_methodology_review",
+  "R": "R3_academic_citation",
+  "quantitative_findings": "对 2005-2010 年 130+ 篇 InfoVis 论文的系统梳理：仅约 1/3 包含真实用户实证；确立三类评估目标（任务表现、用户体验、模型检验）与相应方法学标准。",
+  "design_implication": "AI-NIE 三通道审计明确自我定位：GEOMETRY/PROXY 属工程检查，认知效果主张必须走 L3 用户研究通道（对应本分类学第一/二类）。",
+  "linked_patterns": [
+   "PAT-DASH-CHART-TASK-047"
+  ]
+ }
+]

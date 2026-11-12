@@ -1,0 +1,166 @@
+{
+  "suite": "runtime_verifier_mutation_battery_v3",
+  "purpose": "GPT Round-8: prove runtime battery catches broken prototypes (verifier reliability)",
+  "results": [
+    {
+      "mutant": "base-elevator",
+      "base": "elevator",
+      "expected_fail_check": null,
+      "battery_verdict": "PASS",
+      "failed_checks": [],
+      "outcome": "BASELINE_PASS"
+    },
+    {
+      "mutant": "base-coldchain",
+      "base": "coldchain",
+      "expected_fail_check": null,
+      "battery_verdict": "PASS",
+      "failed_checks": [],
+      "outcome": "BASELINE_PASS"
+    },
+    {
+      "mutant": "base-t5",
+      "base": "t5",
+      "expected_fail_check": null,
+      "battery_verdict": "PASS",
+      "failed_checks": [],
+      "outcome": "BASELINE_PASS"
+    },
+    {
+      "mutant": "M01-no-error-focus",
+      "base": "elevator",
+      "expected_fail_check": "R3-GUARD",
+      "battery_verdict": "FAIL",
+      "failed_checks": [
+        "R3-GUARD"
+      ],
+      "outcome": "DETECTED"
+    },
+    {
+      "mutant": "M02-guard-bypass",
+      "base": "elevator",
+      "expected_fail_check": "R3-GUARD",
+      "battery_verdict": "FAIL",
+      "failed_checks": [
+        "R3-GUARD"
+      ],
+      "outcome": "DETECTED"
+    },
+    {
+      "mutant": "M03-premature-validation",
+      "base": "elevator",
+      "expected_fail_check": "R4-NO-PREMATURE",
+      "battery_verdict": "FAIL",
+      "failed_checks": [
+        "R4-NO-PREMATURE"
+      ],
+      "outcome": "DETECTED"
+    },
+    {
+      "mutant": "M04-telemetry-count-lie",
+      "base": "elevator",
+      "expected_fail_check": "R7-TRACE",
+      "battery_verdict": "FAIL",
+      "failed_checks": [
+        "R7-TRACE"
+      ],
+      "outcome": "DETECTED"
+    },
+    {
+      "mutant": "M05-review-bypass",
+      "base": "elevator",
+      "expected_fail_check": "R5-GATE",
+      "battery_verdict": "FAIL",
+      "failed_checks": [
+        "R5-GATE"
+      ],
+      "outcome": "DETECTED"
+    },
+    {
+      "mutant": "M06-offline-badge-gone",
+      "base": "elevator",
+      "expected_fail_check": "R6-OFFLINE",
+      "battery_verdict": "FAIL",
+      "failed_checks": [
+        "R6-OFFLINE"
+      ],
+      "outcome": "DETECTED"
+    },
+    {
+      "mutant": "M07-draft-handle-gone",
+      "base": "elevator",
+      "expected_fail_check": "R6-DRAFT",
+      "battery_verdict": "FAIL",
+      "failed_checks": [
+        "R6-DRAFT"
+      ],
+      "outcome": "DETECTED"
+    },
+    {
+      "mutant": "M08-audit-note-gone",
+      "base": "elevator",
+      "expected_fail_check": "R6-AUDIT",
+      "battery_verdict": "FAIL",
+      "failed_checks": [
+        "R6-AUDIT"
+      ],
+      "outcome": "DETECTED"
+    },
+    {
+      "mutant": "M09-force-review-on-nongated",
+      "base": "coldchain",
+      "expected_fail_check": "R5-GATE",
+      "battery_verdict": "FAIL",
+      "failed_checks": [
+        "R5-GATE",
+        "R5b-SUCCESS"
+      ],
+      "outcome": "DETECTED"
+    },
+    {
+      "mutant": "M10-cff-unlocked",
+      "base": "t5",
+      "expected_fail_check": "R6-CFF",
+      "battery_verdict": "FAIL",
+      "failed_checks": [
+        "R6-CFF"
+      ],
+      "outcome": "DETECTED"
+    },
+    {
+      "mutant": "M11-critical-alert-hidden",
+      "base": "t5",
+      "expected_fail_check": "R6-ALERT",
+      "battery_verdict": "FAIL",
+      "failed_checks": [
+        "R6-ALERT"
+      ],
+      "outcome": "DETECTED"
+    },
+    {
+      "mutant": "M12-wip-headers-gone",
+      "base": "t5",
+      "expected_fail_check": "R6-WIP",
+      "battery_verdict": "FAIL",
+      "failed_checks": [
+        "R6-WIP"
+      ],
+      "outcome": "DETECTED"
+    },
+    {
+      "mutant": "M14-pause-control-gone",
+      "base": "t5",
+      "expected_fail_check": "R6-PAUSE",
+      "battery_verdict": "FAIL",
+      "failed_checks": [
+        "R6-PAUSE"
+      ],
+      "outcome": "DETECTED"
+    }
+  ],
+  "summary": {
+    "mutants": 13,
+    "detected": 13,
+    "problems": []
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "spec": "shared/ui/ui_base_spec.json v1.0.0 (+ color.chart.pending/registered)",
+  "artifact": "examples/store-opportunity-console/index.html",
+  "governance": "usage via var(--token) only; literal hex ONLY in :root/[data-theme] zones; JS channel palette = domain data (EXEMPT-DATA, table dot+label in-place legend; chart no longer consumes it per GPT R1)",
+  "css_vars_defined": 58,
+  "css_vars_referenced": 47,
+  "hex_in_definition_zones": 74,
+  "hex_outside_definition_zones": 8,
+  "violations": [
+    [
+      54,
+      "#1E6FE8",
+      "background:linear-gradient(102deg,var(--brand-ink) 0%,var(--brand-deep"
+    ],
+    [
+      62,
+      "#DCE9FF",
+      "background:linear-gradient(150deg,#fff,#DCE9FF);color:var(--brand-deep"
+    ],
+    [
+      63,
+      "#D7E4FF",
+      ".backlink{position:relative;z-index:1;display:inline-flex;align-items:"
+    ],
+    [
+      69,
+      "#0E1D33",
+      ".topsel option{color:#0E1D33}"
+    ],
+    [
+      70,
+      "#E4EDFF",
+      ".hello{position:relative;z-index:1;font-size:13px;color:#E4EDFF}"
+    ],
+    [
+      75,
+      "#EAF1FF",
+      "color:#EAF1FF;border:1px solid rgba(255,255,255,.24);background:rgba(2"
+    ],
+    [
+      130,
+      "#2E74EE",
+      ".btn.primary{background:linear-gradient(135deg,var(--brand),#2E74EE);b"
+    ],
+    [
+      131,
+      "#2E74EE",
+      ".btn.primary:hover{filter:brightness(1.08);color:#fff;background:linea"
+    ],
+    [
+      257,
+      "#FFD9DC",
+      ".bulkbar .btn.danger{color:#FFD9DC;border-color:rgba(255,120,130,.5)}"
+    ],
+    [
+      684,
+      "#1552D0",
+      "{ name:\"小超市\",   color:\"#1552D0\", weight:.26 },"
+    ],
+    [
+      685,
+      "#129A5A",
+      "{ name:\"蔬菜生鲜\", color:\"#129A5A\", weight:.21 },"
+    ],
+    [
+      686,
+      "#7A3FF2",
+      "{ name:\"零食店\",   color:\"#7A3FF2\", weight:.19 },"
+    ],
+    [
+      687,
+      "#00A6C9",
+      "{ name:\"大型超市\", color:\"#00A6C9\", weight:.14 },"
+    ],
+    [
+      688,
+      "#F0870B",
+      "{ name:\"便利店\",   color:\"#F0870B\", weight:.11 },"
+    ],
+    [
+      689,
+      "#D6247A",
+      "{ name:\"母婴店\",   color:\"#D6247A\", weight:.06 },"
+    ],
+    [
+      690,
+      "#5B7183",
+      "{ name:\"社区团购\", color:\"#5B7183\", weight:.03 }"
+    ],
+    [
+      770,
+      "#5B7183",
+      "const chColor = c => CH_COLOR[c] || \"#5B7183\";"
+    ]
+  ],
+  "exempt_data_palette_entries": 8,
+  "remaining_unclassified": []
+}

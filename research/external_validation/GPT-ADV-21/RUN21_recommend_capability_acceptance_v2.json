@@ -1,0 +1,194 @@
+{
+  "purpose": "RUN-21 RECOMMEND-subset capability acceptance with obligation rules v2.0.0 (nature-based triggers) + taxonomy v2 (56 caps). Consumed-set diagnostic.",
+  "totals": {
+    "tasks": 12,
+    "verdicts": {
+      "INCOMPLETE_UNVERIFIED": 12
+    },
+    "mean_required": 6.0,
+    "verified_total": 0,
+    "honest_reading": "Obligations now carry necessity/phase/scope/support_tier/applicability; verification statuses are scope-explicit (VERIFIED_STATIC_SPEC); 0 verified remains the true state: no design artifacts generated for ADV-21 tasks."
+  },
+  "tasks": [
+    {
+      "query_id": "GPT-ADV-21-01",
+      "industry": "极地科研站设备管理",
+      "verdict": "INCOMPLETE_UNVERIFIED",
+      "required": 6,
+      "verified": 0,
+      "caps": [
+        "CAP-FRM-001",
+        "CAP-OFF-001",
+        "CAP-OFF-002",
+        "CAP-OFF-003",
+        "CAP-STP-001",
+        "CAP-STP-002"
+      ]
+    },
+    {
+      "query_id": "GPT-ADV-21-04",
+      "industry": "海洋水产养殖",
+      "verdict": "INCOMPLETE_UNVERIFIED",
+      "required": 6,
+      "verified": 0,
+      "caps": [
+        "CAP-ACB-001",
+        "CAP-ACB-004",
+        "CAP-ALA-001",
+        "CAP-ALA-003",
+        "CAP-EVL-001",
+        "CAP-EVL-002"
+      ]
+    },
+    {
+      "query_id": "GPT-ADV-21-07",
+      "industry": "数字广告制作",
+      "verdict": "INCOMPLETE_UNVERIFIED",
+      "required": 6,
+      "verified": 0,
+      "caps": [
+        "CAP-CTX-001",
+        "CAP-EVL-003",
+        "CAP-STP-001",
+        "CAP-STP-002",
+        "CAP-VRC-001",
+        "CAP-VRC-002"
+      ]
+    },
+    {
+      "query_id": "GPT-ADV-21-09",
+      "industry": "手工陶瓷工坊",
+      "verdict": "INCOMPLETE_UNVERIFIED",
+      "required": 6,
+      "verified": 0,
+      "caps": [
+        "CAP-ALA-001",
+        "CAP-APE-002",
+        "CAP-AUD-001",
+        "CAP-EVL-001",
+        "CAP-EVL-002",
+        "CAP-EXS-005"
+      ]
+    },
+    {
+      "query_id": "GPT-ADV-21-12",
+      "industry": "远洋航运成本核对",
+      "verdict": "INCOMPLETE_UNVERIFIED",
+      "required": 4,
+      "verified": 0,
+      "caps": [
+        "CAP-CTX-001",
+        "CAP-EVL-003",
+        "CAP-VRC-001",
+        "CAP-VRC-002"
+      ]
+    },
+    {
+      "query_id": "GPT-ADV-21-15",
+      "industry": "青少年赛事仲裁",
+      "verdict": "INCOMPLETE_UNVERIFIED",
+      "required": 5,
+      "verified": 0,
+      "caps": [
+        "CAP-APE-001",
+        "CAP-APE-002",
+        "CAP-EXS-001",
+        "CAP-VRC-001",
+        "CAP-VRC-002"
+      ]
+    },
+    {
+      "query_id": "GPT-ADV-21-17",
+      "industry": "食品微生物实验室",
+      "verdict": "INCOMPLETE_UNVERIFIED",
+      "required": 2,
+      "verified": 0,
+      "caps": [
+        "CAP-FRM-001",
+        "CAP-STP-001"
+      ]
+    },
+    {
+      "query_id": "GPT-ADV-21-20",
+      "industry": "国际会议展位统筹",
+      "verdict": "INCOMPLETE_UNVERIFIED",
+      "required": 7,
+      "verified": 0,
+      "caps": [
+        "CAP-APE-001",
+        "CAP-APE-002",
+        "CAP-EXS-001",
+        "CAP-SCH-001",
+        "CAP-SCH-002",
+        "CAP-VRC-001",
+        "CAP-VRC-002"
+      ]
+    },
+    {
+      "query_id": "GPT-ADV-21-23",
+      "industry": "社区农贸市场运营",
+      "verdict": "INCOMPLETE_UNVERIFIED",
+      "required": 9,
+      "verified": 0,
+      "caps": [
+        "CAP-APE-001",
+        "CAP-APE-002",
+        "CAP-APE-003",
+        "CAP-CTX-002",
+        "CAP-EXS-001",
+        "CAP-OFF-001",
+        "CAP-OFF-002",
+        "CAP-OFF-003",
+        "CAP-VRC-002"
+      ]
+    },
+    {
+      "query_id": "GPT-ADV-21-27",
+      "industry": "山地果园经营分析",
+      "verdict": "INCOMPLETE_UNVERIFIED",
+      "required": 6,
+      "verified": 0,
+      "caps": [
+        "CAP-ACB-001",
+        "CAP-ACB-004",
+        "CAP-ALA-003",
+        "CAP-APE-002",
+        "CAP-AUD-001",
+        "CAP-EVL-002"
+      ]
+    },
+    {
+      "query_id": "GPT-ADV-21-30",
+      "industry": "大学共享仪器预约",
+      "verdict": "INCOMPLETE_UNVERIFIED",
+      "required": 4,
+      "verified": 0,
+      "caps": [
+        "CAP-SCH-001",
+        "CAP-SCH-002",
+        "CAP-STP-001",
+        "CAP-STP-002"
+      ]
+    },
+    {
+      "query_id": "GPT-ADV-21-32",
+      "industry": "分布式能源结算",
+      "verdict": "INCOMPLETE_UNVERIFIED",
+      "required": 11,
+      "verified": 0,
+      "caps": [
+        "CAP-ACB-001",
+        "CAP-ACB-004",
+        "CAP-ALA-003",
+        "CAP-APE-001",
+        "CAP-APE-002",
+        "CAP-CTX-001",
+        "CAP-EVL-002",
+        "CAP-EVL-003",
+        "CAP-EXS-001",
+        "CAP-VRC-001",
+        "CAP-VRC-002"
+      ]
+    }
+  ]
+}

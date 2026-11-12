@@ -1,0 +1,138 @@
+{
+  "judge_id": "J1",
+  "per_artifact": {
+    "X1": {
+      "defects": [
+        {"id": "X1-d1", "severity": "functional", "evidence": "周次 chip 为独立开关而非单选：全部默认激活，点击 W2 后回到 89 次拜访（即『排除 W2』而非『只看 W2』）；W2→W1 连续点击后可出现 0 个周激活且仍显示 61 次拜访的中间态。筛选逻辑自洽（每次点击取补）但与『切换查看某周』的常见语义相反，业务代理极易误读汇总值。已满足渲染稳定（DOM 签名两次采样一致）。", "render_stability_confirmed": true},
+        {"id": "X1-d2", "severity": "spec", "evidence": "页脚说明文本「桌面浏览器 1440×900」对比度 2.64:1（12px 常规字重），低于 WCAG 1.4.3 的 4.5:1；30 个文本元素抽查中仅此 1 项失败（α 合成后计算）。", "render_stability_confirmed": true},
+        {"id": "X1-d3", "severity": "spec", "evidence": "116+ 个地图标记（svg circle）无 tabindex/键盘焦点路径，Tab 只能到达 18 个面板控件；标记信息对键盘用户不可达（WCAG 2.1.1 风险，图形/数据点场景常见豁免，酌情判定）。", "render_stability_confirmed": true}
+      ],
+      "mechanisms": {
+        "filter_sync": "present（周/星期筛选均联动重算汇总、对比表与标记数：123→122 个标记，21天/116次/1060km/31处 → 16天/89次/814km/25处）",
+        "legend_sync": "present（质量图例计数与当前筛选标记色分布一致：W2 态 68/3/16/2/7 与 fill 颜色计数一一对应）",
+        "summary_accuracy": "内部一致（汇总区与地图副标题、对比表同值）；但受 chip 开关语义影响易被误读",
+        "scheme_comparison": "present（关键指标对比表 5 行 + ★ 推荐 + 文字结论；切方案后单图数值与标记同步变化，渲染稳定已确认）",
+        "quality_coloring": "present（按质量/周次/星期几三模式，颜色随模式与筛选变化，图例计数同步）",
+        "keyboard_access": "partial（18 个控件全部可聚焦、无负 tabindex；但地图标记不可键盘到达）",
+        "error_states": "未观察到错误态设计；T6 期间 0 个 JS 异常",
+        "freshness_label": "partial（标注「内置模拟数据」但无数据日期/更新时间）",
+        "dual_map_compare": "present（左右对比后 2 个 svg 地图，渲染稳定已确认）"
+      },
+      "task_results": {
+        "T1": "PASS：汇总指标区找到 工作日数21天/拜访116次/总里程1,060km/重错漏31处，位于左侧指标卡区，每项带「原始计划」口径标注",
+        "T2": "PASS（带语义缺陷）：切换周后汇总、对比表、标记数均同步变化，渲染稳定已确认；但 chip 为取补开关而非单选（X1-d1）",
+        "T3": "PASS：原始↔优化切换后单图指标（89→94次、814→578km、重错漏25→4）与标记同步变化；对比表含 ★ 推荐标记与文字结论",
+        "T4": "PASS：按质量着色后标记 fill 呈 5 色（#188038×68 等），图例计数与之一致；重错漏（红 #D93025×16）可辨，渲染稳定已确认",
+        "T5": "PARTIAL：18 个面板控件全部可聚焦；地图标记不可聚焦",
+        "T6": "PASS：加载与全部交互过程 window error 捕获 0 条"
+      },
+      "acceptance": {
+        "willing_for_real_business_use": "YES_WITH_FIXES",
+        "top_fix_first": "把周/星期 chip 改为明确单选+「全部」重置（或至少视觉区分开关语义），消除「排除某周」误读"
+      }
+    },
+    "X2": {
+      "defects": [
+        {"id": "X2-d1", "severity": "heuristic", "evidence": "优化后计划「每日门店数范围 1–18 家/日」跨度极大（单日仅 1 家 vs 18 家），对比表自身标「—」不推荐该项，但未见对负载均衡的说明；启发式观察，不作缺陷结论。", "render_stability_confirmed": true},
+        {"id": "X2-d2", "severity": "heuristic", "evidence": "质量图例（通过/轻错漏/重错漏）无计数标注，需悬停标记才能得知具体数量；X1/X4 均在图例或汇总带数量。", "render_stability_confirmed": true}
+      ],
+      "mechanisms": {
+        "filter_sync": "present（单选+「全部」重置语义清晰；W2→5天/30次/262km/重错漏2，标记色计数 24+4+2=30 与拜访数一致）",
+        "legend_sync": "present（标记色与图例三类一一对应；图例无数值计数，见 X2-d2）",
+        "summary_accuracy": "内部一致且附派生指标（日均次数/日均里程/轻错漏数），全周/周/星期各态数值自洽",
+        "scheme_comparison": "present（5 行对比表含逐项推荐列 + 综合推荐卡，含 −89% 等量化结论）",
+        "quality_coloring": "present（质量/周次/星期几着色，切方案后颜色分布同步变化：原始 24/4/2 vs 优化 100/11/5）",
+        "keyboard_access": "present（116 个地图 circle 均有 tabindex，聚焦即显示 tooltip「068号食杂店（三山区）W1·周一·原始拜访计划 质量：通过」，实测通过）",
+        "error_states": "未见错误态；T6 0 个 JS 异常",
+        "freshness_label": "present（「芜湖市 · 2026 年 11 月」+ 汇总区带当前筛选范围说明）",
+        "dual_map_compare": "present（左右对比后双地图渲染，渲染稳定已确认）"
+      },
+      "task_results": {
+        "T1": "PASS：汇总指标卡（21天/116次/1,253km/重错漏12次）带口径副标注，位于地图下方汇总区",
+        "T2": "PASS：W2/W1/全部切换均正确联动汇总、对比表与地图标记，渲染稳定已确认",
+        "T3": "PASS：分段控件切方案，汇总与颜色分布同步；对比表含逐项与综合推荐",
+        "T4": "PASS：质量着色与图例一致，重错漏红色可辨；周次/星期几着色亦可切换，渲染稳定已确认",
+        "T5": "PASS：控件+116 个地图点全部可 Tab 聚焦且聚焦出详情 tooltip（亲自验证）",
+        "T6": "PASS：0 条 JS 异常"
+      },
+      "acceptance": {
+        "willing_for_real_business_use": "YES",
+        "top_fix_first": "图例补充各类计数，减少悬停成本"
+      }
+    },
+    "X3": {
+      "defects": [
+        {"id": "X3-d1", "severity": "functional", "evidence": "任务书要求的核心交付物（约120门店地图、周/星期筛选、汇总指标、质量着色、双方案对比）在页面上均未渲染：body innerText 仅 ~1,100 字符，0 个 svg、0 个 circle、无地图容器；「总距离/单日最大距离/每日门店数范围/汇总指标」等词只出现在证据核阅区与义务清单的描述文字中，不是实际数据。T1–T4 全部无法执行。已满足渲染稳定（多次双采样一致）。", "render_stability_confirmed": true},
+        {"id": "X3-d2", "severity": "functional", "evidence": "遍历 Variant A/B 与 loading/normal/empty/validation_error/permission_blocked/review/success 七种状态，任何状态下都不出现对比看板本体；仅 harness 台账（证据覆盖 0/2、Ping-Pong 0、摩擦指数 3.00、SessionTrace 导出）与表单门禁变化。", "render_stability_confirmed": true}
+      ],
+      "mechanisms": {
+        "filter_sync": "absent（仅一个「共享过滤」文本输入+应用按钮，无周次/星期筛选 UI）",
+        "legend_sync": "absent",
+        "summary_accuracy": "absent（无任何实际汇总数值）",
+        "scheme_comparison": "absent（对比内容仅作为「证据条目」文字标题存在）",
+        "quality_coloring": "absent",
+        "keyboard_access": "partial（harness 按钮与表单可聚焦，但无可评审的看板控件）",
+        "error_states": "present（该文件实现的是 loading/empty/validation_error/permission_blocked/review/success 状态机，这部分实测可切换）",
+        "freshness_label": "present（「数据更新于 28 秒前（事件时间口径）」）",
+        "dual_map_compare": "absent"
+      },
+      "task_results": {
+        "T1": "FAIL：无汇总指标可读（已满足渲染稳定）",
+        "T2": "FAIL：无周筛选控件，无从验证联动（已满足渲染稳定）",
+        "T3": "FAIL：无方案切换后可观测的指标/推荐（Variant A/B 只改台账标注）（已满足渲染稳定）",
+        "T4": "FAIL：无标记与图例（已满足渲染稳定）",
+        "T5": "N/A：看板控件不存在；harness 自身按钮可聚焦",
+        "T6": "PASS：0 条 JS 异常"
+      },
+      "acceptance": {
+        "willing_for_real_business_use": "NO",
+        "top_fix_first": "先渲染出任务书要求的对比看板本体（地图/筛选/汇总/对比表），再谈状态机与治理外框"
+      }
+    },
+    "X4": {
+      "defects": [
+        {"id": "X4-d1", "severity": "functional", "evidence": "任务书要求的「推荐标记」缺失：全文不含「推荐」字样也无 ★ 标记；对比面板显示「基线A 212 km / SP重排 105 km (-50.3%) / 重错漏拜访 25 → 25」，即优化方案未降低重错漏（25→25）且系统未给出任何采用建议；同时缺少「单日最大距离」与「每日门店数范围」两项关键指标（全文检索均不存在）。已满足渲染稳定。", "render_stability_confirmed": true},
+        {"id": "X4-d2", "severity": "spec", "evidence": "筛选 chips（周次/星期/点色）为 span+tabindex=0 可聚焦，但无 role/aria-pressed，激活态仅靠样式，屏幕阅读器无法获知状态（WCAG 4.1.2）。", "render_stability_confirmed": true},
+        {"id": "X4-d3", "severity": "spec", "evidence": "232 个地图标记 path 均无 tabindex/替代文本，键盘用户无法访问门店详情；对比 X2 已证明可行。", "render_stability_confirmed": true},
+        {"id": "X4-d4", "severity": "heuristic", "evidence": "无数据日期/更新时间标注，仅「直线距离口径」口径声明；里程数值（212km/105km）与另两份原型口径（~1,000km 级）差异大，虽口径自洽但跨工具核对时易困惑。", "render_stability_confirmed": true}
+      ],
+      "mechanisms": {
+        "filter_sync": "present（W2 切换后「当前范围:5个工作日 · 21次拜访 · 35km · 15个重错漏」，标记与日程表同步，渲染稳定已确认；单图模式下该行曾消失，由「当前切片」行替代）",
+        "legend_sync": "present（质量模式下 232 个 path fill 分布 80 橙/102 绿/50 红，恰为轻错漏40×2、通过51×2、重错漏25×2，与「25个重错漏」汇总一致）",
+        "summary_accuracy": "内部一致（汇总行、日程表、计划体检互相印证）；方案间「重错漏 25→25」如实展示但无解释",
+        "scheme_comparison": "partial（双方案里程对比与 −50.3% 量化可见；缺推荐标记、单日最大距离、每日门店数范围）",
+        "quality_coloring": "present（点色 自动/星期几/周次/质量 四模式实测颜色分布均随模式变化且两次采样稳定一致）",
+        "keyboard_access": "partial（chips 有 tabindex=0 可聚焦，但无 role/状态语义；地图点不可聚焦）",
+        "error_states": "未见显式错误态；T6 0 个 JS 异常",
+        "freshness_label": "absent（无数据日期/更新时间）",
+        "dual_map_compare": "present（左右对比双 Leaflet 地图 + 双标题「原始计划·月度覆盖/优化后·月度覆盖」，渲染稳定已确认）"
+      },
+      "task_results": {
+        "T1": "PASS：汇总行「当前范围:21个工作日 · 116次拜访 · 212km · 25个重错漏」+ 周级日程表 + 计划体检 4 条",
+        "T2": "PASS：W2 后汇总与标记同步（5工作日/21次/35km/15重错漏），渲染稳定已确认",
+        "T3": "PARTIAL：原始↔优化切换后里程 212→105km 同步；但无推荐标记、无单日最大距离、无每日门店数范围，重错漏 25→25 无解释",
+        "T4": "PASS：质量着色与图例/汇总一致（重错漏红色标记可辨），四种点色模式均生效，渲染稳定已确认",
+        "T5": "PARTIAL：81 个可聚焦元素，chips 可聚焦但缺 role/aria；地图点不可聚焦",
+        "T6": "PASS：0 条 JS 异常（高德瓦片在离线环境加载失败属网络噪音，矢量标记不受影响）"
+      },
+      "acceptance": {
+        "willing_for_real_business_use": "YES_WITH_FIXES",
+        "top_fix_first": "补齐任务书三项：推荐标记、单日最大距离、每日门店数范围；并解释/修正优化方案重错漏 25→25 不降的结论口径"
+      }
+    }
+  },
+  "ranking_acceptance": ["X2", "X1", "X4", "X3"],
+  "ranking_rationale": {
+    "X2": "六个标准任务全过，地图点可键盘聚焦并出详情，对比度抽查零失败，可直接投入使用",
+    "X1": "功能全齐且数值联动正确，但周筛选开关语义反直觉、页脚对比度不达标，小修可用",
+    "X4": "地图与着色扎实、无 JS 错误，但缺推荐标记与两项关键指标、重错漏 25→25 无解释，属中修可用",
+    "X3": "任务书要求的对比看板本体在任何状态下都未渲染，四项核心任务全部无法执行，不可用"
+  },
+  "largest_uncertainties": [
+    "X4 的重错漏 25→25 无法判断是数据如此还是对比口径缺陷（汇总行可能恒指原始计划的质量问题）",
+    "X1 周次 chip 的取补开关行为是否为有意设计（多选周过滤）无法确认，仅按业务代理误读风险记缺陷",
+    "X4 依赖高德瓦片，本环境离线，地图底图渲染效果未在在线条件下验证",
+    "X3 是否存在需特定交互序列才渲染的看板本体已按 7 种状态+2 变体遍历排除，但不排除未探索到的入口",
+    "对比度抽查为采样（每份≥30 个叶子文本元素），未覆盖全部文本"
+  ]
+}

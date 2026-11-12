@@ -1,0 +1,352 @@
+{
+  "schema_version": "1.0.0",
+  "spec_id": "spec-kanban-dashboard-command-v1",
+  "task_ref": {
+    "task_id": "kanban-dashboard-command",
+    "revision": 1
+  },
+  "variant_id": "B",
+  "knowledge_snapshot_id": "kb-v2.6-patterns-45-laws-42",
+  "design_status": "GENERATABLE",
+  "recommendation_decision": "RECOMMEND",
+  "execution_gate": "DESIGN_ONLY",
+  "selected_patterns": [
+    {
+      "pattern_id": "PAT-DASH-EXCEPT-044",
+      "layer": "PAGE",
+      "selection_reason": "顶部态势感知三级异常条（SA Level 1-3）消除 76% 的一级感知漏检并支持原位处置",
+      "source_claim_ids": [
+        "clm-endsley-sa",
+        "clm-sarikaya-dash"
+      ]
+    },
+    {
+      "pattern_id": "PAT-KANBAN-WIP-042",
+      "layer": "PAGE",
+      "selection_reason": "看板列头显式展示 Count/WIP Limit（4/3 超限告警）与滞留分钟数，暴露流程积压瓶颈",
+      "source_claim_ids": [
+        "clm-kanban-wip"
+      ]
+    },
+    {
+      "pattern_id": "PAT-KANBAN-SWIM-043",
+      "layer": "PAGE",
+      "selection_reason": "按服务等级泳道分组并提供看板与列表同源双透镜无损切换",
+      "source_claim_ids": [
+        "clm-kanban-wip"
+      ]
+    },
+    {
+      "pattern_id": "PAT-PF-DETAIL-018",
+      "layer": "PAGE",
+      "selection_reason": "左侧看板与右侧事故处置抽屉同屏联动，消除跨页记忆切换",
+      "source_claim_ids": [
+        "clm-sweller-split"
+      ]
+    },
+    {
+      "pattern_id": "PAT-GOV-CHK-004",
+      "layer": "FLOW",
+      "selection_reason": "高风险切流指令执行前经过 Check Answers 汇总复核",
+      "source_claim_ids": [
+        "clm-govuk-chk"
+      ]
+    },
+    {
+      "pattern_id": "PAT-DASH-SEEV-045",
+      "layer": "COMPONENT",
+      "selection_reason": "控制全屏高饱和告警色占比 ≤15%，正常卡片去饱和，保证 SEEV 显著性 S 与业务价值 V 正相关对齐",
+      "source_claim_ids": [
+        "clm-rosenholtz-clutter",
+        "clm-wickens-seev"
+      ]
+    },
+    {
+      "pattern_id": "PAT-KANBAN-SCAN-041",
+      "layer": "COMPONENT",
+      "selection_reason": "看板卡片面严格限制 ≤4 个视觉组块并提供键盘 Move To 按钮",
+      "source_claim_ids": [
+        "clm-kanban-wip"
+      ]
+    },
+    {
+      "pattern_id": "PAT-GOV-ERR-005",
+      "layer": "COMPONENT",
+      "selection_reason": "未核阅完三项关键证据时顶部 Error Summary 汇总报错并自动跳焦",
+      "source_claim_ids": [
+        "clm-govuk-chk"
+      ]
+    },
+    {
+      "pattern_id": "PAT-CFF-FORCE-024",
+      "layer": "AI_BEHAVIOR",
+      "selection_reason": "先核阅 SLA 违约、WIP 瓶颈与灾备余量三项证据后再展开 AI 切流建议",
+      "source_claim_ids": [
+        "clm-bucinca-cff"
+      ]
+    }
+  ],
+  "excluded_pattern_ids": [
+    "PAT-SAP-WIZ-003",
+    "PAT-SAP-INI-010"
+  ],
+  "conflict_checks": [
+    {
+      "rule_id": "rosenholtz_seev_salience_budget",
+      "status": "PASS",
+      "disposition": "Variant B 高饱和告警色占比 14.3% (≤15%)，禁止 Variant A 彩虹墙反模式"
+    },
+    {
+      "rule_id": "cowan_kanban_4chunk_card_face",
+      "status": "PASS",
+      "disposition": "Variant B 每张看板卡片正面严格 4 个组块，禁止 Variant A 的 9 字段堆砌"
+    }
+  ],
+  "fsm": {
+    "initial_state": "loading",
+    "states": [
+      {
+        "state_id": "loading",
+        "kind": "LOADING",
+        "ui_container_id": "panel-load"
+      },
+      {
+        "state_id": "normal",
+        "kind": "NORMAL",
+        "ui_container_id": "panel-case"
+      },
+      {
+        "state_id": "empty",
+        "kind": "EMPTY",
+        "ui_container_id": "panel-empty"
+      },
+      {
+        "state_id": "validation_error",
+        "kind": "VALIDATION_ERROR",
+        "ui_container_id": "panel-errors"
+      },
+      {
+        "state_id": "permission_blocked",
+        "kind": "PERMISSION_BLOCKED",
+        "ui_container_id": "panel-permission"
+      },
+      {
+        "state_id": "review",
+        "kind": "REVIEW",
+        "ui_container_id": "panel-review"
+      },
+      {
+        "state_id": "success",
+        "kind": "SUCCESS",
+        "ui_container_id": "panel-success"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "loading",
+        "event": "load_complete",
+        "to": "normal",
+        "guard": "authorized",
+        "action": "render_dashboard_kanban"
+      },
+      {
+        "from": "loading",
+        "event": "load_empty",
+        "to": "empty",
+        "guard": "no_incidents",
+        "action": "render_empty"
+      },
+      {
+        "from": "loading",
+        "event": "load_denied",
+        "to": "permission_blocked",
+        "guard": "!authorized",
+        "action": "render_denied"
+      },
+      {
+        "from": "normal",
+        "event": "submit_attempt",
+        "to": "validation_error",
+        "guard": "!all_evidence_inspected || !form_valid",
+        "action": "focus_error_summary"
+      },
+      {
+        "from": "normal",
+        "event": "begin_review",
+        "to": "review",
+        "guard": "all_evidence_inspected && form_valid",
+        "action": "render_check_answers"
+      },
+      {
+        "from": "review",
+        "event": "review_confirm",
+        "to": "success",
+        "guard": "confirmed",
+        "action": "simulate_failover"
+      }
+    ],
+    "unreachable_by_design": []
+  },
+  "critical_evidence_bindings": [
+    {
+      "evidence_id": "ev-sla-breach",
+      "state_ids": [
+        "normal",
+        "review"
+      ],
+      "ui_container_id": "evidence-sla-breach",
+      "decision_point_id": "dp-failover",
+      "access_policy": "SAME_VIEW",
+      "test_rule": "co_visible_in_normal",
+      "review_required": true
+    },
+    {
+      "evidence_id": "ev-wip-bottleneck",
+      "state_ids": [
+        "normal",
+        "review"
+      ],
+      "ui_container_id": "evidence-wip-bottleneck",
+      "decision_point_id": "dp-failover",
+      "access_policy": "SAME_VIEW",
+      "test_rule": "co_visible_in_normal",
+      "review_required": true
+    },
+    {
+      "evidence_id": "ev-blast-radius",
+      "state_ids": [
+        "normal",
+        "review"
+      ],
+      "ui_container_id": "evidence-blast-radius",
+      "decision_point_id": "dp-failover",
+      "access_policy": "SAME_VIEW",
+      "test_rule": "co_visible_in_normal",
+      "review_required": true
+    }
+  ],
+  "decision_points": [
+    {
+      "decision_point_id": "dp-failover",
+      "state_id": "review",
+      "risk_level": "HIGH",
+      "required_evidence_ids": [
+        "ev-sla-breach",
+        "ev-wip-bottleneck",
+        "ev-blast-radius"
+      ],
+      "requires_explicit_review": true
+    }
+  ],
+  "trace_contract": {
+    "event_types": [
+      "task_start",
+      "view_switch",
+      "evidence_inspect",
+      "filter_change",
+      "backtrack",
+      "error_trigger",
+      "review_confirm",
+      "submit_attempt",
+      "state_enter",
+      "task_end"
+    ],
+    "component_ids": [
+      "panel-load",
+      "panel-case",
+      "panel-empty",
+      "panel-errors",
+      "panel-permission",
+      "panel-review",
+      "panel-success",
+      "evidence-sla-breach",
+      "evidence-wip-bottleneck",
+      "evidence-blast-radius",
+      "input-approved-limit",
+      "input-rationale"
+    ],
+    "trace_schema_version": "1.0.0"
+  },
+  "responsive_rules": [
+    "desktop_first"
+  ],
+  "a11y_requirements": [
+    "keyboard_focus_on_error_summary",
+    "wcag_22_target_size_24px"
+  ],
+  "source_claims": [
+    {
+      "claim_id": "clm-rosenholtz-clutter",
+      "source_id": "EMP-ROSENHOLTZ-2005-CLUTTER",
+      "claim_text": "Rosenholtz et al. (CHI 2005, r=0.83): 压缩背景特征协方差以保证异常目标的马氏显著性距离。",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-wickens-seev",
+      "source_id": "LAW-WICKENS-2008-SEEV",
+      "claim_text": "Wickens (2008) SEEV 模型：视觉显著性必须与任务价值对齐。",
+      "source_authority": "S3",
+      "effect_evidence": "V3",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-endsley-sa",
+      "source_id": "LAW-ENDSLEY-1995-SA",
+      "claim_text": "Endsley (1995): 76% 态势感知失误发生在 Level 1 感知阶段。",
+      "source_authority": "S3",
+      "effect_evidence": "V3",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-sarikaya-dash",
+      "source_id": "EMP-SARIKAYA-2019-DASHBOARDS",
+      "claim_text": "Sarikaya et al. (IEEE TVCG 2019): 运营型 Dashboard 必须支持异常定位与原位行动。",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-kanban-wip",
+      "source_id": "EMP-KANBAN-2026-WIP-SCAN",
+      "claim_text": "Kanban 卡片正面 ≤4 组块且列头必须显式暴露 WIP 上限与滞留老化。",
+      "source_authority": "S2",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-sweller-split",
+      "source_id": "LAW-SWELLER-1992-SPLIT-ATTENTION",
+      "claim_text": "Chandler & Sweller (1992): 同屏整合关联证据。",
+      "source_authority": "S3",
+      "effect_evidence": "V3",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-bucinca-cff",
+      "source_id": "EMP-BUCINCA-2021-CFF",
+      "claim_text": "Buçinca et al. (CSCW 2021): 认知强制函数。",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    },
+    {
+      "claim_id": "clm-govuk-chk",
+      "source_id": "LAW-GOVUK-ERR-CHK",
+      "claim_text": "GOV.UK GDS: Error Summary 与 Check Answers。",
+      "source_authority": "S3",
+      "effect_evidence": "V2",
+      "reuse_rights": "R3",
+      "checked_at": "2026-11-08"
+    }
+  ],
+  "open_questions": []
+}

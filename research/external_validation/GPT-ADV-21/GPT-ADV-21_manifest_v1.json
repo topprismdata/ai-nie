@@ -1,0 +1,51 @@
+{
+  "test_id": "GPT-ADV-21",
+  "version": "v1.0",
+  "status": "TEST_AUTHOR_FROZEN_NOT_RUN",
+  "created_date": "2026-11-08",
+  "question_count": 36,
+  "distinct_industries": 36,
+  "files": {
+    "GPT-ADV-21_gold_v1.jsonl": {
+      "sha256": "73aa6ef8e84218fdd13712099f774b384ea24688c5911ea6e74f08187c6db955",
+      "bytes": 23728,
+      "records": 36
+    },
+    "GPT-ADV-21_input_only_v1.jsonl": {
+      "sha256": "1776878ee1178e97e1690b96c508a5a02cb01cad32c5ec0f557775e52b983aad",
+      "bytes": 11377,
+      "records": 36
+    }
+  },
+  "content_hashes": {
+    "gold_nfc_canonical_sha256": "64d98d3ff5dec0a8d25ba0a8a0a55fe7524c256977a04519eae55c7265b1cb94",
+    "input_nfc_canonical_sha256": "490d9948bd4165655e004b81c084394c37f79fd2013f56974f4ef9c747f20f68"
+  },
+  "input_schema": [
+    "query_id",
+    "industry",
+    "task_description"
+  ],
+  "gold_schema": [
+    "query_id",
+    "industry",
+    "task_description",
+    "expected_action",
+    "required_mechanism_concepts",
+    "forbidden_mechanism_concepts"
+  ],
+  "invariants": {
+    "unique_ids": true,
+    "no_pattern_ids_in_gold": true,
+    "min_governance_query_share": 0.5,
+    "run_input_only": true,
+    "single_fresh_process": true,
+    "human_gold_not_substitute": true
+  },
+  "notes": [
+    "Gold is released as separate sealed-reference artifact; never put its bytes or labels into the evaluation extractor context.",
+    "No access to actual REPAIR_FREEZE_v1 manifest; this benchmark creator cannot independently certify engine freeze.",
+    "If model host retains this conversation content or gold labels, the probe is contaminated; use isolated model session with only input-only tasks.",
+    "Hashes verify bytes, not that tasks were unseen by a model or that the extractor is unbiased."
+  ]
+}

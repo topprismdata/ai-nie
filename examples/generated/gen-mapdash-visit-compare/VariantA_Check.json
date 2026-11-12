@@ -1,0 +1,20 @@
+{
+  "checks": [
+    {
+      "id": "A1-STICKY-SUMMARY",
+      "status": "PASS",
+      "detail": "unchanged=true"
+    },
+    {
+      "id": "A2-LEGEND-STALE",
+      "status": "PASS",
+      "detail": "unchanged=true"
+    },
+    {
+      "id": "A5-CHIPS-NOT-FOCUSABLE",
+      "status": "PASS",
+      "detail": "0/18"
+    }
+  ],
+  "verdict": "VARIANT_A_AS_SPECIFIED"
+}

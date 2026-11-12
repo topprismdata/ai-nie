@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>拜访计划对比看板 · 芜湖</title>
+<style>
+:root{--bg:#f5f6f8;--line:#e3e6ea;--tx:#202124;--sub:#5f6368;--blue:#1a73e8;--green:#188038;--red:#d93025}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font:13px/1.5 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--tx);background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+header{height:52px;flex:none;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 16px}
+header h1{font-size:15px;font-weight:600;white-space:nowrap}
+header h1 .sub{font-size:12px;color:var(--sub);font-weight:400;margin-left:8px}
+.spacer{flex:1}
+.hint{font-size:12px;color:#9aa0a6;white-space:nowrap}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;flex:none}
+.seg button{border:0;background:transparent;padding:5px 14px;font-size:12.5px;color:var(--sub);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.active{background:var(--blue);color:#fff}
+.ck{font-size:12.5px;color:var(--sub);cursor:pointer;display:flex;align-items:center;gap:4px;flex:none}
+#body{flex:1;display:flex;min-height:0}
+aside{width:288px;flex:none;background:#fff;border-right:1px solid var(--line);padding:14px 12px;overflow-y:auto}
+.sect{margin-bottom:14px}
+.st{font-size:12px;color:var(--sub);font-weight:600;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.fchip{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:14px;padding:2px 11px;font-size:12px;cursor:pointer}
+.fchip.active{background:#e8f0fe;border-color:#aecbfa;color:#174ea6}
+#legend{font-size:12px}
+.lgItem{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.sw{width:11px;height:11px;border-radius:50%;flex:none}
+.sw.dm{border-radius:2px;transform:rotate(45deg);background:#fff;border:2px solid var(--red);width:9px;height:9px}
+.lgItem .n{margin-left:auto;color:var(--sub)}
+#summary .card{background:#f8f9fa;border:1px solid #eef0f2;border-radius:8px;padding:7px 10px;margin-bottom:8px}
+#summary .cl{font-size:11px;color:var(--sub)}
+#summary .cv{font-size:19px;font-weight:600;line-height:1.35}
+#summary .cu{font-size:11px;color:var(--sub);font-weight:400;margin-left:3px}
+#summary .cs{font-size:11px;color:var(--blue)}
+#summary .cv2{display:flex;gap:20px}
+#summary .cv2 i{display:block;font-style:normal;font-size:10px;color:var(--sub)}
+#summary .cv2 b{font-size:14px}
+#mainCol{flex:1;display:flex;flex-direction:column;min-width:0}
+#maps{flex:1;display:flex;gap:10px;padding:10px 10px 6px;min-height:0}
+.mapCard{flex:1;background:#fff;border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+.mapHead{flex:none;display:flex;align-items:center;gap:10px;padding:7px 12px;border-bottom:1px solid var(--line)}
+.chip{font-size:12px;padding:1px 10px;border-radius:10px;color:#fff;white-space:nowrap}
+.chipOrig{background:#5f6368}
+.chipOpt{background:var(--green)}
+.mapMeta{font-size:12px;color:var(--sub)}
+.mapBody{flex:1;min-height:0}
+svg.map{width:100%;height:100%;display:block}
+#compare{flex:none;background:#fff;border-top:1px solid var(--line);padding:8px 16px 10px}
+table.cmp{border-collapse:collapse;width:100%}
+.cmp th{font-size:12px;text-align:left;padding:3px 12px;color:var(--tx);border-bottom:1px solid var(--line)}
+.cmp th.dim{color:var(--sub);font-weight:600;width:230px}
+.cmp td{font-size:12.5px;padding:3px 12px;border-bottom:1px solid #f1f3f4}
+.cmp td:first-child{color:var(--sub)}
+.cmp td:not(:first-child){font-weight:600}
+.badge{display:inline-block;margin-left:6px;background:#e6f4ea;color:var(--green);border-radius:10px;padding:0 8px;font-size:11px;font-weight:600}
+.reco{margin-top:6px;background:#e6f4ea;color:#0b8043;border-radius:6px;padding:5px 10px;font-size:12.5px}
+#tooltip{position:fixed;display:none;pointer-events:none;background:rgba(32,33,36,.94);color:#fff;padding:6px 9px;border-radius:6px;font-size:12px;white-space:pre-line;z-index:99;max-width:260px}
+.empty{fill:#9aa0a6;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>饮料零售 · 拜访计划对比看板<span class="sub">芜湖 · 内置模拟数据</span></h1>
+  <div class="seg" id="segScheme">
+    <button data-s="orig" class="active">原始计划</button>
+    <button data-s="opt">优化计划</button>
+  </div>
+  <div class="seg" id="segView">
+    <button data-v="single" class="active">单地图</button>
+    <button data-v="dual">左右对比</button>
+  </div>
+  <label class="ck"><input type="checkbox" id="ckRoutes" checked>显示路线</label>
+  <div class="spacer"></div>
+  <div class="hint">桌面浏览器 1440×900</div>
+</header>
+<div id="body">
+  <aside>
+    <div class="sect"><div class="st">筛选 · 周次</div><div class="chips" id="fWeeks"></div></div>
+    <div class="sect"><div class="st">筛选 · 星期几</div><div class="chips" id="fWds"></div></div>
+    <div class="sect"><div class="st">标记着色</div><div class="chips" id="fColor"></div></div>
+    <div class="sect"><div class="st">图例</div><div id="legend"></div></div>
+    <div class="sect"><div class="st">汇总指标（当前筛选范围）</div><div id="summary"></div></div>
+  </aside>
+  <div id="mainCol">
+    <div id="maps"></div>
+    <section id="compare">
+      <table class="cmp">
+        <thead><tr><th class="dim">关键指标对比（随筛选联动）</th><th id="thOrig">原始拜访计划</th><th id="thOpt">优化后拜访计划</th></tr></thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+      <div id="recoLine" class="reco"></div>
+    </section>
+  </div>
+</div>
+<div id="tooltip"></div>
+<script>
+window.__errs=[];window.onerror=function(m){__errs.push(String(m))};
+var _ce=console.error;console.error=function(){__errs.push([].slice.call(arguments).join(' '));_ce.apply(console,arguments)};
+
+/* ===== 确定性伪随机 ===== */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var rng=mulberry32(20261108);
+function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rng()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(arr){return arr[Math.floor(rng()*arr.length)]}
+
+/* ===== 地理 ===== */
+var BBOX={minLat:31.2,maxLat:31.5,minLng:118.2,maxLng:118.55};
+function hav(a,b){var R=6371,dLa=(b.lat-a.lat)*Math.PI/180,dLo=(b.lng-a.lng)*Math.PI/180,la1=a.lat*Math.PI/180,la2=b.lat*Math.PI/180;var h=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(la1)*Math.cos(la2)*Math.sin(dLo/2)*Math.sin(dLo/2);return 2*R*Math.asin(Math.sqrt(h))}
+
+/* ===== 门店（约120家，聚簇分布） ===== */
+var CLUSTERS=[
+ {name:'镜湖区',lat:31.352,lng:118.372,w:.30},
+ {name:'弋江区',lat:31.300,lng:118.392,w:.17},
+ {name:'鸠江区',lat:31.425,lng:118.430,w:.20},
+ {name:'经开区',lat:31.415,lng:118.295,w:.16},
+ {name:'三山区',lat:31.245,lng:118.250,w:.10},
+ {name:'湾沚区',lat:31.320,lng:118.505,w:.07}
+];
+var BRANDS=['永辉超市','大润发','苏果便利','罗森便利店','华联超市','家家乐优选','邻里生鲜','优品汇超市','天天见便利','惠民超市'];
+var ROADS=['北京路','中山路','赭山路','九华中路','文化路','银湖路','弋江路','利民路','长江路','澛港新区大道','天门山东路','赤铸山西路'];
+var stores=[];
+for(var i=0;i<120;i++){
+  var r=rng(),c=CLUSTERS[0];
+  for(var ci=0;ci<CLUSTERS.length;ci++){if(r<CLUSTERS[ci].w){c=CLUSTERS[ci];break}r-=CLUSTERS[ci].w}
+  var lat=Math.min(BBOX.maxLat-.005,Math.max(BBOX.minLat+.005,c.lat+(rng()+rng()+rng()-1.5)/1.5*.028));
+  var lng=Math.min(BBOX.maxLng-.005,Math.max(BBOX.minLng+.005,c.lng+(rng()+rng()+rng()-1.5)/1.5*.032));
+  lat=+lat.toFixed(5);lng=+lng.toFixed(5);
+  var name=pick(BRANDS)+'·'+pick(ROADS)+'店';
+  for(var k=0;k<stores.length;k++){if(stores[k].name===name){name=name+'('+(i+1)+')';break}}
+  var pw=1+Math.floor(rng()*5),pw2=1+Math.floor(rng()*4);if(pw2>=pw)pw2++;
+  stores.push({id:i,name:name,cluster:c.name,lat:lat,lng:lng,prefWd:pw,prefWd2:pw2});
+}
+var storeById={};stores.forEach(function(s){storeById[s.id]=s});
+
+/* ===== 工作日历：W1–W5 共21个工作日 ===== */
+var WDN={1:'周一',2:'周二',3:'周三',4:'周四',5:'周五'};
+var WEEK_DAYS={1:[1,2,3,4,5],2:[1,2,3,4,5],3:[1,2,3,4,5],4:[1,2,4,5],5:[4,5]};
+var days=[],dIdx=0;
+for(var w=1;w<=5;w++)for(var wi=0;wi<WEEK_DAYS[w].length;wi++){var wd=WEEK_DAYS[w][wi];days.push({idx:dIdx++,w:w,wd:wd,label:'W'+w+'·'+WDN[wd]})}
+var K=[6,5,6,5,6, 5,6,5,6,5, 6,5,6,5,6, 6,5,5,6, 6,5]; /* 21天合计116次 */
+var dayLookup={};days.forEach(function(d){dayLookup[d.w+':'+d.wd]=d.idx});
+
+/* ===== 原始计划：116次拜访（随机顺序、含质量问题） ===== */
+var visits=[],vid=0;
+var used=new Set();
+var weekSeen={};for(w=1;w<=5;w++)weekSeen[w]=new Map();
+days.forEach(function(d,i){
+  var todays=new Set(),wMap=weekSeen[d.w];
+  var chosen=[];
+  for(var t=0;t<K[i];t++){
+    var prefAvail=[],othAvail=[],wkRep=[],anyRep=[];
+    for(var si=0;si<stores.length;si++){var s=stores[si];
+      if(todays.has(s.id))continue;
+      if(wMap.has(s.id))wkRep.push(s);
+      else if(used.has(s.id))anyRep.push(s);
+      else if(s.prefWd===d.wd||s.prefWd2===d.wd)prefAvail.push(s);
+      else othAvail.push(s);
+    }
+    prefAvail=shuffle(prefAvail);othAvail=shuffle(othAvail);wkRep=shuffle(wkRep);anyRep=shuffle(anyRep);
+    var s2=null,rr=rng();
+    if(rr<.14&&othAvail.length)s2=othAvail.shift();      /* 错误排期：未按门店偏好星期 */
+    else if(rr<.19&&wkRep.length)s2=wkRep.shift();       /* 同周重复访问 */
+    else if(prefAvail.length)s2=prefAvail.shift();
+    else if(othAvail.length)s2=othAvail.shift();
+    else if(anyRep.length)s2=anyRep.shift();
+    else if(wkRep.length)s2=wkRep.shift();
+    else {for(var sj=0;sj<stores.length;sj++){if(!todays.has(stores[sj].id)){s2=stores[sj];break}}}
+    if(!s2)break;
+    chosen.push(s2);todays.add(s2.id);used.add(s2.id);wMap.set(s2.id,(wMap.get(s2.id)||0)+1);
+  }
+  shuffle(chosen).forEach(function(s3,seq){visits.push({id:vid++,day:i,store:s3.id,seq:seq,q:'pass'})});
+});
+/* 质量：错误排期（重） */
+visits.forEach(function(v){var s=storeById[v.store];if(s.prefWd!==days[v.day].wd&&s.prefWd2!==days[v.day].wd)v.q='wrong'});
+/* 质量：同周重复访问（重，标记后一次） */
+var dupCnt=new Map();
+visits.forEach(function(v){var d=days[v.day],key=d.w+':'+v.store,c2=(dupCnt.get(key)||0)+1;dupCnt.set(key,c2);if(c2>1)v.q='dup'});
+/* 质量：轻错漏 */
+visits.forEach(function(v){if(v.q==='pass'&&rng()<.09)v.q='minor'});
+/* 漏访：整期未被拜访的门店 */
+var visitedIds=new Set(visits.map(function(v){return v.store}));
+var missed=stores.filter(function(s){return !visitedIds.has(s.id)}).map(function(s){return{store:s.id,week:1+Math.floor(rng()*5)}});
+
+/* ===== 优化计划：修正排期、去重、补漏、最近邻路线 ===== */
+var optVisits=(function(){
+  var vs=visits.filter(function(v){return v.q!=='dup'}).map(function(v){return{id:vid++,store:v.store,day:v.day,seq:0,q:v.q}});
+  var occ={},cntDay={};
+  vs.forEach(function(v){(occ[v.day]=occ[v.day]||new Set()).add(v.store);cntDay[v.day]=(cntDay[v.day]||0)+1});
+  for(var vi=0;vi<vs.length;vi++){var v=vs[vi];
+    if(v.q!=='wrong')continue;
+    var s=storeById[v.store],wk=days[v.day].w;
+    var cds=[s.prefWd,s.prefWd2],best=-1,bestC=99;
+    for(var cpi=0;cpi<cds.length;cpi++){
+      var tg=dayLookup[wk+':'+cds[cpi]];
+      if(tg!=null&&tg!==v.day&&(cntDay[tg]||0)<8&&!occ[tg].has(v.store)&&(cntDay[tg]||0)<bestC){best=tg;bestC=cntDay[tg]||0}
+    }
+    if(best>=0){
+      occ[v.day].delete(v.store);cntDay[v.day]--;
+      occ[best].add(v.store);cntDay[best]=(cntDay[best]||0)+1;
+      v.day=best;v.q='pass';
+    }
+  }
+  missed.forEach(function(m){
+    var s=storeById[m.store],tg=dayLookup[m.week+':'+s.prefWd];
+    if(tg!=null&&(cntDay[tg]||0)>=8)tg=null;
+    if(tg==null){
+      var cands=days.filter(function(d){return d.w===m.week&&(cntDay[d.idx]||0)<8})
+        .sort(function(a,b){return (cntDay[a.idx]||0)-(cntDay[b.idx]||0)});
+      tg=cands.length?cands[0].idx:null;
+    }
+    if(tg==null)return;
+    vs.push({id:vid++,store:m.store,day:tg,seq:0,q:'pass'});
+    occ[tg].add(m.store);cntDay[tg]=(cntDay[tg]||0)+1;
+    m.fixed=true;
+  });
+  var keptMin=0;
+  vs.forEach(function(v){if(v.q==='minor'){keptMin++;if(keptMin>4)v.q='pass'}});
+  var byDay={};vs.forEach(function(v){(byDay[v.day]=byDay[v.day]||[]).push(v)});
+  for(var dk in byDay){
+    var remaining=byDay[dk].slice(),chain=[remaining.shift()];
+    while(remaining.length){
+      var cur=storeById[chain[chain.length-1].store],bi=0,bd=Infinity;
+      remaining.forEach(function(v2,i2){var dd=hav(cur,storeById[v2.store]);if(dd<bd){bd=dd;bi=i2}});
+      chain.push(remaining.splice(bi,1)[0]);
+    }
+    chain.forEach(function(v3,i3){v3.seq=i3});
+  }
+  return vs;
+})();
+
+/* ===== 状态 ===== */
+var state={scheme:'orig',view:'single',color:'quality',weeks:new Set([1,2,3,4,5]),wds:new Set([1,2,3,4,5]),routes:true};
+var QMETA={
+ pass:{label:'通过',color:'#188038'},
+ minor:{label:'轻错漏',color:'#F9AB00'},
+ wrong:{label:'错误排期',color:'#D93025'},
+ dup:{label:'重复访问',color:'#9334E6'},
+ missed:{label:'漏访（计划未访）',color:'#D93025'}
+};
+var WCOLOR={1:'#1A73E8',2:'#188038',3:'#F9AB00',4:'#9334E6',5:'#E8710A'};
+var WDCOLOR={1:'#1A73E8',2:'#0B8043',3:'#F29900',4:'#C5221F',5:'#8430CE'};
+
+function scopedDays(){return days.filter(function(d){return state.weeks.has(d.w)&&state.wds.has(d.wd)})}
+function schemeVisits(scheme){return scheme==='orig'?visits:optVisits}
+function missedList(scheme){return missed.filter(function(m){return !(scheme==='opt'&&m.fixed)&&state.weeks.has(m.week)&&state.wds.has(storeById[m.store].prefWd)})}
+function fmt(n){return n.toLocaleString()}
+
+function metricsFor(scheme){
+  var ds=scopedDays(),dset=new Set(ds.map(function(d){return d.idx}));
+  var V=schemeVisits(scheme);
+  var inScope=V.filter(function(v){return dset.has(v.day)});
+  var total=0,maxD=0,counts=[];
+  ds.forEach(function(d){
+    var vv=inScope.filter(function(v){return v.day===d.idx}).sort(function(a,b){return a.seq-b.seq});
+    var dist=0;
+    for(var i=1;i<vv.length;i++)dist+=hav(storeById[vv[i-1].store],storeById[vv[i].store]);
+    total+=dist;if(dist>maxD)maxD=dist;counts.push(vv.length);
+  });
+  var missedIn=missedList(scheme);
+  var heavy=inScope.filter(function(v){return v.q==='wrong'||v.q==='dup'}).length+missedIn.length;
+  var minor=inScope.filter(function(v){return v.q==='minor'}).length;
+  return{workdays:ds.length,visits:inScope.length,total:Math.round(total),maxD:Math.round(maxD),
+    minDay:counts.length?Math.min.apply(null,counts):0,maxDayC:counts.length?Math.max.apply(null,counts):0,
+    heavy:heavy,minor:minor};
+}
+function qCounts(scheme){
+  var ds=scopedDays(),dset=new Set(ds.map(function(d){return d.idx}));
+  var c={pass:0,minor:0,wrong:0,dup:0,missed:0};
+  schemeVisits(scheme).forEach(function(v){if(dset.has(v.day))c[v.q]++});
+  c.missed=missedList(scheme).length;
+  return c;
+}
+function colorOf(v){
+  if(state.color==='quality')return QMETA[v.q].color;
+  var d=days[v.day];
+  return state.color==='week'?WCOLOR[d.w]:WDCOLOR[d.wd];
+}
+
+/* ===== 地图绘制（内联 SVG，离线可用） ===== */
+var MW=820,MH=780,PAD=42;
+function px(lng){return PAD+(lng-BBOX.minLng)/(BBOX.maxLng-BBOX.minLng)*(MW-2*PAD)}
+function py(lat){return PAD+(BBOX.maxLat-lat)/(BBOX.maxLat-BBOX.minLat)*(MH-2*PAD)}
+function tipVisit(st,v,d){return st.name+'&#10;'+d.label+' · 第'+(v.seq+1)+'站&#10;质量：'+QMETA[v.q].label}
+function tipMissed(st,m){return st.name+'&#10;计划 W'+m.week+' 访问，整期未访&#10;质量：漏访（重）'}
+
+function mapSVG(scheme){
+  var ds=scopedDays(),dset=new Set(ds.map(function(d){return d.idx}));
+  var inScope=schemeVisits(scheme).filter(function(v){return dset.has(v.day)});
+  var visitedStores=new Set(inScope.map(function(v){return v.store}));
+  var missedIn=missedList(scheme);
+  var s=[];
+  s.push('<rect x="0" y="0" width="'+MW+'" height="'+MH+'" fill="#f8f9fa"/>');
+  var lg,la;
+  for(lg=118.2;lg<=118.5501;lg+=.05)s.push('<line x1="'+px(lg)+'" y1="'+PAD+'" x2="'+px(lg)+'" y2="'+(MH-PAD)+'" stroke="#e8eaed" stroke-width="1"/>');
+  for(la=31.2;la<=31.5001;la+=.05)s.push('<line x1="'+PAD+'" y1="'+py(la)+'" x2="'+(MW-PAD)+'" y2="'+py(la)+'" stroke="#e8eaed" stroke-width="1"/>');
+  CLUSTERS.forEach(function(c){s.push('<text x="'+px(c.lng)+'" y="'+(py(c.lat)-14)+'" font-size="12" fill="#9aa0a6" text-anchor="middle">'+c.name+'</text>')});
+  if(state.routes){
+    ds.forEach(function(d){
+      var vv=inScope.filter(function(v){return v.day===d.idx}).sort(function(a,b){return a.seq-b.seq});
+      if(vv.length<2)return;
+      var pts=vv.map(function(v){return px(storeById[v.store].lng)+','+py(storeById[v.store].lat)}).join(' ');
+      s.push('<polyline points="'+pts+'" fill="none" stroke="#5f6368" stroke-width="1.3" opacity="0.35" stroke-linejoin="round"/>');
+    });
+  }
+  stores.forEach(function(st){
+    if(visitedStores.has(st.id))return;
+    s.push('<circle cx="'+px(st.lng)+'" cy="'+py(st.lat)+'" r="2.2" fill="#c4c7cc"/>');
+  });
+  missedIn.forEach(function(m){
+    var st=storeById[m.store];
+    var col=state.color==='quality'?QMETA.missed.color:(state.color==='week'?WCOLOR[m.week]:WDCOLOR[st.prefWd]);
+    var x=px(st.lng),y=py(st.lat);
+    s.push('<g class="mk" data-tip="'+tipMissed(st,m)+'" style="cursor:pointer">'
+      +'<path d="M '+x+' '+(y-8)+' L '+(x+8)+' '+y+' L '+x+' '+(y+8)+' L '+(x-8)+' '+y+' Z" fill="#fff" stroke="'+col+'" stroke-width="2.4"/>'
+      +'<line x1="'+(x-4)+'" y1="'+(y-4)+'" x2="'+(x+4)+'" y2="'+(y+4)+'" stroke="'+col+'" stroke-width="2"/>'
+      +'<line x1="'+(x-4)+'" y1="'+(y+4)+'" x2="'+(x+4)+'" y2="'+(y-4)+'" stroke="'+col+'" stroke-width="2"/></g>');
+  });
+  inScope.forEach(function(v){
+    var st=storeById[v.store],d=days[v.day],col=colorOf(v);
+    var r=(v.q==='wrong'||v.q==='dup')?6.4:4.8;
+    s.push('<circle class="mk" data-tip="'+tipVisit(st,v,d)+'" cx="'+px(st.lng)+'" cy="'+py(st.lat)+'" r="'+r+'" fill="'+col+'" stroke="#fff" stroke-width="1.3" style="cursor:pointer"/>');
+  });
+  if(ds.length===0)s.push('<text class="empty" x="'+(MW/2)+'" y="'+(MH/2)+'" text-anchor="middle">当前筛选范围内无工作日</text>');
+  s.push('<rect x="'+PAD+'" y="'+PAD+'" width="'+(MW-2*PAD)+'" height="'+(MH-2*PAD)+'" fill="none" stroke="#dadce0" stroke-width="1.5"/>');
+  var kmPerPx=(111.32*Math.cos(31.35*Math.PI/180)*(BBOX.maxLng-BBOX.minLng))/(MW-2*PAD);
+  var barPx=10/kmPerPx,bx=MW-PAD-barPx-8,by=MH-PAD-14;
+  s.push('<line x1="'+bx+'" y1="'+by+'" x2="'+(bx+barPx)+'" y2="'+by+'" stroke="#5f6368" stroke-width="2"/>'
+    +'<line x1="'+bx+'" y1="'+(by-4)+'" x2="'+bx+'" y2="'+(by+4)+'" stroke="#5f6368" stroke-width="1.5"/>'
+    +'<line x1="'+(bx+barPx)+'" y1="'+(by-4)+'" x2="'+(bx+barPx)+'" y2="'+(by+4)+'" stroke="#5f6368" stroke-width="1.5"/>'
+    +'<text x="'+(bx+barPx/2)+'" y="'+(by-6)+'" font-size="11" fill="#5f6368" text-anchor="middle">10 km</text>');
+  return '<svg class="map" viewBox="0 0 '+MW+' '+MH+'" preserveAspectRatio="xMidYMid meet">'+s.join('')+'</svg>';
+}
+function metaText(scheme){var m=metricsFor(scheme);return '总距离 '+fmt(m.total)+' km · 拜访 '+m.visits+' 次 · 重错漏 '+m.heavy}
+
+/* ===== 渲染 ===== */
+var mapsEl=document.getElementById('maps');
+function render(){
+  document.getElementById('segScheme').style.display=state.view==='single'?'flex':'none';
+  if(state.view==='dual'){
+    mapsEl.innerHTML='<div class="mapCard"><div class="mapHead"><span class="chip chipOrig">原始拜访计划</span><span class="mapMeta">'+metaText('orig')+'</span></div><div class="mapBody">'+mapSVG('orig')+'</div></div>'
+      +'<div class="mapCard"><div class="mapHead"><span class="chip chipOpt">优化后拜访计划</span><span class="mapMeta">'+metaText('opt')+'</span></div><div class="mapBody">'+mapSVG('opt')+'</div></div>';
+  }else{
+    var sch=state.scheme;
+    mapsEl.innerHTML='<div class="mapCard"><div class="mapHead"><span class="chip '+(sch==='orig'?'chipOrig':'chipOpt')+'">'+(sch==='orig'?'原始拜访计划':'优化后拜访计划')+'</span><span class="mapMeta">'+metaText(sch)+'</span></div><div class="mapBody">'+mapSVG(sch)+'</div></div>';
+  }
+  renderLegend();renderSummary();renderCompare();
+}
+function renderLegend(){
+  var el=document.getElementById('legend');
+  if(state.color==='quality'){
+    var sch=state.view==='dual'?'orig':state.scheme;
+    var c=qCounts(sch);
+    el.innerHTML=['pass','minor','wrong','dup'].map(function(k){
+      return '<div class="lgItem"><span class="sw" style="background:'+QMETA[k].color+'"></span>'+QMETA[k].label+'<span class="n">'+c[k]+'</span></div>';
+    }).join('')+'<div class="lgItem"><span class="sw dm"></span>'+QMETA.missed.label+'<span class="n">'+c.missed+'</span></div>';
+  }else if(state.color==='week'){
+    el.innerHTML=[1,2,3,4,5].map(function(w){return '<div class="lgItem"><span class="sw" style="background:'+WCOLOR[w]+'"></span>第'+w+'周</div>'}).join('');
+  }else{
+    el.innerHTML=[1,2,3,4,5].map(function(w){return '<div class="lgItem"><span class="sw" style="background:'+WDCOLOR[w]+'"></span>'+WDN[w]+'</div>'}).join('');
+  }
+}
+function renderSummary(){
+  var el=document.getElementById('summary');
+  var defs=[['工作日数','workdays','天'],['拜访次数','visits','次'],['总里程','total','km'],['重错漏数','heavy','处']];
+  if(state.view==='single'){
+    var m=metricsFor(state.scheme);
+    el.innerHTML=defs.map(function(d){
+      return '<div class="card"><div class="cl">'+d[0]+'</div><div class="cv">'+fmt(m[d[1]])+'<span class="cu">'+d[2]+'</span></div><div class="cs">'+(state.scheme==='orig'?'原始计划':'优化后计划')+'</div></div>';
+    }).join('');
+  }else{
+    var o=metricsFor('orig'),p=metricsFor('opt');
+    el.innerHTML=defs.map(function(d){
+      return '<div class="card"><div class="cl">'+d[0]+'</div><div class="cv2"><span><i>原始</i><b>'+fmt(o[d[1]])+d[2]+'</b></span><span><i>优化</i><b>'+fmt(p[d[1]])+d[2]+'</b></span></div></div>';
+    }).join('');
+  }
+}
+var thOrig=document.getElementById('thOrig'),thOpt=document.getElementById('thOpt'),recoLine=document.getElementById('recoLine');
+function renderCompare(){
+  var o=metricsFor('orig'),p=metricsFor('opt');
+  var winner=(o.heavy!==p.heavy)?(o.heavy<p.heavy?'orig':'opt'):(o.total<=p.total?'orig':'opt');
+  thOrig.innerHTML='原始拜访计划'+(winner==='orig'?'<span class="badge">★ 推荐</span>':'');
+  thOpt.innerHTML='优化后拜访计划'+(winner==='opt'?'<span class="badge">★ 推荐</span>':'');
+  var rows=[
+    ['总距离',function(m){return fmt(m.total)+' km'}],
+    ['单日最大距离',function(m){return fmt(m.maxD)+' km'}],
+    ['每日门店数范围',function(m){return m.workdays?(m.minDay+'–'+m.maxDayC+' 家'):'—'}],
+    ['重错漏数',function(m){return m.heavy+' 处'}],
+    ['轻错漏数',function(m){return m.minor+' 处'}]
+  ];
+  document.getElementById('cmpBody').innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1](o)+'</td><td>'+r[1](p)+'</td></tr>'}).join('');
+  var pct=o.total>0?Math.round((o.total-p.total)/o.total*100):0;
+  recoLine.innerHTML=winner==='opt'
+    ?'推荐采用「优化后拜访计划」：总距离 '+fmt(o.total)+' → '+fmt(p.total)+' km（约 −'+pct+'%），重错漏 '+o.heavy+' → '+p.heavy+' 处，单日最大距离 '+fmt(o.maxD)+' → '+fmt(p.maxD)+' km。'
+    :'当前筛选范围内两方案指标接近，可暂维持「原始拜访计划」。';
+}
+
+/* ===== 交互 ===== */
+function buildChips(elId,items,onToggle){
+  var el=document.getElementById(elId);
+  function paint(){el.innerHTML=items.map(function(it){return '<button class="fchip '+(it.on()?'active':'')+'" data-v="'+it.v+'">'+it.t+'</button>'}).join('')}
+  paint();
+  el.addEventListener('click',function(e){
+    var b=e.target.closest('.fchip');if(!b)return;
+    var v=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;
+    onToggle(v);paint();render();
+  });
+}
+buildChips('fWeeks',[1,2,3,4,5].map(function(w){return{v:w,t:'W'+w,on:function(){return state.weeks.has(w)}}}),
+  function(v){state.weeks.has(v)?state.weeks.delete(v):state.weeks.add(v)});
+buildChips('fWds',[1,2,3,4,5].map(function(w){return{v:w,t:WDN[w],on:function(){return state.wds.has(w)}}}),
+  function(v){state.wds.has(v)?state.wds.delete(v):state.wds.add(v)});
+var colorEl=document.getElementById('fColor');
+var COLOROPS=[['quality','按质量'],['week','按周次'],['weekday','按星期几']];
+function paintColor(){colorEl.innerHTML=COLOROPS.map(function(o){return '<button class="fchip '+(state.color===o[0]?'active':'')+'" data-v="'+o[0]+'">'+o[1]+'</button>'}).join('')}
+paintColor();
+colorEl.addEventListener('click',function(e){
+  var b=e.target.closest('.fchip');if(!b)return;
+  state.color=b.dataset.v;paintColor();render();
+});
+function syncSeg(seg,attr,val){Array.prototype.forEach.call(seg.children,function(b){b.classList.toggle('active',b.dataset[attr]===val)})}
+var segScheme=document.getElementById('segScheme');
+segScheme.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  state.scheme=b.dataset.s;syncSeg(segScheme,'s',state.scheme);render();
+});
+var segView=document.getElementById('segView');
+segView.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  state.view=b.dataset.v;syncSeg(segView,'v',state.view);render();
+});
+document.getElementById('ckRoutes').addEventListener('change',function(e){state.routes=e.target.checked;render()});
+
+var tip=document.getElementById('tooltip');
+mapsEl.addEventListener('mousemove',function(e){
+  var t=e.target.closest?e.target.closest('.mk'):null;
+  if(t){tip.style.display='block';tip.textContent=t.getAttribute('data-tip');tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px'}
+  else tip.style.display='none';
+});
+mapsEl.addEventListener('mouseleave',function(){tip.style.display='none'});
+
+render();
+</script>
+</body>
+</html>
