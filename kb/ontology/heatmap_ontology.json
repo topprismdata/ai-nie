@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "ontology_id": "AINIE-ONT-HEATMAP-V1",
+  "title_zh": "热力图与专题地图本体（Heatmap & Thematic Map Ontology）",
+  "created_at": "2026-12-31",
+  "scope_note": "Disambiguates Chinese '热力图' into four distinct visualization families and anchors color science, perceptual uniformity, CVD safety, classification methods, labeling contrast, figure-ground separation, and statistical debiasing to Crossref-verified primary sources.",
+  "evidence_classes": [
+    "LITERATURE_VERIFIED_DOI",
+    "NORMATIVE_STANDARD",
+    "FOUNDATIONAL_TEXT_NO_DOI",
+    "CASE_MEASURED_EVIDENCE"
+  ],
+  "node_types": [
+    "HeatmapFamily",
+    "DataSemantics",
+    "ColorScale",
+    "ClassificationMethod",
+    "PerceptualRule",
+    "AntiPattern",
+    "EvidenceSource",
+    "DiagnosticMetric",
+    "CaseFinding"
+  ],
+  "edge_predicates": [
+    "CONFUSED_WITH",
+    "APPLIES_TO",
+    "REQUIRES",
+    "PREFERS",
+    "FORBIDS",
+    "DISCOURAGED_FOR",
+    "MITIGATES",
+    "SUPPORTED_BY",
+    "NUANCED_BY",
+    "MEASURED_BY",
+    "EXHIBITS"
+  ],
+  "color_difference_standard": {
+    "formula": "CIEDE2000",
+    "reference_doi": "10.1002/col.20070",
+    "notes": "Preferred over naive CIE76 (ΔE76) because CIE76 severely over-weights chroma differences in blues and saturates poorly near neutrals."
+  },
+  "core_taxonomy": {
+    "HeatmapFamily": [
+      {
+        "id": "HF-MATRIX",
+        "name_zh": "矩阵/聚类热力图",
+        "name_en": "Matrix / Cluster Heat Map",
+        "spatial_geometry": "2D row×col ordered cells",
+        "primary_use": "Correlation matrices, cohort retention, SKU×region performance"
+      },
+      {
+        "id": "HF-CHOROPLETH",
+        "name_zh": "行政区划分级填色图",
+        "name_en": "Choropleth Map",
+        "spatial_geometry": "Predefined irregular administrative polygons",
+        "primary_use": "Normalized rates/ratios across comparable regions (NOT raw counts)"
+      },
+      {
+        "id": "HF-KDE",
+        "name_zh": "核密度/点热力图",
+        "name_en": "Kernel Density (Point) Heatmap",
+        "spatial_geometry": "Continuous raster surface via kernel bandwidth h",
+        "primary_use": "Dense point-event intensity (POI, orders, foot traffic)"
+      },
+      {
+        "id": "HF-GRID-BIN",
+        "name_zh": "网格/蜂窝聚合热力图",
+        "name_en": "Square / Hexbin Spatial Bin Heatmap",
+        "spatial_geometry": "Equal-area regular tessellation (H3 / S2 / GeoHash / 蜂窝)",
+        "primary_use": "Area-unbiased aggregation eliminating irregular polygon area distortion"
+      }
+    ]
+  }
+}

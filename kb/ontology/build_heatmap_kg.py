@@ -1,0 +1,297 @@
+#!/usr/bin/env python3
+"""Validate the AI-NIE Heatmap Ontology & Knowledge Graph, compute CIEDE2000 (ΔE00)
+diagnostics (Sharma, Wu & Dalal 2005), and optionally export a self-contained
+interactive HTML knowledge graph visualization.
+"""
+from __future__ import annotations
+import argparse, json, math, pathlib
+from typing import Iterable
+
+REPO = pathlib.Path(__file__).resolve().parents[2]
+ONT_PATH = REPO / "kb/ontology/heatmap_ontology.json"
+KG_PATH = REPO / "kb/ontology/heatmap_knowledge_graph.json"
+
+
+# ---------------------------------------------------------------- CIEDE2000 (ΔE00)
+def _srgb_to_lin(c: float) -> float:
+    c /= 255.0
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def rgb_to_lab(rgb: tuple[int, int, int]) -> tuple[float, float, float]:
+    r, g, b = (_srgb_to_lin(v) for v in rgb)
+    x = (0.4124564 * r + 0.3575761 * g + 0.1804375 * b) / 0.95047
+    y = (0.2126729 * r + 0.7151522 * g + 0.0721750 * b) / 1.00000
+    z = (0.0193339 * r + 0.1191920 * g + 0.9503041 * b) / 1.08883
+    f = lambda t: t ** (1 / 3) if t > 0.008856 else (7.787 * t + 16 / 116)
+    return (116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z)))
+
+
+def ciede2000(lab1: tuple[float, float, float], lab2: tuple[float, float, float]) -> float:
+    """Exact CIEDE2000 implementation per Sharma, Wu & Dalal (2005), doi:10.1002/col.20070."""
+    L1, a1, b1 = lab1
+    L2, a2, b2 = lab2
+    C1 = math.hypot(a1, b1)
+    C2 = math.hypot(a2, b2)
+    C_bar = 0.5 * (C1 + C2)
+    C_bar7 = C_bar ** 7
+    G = 0.5 * (1.0 - math.sqrt(C_bar7 / (C_bar7 + 25.0 ** 7)))
+    a1p = (1.0 + G) * a1
+    a2p = (1.0 + G) * a2
+    C1p = math.hypot(a1p, b1)
+    C2p = math.hypot(a2p, b2)
+
+    def _hp(b: float, ap: float) -> float:
+        if b == 0.0 and ap == 0.0:
+            return 0.0
+        deg = math.degrees(math.atan2(b, ap))
+        return deg + 360.0 if deg < 0.0 else deg
+
+    h1p = _hp(b1, a1p)
+    h2p = _hp(b2, a2p)
+    dLp = L2 - L1
+    dCp = C2p - C1p
+    if C1p * C2p == 0.0:
+        dhp = 0.0
+    elif abs(h2p - h1p) <= 180.0:
+        dhp = h2p - h1p
+    elif h2p - h1p > 180.0:
+        dhp = (h2p - h1p) - 360.0
+    else:
+        dhp = (h2p - h1p) + 360.0
+    dHp = 2.0 * math.sqrt(C1p * C2p) * math.sin(math.radians(0.5 * dhp))
+
+    Lp_bar = 0.5 * (L1 + L2)
+    Cp_bar = 0.5 * (C1p + C2p)
+    if C1p * C2p == 0.0:
+        hp_bar = h1p + h2p
+    elif abs(h1p - h2p) <= 180.0:
+        hp_bar = 0.5 * (h1p + h2p)
+    elif (h1p + h2p) < 360.0:
+        hp_bar = 0.5 * (h1p + h2p + 360.0)
+    else:
+        hp_bar = 0.5 * (h1p + h2p - 360.0)
+
+    T = (1.0
+         - 0.17 * math.cos(math.radians(hp_bar - 30.0))
+         + 0.24 * math.cos(math.radians(2.0 * hp_bar))
+         + 0.32 * math.cos(math.radians(3.0 * hp_bar + 6.0))
+         - 0.20 * math.cos(math.radians(4.0 * hp_bar - 63.0)))
+    dTheta = 30.0 * math.exp(-(((hp_bar - 275.0) / 25.0) ** 2))
+    Cp_bar7 = Cp_bar ** 7
+    RC = 2.0 * math.sqrt(Cp_bar7 / (Cp_bar7 + 25.0 ** 7))
+    SL = 1.0 + (0.015 * ((Lp_bar - 50.0) ** 2)) / math.sqrt(20.0 + ((Lp_bar - 50.0) ** 2))
+    SC = 1.0 + 0.045 * Cp_bar
+    SH = 1.0 + 0.015 * Cp_bar * T
+    RT = -math.sin(math.radians(2.0 * dTheta)) * RC
+    return math.sqrt(
+        (dLp / SL) ** 2
+        + (dCp / SC) ** 2
+        + (dHp / SH) ** 2
+        + RT * (dCp / SC) * (dHp / SH)
+    )
+
+
+def hex_to_rgb(h: str) -> tuple[int, int, int]:
+    h = h.lstrip("#")
+    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
+
+
+def audit_ramp(hex_stops: Iterable[str], basemap_hex: str | None = None) -> dict:
+    """Compute CIEDE2000 perceptual steps, L* monotonicity, step uniformity ratio,
+    and optional basemap figure-ground ΔE00 separation."""
+    stops = list(hex_stops)
+    labs = [rgb_to_lab(hex_to_rgb(h)) for h in stops]
+    Ls = [l[0] for l in labs]
+    dLs = [round(Ls[i] - Ls[i - 1], 2) for i in range(1, len(Ls))]
+    dEs = [round(ciede2000(labs[i - 1], labs[i]), 2) for i in range(1, len(labs))]
+    monotone_down = all(x < 0 for x in dLs)
+    monotone_up = all(x > 0 for x in dLs)
+    uniformity_ratio = round(max(abs(x) for x in dLs) / max(0.01, min(abs(x) for x in dLs)), 2) if dLs else 0.0
+    out = {
+        "stops": stops,
+        "L_star": [round(x, 1) for x in Ls],
+        "delta_L": dLs,
+        "delta_E00": dEs,
+        "monotone_L": monotone_down or monotone_up,
+        "L_step_ratio": uniformity_ratio,
+        "min_delta_E00": min(dEs) if dEs else 0.0,
+    }
+    if basemap_hex:
+        b_lab = rgb_to_lab(hex_to_rgb(basemap_hex))
+        sep = [round(ciede2000(b_lab, l), 2) for l in labs]
+        out["basemap_hex"] = basemap_hex
+        out["basemap_delta_E00"] = sep
+        out["min_basemap_delta_E00"] = min(sep)
+    return out
+
+
+# ---------------------------------------------------------------- KG validation
+def validate_kg(ont: dict | None = None, kg: dict | None = None) -> dict:
+    ont = ont or json.loads(ONT_PATH.read_text())
+    kg = kg or json.loads(KG_PATH.read_text())
+    node_types = set(ont["node_types"])
+    preds = set(ont["edge_predicates"])
+    ids: dict[str, dict] = {}
+    problems = []
+    for n in kg["nodes"]:
+        nid = n["id"]
+        if nid in ids:
+            problems.append(f"DUPLICATE_NODE:{nid}")
+        if n["type"] not in node_types:
+            problems.append(f"BAD_NODE_TYPE:{nid}:{n['type']}")
+        ids[nid] = n
+    deg = {nid: 0 for nid in ids}
+    for e in kg["edges"]:
+        if e["src"] not in ids:
+            problems.append(f"MISSING_SRC:{e['src']}")
+        if e["dst"] not in ids:
+            problems.append(f"MISSING_DST:{e['dst']}")
+        if e["pred"] not in preds:
+            problems.append(f"BAD_PRED:{e['pred']}")
+        if e["src"] in deg:
+            deg[e["src"]] += 1
+        if e["dst"] in deg:
+            deg[e["dst"]] += 1
+    orphans = [nid for nid, d in deg.items() if d == 0]
+    if orphans:
+        problems.append(f"ORPHAN_NODES:{orphans}")
+    return {
+        "verdict": "PASS" if not problems else "FAIL",
+        "node_count": len(ids),
+        "edge_count": len(kg["edges"]),
+        "problems": problems,
+    }
+
+
+def export_html(out_path: pathlib.Path) -> None:
+    kg = json.loads(KG_PATH.read_text())
+    colors = {
+        "HeatmapFamily": "#1D64B5",
+        "DataSemantics": "#0F766E",
+        "ColorScale": "#B45309",
+        "ClassificationMethod": "#6D28D9",
+        "PerceptualRule": "#15803D",
+        "AntiPattern": "#B91C1C",
+        "EvidenceSource": "#334155",
+        "DiagnosticMetric": "#0369A1",
+        "CaseFinding": "#C2410C",
+    }
+    html = f"""<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<title>AI-NIE Heatmap Ontology & Knowledge Graph</title>
+<style>
+  body {{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:#0F172A; color:#E2E8F0; display:flex; height:100vh; overflow:hidden; }}
+  #left {{ flex:1; position:relative; }}
+  #panel {{ width:340px; background:#1E293B; border-left:1px solid #334155; padding:18px; overflow:auto; }}
+  h1 {{ font-size:15px; margin:0 0 8px; }}
+  .legend {{ position:absolute; top:12px; left:12px; background:rgba(15,23,42,.88); border:1px solid #334155; border-radius:8px; padding:10px 12px; font-size:12px; display:flex; flex-wrap:wrap; gap:8px; max-width:680px; }}
+  .dot {{ display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px; vertical-align:middle; }}
+  svg {{ width:100%; height:100%; cursor:grab; }}
+  .edge {{ stroke:#475569; stroke-opacity:.55; stroke-width:1.2; }}
+  .node text {{ font-size:10px; fill:#E2E8F0; pointer-events:none; text-anchor:middle; }}
+  .node circle {{ stroke:#0F172A; stroke-width:1.5; cursor:pointer; }}
+  .node.sel circle {{ stroke:#FDE047; stroke-width:3; }}
+  .badge {{ display:inline-block; font-size:11px; padding:2px 7px; border-radius:4px; background:#334155; margin-bottom:8px; }}
+  .kv {{ font-size:12px; line-height:1.55; color:#CBD5E1; }}
+  a {{ color:#7DD3FC; }}
+  ul {{ padding-left:16px; margin:6px 0; }}
+</style></head><body>
+<div id="left"><div class="legend" id="legend"></div><svg id="g"></svg></div>
+<div id="panel"><h1>AI-NIE 热力图本体与知识图谱</h1><div class="kv" id="info">点击任意节点查看定义、关系、验证 DOI 与劲牌实测映射。</div></div>
+<script>
+const KG = {json.dumps(kg, ensure_ascii=False)};
+const COLORS = {json.dumps(colors)};
+const legend = document.getElementById("legend");
+Object.entries(COLORS).forEach(([t,c]) => {{
+  const s = document.createElement("span");
+  s.innerHTML = `<i class="dot" style="background:${{c}}"></i>${{t}}`;
+  legend.appendChild(s);
+}});
+const svg = document.getElementById("g");
+const W = Math.max(900, window.innerWidth - 340), H = Math.max(680, window.innerHeight);
+const types = Object.keys(COLORS);
+const nodes = KG.nodes.map((n, i) => {{
+  const ti = types.indexOf(n.type);
+  const angle = (i / KG.nodes.length) * Math.PI * 2;
+  const r = 130 + (ti % 3) * 115;
+  return Object.assign({{ x: W/2 + Math.cos(angle)*r, y: H/2 + Math.sin(angle)*r, vx:0, vy:0 }}, n);
+}});
+const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+// Simple deterministic force layout
+for (let step = 0; step < 260; step++) {{
+  for (let i = 0; i < nodes.length; i++) {{
+    for (let j = i + 1; j < nodes.length; j++) {{
+      const a = nodes[i], b = nodes[j];
+      let dx = b.x - a.x, dy = b.y - a.y;
+      const d2 = dx*dx + dy*dy + 1;
+      const f = 3200 / d2;
+      const d = Math.sqrt(d2);
+      dx /= d; dy /= d;
+      a.vx -= dx*f; a.vy -= dy*f; b.vx += dx*f; b.vy += dy*f;
+    }}
+  }}
+  KG.edges.forEach(e => {{
+    const a = byId[e.src], b = byId[e.dst];
+    if (!a || !b) return;
+    let dx = b.x - a.x, dy = b.y - a.y;
+    const d = Math.sqrt(dx*dx + dy*dy) + 0.01;
+    const f = (d - 115) * 0.04;
+    dx /= d; dy /= d;
+    a.vx += dx*f; a.vy += dy*f; b.vx -= dx*f; b.vy -= dy*f;
+  }});
+  nodes.forEach(n => {{
+    n.vx += (W/2 - n.x)*0.004; n.vy += (H/2 - n.y)*0.004;
+    n.x = Math.max(55, Math.min(W-55, n.x + n.vx*0.5));
+    n.y = Math.max(60, Math.min(H-40, n.y + n.vy*0.5));
+    n.vx *= 0.6; n.vy *= 0.6;
+  }});
+}}
+const NS = "http://www.w3.org/2000/svg";
+KG.edges.forEach(e => {{
+  const a = byId[e.src], b = byId[e.dst];
+  const line = document.createElementNS(NS, "line");
+  line.setAttribute("class","edge");
+  line.setAttribute("x1",a.x); line.setAttribute("y1",a.y);
+  line.setAttribute("x2",b.x); line.setAttribute("y2",b.y);
+  svg.appendChild(line);
+}});
+nodes.forEach(n => {{
+  const g = document.createElementNS(NS, "g");
+  g.setAttribute("class","node");
+  g.setAttribute("transform",`translate(${{n.x}},${{n.y}})`);
+  const c = document.createElementNS(NS, "circle");
+  c.setAttribute("r", n.type === "HeatmapFamily" || n.type === "PerceptualRule" ? 13 : 9);
+  c.setAttribute("fill", COLORS[n.type] || "#64748B");
+  const t = document.createElementNS(NS, "text");
+  t.setAttribute("y", 22);
+  t.textContent = n.id;
+  g.appendChild(c); g.appendChild(t);
+  g.onclick = () => {{
+    document.querySelectorAll(".node.sel").forEach(x => x.classList.remove("sel"));
+    g.classList.add("sel");
+    const rels = KG.edges.filter(e => e.src === n.id || e.dst === n.id).map(e => `<li><code>${{e.src}}</code> —<b>${{e.pred}}</b>→ <code>${{e.dst}}</code></li>`).join("");
+    const doi = n.doi ? `<div>DOI: <a href="https://doi.org/${{n.doi}}" target="_blank">${{n.doi}}</a></div>` : "";
+    document.getElementById("info").innerHTML = `<div class="badge" style="background:${{COLORS[n.type]}}">${{n.type}}</div><h2>${{n.label}}</h2><div><code>${{n.id}}</code></div><p>${{n.summary||""}}</p>${{doi}}${{n.evidence_class?`<div>证据等级: <b>${{n.evidence_class}}</b></div>`:""}}<h4>关联关系</h4><ul>${{rels}}</ul>`;
+  }};
+  svg.appendChild(g);
+}});
+</script></body></html>"""
+    out_path.write_text(html, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--validate", action="store_true")
+    ap.add_argument("--export-html", type=pathlib.Path)
+    ap.add_argument("--audit-jingpai", action="store_true")
+    args = ap.parse_args()
+    if args.validate:
+        print(json.dumps(validate_kg(), ensure_ascii=False, indent=2))
+    if args.audit_jingpai:
+        print("JINGPAI CURRENT:", json.dumps(audit_ramp(["#D4E4F8", "#B0CCF4", "#68A4E4", "#5C8CD0", "#4470BC"], "#ACCCFB"), ensure_ascii=False))
+        print("OPTION A (Warm):", json.dumps(audit_ramp(["#FEF3C7", "#FCD34D", "#F59E0B", "#C2410C", "#7F1D1D"], "#ACCCFB"), ensure_ascii=False))
+        print("OPTION B (Blue/Gray):", json.dumps(audit_ramp(["#EBF4FF", "#A8CAEE", "#5B95D0", "#2464AB", "#0D3A6E"], "#E8ECEF"), ensure_ascii=False))
+    if args.export_html:
+        export_html(args.export_html)
+        print("Exported:", args.export_html)
