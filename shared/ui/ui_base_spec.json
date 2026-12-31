@@ -1,6 +1,6 @@
 {
   "spec_id": "UI-BASE-SPEC",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "status": "L0_HARD_L1_DEFAULT_L2_REVIEW_FLAG",
   "gpt_ruling": "APPROVE WITH INDEPENDENT VALIDATION (2026-11-09): tokens require schema+runtime+external(WCAG) independent checks; token internal consistency is not token reasonableness",
   "sources": [
@@ -39,6 +39,18 @@
       "license": "academic",
       "borrowed": "clutter control rationale",
       "ref": "doi:10.1167/7.2.17"
+    },
+    {
+      "system": "Sharma, Wu & Dalal 2005 (CIEDE2000)",
+      "license": "academic",
+      "borrowed": "ΔE00 perceptual uniformity, basemap figure-ground, and CVD checks",
+      "ref": "doi:10.1002/col.20070"
+    },
+    {
+      "system": "Harrower & Brewer 2003 (ColorBrewer)",
+      "license": "academic",
+      "borrowed": "Sequential / Diverging / Qualitative thematic map taxonomy",
+      "ref": "doi:10.1179/000870403235002042"
     }
   ],
   "tiers": {
@@ -81,6 +93,49 @@
       "chart": {
         "pending": "link:color.primary  # 待转化=品牌蓝（GPT R1 冻结：状态唯一编码）",
         "converted": "#16A34A"
+      },
+      "heatmap_palettes": {
+        "sequential_warm_uniform": {
+          "role": "规模/密度单向顺序色阶（零撞蓝色海面，L* 严格等距 -17.0）",
+          "ontology_ref": "CS-SEQ-MULTI",
+          "stops": ["#FEEAAD", "#E6B35B", "#C77E19", "#A04B01", "#7C060C"],
+          "adaptive_labels": ["#0F172A", "#0F172A", "#0F172A", "#FFFFFF", "#FFFFFF"],
+          "verified_metrics": {
+            "L_star": [93.0, 76.0, 59.1, 42.0, 25.1],
+            "L_step_ratio": 1.01,
+            "min_delta_E00": 14.91,
+            "min_ocean_blue_delta_E00": 41.8,
+            "min_gray_basemap_delta_E00": 20.97,
+            "cvd_min_deutan_E00": 12.48,
+            "cvd_min_protan_E00": 14.13,
+            "min_label_contrast": 5.46
+          }
+        },
+        "diverging_blue_crimson": {
+          "role": "效率/渗透率/同比发散色阶（中心 #F1F3F5 锚定 0 或全国均值，零红绿混淆）",
+          "ontology_ref": "CS-DIVERGING",
+          "stops": ["#1E4E8C", "#6BA3D6", "#F1F3F5", "#D97745", "#8B1E2D"],
+          "adaptive_labels": ["#FFFFFF", "#0F172A", "#0F172A", "#0F172A", "#FFFFFF"],
+          "midpoint_index": 2,
+          "verified_metrics": {
+            "min_delta_E00": 27.46,
+            "cvd_min_deutan_E00": 28.97,
+            "cvd_min_protan_E00": 25.55,
+            "min_label_contrast": 5.67
+          }
+        },
+        "brand_theme_warm_crimson": {
+          "role": "暖红/米纸可选主题令牌（用于非强制蓝色的快消/零售/酒类看板）",
+          "canvas": "#F6F5F2",
+          "surface": "#FFFFFF",
+          "surface_soft": "#EFECE6",
+          "primary": "#8B1E2D",
+          "primary_hover": "#6E1622",
+          "text_primary": "#0F172A",
+          "text_secondary": "#475569",
+          "table_header_text": "#334155",
+          "focus_outline": "#1E4E8C"
+        }
       }
     },
     "typography": {

@@ -51,6 +51,37 @@ class TestHeatmapOntology(unittest.TestCase):
         self.assertTrue(opt_b["monotone_L"])
         self.assertLessEqual(opt_b["L_step_ratio"], 1.5)
 
+    def test_ui_base_spec_heatmap_palettes_pass_ciede2000_and_wcag(self):
+        spec = json.loads((REPO / "shared/ui/ui_base_spec.json").read_text())
+        hp = spec["tokens"]["color"]["heatmap_palettes"]
+
+        def cr(h1: str, h2: str) -> float:
+            def lum(h: str) -> float:
+                r, g, b = (bkg._srgb_to_lin(v) for v in bkg.hex_to_rgb(h))
+                return 0.2126 * r + 0.7152 * g + 0.0722 * b
+            l1, l2 = lum(h1), lum(h2)
+            return (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
+
+        seq = hp["sequential_warm_uniform"]
+        aud = bkg.audit_ramp(seq["stops"], "#ACCCFB")
+        self.assertTrue(aud["monotone_L"])
+        self.assertLessEqual(aud["L_step_ratio"], 1.05)
+        self.assertGreaterEqual(aud["min_delta_E00"], 14.0)
+        self.assertGreaterEqual(aud["min_basemap_delta_E00"], 30.0)
+        for bg, fg in zip(seq["stops"], seq["adaptive_labels"]):
+            self.assertGreaterEqual(cr(bg, fg), 4.5, (bg, fg))
+
+        div = hp["diverging_blue_crimson"]
+        for bg, fg in zip(div["stops"], div["adaptive_labels"]):
+            self.assertGreaterEqual(cr(bg, fg), 4.5, (bg, fg))
+        div_aud = bkg.audit_ramp(div["stops"])
+        self.assertGreaterEqual(div_aud["min_delta_E00"], 20.0)
+
+        bt = hp["brand_theme_warm_crimson"]
+        self.assertGreaterEqual(cr("#FFFFFF", bt["primary"]), 4.5)
+        self.assertGreaterEqual(cr(bt["text_primary"], bt["canvas"]), 4.5)
+        self.assertGreaterEqual(cr(bt["table_header_text"], bt["surface_soft"]), 4.5)
+
     def test_html_export_succeeds(self):
         with tempfile.TemporaryDirectory() as td:
             out = pathlib.Path(td) / "kg.html"
