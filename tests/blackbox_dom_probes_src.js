@@ -9,14 +9,14 @@
 // This module runs in zero-contract mode across all accessible same-origin frames and produces
 // structured evidence for:
 //   1. blackbox.contrast_floor          (alpha-composited WCAG 2.2 AA across every frame)
-//   2. blackbox.focus_visible           (per-frame :focus-visible rule + outline:none count)
-//   3. blackbox.loading_vs_empty        (Nielsen 1993: empty placeholders + slow TTFB API latency)
-//   4. blackbox.multi_frame_duplication (nested iframes, duplicate API endpoints, dirty query params)
-//   5. blackbox.responsive_clipping     (horizontal overflow, overflow:hidden clipping, sticky overlap)
-//   6. blackbox.canvas_inventory        (canvas/SVG chart inventory per frame; never SVG-blind)
+//   2. blackbox.focus_visible           (per-frame :focus-visible rule + outline:none count, incl. @media)
+//   3. blackbox.loading_vs_empty        (Nielsen 1993: empty placeholders + TTFB latency + per-frame lazy risk)
+//   4. blackbox.multi_frame_duplication (nested iframes, duplicate API/bundles, dirty query params)
+//   5. blackbox.responsive_clipping     (horizontal overflow, unscrollable clipped forms, tall sticky bars)
+//   6. blackbox.canvas_inventory        (canvas/ECharts/SVG chart inventory per frame; never SVG-blind)
 //
 // Pure browser JS expression — no Bun/Playwright/host coupling. Works with eval in Orca, Playwright,
-// Puppeteer, CDP, or DevTools console.
+// Puppeteer, CDP, or DevTools console. Sensitive query values (tokens, usernames, etc.) are redacted.
 
 export const BLACKBOX_PROBES_SRC = `
 (() => {
@@ -37,8 +37,28 @@ export const BLACKBOX_PROBES_SRC = `
     });
   };
 
+  const SECRET_PARAM_RE = /(token|auth|secret|passwd|password|pwd|ticket|session|cookie|user|email|phone|mobile|account|api_?key|sid$)/i;
+  const PATH_TOKEN_RE = /\\/[A-Za-z0-9_-]{48,}(?=\\/|$)/g;
+  const sanitizeUrl = function (raw) {
+    const s = String(raw || "");
+    const qIdx = s.indexOf("?");
+    const basePart = (qIdx === -1 ? s : s.slice(0, qIdx)).replace(PATH_TOKEN_RE, "/<path-token-redacted>");
+    if (qIdx === -1) return basePart.slice(0, 160);
+    const hashIdx = s.indexOf("#", qIdx);
+    const query = hashIdx === -1 ? s.slice(qIdx + 1) : s.slice(qIdx + 1, hashIdx);
+    const tail = hashIdx === -1 ? "" : s.slice(hashIdx);
+    const safePairs = query.split("&").map(function (part) {
+      if (!part) return part;
+      const eq = part.indexOf("=");
+      if (eq === -1) return part;
+      const k = part.slice(0, eq);
+      return SECRET_PARAM_RE.test(k) ? k + "=<redacted>" : part;
+    });
+    return (basePart + "?" + safePairs.join("&") + tail).slice(0, 180);
+  };
+
   const parse = function (s) {
-    const m = String(s).match(/[\\d.]+/g);
+    const m = String(s || "").match(/[\\d.]+/g);
     return m && m.length >= 3
       ? { r: +m[0], g: +m[1], b: +m[2], a: m[3] !== undefined ? +m[3] : 1 }
       : null;
@@ -64,6 +84,15 @@ export const BLACKBOX_PROBES_SRC = `
     for (let i = L.length - 1; i >= 0; i--) b = comp(L[i], b);
     return b;
   };
+  const hasGradient = function (el, win, doc) {
+    let p = el;
+    while (p && p !== doc.documentElement) {
+      const bi = win.getComputedStyle(p).backgroundImage;
+      if (bi && bi !== "none") return true;
+      p = p.parentElement;
+    }
+    return false;
+  };
   const lum = function (c) {
     const v = [c.r, c.g, c.b].map(function (x) {
       x /= 255;
@@ -76,16 +105,31 @@ export const BLACKBOX_PROBES_SRC = `
     return (Math.max(a, c) + 0.05) / (Math.min(a, c) + 0.05);
   };
 
-  const EMPTY_RE = /(暂无数据|无数据|No data|No results|Empty state)/g;
-  const DIRTY_PARAM_RE = /[?&][^=&]+=(?:undefined|null|NaN)(?:&|$)/;
-  const TILE_SKIP_RE = /(autonavi\\.com|wms\\?|tile\\?)/;
+  const scanCssRules = function (rules, out) {
+    if (!rules) return;
+    for (let j = 0; j < rules.length; j++) {
+      const rule = rules[j];
+      if (!rule) continue;
+      if (rule.selectorText && /:focus-visible/.test(rule.selectorText)) out.hasFocusVisible = true;
+      if (rule.style && (rule.style.outlineStyle === "none" || rule.style.outline === "none")) out.outlineNoneCount++;
+      if (rule.cssRules && rule.cssRules.length) scanCssRules(rule.cssRules, out);
+    }
+  };
 
+  const EMPTY_RE = /(暂无数据|无数据|No data|No results|Empty state)/gi;
+  const DIRTY_PARAM_RE = /[?&][^=&]+=(?:undefined|null|NaN)(?:&|#|$)/;
+  const TILE_SKIP_RE = /(autonavi\\.com|wms\\?|tile\\?)/;
+  const META_API_RE = /(auth\\/token|field_setting|tag\\/list|theme\\/setting|customize\\/table\\/detail|\\/detail\\/|configuration\\/)/i;
+  const MAX_DEPTH = 8;
+
+  const visited = typeof Set !== "undefined" ? new Set() : null;
   const allResources = [];
-  let contrastChecked = 0, contrastFail = 0;
+  let contrastChecked = 0, contrastFail = 0, contrastSkippedGradient = 0;
   const contrastSamples = [];
   const focusFailures = [];
   let totalEmptyHits = 0;
-  let totalCanvases = 0, totalSvgs = 0, totalChartLikeSvgs = 0;
+  let totalCanvases = 0, totalEcharts = 0, totalSvgs = 0, totalChartLikeSvgs = 0;
+  const lazyRiskFrames = [];
   const clippingIssues = [];
   const dirtyParamUrls = [];
   const apiCounts = {};
@@ -93,6 +137,11 @@ export const BLACKBOX_PROBES_SRC = `
   const oversizedAssets = [];
 
   function walk(win, label, depth) {
+    if (depth > MAX_DEPTH) return;
+    if (visited) {
+      if (visited.has(win)) return;
+      visited.add(win);
+    }
     try {
       const doc = win.document;
       if (!doc || !doc.body) return;
@@ -102,9 +151,11 @@ export const BLACKBOX_PROBES_SRC = `
       const sw = scrollEl ? scrollEl.scrollWidth : vw;
       const sh = scrollEl ? scrollEl.scrollHeight : vh;
       const canvases = doc.querySelectorAll("canvas").length;
+      const echartsCount = doc.querySelectorAll("[_echarts_instance_]").length;
       const svgs = doc.querySelectorAll("svg").length;
       const chartLikeSvgs = doc.querySelectorAll("svg rect[fill], svg circle[fill], svg path[d*='A']").length;
       totalCanvases += canvases;
+      totalEcharts += echartsCount;
       totalSvgs += svgs;
       totalChartLikeSvgs += chartLikeSvgs;
 
@@ -112,7 +163,7 @@ export const BLACKBOX_PROBES_SRC = `
       const emptyHits = (bodyText.match(EMPTY_RE) || []).length;
       totalEmptyHits += emptyHits;
 
-      // Contrast audit (alpha-composited)
+      // Contrast audit (alpha-composited; gradient-backed elements skipped and counted)
       let fChecked = 0, fFail = 0;
       doc.querySelectorAll("body *").forEach(function (el) {
         if (!el.getBoundingClientRect) return;
@@ -120,10 +171,12 @@ export const BLACKBOX_PROBES_SRC = `
         if (b.width <= 0 || b.height <= 0 || (el.children && el.children.length > 0)) return;
         const txt = (el.textContent || "").trim();
         if (txt.length < 2) return;
+        if (hasGradient(el, win, doc)) { contrastSkippedGradient++; return; }
         const cs = win.getComputedStyle(el);
         const fg0 = parse(cs.color);
         if (!fg0) return;
-        const host = (el.parentElement && cs.backgroundColor === "rgba(0, 0, 0, 0)") ? el.parentElement : el;
+        const selfBg = parse(cs.backgroundColor);
+        const host = (el.parentElement && (!selfBg || selfBg.a === 0)) ? el.parentElement : el;
         const bg = bgOf(host, win, doc);
         const fg = fg0.a < 1 ? comp(fg0, bg) : fg0;
         const fs = parseFloat(cs.fontSize) || 14;
@@ -138,46 +191,52 @@ export const BLACKBOX_PROBES_SRC = `
         }
       });
 
-      // Focus-visible audit
-      let hasFocusVisible = false, outlineNoneCount = 0;
+      // Focus-visible audit (recursive across @media/@supports/@layer)
+      const focusState = { hasFocusVisible: false, outlineNoneCount: 0 };
       const sheets = doc.styleSheets || [];
       for (let i = 0; i < sheets.length; i++) {
         let rules;
         try { rules = sheets[i].cssRules; } catch (e) { continue; }
-        if (!rules) continue;
-        for (let j = 0; j < rules.length; j++) {
-          const rule = rules[j];
-          if (rule.selectorText && /:focus-visible/.test(rule.selectorText)) hasFocusVisible = true;
-          if (rule.style && rule.style.outlineStyle === "none") outlineNoneCount++;
-        }
+        scanCssRules(rules, focusState);
       }
-      if (!hasFocusVisible && outlineNoneCount > 0) {
-        focusFailures.push({ frame: label, outline_none_rules: outlineNoneCount });
+      if (!focusState.hasFocusVisible && focusState.outlineNoneCount > 0) {
+        focusFailures.push({ frame: label, outline_none_rules: focusState.outlineNoneCount });
       }
 
-      // Clipping / sticky header audit
+      // Clipping / sticky header audit (check ALL forms + offscreen fixed canvases)
+      const unscrollableH = sw <= vw + 2;
       if (sw > vw + 2) {
         clippingIssues.push({ frame: label, kind: "horizontal_overflow", scroll_w: sw, viewport_w: vw });
       }
-      if (doc.querySelector("form")) {
-        const fr = doc.querySelector("form").getBoundingClientRect();
+      const forms = doc.querySelectorAll("form");
+      for (let fi = 0; fi < forms.length; fi++) {
+        const fr = forms[fi].getBoundingClientRect();
         if (fr.width > 0 && (fr.right > vw + 2 || fr.left < -2)) {
-          clippingIssues.push({ frame: label, kind: "form_clipped_outside_viewport", form_left: Math.round(fr.left), form_right: Math.round(fr.right), viewport_w: vw });
+          clippingIssues.push({
+            frame: label,
+            kind: unscrollableH ? "form_clipped_unscrollable" : "form_outside_viewport",
+            form_left: Math.round(fr.left),
+            form_right: Math.round(fr.right),
+            viewport_w: vw,
+          });
         }
       }
-      const stickyEls = Array.prototype.slice.call(doc.querySelectorAll("*")).filter(function (e) {
+      const allEls = doc.querySelectorAll("*");
+      for (let ei = 0; ei < allEls.length; ei++) {
+        const e = allEls[ei];
+        if (!e.getBoundingClientRect) continue;
         const cs = win.getComputedStyle(e);
-        return (cs.position === "sticky" || cs.position === "fixed") && e.getBoundingClientRect && e.getBoundingClientRect().height >= 64;
-      });
-      stickyEls.forEach(function (e) {
+        if (cs.position !== "sticky" && cs.position !== "fixed") continue;
         const rect = e.getBoundingClientRect();
-        if (rect.top >= 0 && rect.top < vh && rect.height >= vh * 0.16 && win.getComputedStyle(e).position === "sticky") {
+        if (cs.position === "sticky" && rect.height >= 64 && rect.top >= 0 && rect.top < vh && rect.height >= vh * 0.16) {
           clippingIssues.push({ frame: label, kind: "tall_sticky_bar", height: Math.round(rect.height), viewport_h: vh });
+        } else if (cs.position === "fixed" && rect.height >= 100 && rect.top >= sh - 2) {
+          clippingIssues.push({ frame: label, kind: "offscreen_fixed_element", tag: e.tagName || "?", top: Math.round(rect.top), scroll_h: sh });
         }
-      });
+      }
 
-      // Resource timings (APIs + large JS bundles)
-      let frameDecBytes = 0, frameApiCount = 0;
+      // Resource timings (APIs + large JS bundles) — sanitized URLs
+      let frameDecBytes = 0, frameApiCount = 0, frameDataApiCount = 0;
       const entries = (win.performance && win.performance.getEntriesByType) ? (win.performance.getEntriesByType("resource") || []) : [];
       for (let k = 0; k < entries.length; k++) {
         const e = entries[k];
@@ -187,13 +246,14 @@ export const BLACKBOX_PROBES_SRC = `
         const dec = e.decodedBodySize || 0;
         frameDecBytes += dec;
         if (DIRTY_PARAM_RE.test(e.name) && dirtyParamUrls.length < 20) {
-          dirtyParamUrls.push({ frame: label, url: e.name.slice(0, 140) });
+          dirtyParamUrls.push({ frame: label, url: sanitizeUrl(e.name) });
         }
         if (e.initiatorType === "xmlhttprequest" || e.initiatorType === "fetch") {
           frameApiCount++;
-          const base = e.name.split("?")[0];
+          if (!META_API_RE.test(e.name)) frameDataApiCount++;
+          const base = sanitizeUrl(e.name.split("?")[0]);
           apiCounts[base] = (apiCounts[base] || 0) + 1;
-          allResources.push({ frame: label, url: e.name.slice(0, 140), dur: dur, ttfb: ttfb, size: e.transferSize || 0 });
+          allResources.push({ frame: label, url: sanitizeUrl(e.name), dur: dur, ttfb: ttfb, size: e.transferSize || 0 });
         } else if (dec >= 512000) {
           const fname = e.name.split("/").pop().split("?")[0];
           bundleCounts[fname] = (bundleCounts[fname] || 0) + 1;
@@ -201,22 +261,29 @@ export const BLACKBOX_PROBES_SRC = `
         }
       }
 
+      // Per-frame lazy-load false-empty detection (avoids cross-frame API dilution)
+      if (emptyHits >= 3 && canvases >= 4 && frameDataApiCount < canvases) {
+        lazyRiskFrames.push({ frame: label, empty_hits: emptyHits, canvases: canvases, data_api_calls: frameDataApiCount });
+      }
+
       const childFrames = doc.querySelectorAll("iframe");
       R.frames.push({
         label: label,
         depth: depth,
-        url: String(win.location && win.location.href || "").slice(0, 140),
+        url: sanitizeUrl(win.location && win.location.href || ""),
         viewport: { w: vw, h: vh },
         scroll: { w: sw, h: sh },
-        dom_nodes: doc.querySelectorAll("*").length,
+        dom_nodes: allEls.length,
         canvases: canvases,
+        echarts_instances: echartsCount,
         svgs: svgs,
         empty_hits: emptyHits,
         contrast_checked: fChecked,
         contrast_fail: fFail,
-        has_focus_visible: hasFocusVisible,
-        outline_none_rules: outlineNoneCount,
+        has_focus_visible: focusState.hasFocusVisible,
+        outline_none_rules: focusState.outlineNoneCount,
         api_calls: frameApiCount,
+        data_api_calls: frameDataApiCount,
         decoded_kb: Math.round(frameDecBytes / 1024),
         child_iframes: childFrames.length,
       });
@@ -234,35 +301,40 @@ export const BLACKBOX_PROBES_SRC = `
 
   // 1. Contrast floor
   pr("blackbox.contrast_floor", contrastFail === 0 ? "PASS" : "FAIL",
-    { checked: contrastChecked, violations: contrastFail, samples: contrastSamples },
-    contrastFail === 0 ? "all accessible frame text meets WCAG AA" : contrastFail + " contrast violations across frames");
+    { checked: contrastChecked, skipped_gradient: contrastSkippedGradient, violations: contrastFail, samples: contrastSamples },
+    contrastFail === 0 ? "all non-gradient frame text meets WCAG AA" : contrastFail + " contrast violations across frames");
 
   // 2. Focus visible
   pr("blackbox.focus_visible", focusFailures.length === 0 ? "PASS" : "FAIL",
     { failing_frames: focusFailures },
     focusFailures.length === 0 ? "no frame suppresses outline without :focus-visible" : focusFailures.length + " frame(s) suppress outline without :focus-visible");
 
-  // 3. Loading vs empty & API latency (Nielsen 1993: 1s flow / 10s attention)
+  // 3. Loading vs empty & API latency (Nielsen 1993: 1s flow / 10s attention break)
   const slow1s = allResources.filter(function (r) { return r.dur >= 1000; });
   const slow3s = allResources.filter(function (r) { return r.dur >= 3000; });
+  const slow10s = allResources.filter(function (r) { return r.dur >= 10000; });
   const backendBound = slow1s.filter(function (r) { return r.dur > 0 && r.ttfb / r.dur >= 0.85; });
   const maxDur = allResources.reduce(function (m, r) { return Math.max(m, r.dur); }, 0);
-  const lazyRisk = totalEmptyHits >= 3 && totalCanvases >= 4 && allResources.length < totalCanvases;
-  const loadStatus = (lazyRisk || slow3s.length > 0) ? "WARN" : (slow1s.length > 0 ? "WARN" : "PASS");
+  const lazyRisk = lazyRiskFrames.length > 0;
+  const loadStatus = slow10s.length > 0 ? "FAIL" : ((lazyRisk || slow1s.length > 0) ? "WARN" : "PASS");
   pr("blackbox.loading_vs_empty", loadStatus,
     {
       empty_placeholder_hits: totalEmptyHits,
       api_calls: allResources.length,
       slow_ge_1s: slow1s.length,
       slow_ge_3s: slow3s.length,
+      slow_ge_10s: slow10s.length,
       backend_ttfb_bound: backendBound.length,
       max_dur_ms: maxDur,
       lazy_load_empty_risk: lazyRisk,
+      lazy_risk_frames: lazyRiskFrames,
       slowest: allResources.slice().sort(function (a, b) { return b.dur - a.dur; }).slice(0, 5),
     },
-    lazyRisk
-      ? "empty placeholders coexist with fewer API calls than canvases (possible lazy-load false empty state)"
-      : (slow3s.length > 0 ? slow3s.length + " API call(s) >= 3s (TTFB-bound)" : "loading latency within budget"));
+    slow10s.length > 0
+      ? slow10s.length + " API call(s) >= 10s (exceeds Nielsen 10s attention limit)"
+      : (lazyRisk
+        ? "empty placeholders coexist with fewer per-frame data API calls than canvases (possible lazy-load false empty state)"
+        : (slow3s.length > 0 ? slow3s.length + " API call(s) >= 3s (TTFB-bound)" : (slow1s.length > 0 ? slow1s.length + " API call(s) >= 1s" : "loading latency within budget"))));
 
   // 4. Multi-frame duplication & dirty query params
   const dupApis = Object.entries(apiCounts).filter(function (kv) { return kv[1] >= 2; }).map(function (kv) { return { url: kv[0], count: kv[1] }; });
@@ -285,9 +357,15 @@ export const BLACKBOX_PROBES_SRC = `
     { issues: clippingIssues },
     clippingIssues.length === 0 ? "no clipping or tall sticky overlap detected" : clippingIssues.length + " layout clipping issue(s) found");
 
-  // 6. Canvas / SVG inventory (ensures non-SVG charts are visible to auditors)
+  // 6. Canvas / ECharts / SVG inventory
   pr("blackbox.canvas_inventory", "INFO",
-    { total_canvases: totalCanvases, total_svgs: totalSvgs, chart_like_svg_elements: totalChartLikeSvgs, frames: R.frames.length },
+    {
+      total_canvases: totalCanvases,
+      total_echarts_instances: totalEcharts,
+      total_svgs: totalSvgs,
+      chart_like_svg_elements: totalChartLikeSvgs,
+      frames: R.frames.length,
+    },
     totalCanvases > 0 ? "canvas-based rendering detected; SVG-only probes would miss these charts" : "no canvas elements detected");
 
   const fails = R.probes.filter(function (p) { return p.status === "FAIL"; }).length;
