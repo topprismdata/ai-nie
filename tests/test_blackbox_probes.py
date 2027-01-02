@@ -94,6 +94,7 @@ class TestBlackboxProbes(unittest.TestCase):
         raw = PROBE_FILE.read_text()
         body = raw.split("export const BLACKBOX_PROBES_SRC = `", 1)[1].rsplit("`;", 1)[0]
         self.assertNotIn("`", body)
+        self.assertNotIn("${", body)
 
     def test_bi_dashboard_with_cross_frame_api_dilution_and_secret_redaction(self):
         res = run_node_harness(MOCK_HELPERS + """
@@ -201,6 +202,36 @@ process.stdout.write(JSON.stringify(eval(BLACKBOX_PROBES_SRC)));
         self.assertEqual(by_id["blackbox.loading_vs_empty"]["status"], "FAIL")
         self.assertEqual(by_id["blackbox.loading_vs_empty"]["measured"]["slow_ge_10s"], 1)
         self.assertEqual(res["verdict"], "FAIL")
+
+    def test_empty_re_zero_width_and_benign_negative_cases(self):
+        res = run_node_harness(MOCK_HELPERS + """
+const topWin = makeWindow({
+  url: "https://internal.example.test/dashboard",
+  vw: 1366, vh: 768,
+  innerText: "暂\\u200b无\\u200f数据  暂无 数据  当\\u200b前 无 数据  本月无数据异常  暂无数据异常  当前无数据异常  无数据延迟  本模块无数据\\n异常告警如下  piano data  no\\u200bdata  No  data",
+  qsa: {
+    "body *": [
+      makeEl({ text: "敏感金额 987654", style: { color: "rgb(180, 180, 180)", backgroundColor: "rgb(255, 255, 255)", fontSize: "14px" } }),
+    ],
+  },
+  resources: [
+    { name: "https://internal.example.test/js/" + "Z".repeat(52) + ".min.js#token=FRAGSEC", initiatorType: "script", duration: 10, decodedBodySize: 600000 },
+  ],
+});
+globalThis.window = topWin;
+process.stdout.write(JSON.stringify(eval(BLACKBOX_PROBES_SRC)));
+""")
+        dumped = json.dumps(res)
+        self.assertNotIn("987654", dumped)
+        self.assertNotIn("Z" * 52, dumped)
+        self.assertNotIn("FRAGSEC", dumped)
+        self.assertNotIn("internal.example.test", dumped)
+        by_id = {p["probe"]: p for p in res["probes"]}
+        # Should match: 暂\u200b无\u200f数据, 暂无 数据, 当\u200b前 无 数据, 本模块无数据 (cross-line), no\u200bdata, No  data = 6
+        # Should NOT match: 本月无数据异常, 暂无数据异常, 当前无数据异常, 无数据延迟, piano data
+        self.assertEqual(by_id["blackbox.loading_vs_empty"]["measured"]["empty_placeholder_hits"], 6)
+        self.assertIn("<text len=", by_id["blackbox.contrast_floor"]["measured"]["samples"][0]["text"])
+        self.assertIn("<path-token-redacted>", by_id["blackbox.multi_frame_duplication"]["measured"]["oversized_assets_ge_500kb"][0]["file"])
 
 
 if __name__ == "__main__":
