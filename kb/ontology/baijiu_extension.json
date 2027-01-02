@@ -11,21 +11,27 @@
 
     {"id": "EV-METCALF-BAIJIU-2021", "type": "EvidenceSource", "evidence_class": "LITERATURE_VERIFIED_DOI", "doi": "10.1186/s13011-021-00369-8", "year": 2021, "title": "Metcalf, Saliba, McKenzie & Gao (2021): cross-sectional survey (n=1,992) on traditional Baijiu consumption, health beliefs & wellbeing — NON-CLAIM: not causal, not health-spirit efficacy evidence"},
     {"id": "EV-LI-BAIJIU-2025", "type": "EvidenceSource", "evidence_class": "LITERATURE_VERIFIED_DOI", "doi": "10.59865/abacj.2025.32", "year": 2025, "title": "Li, Liang & Zhu (2025): Howard-Sheth/CCSI survey (n=1,052) of young Chinese Baijiu consumers — finding: product/perceived quality & attitude drive satisfaction; traditional brand image has limited direct effect"},
-    {"id": "EV-BAIJIU-PRACTICE", "type": "EvidenceSource", "evidence_class": "INDUSTRY_PRACTICE", "doi": null, "year": 2026, "title": "中国酒业通行渠道与数字化实务（品类区分、五码关联、箱码/盖内码/刷码防作弊、六层价格盘、返利费用核销、窜货误报过滤、公历农历错位）"},
+    {"id": "EV-BAIJIU-PRACTICE", "type": "EvidenceSource", "evidence_class": "INDUSTRY_PRACTICE", "doi": null, "year": 2026, "title": "中国酒业通行渠道与数字化实务（品类区分、五码关联、箱码/盖内码/箱盖码悬空差/刷码防作弊、8层价格盘与电商破价、返利费用核销、消费税基线、控量保价权衡、窜货误报过滤、公历农历错位）"},
+    {"id": "EV-STD-GBT-27588-2011", "type": "EvidenceSource", "evidence_class": "NORMATIVE_STANDARD", "doi": null, "year": 2011, "title": "GB/T 27588-2011《露酒》（现行，推荐性国家标准）"},
+    {"id": "EV-STD-GBT-15109-2021", "type": "EvidenceSource", "evidence_class": "NORMATIVE_STANDARD", "doi": null, "year": 2021, "title": "GB/T 15109-2021《白酒工业术语》（现行，推荐性国家标准，代替 GB/T 15109-2008）"},
+    {"id": "EV-STD-GB-16740-2014", "type": "EvidenceSource", "evidence_class": "NORMATIVE_STANDARD", "doi": null, "year": 2014, "title": "GB 16740-2014《食品安全国家标准 保健食品》（现行，强制性食品安全国家标准，代替 GB 16740-1997）"},
 
     {"id": "DO-BJ-SPIRIT-CATEGORY", "type": "DomainObject", "name_zh": "酒类品类切分（传统白酒 / 保健酒[蓝帽] / 露酒·草本白酒）"},
     {"id": "DO-BJ-SKU-ATTRIBUTES", "type": "DomainObject", "name_zh": "酒类规格属性（度数 ABV / 香型 / 包装：小瓶即饮 vs 500ml vs 礼盒 / 基酒年份）"},
     {"id": "DO-BJ-FIVE-CODE", "type": "DomainObject", "name_zh": "五码关联溯源链（托/箱/盒/瓶/盖内码）"},
-    {"id": "DO-BJ-DIST-HIERARCHY", "type": "DomainObject", "name_zh": "中国酒业分销层级（厂方→一批→二批→核心烟酒店→餐饮→团购→电商O2O）"},
+    {"id": "DO-BJ-DIST-HIERARCHY", "type": "DomainObject", "name_zh": "中国酒业分销层级（厂方→一批→二批→核心烟酒店→餐饮→团购→KA商超→连锁酒行→即时零售→直播/电商O2O→私域）"},
     {"id": "DO-BJ-OCCASION", "type": "DomainObject", "name_zh": "饮用场景维度（日常自饮/聚餐佐餐/商务宴请/宴席/健康礼赠/收藏）"},
-    {"id": "DO-BJ-PRICE-HIERARCHY", "type": "DomainObject", "name_zh": "六层价格盘（出厂/开票/一批原箱&散瓶/二批/团购/终端成交/MSRP + 电商破价）"},
+    {"id": "DO-BJ-PRICE-HIERARCHY", "type": "DomainObject", "name_zh": "多层价格盘（8 层：出厂/开票/一批原箱/一批散瓶/二批/团购/终端成交/MSRP，另监测电商破价）"},
     {"id": "DO-BJ-TRADE-REBATE", "type": "DomainObject", "name_zh": "酒类费用与返利（进场/陈列/包量返利/开瓶费/宴席政策/红包）"},
+    {"id": "DO-BJ-EXCISE-TAX", "type": "DomainObject", "name_zh": "酒类消费税与税负基线（区分从价/从量计征对净实现价影响）"},
 
     {"id": "CON-BJ-CULTURAL-HEALTH-BELIEF", "type": "ConsumerConstruct", "name_zh": "传统白酒文化健康信念（横断面相关构念，非保健功效指标）"},
     {"id": "CON-BJ-YOUTH-PERCEIVED-QUALITY", "type": "ConsumerConstruct", "name_zh": "年轻客群感知质量与态度（满意度关键驱动，区别于传统品牌溢价）"},
+    {"id": "CON-BJ-PRICE-VOLUME-TRADEOFF", "type": "ConsumerConstruct", "name_zh": "控量保价权衡（短期出货销量承压 vs 长期价盘与渠道信心修复）"},
 
     {"id": "MET-BJ-CASE-SCAN-RATE", "type": "CommercialMetric", "name_zh": "B 端箱码/入库核销扫码率"},
     {"id": "MET-BJ-CAP-SCAN-RATE", "type": "CommercialMetric", "name_zh": "C 端盖内码扫码率（须剔除刷码与规格滞后）"},
+    {"id": "MET-BJ-BOX-TO-CAP-GAP", "type": "CommercialMetric", "name_zh": "箱盖码悬空差（已扫箱码未扫盖内码占比，识别压货与窜货套利）"},
     {"id": "MET-BJ-FAKE-SCAN-ANOMALY", "type": "CommercialMetric", "name_zh": "刷码套利异常率（同人/同点/短时高频）"},
     {"id": "MET-BJ-SHELF-TO-TABLE-LAG", "type": "CommercialMetric", "name_zh": "出货→开瓶滞后天数（125ml 小瓶 vs 500ml 礼盒分基准）"},
     {"id": "MET-BJ-PRICE-INVERSION", "type": "CommercialMetric", "name_zh": "分层次倒挂价差（一级倒挂/终端倒挂/线上破线下盘）"},
@@ -42,13 +48,20 @@
     {"id": "ACT-BJ-AUDIT-DEALER", "type": "ActionCTA", "name_zh": "拉取五码链发起人工核查与返利冻结申诉工单"},
 
     {"id": "DR-BJ-SCAN-NOT-EQUAL-OFFTAKE", "type": "DesignRule", "necessity": "MUST", "support_tier": "ENGINEERING_DERIVED", "name_zh": "严禁将混合扫码率等同真实消费动销：须拆箱码/盖内码并标注刷码风险与规格滞后"},
-    {"id": "DR-BJ-BASE-EFFECT-CHECK", "type": "DesignRule", "necessity": "MUST", "support_tier": "OWNER_MANDATE_MEASURED", "name_zh": "新增同比骤降须上下拆轴叠加当月绝对量与公历-农历双节基数校正"}
+    {"id": "DR-BJ-BASE-EFFECT-CHECK", "type": "DesignRule", "necessity": "MUST", "support_tier": "OWNER_MANDATE_MEASURED", "name_zh": "新增同比骤降须上下拆轴叠加当月绝对量与公历-农历双节基数校正"},
+
+    {"id": "AP-BJ-MIXED-SCAN-OFFTAKE", "type": "AntiPattern", "name_zh": "混用箱码与盖内码或未剔除刷码，冒充真实开瓶动销"},
+    {"id": "AP-BJ-DUAL-AXIS-BASE-BLIND", "type": "AntiPattern", "name_zh": "双轴叠压且忽略农历双节基数错位，误读同比骤降"},
+    {"id": "PRB-BJ-CODE-RECON", "type": "AuditProbe", "name_zh": "五码箱盖关联悬空差与刷码异常稽核探针"}
   ],
   "edges": [
     {"from": "MOD-L2-BAIJIU", "predicate": "EXTENDS", "to": "MOD-L1-FMCG"},
 
     {"from": "DO-BJ-SPIRIT-CATEGORY", "predicate": "EXTENDS", "to": "DO-FMCG-SKU"},
     {"from": "DO-BJ-SPIRIT-CATEGORY", "predicate": "SUPPORTED_BY", "to": "EV-BAIJIU-PRACTICE"},
+    {"from": "DO-BJ-SPIRIT-CATEGORY", "predicate": "SUPPORTED_BY", "to": "EV-STD-GBT-27588-2011"},
+    {"from": "DO-BJ-SPIRIT-CATEGORY", "predicate": "SUPPORTED_BY", "to": "EV-STD-GBT-15109-2021"},
+    {"from": "DO-BJ-SPIRIT-CATEGORY", "predicate": "SUPPORTED_BY", "to": "EV-STD-GB-16740-2014"},
     {"from": "DO-BJ-SKU-ATTRIBUTES", "predicate": "BINDS_TO", "to": "DO-BJ-SPIRIT-CATEGORY"},
     {"from": "DO-BJ-SKU-ATTRIBUTES", "predicate": "SUPPORTED_BY", "to": "EV-BAIJIU-PRACTICE"},
     {"from": "DO-BJ-FIVE-CODE", "predicate": "BINDS_TO", "to": "DO-FMCG-SKU"},
@@ -62,6 +75,10 @@
     {"from": "DO-BJ-PRICE-HIERARCHY", "predicate": "SUPPORTED_BY", "to": "EV-BAIJIU-PRACTICE"},
     {"from": "DO-BJ-TRADE-REBATE", "predicate": "EXTENDS", "to": "DO-FMCG-PROMO"},
     {"from": "DO-BJ-TRADE-REBATE", "predicate": "SUPPORTED_BY", "to": "EV-BAIJIU-PRACTICE"},
+    {"from": "DO-BJ-EXCISE-TAX", "predicate": "BINDS_TO", "to": "MET-FMCG-NRR"},
+    {"from": "DO-BJ-EXCISE-TAX", "predicate": "SUPPORTED_BY", "to": "EV-BAIJIU-PRACTICE"},
+    {"from": "CON-BJ-PRICE-VOLUME-TRADEOFF", "predicate": "INFLUENCES", "to": "MET-BJ-PRICE-INVERSION"},
+    {"from": "CON-BJ-PRICE-VOLUME-TRADEOFF", "predicate": "SUPPORTED_BY", "to": "EV-BAIJIU-PRACTICE"},
 
     {"from": "CON-BJ-CULTURAL-HEALTH-BELIEF", "predicate": "SUPPORTED_BY", "to": "EV-METCALF-BAIJIU-2021"},
     {"from": "CON-BJ-CULTURAL-HEALTH-BELIEF", "predicate": "INFLUENCES", "to": "DO-BJ-OCCASION"},
@@ -72,6 +89,8 @@
     {"from": "MET-BJ-CASE-SCAN-RATE", "predicate": "SUPPORTED_BY", "to": "EV-BAIJIU-PRACTICE"},
     {"from": "MET-BJ-CAP-SCAN-RATE", "predicate": "BINDS_TO", "to": "DO-BJ-FIVE-CODE"},
     {"from": "MET-BJ-CAP-SCAN-RATE", "predicate": "SUPPORTED_BY", "to": "EV-BAIJIU-PRACTICE"},
+    {"from": "MET-BJ-BOX-TO-CAP-GAP", "predicate": "BINDS_TO", "to": "DO-BJ-FIVE-CODE"},
+    {"from": "MET-BJ-BOX-TO-CAP-GAP", "predicate": "SUPPORTED_BY", "to": "EV-BAIJIU-PRACTICE"},
     {"from": "MET-BJ-FAKE-SCAN-ANOMALY", "predicate": "BINDS_TO", "to": "MET-BJ-CAP-SCAN-RATE"},
     {"from": "MET-BJ-FAKE-SCAN-ANOMALY", "predicate": "SUPPORTED_BY", "to": "EV-BAIJIU-PRACTICE"},
     {"from": "MET-BJ-SHELF-TO-TABLE-LAG", "predicate": "BINDS_TO", "to": "DO-BJ-SKU-ATTRIBUTES"},
@@ -103,8 +122,11 @@
     {"from": "ACT-BJ-AUDIT-DEALER", "predicate": "OPERATES_ON", "to": "DO-BJ-FIVE-CODE"},
 
     {"from": "DR-BJ-SCAN-NOT-EQUAL-OFFTAKE", "predicate": "BINDS_TO", "to": "MET-BJ-CAP-SCAN-RATE"},
+    {"from": "DR-BJ-SCAN-NOT-EQUAL-OFFTAKE", "predicate": "FORBIDS", "to": "AP-BJ-MIXED-SCAN-OFFTAKE"},
+    {"from": "DR-BJ-SCAN-NOT-EQUAL-OFFTAKE", "predicate": "MEASURED_BY", "to": "PRB-BJ-CODE-RECON"},
     {"from": "DR-BJ-SCAN-NOT-EQUAL-OFFTAKE", "predicate": "SUPPORTED_BY", "to": "EV-BAIJIU-PRACTICE"},
     {"from": "DR-BJ-BASE-EFFECT-CHECK", "predicate": "BINDS_TO", "to": "MET-BJ-SEASONAL-PULSE"},
+    {"from": "DR-BJ-BASE-EFFECT-CHECK", "predicate": "FORBIDS", "to": "AP-BJ-DUAL-AXIS-BASE-BLIND"},
     {"from": "DR-BJ-BASE-EFFECT-CHECK", "predicate": "BINDS_TO", "to": "CMP-SPLIT-TREND"},
     {"from": "DR-BJ-BASE-EFFECT-CHECK", "predicate": "SUPPORTED_BY", "to": "EV-CASE-JINGPAI-2026"}
   ]

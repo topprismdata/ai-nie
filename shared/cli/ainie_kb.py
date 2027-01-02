@@ -2232,6 +2232,8 @@ CONTEXT_TAG_LEXICON = {
     "shared_record": ["共享记录", "多人共享", "共同维护"],
     "concurrent_editing": ["并发编辑", "多人编辑", "多人同时修改", "协同编辑"],
     "reversible_actions": ["撤销", "Undo", "可逆操作", "可撤销"],
+    "sell_in_reporting": ["Sell-In", "出货业绩", "厂家出货", "压货风险", "渠道库存周转"],
+    "spirit_scan_rate": ["盖内码", "箱盖码", "五码关联", "扫码动销", "开瓶扫码率"],
 }
 
 

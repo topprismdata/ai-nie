@@ -42,8 +42,8 @@
       "note": "Mounted and federated as domain sub-ontology for choropleth/heatmap visualization; its native edge schema uses src/pred/dst (translated to from/predicate/to when federated).",
       "kg_path": "kb/ontology/heatmap_knowledge_graph.json",
       "node_aliases": {},
-      "federated_node_count": 66,
-      "federated_edge_count": 64,
+      "federated_node_count": 70,
+      "federated_edge_count": 70,
       "alias_collisions": [],
       "shared_canonical_nodes": [
         "EV-WCAG-22"
@@ -311,6 +311,33 @@
           "source_ontology": "AINIE-ONT-HEATMAP-V1"
         },
         {
+          "id": "HR-10-MAUP-AWARE",
+          "type": "PerceptualRule",
+          "label": "警惕可变面积单元问题（MAUP）与面积错觉",
+          "evidence_class": "LITERATURE_VERIFIED_DOI",
+          "summary": "行政区划面积与人口/业务权重不成正比，且聚合边界变动会改变统计结论；需提示空间单元口径或改用等面积网格。",
+          "native_id": "HR-10-MAUP-AWARE",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "HR-11-ZERO-VS-MISSING",
+          "type": "PerceptualRule",
+          "label": "严格区分真零值（0）与缺失/未落区（N/A）",
+          "evidence_class": "FOUNDATIONAL_TEXT_NO_DOI",
+          "summary": "禁止将缺失或未归属区域涂成最低数值色档；须用独立中性灰/斜纹与图例说明。",
+          "native_id": "HR-11-ZERO-VS-MISSING",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "HR-12-DIVERGING-MIDPOINT",
+          "type": "PerceptualRule",
+          "label": "发散色阶中点必须锚定有意义基准",
+          "evidence_class": "LITERATURE_VERIFIED_DOI",
+          "summary": "中性浅灰中点须固定于 0 或全国/大盘均值，禁止随当前筛选极值漂移导致符号误读。",
+          "native_id": "HR-12-DIVERGING-MIDPOINT",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
           "id": "AP-HM-01",
           "type": "AntiPattern",
           "label": "名称误导：填色图冒充核密度热力图",
@@ -364,6 +391,14 @@
           "label": "双尺度/双轴叠压误导趋势",
           "summary": "在同一坐标系叠加不同量纲双 Y 轴，破坏统一空间映射并易造成伪相关错觉。",
           "native_id": "AP-HM-07",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "AP-HM-08-AREA-ILLUSION",
+          "type": "AntiPattern",
+          "label": "大面积低密度行政区视觉主导误导（面积错觉/MAUP）",
+          "summary": "幅员辽阔但样本稀疏的行政多边形占据最大视觉面积，掩盖高密度小面积核心市场。",
+          "native_id": "AP-HM-08-AREA-ILLUSION",
           "source_ontology": "AINIE-ONT-HEATMAP-V1"
         },
         {
@@ -1026,6 +1061,42 @@
           "from": "AP-HM-07",
           "predicate": "SUPPORTED_BY",
           "to": "EV-ISENBERG-2011",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-10-MAUP-AWARE",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-BEECHAM-2017",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-10-MAUP-AWARE",
+          "predicate": "MITIGATES",
+          "to": "AP-HM-08-AREA-ILLUSION",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HF-GRID-BIN",
+          "predicate": "MITIGATES",
+          "to": "AP-HM-08-AREA-ILLUSION",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-11-ZERO-VS-MISSING",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-MACEACHREN-1995",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-12-DIVERGING-MIDPOINT",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-MORELAND-2009",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "CS-DIVERGING",
+          "predicate": "REQUIRES",
+          "to": "HR-12-DIVERGING-MIDPOINT",
           "source_ontology": "AINIE-ONT-HEATMAP-V1"
         }
       ]
@@ -1917,7 +1988,35 @@
     {
       "id": "MET-FMCG-GTN-NRR",
       "type": "CommercialMetric",
-      "name_zh": "毛利转净利瀑布与净实现价（GTN / NRR / PVM）",
+      "name_zh": "毛利转净利瀑布（GTN / Gross-to-Net Waterfall）",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "MET-FMCG-NRR",
+      "type": "CommercialMetric",
+      "name_zh": "净实现收入与单箱净实现价（NRR / Net Realized Revenue）",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "MET-FMCG-PVM",
+      "type": "CommercialMetric",
+      "name_zh": "量价结构增长拆解（PVM / Price-Volume-Mix）",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "MET-FMCG-REBATE-ACCRUAL-GAP",
+      "type": "CommercialMetric",
+      "name_zh": "返利计提与现金兑现时差（Rebate Accrual vs Cash Lag）",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "MET-FMCG-GHOST-INVENTORY",
+      "type": "CommercialMetric",
+      "name_zh": "账实不符与幽灵库存率（Ghost Inventory）",
       "layer": "L1_INDUSTRY_FMCG",
       "source_ontology": "AINIE-ONT-FMCG-V1"
     },
@@ -1991,6 +2090,27 @@
       "source_ontology": "AINIE-ONT-FMCG-V1"
     },
     {
+      "id": "AP-FMCG-BLIND-SELLIN",
+      "type": "AntiPattern",
+      "name_zh": "仅凭 Sell-In 出货考核忽略终端动销与 DSI，导致渠道压货虚增",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "AP-FMCG-SCALE-ONLY-RANK",
+      "type": "AntiPattern",
+      "name_zh": "仅按绝对规模或单一低效指标排定预算，忽略可赢性与边际 ROI",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "PRB-FMCG-SELLIN-GAP",
+      "type": "AuditProbe",
+      "name_zh": "Sell-In / Sell-Out / DSI / 幽灵库存交叉核验探针",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
       "id": "ACT-FMCG-REALLOCATE",
       "type": "ActionCTA",
       "name_zh": "发起季度费用重配与重点市场可赢性复核工单（含 60 天动销验收）",
@@ -2030,7 +2150,37 @@
       "evidence_class": "INDUSTRY_PRACTICE",
       "doi": null,
       "year": 2026,
-      "title": "中国酒业通行渠道与数字化实务（品类区分、五码关联、箱码/盖内码/刷码防作弊、六层价格盘、返利费用核销、窜货误报过滤、公历农历错位）",
+      "title": "中国酒业通行渠道与数字化实务（品类区分、五码关联、箱码/盖内码/箱盖码悬空差/刷码防作弊、8层价格盘与电商破价、返利费用核销、消费税基线、控量保价权衡、窜货误报过滤、公历农历错位）",
+      "layer": "L2_SUBINDUSTRY_BAIJIU",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "id": "EV-STD-GBT-27588-2011",
+      "type": "EvidenceSource",
+      "evidence_class": "NORMATIVE_STANDARD",
+      "doi": null,
+      "year": 2011,
+      "title": "GB/T 27588-2011《露酒》（现行，推荐性国家标准）",
+      "layer": "L2_SUBINDUSTRY_BAIJIU",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "id": "EV-STD-GBT-15109-2021",
+      "type": "EvidenceSource",
+      "evidence_class": "NORMATIVE_STANDARD",
+      "doi": null,
+      "year": 2021,
+      "title": "GB/T 15109-2021《白酒工业术语》（现行，推荐性国家标准，代替 GB/T 15109-2008）",
+      "layer": "L2_SUBINDUSTRY_BAIJIU",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "id": "EV-STD-GB-16740-2014",
+      "type": "EvidenceSource",
+      "evidence_class": "NORMATIVE_STANDARD",
+      "doi": null,
+      "year": 2014,
+      "title": "GB 16740-2014《食品安全国家标准 保健食品》（现行，强制性食品安全国家标准，代替 GB 16740-1997）",
       "layer": "L2_SUBINDUSTRY_BAIJIU",
       "source_ontology": "AINIE-ONT-BAIJIU-V1"
     },
@@ -2058,7 +2208,7 @@
     {
       "id": "DO-BJ-DIST-HIERARCHY",
       "type": "DomainObject",
-      "name_zh": "中国酒业分销层级（厂方→一批→二批→核心烟酒店→餐饮→团购→电商O2O）",
+      "name_zh": "中国酒业分销层级（厂方→一批→二批→核心烟酒店→餐饮→团购→KA商超→连锁酒行→即时零售→直播/电商O2O→私域）",
       "layer": "L2_SUBINDUSTRY_BAIJIU",
       "source_ontology": "AINIE-ONT-BAIJIU-V1"
     },
@@ -2072,7 +2222,7 @@
     {
       "id": "DO-BJ-PRICE-HIERARCHY",
       "type": "DomainObject",
-      "name_zh": "六层价格盘（出厂/开票/一批原箱&散瓶/二批/团购/终端成交/MSRP + 电商破价）",
+      "name_zh": "多层价格盘（8 层：出厂/开票/一批原箱/一批散瓶/二批/团购/终端成交/MSRP，另监测电商破价）",
       "layer": "L2_SUBINDUSTRY_BAIJIU",
       "source_ontology": "AINIE-ONT-BAIJIU-V1"
     },
@@ -2080,6 +2230,13 @@
       "id": "DO-BJ-TRADE-REBATE",
       "type": "DomainObject",
       "name_zh": "酒类费用与返利（进场/陈列/包量返利/开瓶费/宴席政策/红包）",
+      "layer": "L2_SUBINDUSTRY_BAIJIU",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "id": "DO-BJ-EXCISE-TAX",
+      "type": "DomainObject",
+      "name_zh": "酒类消费税与税负基线（区分从价/从量计征对净实现价影响）",
       "layer": "L2_SUBINDUSTRY_BAIJIU",
       "source_ontology": "AINIE-ONT-BAIJIU-V1"
     },
@@ -2098,6 +2255,13 @@
       "source_ontology": "AINIE-ONT-BAIJIU-V1"
     },
     {
+      "id": "CON-BJ-PRICE-VOLUME-TRADEOFF",
+      "type": "ConsumerConstruct",
+      "name_zh": "控量保价权衡（短期出货销量承压 vs 长期价盘与渠道信心修复）",
+      "layer": "L2_SUBINDUSTRY_BAIJIU",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
       "id": "MET-BJ-CASE-SCAN-RATE",
       "type": "CommercialMetric",
       "name_zh": "B 端箱码/入库核销扫码率",
@@ -2108,6 +2272,13 @@
       "id": "MET-BJ-CAP-SCAN-RATE",
       "type": "CommercialMetric",
       "name_zh": "C 端盖内码扫码率（须剔除刷码与规格滞后）",
+      "layer": "L2_SUBINDUSTRY_BAIJIU",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "id": "MET-BJ-BOX-TO-CAP-GAP",
+      "type": "CommercialMetric",
+      "name_zh": "箱盖码悬空差（已扫箱码未扫盖内码占比，识别压货与窜货套利）",
       "layer": "L2_SUBINDUSTRY_BAIJIU",
       "source_ontology": "AINIE-ONT-BAIJIU-V1"
     },
@@ -2210,6 +2381,27 @@
       "necessity": "MUST",
       "support_tier": "OWNER_MANDATE_MEASURED",
       "name_zh": "新增同比骤降须上下拆轴叠加当月绝对量与公历-农历双节基数校正",
+      "layer": "L2_SUBINDUSTRY_BAIJIU",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "id": "AP-BJ-MIXED-SCAN-OFFTAKE",
+      "type": "AntiPattern",
+      "name_zh": "混用箱码与盖内码或未剔除刷码，冒充真实开瓶动销",
+      "layer": "L2_SUBINDUSTRY_BAIJIU",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "id": "AP-BJ-DUAL-AXIS-BASE-BLIND",
+      "type": "AntiPattern",
+      "name_zh": "双轴叠压且忽略农历双节基数错位，误读同比骤降",
+      "layer": "L2_SUBINDUSTRY_BAIJIU",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "id": "PRB-BJ-CODE-RECON",
+      "type": "AuditProbe",
+      "name_zh": "五码箱盖关联悬空差与刷码异常稽核探针",
       "layer": "L2_SUBINDUSTRY_BAIJIU",
       "source_ontology": "AINIE-ONT-BAIJIU-V1"
     }
@@ -2900,6 +3092,48 @@
       "source_ontology": "AINIE-ONT-FMCG-V1"
     },
     {
+      "from": "MET-FMCG-NRR",
+      "predicate": "BINDS_TO",
+      "to": "MET-FMCG-GTN-NRR",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "MET-FMCG-NRR",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-FMCG-PRACTICE",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "MET-FMCG-PVM",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-FMCG-PRACTICE",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "MET-FMCG-REBATE-ACCRUAL-GAP",
+      "predicate": "BINDS_TO",
+      "to": "MET-FMCG-GTN-NRR",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "MET-FMCG-REBATE-ACCRUAL-GAP",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-FMCG-PRACTICE",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "MET-FMCG-GHOST-INVENTORY",
+      "predicate": "BINDS_TO",
+      "to": "MET-FMCG-DSI",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "MET-FMCG-GHOST-INVENTORY",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-FMCG-PRACTICE",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
       "from": "MET-FMCG-PASSTHROUGH",
       "predicate": "SUPPORTED_BY",
       "to": "EV-AILAWADI-PASSTHROUGH-2009",
@@ -2997,6 +3231,18 @@
     },
     {
       "from": "DQ-FMCG-C2C-DECOMP",
+      "predicate": "DECOMPOSES_INTO",
+      "to": "MET-FMCG-PVM",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "DQ-FMCG-C2C-DECOMP",
+      "predicate": "DECOMPOSES_INTO",
+      "to": "MET-FMCG-NRR",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "DQ-FMCG-C2C-DECOMP",
       "predicate": "SERVES_ROLE",
       "to": "ROLE-EXEC-RGM",
       "source_ontology": "AINIE-ONT-FMCG-V1"
@@ -3033,6 +3279,12 @@
     },
     {
       "from": "DR-FMCG-SCALE-X-EFFICIENCY",
+      "predicate": "FORBIDS",
+      "to": "AP-FMCG-SCALE-ONLY-RANK",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "DR-FMCG-SCALE-X-EFFICIENCY",
       "predicate": "SUPPORTED_BY",
       "to": "EV-FMCG-PRACTICE",
       "source_ontology": "AINIE-ONT-FMCG-V1"
@@ -3041,6 +3293,18 @@
       "from": "DR-FMCG-SELLIN-SELLOUT-GAP",
       "predicate": "ANSWERS",
       "to": "DQ-FMCG-B2B-DECOMP",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "DR-FMCG-SELLIN-SELLOUT-GAP",
+      "predicate": "FORBIDS",
+      "to": "AP-FMCG-BLIND-SELLIN",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "DR-FMCG-SELLIN-SELLOUT-GAP",
+      "predicate": "MEASURED_BY",
+      "to": "PRB-FMCG-SELLIN-GAP",
       "source_ontology": "AINIE-ONT-FMCG-V1"
     },
     {
@@ -3095,6 +3359,24 @@
       "from": "DO-BJ-SPIRIT-CATEGORY",
       "predicate": "SUPPORTED_BY",
       "to": "EV-BAIJIU-PRACTICE",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "DO-BJ-SPIRIT-CATEGORY",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-STD-GBT-27588-2011",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "DO-BJ-SPIRIT-CATEGORY",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-STD-GBT-15109-2021",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "DO-BJ-SPIRIT-CATEGORY",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-STD-GB-16740-2014",
       "source_ontology": "AINIE-ONT-BAIJIU-V1"
     },
     {
@@ -3176,6 +3458,30 @@
       "source_ontology": "AINIE-ONT-BAIJIU-V1"
     },
     {
+      "from": "DO-BJ-EXCISE-TAX",
+      "predicate": "BINDS_TO",
+      "to": "MET-FMCG-NRR",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "DO-BJ-EXCISE-TAX",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-BAIJIU-PRACTICE",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "CON-BJ-PRICE-VOLUME-TRADEOFF",
+      "predicate": "INFLUENCES",
+      "to": "MET-BJ-PRICE-INVERSION",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "CON-BJ-PRICE-VOLUME-TRADEOFF",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-BAIJIU-PRACTICE",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
       "from": "CON-BJ-CULTURAL-HEALTH-BELIEF",
       "predicate": "SUPPORTED_BY",
       "to": "EV-METCALF-BAIJIU-2021",
@@ -3219,6 +3525,18 @@
     },
     {
       "from": "MET-BJ-CAP-SCAN-RATE",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-BAIJIU-PRACTICE",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "MET-BJ-BOX-TO-CAP-GAP",
+      "predicate": "BINDS_TO",
+      "to": "DO-BJ-FIVE-CODE",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "MET-BJ-BOX-TO-CAP-GAP",
       "predicate": "SUPPORTED_BY",
       "to": "EV-BAIJIU-PRACTICE",
       "source_ontology": "AINIE-ONT-BAIJIU-V1"
@@ -3393,6 +3711,18 @@
     },
     {
       "from": "DR-BJ-SCAN-NOT-EQUAL-OFFTAKE",
+      "predicate": "FORBIDS",
+      "to": "AP-BJ-MIXED-SCAN-OFFTAKE",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "DR-BJ-SCAN-NOT-EQUAL-OFFTAKE",
+      "predicate": "MEASURED_BY",
+      "to": "PRB-BJ-CODE-RECON",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "DR-BJ-SCAN-NOT-EQUAL-OFFTAKE",
       "predicate": "SUPPORTED_BY",
       "to": "EV-BAIJIU-PRACTICE",
       "source_ontology": "AINIE-ONT-BAIJIU-V1"
@@ -3401,6 +3731,12 @@
       "from": "DR-BJ-BASE-EFFECT-CHECK",
       "predicate": "BINDS_TO",
       "to": "MET-BJ-SEASONAL-PULSE",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "DR-BJ-BASE-EFFECT-CHECK",
+      "predicate": "FORBIDS",
+      "to": "AP-BJ-DUAL-AXIS-BASE-BLIND",
       "source_ontology": "AINIE-ONT-BAIJIU-V1"
     },
     {
