@@ -1,6 +1,6 @@
 {
   "spec_id": "UI-BASE-SPEC",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "status": "L0_HARD_L1_DEFAULT_L2_REVIEW_FLAG",
   "gpt_ruling": "APPROVE WITH INDEPENDENT VALIDATION (2026-11-09): tokens require schema+runtime+external(WCAG) independent checks; token internal consistency is not token reasonableness",
   "sources": [
@@ -211,6 +211,92 @@
       "outline_width_px": 3,
       "outline_style": "solid",
       "outline_offset_px": 2
+    },
+    "shell": {
+      "top_bar_height_px": 48,
+      "sidebar_expanded_px": 208,
+      "sidebar_fixed_px": 200,
+      "sidebar_collapsed_px": 56,
+      "right_drawer_px": 332,
+      "sticky_filter_max_height_px": 64,
+      "min_canvas_px": 900,
+      "z_index": {
+        "canvas": 1,
+        "dock": 20,
+        "drawer": 25,
+        "nav": 30,
+        "tooltip": 40,
+        "modal": 50
+      }
+    },
+    "density_modes": {
+      "COMPACT": {
+        "row_height_px": 36,
+        "card_pad_px": 12,
+        "gap_px": 12,
+        "body_px": 13,
+        "control_height_px": 32
+      },
+      "STANDARD": {
+        "row_height_px": 44,
+        "card_pad_px": 16,
+        "gap_px": 16,
+        "body_px": 14,
+        "control_height_px": 36
+      },
+      "SPACIOUS": {
+        "row_height_px": 52,
+        "card_pad_px": 24,
+        "gap_px": 24,
+        "body_px": 15,
+        "control_height_px": 40
+      }
+    },
+    "data_table": {
+      "header_bg": "#F1F5F9",
+      "header_text": "#334155",
+      "header_height_px": 40,
+      "row_border": "#E2E8F0",
+      "hover_bg": "#F8FAFC",
+      "numeric_align": "right",
+      "numeric_font_variant": "tabular-nums",
+      "pinned_shadow": "0 0 10px rgba(15, 23, 42, 0.08)"
+    },
+    "elevation": {
+      "flat": "none",
+      "raised": "0 2px 8px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04)",
+      "overlay": "0 12px 32px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06)",
+      "backdrop_blur_max_px": 12,
+      "forbid_blur_in_dense_tables": true
+    },
+    "states": {
+      "skeleton": {
+        "base": "#E2E8F0",
+        "highlight": "#F1F5F9"
+      },
+      "true_empty": {
+        "fg": "#475569",
+        "bg": "#F8FAFC"
+      },
+      "lazy_unloaded": {
+        "forbids_empty_copy": true,
+        "fallback": "skeleton"
+      },
+      "error": {
+        "fg": "#991B1B",
+        "bg": "#FEF2F2",
+        "border": "#FECACA"
+      },
+      "permission_blocked": {
+        "fg": "#334155",
+        "bg": "#F1F5F9",
+        "border": "#CBD5E1"
+      },
+      "stale_data_badge": {
+        "fg": "#92400E",
+        "bg": "#FFFBEB",
+        "border": "#FDE68A"
+      }
     }
   },
   "verification_bindings": [
