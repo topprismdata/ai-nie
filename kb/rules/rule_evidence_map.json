@@ -18,14 +18,13 @@
       "LAW-FIORI-MSG-HANDLING",
       "LAW-SALESFORCE-KANBAN-TOAST"
     ],
-    "support_tier": "DIRECTLY_SUPPORTED"
+    "support_tier": "DERIVED_HEURISTIC"
   },
   "pie_many_categories_and_embellishment_forbidden": {
     "law_ids": [
-      "EMP-BATEMAN-2010-EMBELLISHMENT",
       "EMP-HEER-BOSTOCK-2010-PERCEPTION"
     ],
-    "support_tier": "DIRECTLY_SUPPORTED"
+    "support_tier": "DERIVED_HEURISTIC"
   },
   "pending_transaction_forbids_confirmation_page": {
     "law_ids": [
@@ -116,13 +115,6 @@
       "LAW-FIORI-SEMANTIC-COLORS",
       "LAW-FIORI-KPI-SMARTBUSINESS",
       "LAW-TABLEAU-2024-DASH-BP"
-    ],
-    "support_tier": "DERIVED_HEURISTIC"
-  },
-  "audience_scope_unknown_material_clarify": {
-    "law_ids": [
-      "EMP-SARIKAYA-2019-DASHBOARDS",
-      "EMP-BANSAL-2021-COMPLEMENTARY"
     ],
     "support_tier": "DERIVED_HEURISTIC"
   },

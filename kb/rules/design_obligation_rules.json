@@ -1,11 +1,12 @@
 {
- "rule_version": "2.3.0",
+ "rule_version": "2.3.1",
  "semantics": "Obligations fire on BUSINESS-OPERATION NATURE (facts + context tags), never on governance action label alone. Each obligation carries applicability (APPLICABLE/NOT_APPLICABLE+reason/UNKNOWN) SEPARATE from verification (VERIFIED_STATIC_SPEC/RUNTIME_UI/BACKEND_INTEGRATION/HUMAN_OUTCOME/FAILED/UNVERIFIED). O_total = O_baseline(platform norms, not per-task enumerated) ∪ O_task. PROCEED with empty O_task is a DIAGNOSTIC SIGNAL (explain why empty; complexity may trigger human review), not an automatic failure.",
  "support_tiers": {
   "NORMATIVE_REQUIREMENT": "standard/spec mandate",
   "RESEARCH_SUPPORTED": "direct experimental finding",
   "ENGINEERING_DERIVED": "derived from literature, not directly tested",
-  "UNVALIDATED_HYPOTHESIS": "conjecture"
+  "UNVALIDATED_HYPOTHESIS": "conjecture",
+  "ENGINEERING_PROXY": "heuristic proxy not directly empirically calibrated to target domain"
  },
  "rules": [
   {
@@ -1000,17 +1001,15 @@
    "gate_class": "COMPILE_TIME_MUST",
    "gate_ids": [
     "ATTN-M01-CHANNEL-DISJOINT",
-    "ATTN-M02-CATEGORICAL-BUDGET",
     "ATTN-M03-CONTRAST-FLOOR",
-    "ATTN-M07-SALIENCE-BUDGET"
+    "ATTN-M11-QUANTITATIVE-ENCODING"
    ],
    "runtime_probes": [
     "attn.channel_disjoint",
-    "attn.categorical_budget",
     "attn.contrast_floor",
-    "attn.salience_budget"
+    "attn.quantitative_encoding"
    ],
-   "threshold_provenance": "WCAG 阈值为规范硬值；6 色上限/0.18 色距/15% 面积预算为工程启发值，未实证标定"
+   "threshold_provenance": "WCAG 阈值为规范硬值；色距与图表编码规则由 ainie_attn_gate.py 执行，已降级项（M02/M07）归入 OBL-UIV-L2-ATTN-TUNE"
   },
   {
    "rule_id": "OBL-UIV-L1-TYPE",
@@ -1148,7 +1147,9 @@
    "target_ids": [
     "ATTN-S01-READING-MEASURE",
     "ATTN-S02-SECONDARY-WEIGHT",
-    "ATTN-S04-CHUNK-CARDINALITY"
+    "ATTN-S04-CHUNK-CARDINALITY",
+    "ATTN-S06-CATEGORICAL-BUDGET",
+    "ATTN-S07-SALIENCE-BUDGET"
    ],
    "law_refs": [
     "EMP-ROSENHOLTZ-2007-CLUTTER",
@@ -1262,6 +1263,32 @@
    ],
    "ontology_refs": [
     "DR-B2B-DATA-HONESTY"
+   ]
+  },
+  {
+   "rule_id": "OBL-FRM-UNDO-01",
+   "capability": "CAP-FRM-002",
+   "necessity": "SHOULD",
+   "phase": "AT_ACTION",
+   "scope": "FORM_UI",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "task explicitly exposes reversible user mutations where Undo beats confirmation modal",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "reversible_actions"
+    ],
+    "facts_in": {
+     "reversibility": [
+      "REVERSIBLE"
+     ]
+    }
+   },
+   "not_applicable_when": "irreversible high-stakes actions or read-only views",
+   "law_refs": [
+    "LAW-COOPER-UNDO-VS-CONFIRM"
    ]
   }
  ],
