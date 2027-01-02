@@ -8,7 +8,7 @@
   var VALID_MODES = {
     FULL_COLLAPSIBLE: true,
     FULL_FIXED: true,
-    EMBEDDED_PORTAL: true,
+    EMBEDDED_IN_PORTAL: true,
     STANDALONE_WALL: true
   };
   var VALID_DENSITIES = {
@@ -72,7 +72,7 @@
       return _state.collapsed ? _state.budget.sidebar_collapsed_px : _state.budget.sidebar_expanded_px;
     }
     if (m === "FULL_FIXED") return _state.budget.sidebar_fixed_px;
-    if (m === "EMBEDDED_PORTAL") return _state.host_sidebar_px;
+    if (m === "EMBEDDED_IN_PORTAL") return _state.host_sidebar_px;
     return 0;
   }
 
@@ -254,7 +254,9 @@
     var brand = el("div", "ainie-shell-brand");
     brand.appendChild(el("span", "ainie-shell-title", sc.brand_title || cfg.title || "AI-NIE"));
 
-    var rawBc = Array.isArray(sc.breadcrumb) ? sc.breadcrumb : [];
+    var rawBc = Array.isArray(sc.breadcrumb) && sc.breadcrumb.length > 0
+      ? sc.breadcrumb
+      : (Array.isArray(sc.active_nav_path) ? sc.active_nav_path : []);
     var bcItems = rawBc.filter(function (x) { return x !== null && x !== undefined && String(x).trim() !== ""; });
     if (bcItems.length > 0) {
       var bcNav = el("nav", "ainie-shell-breadcrumb");

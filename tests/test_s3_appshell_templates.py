@@ -477,7 +477,7 @@ const rNeg = eNeg.win.AINIE_AppShell.mount({
 const bNeg = eNeg.win.AINIE_AppShell.checkWidthBudget(1000);
 const eBadDrawer = makeEnv(1440);
 eBadDrawer.win.AINIE_AppShell.mount({
-  app_shell_contract: { shell_mode: 'EMBEDDED_PORTAL', host_sidebar_px: -1000, persistent_right_drawer_px: 'bad' },
+  app_shell_contract: { shell_mode: 'EMBEDDED_IN_PORTAL', host_sidebar_px: -1000, persistent_right_drawer_px: 'bad' },
 });
 const bBadDrawer = eBadDrawer.win.AINIE_AppShell.checkWidthBudget(1440);
 
@@ -504,10 +504,10 @@ eFixed.win.AINIE_AppShell.mount({
 const fixedCollapseRet = eFixed.win.AINIE_AppShell.setCollapsed(true);
 const bFixed = eFixed.win.AINIE_AppShell.checkWidthBudget(1440);
 
-// 7. EMBEDDED_PORTAL accounts for host_sidebar_px
+// 7. EMBEDDED_IN_PORTAL accounts for host_sidebar_px
 const eEmb = makeEnv(1366);
 eEmb.win.AINIE_AppShell.mount({
-  app_shell_contract: { shell_mode: 'EMBEDDED_PORTAL', host_sidebar_px: 200, persistent_right_drawer_px: 332 },
+  app_shell_contract: { shell_mode: 'EMBEDDED_IN_PORTAL', host_sidebar_px: 200, persistent_right_drawer_px: 332 },
 });
 const bEmb = eEmb.win.AINIE_AppShell.checkWidthBudget(1366);
 
@@ -629,7 +629,7 @@ console.log(JSON.stringify({
         self.assertEqual(res["b1280"]["canvas_px"], 740)
         self.assertFalse(res["b1280Collapsed"]["ok"])
         self.assertEqual(res["b1280Collapsed"]["canvas_px"], 892)
-        # FULL_FIXED / EMBEDDED_PORTAL / STANDALONE_WALL
+        # FULL_FIXED / EMBEDDED_IN_PORTAL / STANDALONE_WALL
         self.assertTrue(res["hasFixedAside"])
         self.assertFalse(res["hasFixedToggle"])
         self.assertFalse(res["fixedCollapseRet"])
