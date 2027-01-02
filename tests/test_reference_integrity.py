@@ -311,6 +311,28 @@ class TestPRBEvidenceAndRuleIntegrity(unittest.TestCase):
         ob_rev = kb.compute_design_obligations("支持撤销操作的可逆操作表单", rev_doc)
         self.assertIn("CAP-FRM-002", {o["capability_id"] for o in ob_rev["required_capabilities"]})
 
+        # PR-3 layout-diff / partial-freshness / view-parsimony precision & negation guards
+        pos_diff, _ = kb.derive_context_tags("本次做首页布局改版前后对照，用 LayoutDiff 输出差异", {"facts": {"reversibility": "REVERSIBLE"}})
+        self.assertIn("layout_redesign_diff", pos_diff)
+        pos_fresh, _ = kb.derive_context_tags("当前月度未出完，属于部分出数场景，需区分完整期快照", {"facts": {"reversibility": "REVERSIBLE"}})
+        self.assertIn("partial_data_freshness", pos_fresh)
+        pos_pars, _ = kb.derive_context_tags("开展看板瘦身与视图精简评审", {"facts": {"reversibility": "REVERSIBLE"}})
+        self.assertIn("view_parsimony_audit", pos_pars)
+
+        neg_cases = [
+            ("修复登录页按钮错别字，不是布局改版", "layout_redesign_diff"),
+            ("禁止做布局改版，只调整文案颜色", "layout_redesign_diff"),
+            ("监测用户注意力变化曲线的医疗设备报警日志", "layout_redesign_diff"),
+            ("Review the css layout difference between Chrome and Safari", "layout_redesign_diff"),
+            ("导出 CSV 时某列部分为空值，请保留空字符串不要填 0", "partial_data_freshness"),
+            ("后端定时任务分批刷新 Redis 缓存，不涉及前端界面", "partial_data_freshness"),
+            ("商品详情页卡片过多导致手机端滚动条很长", "view_parsimony_audit"),
+            ("把审批按钮和审核证据放在同屏视图里", "view_parsimony_audit"),
+        ]
+        for text, tag in neg_cases:
+            got_tags, _ = kb.derive_context_tags(text, {"facts": {"reversibility": "REVERSIBLE"}})
+            self.assertNotIn(tag, got_tags, f"false positive {tag} on: {text}")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -161,7 +161,7 @@ MUST_GATES: list[dict[str, Any]] = [
         "title_zh": "键盘焦点可见且对比达标",
         "rule_zh": "焦点指示器宽度 ≥2px 且与相邻背景对比 ≥3:1；不得 outline:none 而无替代指示。",
         "law_refs": ["LAW-WCAG22-2023-TARGET-REDUNDANT"],
-        "law_rationale": "WCAG 2.4.7/2.4.11 焦点可见与外观要求，规范硬约束。",
+        "law_rationale": "基础焦点可见性与不被遮挡源自 WCAG 2.4.7 / 2.4.11 (AA；注意所挂 LAW-WCAG22-2023-TARGET-REDUNDANT 记录目前仅覆盖 2.4.11/2.5.8/3.3.7)。≥2 CSS px 外框面积且聚焦/未聚焦对比 ≥3:1 对应 SC 2.4.13 (AAA)，由本项目按工程硬约束采纳。",
         "runtime_probe": "attn.focus_visible",
         "support_tier": "NORMATIVE_REQUIREMENT",
         "authorization": "NORMATIVE_STANDARD",

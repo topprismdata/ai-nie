@@ -67,7 +67,7 @@
     {"id": "EV-MONMONIER-BOOK", "type": "EvidenceSource", "label": "Monmonier, How to Lie with Maps", "doi": null, "evidence_class": "FOUNDATIONAL_TEXT_NO_DOI", "summary": "经典制图学专著：论证原始计数填色图伪装人口图与分档断点操纵效应。"},
     {"id": "EV-MACEACHREN-1995", "type": "EvidenceSource", "label": "MacEachren, How Maps Work (1995)", "doi": null, "evidence_class": "FOUNDATIONAL_TEXT_NO_DOI", "summary": "扩展 Bertin 视觉变量，引入透明度（transparency）与清晰度（crispness）表达不确定性。"},
     {"id": "EV-SILVERMAN-1986", "type": "EvidenceSource", "label": "Silverman, Density Estimation (1986)", "doi": null, "evidence_class": "FOUNDATIONAL_TEXT_NO_DOI", "summary": "核密度估计（KDE）与带宽 h 选择奠基专著。"},
-    {"id": "EV-WCAG-22", "type": "EvidenceSource", "label": "W3C WCAG 2.2 (2023/2024)", "doi": null, "evidence_class": "NORMATIVE_STANDARD", "summary": "SC 1.4.3 文本对比度 ≥4.5:1 / 大字 ≥3:1；SC 1.4.11 非文本图形对比度 ≥3:1。"},
+    {"id": "EV-WCAG-22", "type": "EvidenceSource", "label": "W3C WCAG 2.2 (2023/2024)", "doi": null, "evidence_class": "NORMATIVE_STANDARD", "summary": "SC 1.4.1 非纯色唯一编码 (A)；SC 1.4.3 文本对比度 ≥4.5:1 / 大字 ≥3:1 (AA)；SC 1.4.11 非文本图形对比度 ≥3:1 (AA)；SC 2.4.7 焦点可见 (AA)；SC 2.4.11 焦点不被遮挡 (AA)；SC 2.4.13 焦点外观 ≥2 CSS px 外框面积且聚焦/未聚焦对比 ≥3:1 (AAA)。"},
 
     {"id": "DM-DELTA-E00", "type": "DiagnosticMetric", "label": "CIEDE2000 色差 ΔE00", "summary": "计算相邻色阶差、色盲模拟差、以及数据填充 vs 底图海洋/陆地色差。"},
     {"id": "DM-DL-UNIFORM", "type": "DiagnosticMetric", "label": "明度单调性与 ΔL* 均匀比", "summary": "检查 L* 是否严格单调及 max(|ΔL*|) / min(|ΔL*|) 是否 ≤ 1.5。"},
