@@ -1,0 +1,77 @@
+{
+  "theme_id": "AINIE-THEME-JINGPAI-V1",
+  "version": "1.0.0",
+  "company_adapter_ref": "AINIE-ADAPTER-JINGPAI-V1",
+  "color_kb_ref": "AINIE-KB-COLOR-V1",
+  "selected_option": "vi_herbal_amber (user approved 2027-01-02)",
+  "source_url": "https://www.jingpai.com/",
+  "extracted_official_colors": {
+    "brand_seal_red": "#A8182C",
+    "brand_tint_blush": "#F4E3E5",
+    "herbal_green": "#056A54",
+    "health_green_dom": "#0E7155",
+    "amber_orange_raw": "#F08C2C",
+    "charcoal_text": "#333333",
+    "border_light": "#EDEDED",
+    "border_control": "#C7C7C7",
+    "note": "amber_orange_raw #F08C2C fails white-text contrast (2.47:1); darkened to #824510 for accessible data end-stop."
+  },
+  "ui_chrome_tokens": {
+    "page_bg": "#FFFFFF",
+    "surface": "#FFFFFF",
+    "subtle_bg": "#FAF9F7",
+    "basemap_neutral": "#E8E6E3",
+    "border_default": "#EDEDED",
+    "border_control": "#C7C7C7",
+    "text_primary": "#333333",
+    "text_secondary": "#666666",
+    "brand_accent": "#A8182C",
+    "brand_accent_tint": "#F4E3E5",
+    "brand_area_budget_pct_max": 5
+  },
+  "diverging_data_scale": {
+    "role": "Performance / ratio vs national mean (herbal green = above mean, deep amber liquor = below mean)",
+    "stops": [
+      "#056A54",
+      "#8AC4B4",
+      "#F4F2EC",
+      "#E0B483",
+      "#824510"
+    ],
+    "adaptive_labels": [
+      "#FFFFFF",
+      "#0F172A",
+      "#0F172A",
+      "#0F172A",
+      "#FFFFFF"
+    ],
+    "bar_safe_stops": [
+      "#056A54",
+      "#2E846E",
+      "#64748B",
+      "#9F6526",
+      "#824510"
+    ],
+    "verified_metrics": {
+      "min_wcag_label": 6.57,
+      "min_abs_apca_lc": 64.4,
+      "min_bar_wcag_on_F1F5F9": 4.13,
+      "cvd_deutan_c0_c4_dE00": 19.6,
+      "cvd_protan_c0_c4_dE00": 16.19,
+      "brand_red_vs_risk_end_dE00": 20.95
+    }
+  },
+  "mandatory_non_color_redundancy": {
+    "standard": "WCAG 2.2 SC 1.4.1 (Use of Color)",
+    "reason": "Option 2 herbal green vs deep amber has weaker simulated red-green separation (D=19.6 / P=16.2); non-color cues are REQUIRED, not optional.",
+    "direction_markers": {
+      "above_mean": "▲ +",
+      "at_mean": "— 0",
+      "below_mean": "▼ -"
+    },
+    "missing_or_partial_period": "diagonal hatch pattern + dashed #666666 border + explicit legend entry (never reuse midpoint #F4F2EC)",
+    "legend_polarity_text_required": true
+  },
+  "categorical_fallback_ref": "IBM Carbon 14-color (first 8, DTCG 2025.10: 8/8 >=3:1 on white, D=9.9/P=7.6/T=10.6)",
+  "sequential_fallback_ref": "sequential_warm_uniform (#FEEAAD -> #7C060C, magnitude/density only)"
+}

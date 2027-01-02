@@ -1,0 +1,2410 @@
+{
+  "kb_id": "AINIE-KB-COLOR-V1",
+  "version": "1.1.0",
+  "created_at": "2027-01-02",
+  "changelog_from_v1_0": [
+    "Round 1 数学核验：修正 c_asym 为 max(|C0-C4|, |C1-C3|)（旧版漏算 C1/C3 差值，Step 2 当前实际 0.042 而非 0.028，PuOr-5 实际 0.073 而非 0.039）；全部指标通过 Sharma 2005 6/6 CIEDE2000 (+0.0000)、Myndex/apca-w3.js 实跑 (0.0)、Ottosson 2021-01-25 18/18 Oklab 系数、Machado 2009 行和 (1.000000) 交叉核验。",
+    "Round 2 链接与论断核验：修正 colorjs/colorjs.io(404)→color-js/color.js、Evercoder/culori(301)→danburzo/culori、personal.sron.nl(000)→sronpersonalpages.nl(200)；补充 GitHub API 实查 license 与 pushed_at；收紧 Bartram 2017 / Schloss 2019 论断边界。",
+    "Round 3 补盲：新增 APCA Lc 字号阈值阶梯；新增 CandA2 / CandB2 (L=0.78) 真正达标 APCA Lc≥62.6 + WCAG AAA 的标签安全候选；新增暗色模式、缺失/部分周期 hatch、中国大陆极性文化、投影仪退化、分箱锚点、Focus Ring 规范。",
+    "Round 4 看板修复：全面适配 Orca 深色/浅色双主题（消除硬编码亮底色）；升级 WAI-ARIA role=tablist/tab/tabpanel 与方向键导航；CVD 模拟态明确标注“原Lc”。"
+  ],
+  "review_meta": {
+    "status": "SELF_REVIEWED_5_ROUNDS_OUT_OF_REPO",
+    "review_label": "[LLM_SELF_REVIEW / SAME_SESSION / NON_EXPERT]",
+    "crossref_verified_count": 12,
+    "primary_web_no_doi_count": 4,
+    "github_frameworks_count": 12,
+    "math_verification": {
+      "ciede2000_sharma_table1": "6/6 exact match (±0.0000, incl. hue wrap)",
+      "apca_w3_0_0_98g_4g": "exact match against Myndex/apca-w3.js (raw GitHub source)",
+      "oklab_ottosson_2021_01_25": "18/18 coefficients verified (#000=0,0,0; #FFF=1,0,0; #00F=0.452,0.313,264.1)",
+      "machado_2009_row_sums": "all 3 CVD matrices sum to 1.000000 ±1e-6 (white preserved)"
+    }
+  },
+  "apca_readability_tiers": [
+    {
+      "tier": "Lc ≥ 90",
+      "use": "首选正文阅读（14px+ 常规字重）",
+      "example": "#0F172A on #FFFFFF = 104.6"
+    },
+    {
+      "tier": "Lc ≥ 75",
+      "use": "流畅正文 / 密集表格数据（12px–16px）",
+      "example": "#FFFFFF on #114C8F = -93.5"
+    },
+    {
+      "tier": "Lc ≥ 60",
+      "use": "最低内容文字线（16px 常规 / 14px 粗体 / 带衬底小标）",
+      "example": "CandA2/B2 C1/C3 = 62.6–63.9 ✅"
+    },
+    {
+      "tier": "Lc 45–59",
+      "use": "仅限大号粗体 / 标题 / 图形块；10–12px 常规细字偏紧",
+      "example": "CandA/B L0.70 C1/C3 = 49.3–51.4 ⚠️"
+    },
+    {
+      "tier": "Lc < 45",
+      "use": "不适合作为任何承载信息的文字对比",
+      "example": "Step 2 当前 C3 = 44.5 ❌"
+    }
+  ],
+  "b2b_extended_rules": {
+    "dark_mode_polarity": "暗色背景下 Schloss 2019 的 dark-is-more 偏误与透明度会交互变化；严禁直接把亮色高饱和红/蓝贴在纯黑 #000000 上（会产生晕光 halation），应改用深石板底 #0F172A/#1E293B、适度降饱和，并独立重测 APCA 负极性值。",
+    "missing_partial_data": "缺失值/无数据/部分周期（如 2027-01 未完整月）绝不能使用发散中点色（#EEF0F2），须使用斜线纹 hatch + 虚线边框 + 独立图例项。",
+    "cultural_polarity_china": "中国大陆存在金融“红涨绿跌”与运营风控“红险蓝稳”两套直觉；任何发散色阶必须在图例首行用文字显式写明极性（如“蓝色=高于全国均值 · 红色=低于全国均值”），符合 WCAG 2.2 SC 1.4.1（不单靠颜色传义）。",
+    "projector_grayscale_degradation": "会议室投影仪与黑白打印会压缩高亮浅色差；关键结论不可只靠 C1↔C2 浅色差区分，须配合文字数值、排序位置或图标。",
+    "binning_and_midpoint": "发散色阶建议 k=5 或 k=7 奇档分箱并强制以 0 或业务基准均值锚定中心档；禁止对发散指标直接用等频 Quantile 把正数染成红色。",
+    "focus_and_states": "交互控件 Focus Ring 须满足 WCAG 2.2 SC 2.4.11（≥3:1 可见不被遮挡）；Success/Warning/Error 四态必须搭配图标+文案双重编码（SC 1.4.1）。"
+  },
+  "evidence_sources": [
+    {
+      "evidence_class": "VERIFIED_DOI",
+      "doi": "10.1179/000870403235002042",
+      "url": "https://doi.org/10.1179/000870403235002042",
+      "year_crossref": 2003,
+      "authors": [
+        "Harrower",
+        "Brewer"
+      ],
+      "title": "ColorBrewer.org: An Online Tool for Selecting Colour Schemes for Maps",
+      "venue": "The Cartographic Journal",
+      "topic": "MAP_TAXONOMY",
+      "takeaway_zh": "确立 Sequential / Diverging / Qualitative 三分法；发散色阶须用中性浅色锚定中心值，避免红绿发散。"
+    },
+    {
+      "evidence_class": "VERIFIED_DOI",
+      "doi": "10.1371/journal.pone.0199239",
+      "url": "https://doi.org/10.1371/journal.pone.0199239",
+      "year_crossref": 2018,
+      "authors": [
+        "Nuñez",
+        "Anderton",
+        "Renslow"
+      ],
+      "title": "Optimizing colormaps with consideration for color vision deficiency to enable accurate interpretation of scientific data",
+      "venue": "PLOS ONE",
+      "topic": "CVD_OPT",
+      "takeaway_zh": "cividis 通过数学优化在正常与红绿盲视觉下保持亮度单调与感知线性。"
+    },
+    {
+      "evidence_class": "VERIFIED_DOI",
+      "doi": "10.1109/TVCG.2009.113",
+      "url": "https://doi.org/10.1109/TVCG.2009.113",
+      "year_crossref": 2009,
+      "authors": [
+        "Machado",
+        "Oliveira",
+        "Fernandes"
+      ],
+      "title": "A Physiologically-based Model for Simulation of Color Vision Deficiency",
+      "venue": "IEEE Transactions on Visualization and Computer Graphics",
+      "topic": "CVD_MODEL",
+      "takeaway_zh": "生理学 CVD 模拟标准矩阵（deutan/protan/tritan），本知识库所有色盲模拟与 ΔE00 指标均基于此模型 severity=1.0。"
+    },
+    {
+      "evidence_class": "VERIFIED_DOI",
+      "doi": "10.1145/3025453.3026041",
+      "url": "https://doi.org/10.1145/3025453.3026041",
+      "year_crossref": 2017,
+      "authors": [
+        "Bartram",
+        "Patra",
+        "Stone"
+      ],
+      "title": "Affective Color in Visualization",
+      "venue": "Proceedings of the 2017 CHI Conference on Human Factors in Computing Systems",
+      "topic": "AFFECTIVE",
+      "takeaway_zh": "实证归纳 calm/exciting/trustworthy/disturbing 等情感色板轮廓；“蓝=稳健、红=待查”是受其启发的冷暖语义工程约定（非论文直接结论）。"
+    },
+    {
+      "evidence_class": "VERIFIED_DOI",
+      "doi": "10.1186/s41235-018-0090-y",
+      "url": "https://doi.org/10.1186/s41235-018-0090-y",
+      "year_crossref": 2018,
+      "authors": [
+        "Schloss",
+        "Lessard",
+        "Walmsley",
+        "Foley"
+      ],
+      "title": "Color inference in visual communication: the meaning of colors in recycling",
+      "venue": "Cognitive Research: Principles and Implications",
+      "topic": "COLOR_INFERENCE",
+      "takeaway_zh": "用户会主动推理“颜色→概念”对应关系（color inference），色阶极性与图例顺序应符合心理预期且跨页一致。"
+    },
+    {
+      "evidence_class": "VERIFIED_DOI",
+      "doi": "10.1109/TVCG.2018.2865147",
+      "url": "https://doi.org/10.1109/TVCG.2018.2865147",
+      "year_crossref": 2019,
+      "authors": [
+        "Schloss",
+        "Gramazio",
+        "Silverman",
+        "Parker"
+      ],
+      "title": "Mapping Color to Meaning in Colormap Data Visualizations",
+      "venue": "IEEE Transactions on Visualization and Computer Graphics",
+      "topic": "DARK_IS_MORE",
+      "takeaway_zh": "证实“dark-is-more”偏误随背景极性（浅底 vs 暗底）与透明度变化而改变；发散色阶须两端等亮对称并在暗色模式下重审极性。"
+    },
+    {
+      "evidence_class": "VERIFIED_DOI",
+      "doi": "10.1038/s41467-020-19160-7",
+      "url": "https://doi.org/10.1038/s41467-020-19160-7",
+      "year_crossref": 2020,
+      "authors": [
+        "Crameri",
+        "Shephard",
+        "Heron"
+      ],
+      "title": "The misuse of colour in science communication",
+      "venue": "Nature Communications",
+      "topic": "ANTI_RAINBOW",
+      "takeaway_zh": "系统批判 jet/彩虹色阶与红绿混用；推荐感知均匀、色盲安全的科学色阶（cmcrameri 体系）。"
+    },
+    {
+      "evidence_class": "VERIFIED_DOI",
+      "doi": "10.1109/TVCG.2017.2744359",
+      "url": "https://doi.org/10.1109/TVCG.2017.2744359",
+      "year_crossref": 2018,
+      "authors": [
+        "Szafir"
+      ],
+      "title": "Modeling Color Difference for Visualization Design",
+      "venue": "IEEE Transactions on Visualization and Computer Graphics",
+      "topic": "MARK_SIZE",
+      "takeaway_zh": "建立可视化标记尺寸→色差可辨度模型：细条/小点所需的色差与对比度显著高于大面积多边形。"
+    },
+    {
+      "evidence_class": "VERIFIED_DOI",
+      "doi": "10.1109/TVCG.2016.2598918",
+      "url": "https://doi.org/10.1109/TVCG.2016.2598918",
+      "year_crossref": 2017,
+      "authors": [
+        "Gramazio",
+        "Laidlaw",
+        "Schloss"
+      ],
+      "title": "Colorgorical: Creating discriminable and preferable color palettes for information visualization",
+      "venue": "IEEE Transactions on Visualization and Computer Graphics",
+      "topic": "CATEGORICAL",
+      "takeaway_zh": "Colorgorical 将感知区分度、色名差异与审美偏好联合优化，用于生成高质量分类色板。"
+    },
+    {
+      "evidence_class": "VERIFIED_DOI",
+      "doi": "10.2352/cic.2014.22.1.art00045",
+      "url": "https://doi.org/10.2352/cic.2014.22.1.art00045",
+      "year_crossref": 2014,
+      "authors": [
+        "Stone",
+        "Szafir",
+        "Setlur"
+      ],
+      "title": "An Engineering Model for Color Difference as a Function of Size",
+      "venue": "Color and Imaging Conference",
+      "topic": "MARK_SIZE",
+      "takeaway_zh": "量化标记尺寸与最小可觉色差关系——直接为本项目 6px 排行条 bar_safe_stops（加深提对比）提供理论依据。"
+    },
+    {
+      "evidence_class": "VERIFIED_DOI",
+      "doi": "10.1109/6.736450",
+      "url": "https://doi.org/10.1109/6.736450",
+      "year_crossref": 1998,
+      "authors": [
+        "Rogowitz",
+        "Treinish"
+      ],
+      "title": "Data visualization: the end of the rainbow",
+      "venue": "IEEE Spectrum",
+      "topic": "ANTI_RAINBOW",
+      "takeaway_zh": "经典奠基论文：彩虹色阶会制造虚假边界并破坏数量顺序感知。"
+    },
+    {
+      "evidence_class": "VERIFIED_DOI",
+      "doi": "10.1002/col.20070",
+      "url": "https://doi.org/10.1002/col.20070",
+      "year_crossref": 2004,
+      "authors": [
+        "Sharma",
+        "Wu",
+        "Dalal"
+      ],
+      "title": "The CIEDE2000 color-difference formula: Implementation notes, supplementary test data, and mathematical observations",
+      "venue": "Color Research & Application",
+      "topic": "DELTA_E",
+      "takeaway_zh": "CIEDE2000 (ΔE00) 工业色差标准，修正了 CIE76 在蓝区与中性灰附近的严重扭曲。（Crossref 线上年 2004；印刷刊期 2005 Vol.30 No.1）",
+      "print_year_note": "2005 (Vol. 30, No. 1)"
+    },
+    {
+      "evidence_class": "PRIMARY_WEB_NO_DOI",
+      "doi": null,
+      "url": "https://bottosson.github.io/posts/oklab/",
+      "year_crossref": 2020,
+      "authors": [
+        "Ottosson"
+      ],
+      "title": "A perceptual color space for image processing (Oklab / OKLCH)",
+      "venue": "Technical Note (Web)",
+      "topic": "COLOR_SPACE",
+      "takeaway_zh": "Oklab/OKLCH 解决了 HSL 亮度失真与 Lab 蓝区色相漂移问题，是构造等亮等彩发散色阶与 UI 阶梯的现代首选。",
+      "http_verified": "200"
+    },
+    {
+      "evidence_class": "PRIMARY_WEB_NO_DOI",
+      "doi": null,
+      "url": "https://jfly.uni-koeln.de/color/",
+      "year_crossref": 2008,
+      "authors": [
+        "Okabe",
+        "Ito"
+      ],
+      "title": "Color Universal Design (CUD) — How to make figures and presentations that are friendly to Colorblind people",
+      "venue": "Technical Guide (University of Tokyo)",
+      "topic": "CATEGORICAL_CVD",
+      "takeaway_zh": "经典 8 色无障碍分类色板；实测在红绿盲下最小两两 ΔE00 为 11.52/12.26（旧版 UI-BASE-SPEC 仅 2.90/3.92）。",
+      "http_verified": "200"
+    },
+    {
+      "evidence_class": "PRIMARY_WEB_NO_DOI",
+      "doi": null,
+      "url": "https://sronpersonalpages.nl/~pault/",
+      "year_crossref": 2021,
+      "authors": [
+        "Tol"
+      ],
+      "title": "Colour Schemes (SRON Technical Note: BuRd, Bright, Muted, High-contrast)",
+      "venue": "SRON Netherlands Institute for Space Research",
+      "topic": "MAP_PALETTE",
+      "takeaway_zh": "提供科学界广泛采用的色盲安全发散/顺序/分类色表（本库引入 BuRd-5 作为经典基准对照）。",
+      "http_verified": "200 (moved from personal.sron.nl which returned 000)"
+    },
+    {
+      "evidence_class": "PRIMARY_WEB_NO_DOI",
+      "doi": null,
+      "url": "https://bids.github.io/colormap/",
+      "year_crossref": 2015,
+      "authors": [
+        "Smith",
+        "van der Walt"
+      ],
+      "title": "viridis: A Better Default Colormap for Matplotlib",
+      "venue": "SciPy 2015 Conference Talk / Repository",
+      "topic": "SEQUENTIAL",
+      "takeaway_zh": "推动默认顺序色阶从 jet 转向感知均匀且灰度打印保序的现代标准。",
+      "http_verified": "200"
+    }
+  ],
+  "github_frameworks": [
+    {
+      "repo": "Myndex/apca-w3",
+      "url": "https://github.com/Myndex/apca-w3",
+      "category": "对比度引擎",
+      "space": "SAPC / Ys",
+      "cvd": false,
+      "role_zh": "WCAG 3 候选 APCA Lc 实现；补足 WCAG 2.2 在中灰/暖橙底上对小字可读性的盲区（如 C3 #D97745）。",
+      "license_github_api": "NOASSERTION (check repo LICENSE)",
+      "pushed_at": "2026-05-06"
+    },
+    {
+      "repo": "Myndex/SAPC-APCA",
+      "url": "https://github.com/Myndex/SAPC-APCA",
+      "category": "对比度算法规范",
+      "space": "APCA-W3 0.0.98G-4g",
+      "cvd": false,
+      "role_zh": "APCA 极性感知对比度参考规范（浅底深字为正、深底浅字为负）。",
+      "license_github_api": "NOASSERTION (check repo LICENSE)",
+      "pushed_at": "2026-07-25"
+    },
+    {
+      "repo": "adobe/leonardo",
+      "url": "https://github.com/adobe/leonardo",
+      "category": "对比度驱动色阶",
+      "space": "CAM02 / OKLCH / Lab",
+      "cvd": true,
+      "role_zh": "按目标对比度比率反向求解自适应色阶，适合多主题 B2B 系统与无障碍验收。",
+      "license_github_api": "Apache-2.0",
+      "pushed_at": "2026-07-08"
+    },
+    {
+      "repo": "radix-ui/colors",
+      "url": "https://github.com/radix-ui/colors",
+      "category": "UI 12 阶语义色板",
+      "space": "手工感知调校 sRGB/P3",
+      "cvd": false,
+      "role_zh": "1-2 背景 / 3-5 控件 / 6-8 边框 / 9-10 实色 / 11-12 文本，清晰隔离 UI 骨架与业务告警色。",
+      "license_github_api": "MIT",
+      "pushed_at": "2025-12-17"
+    },
+    {
+      "repo": "color-js/color.js",
+      "url": "https://github.com/color-js/color.js",
+      "category": "全功能色域引擎",
+      "space": "OKLCH / P3 / Lab / HCT",
+      "cvd": true,
+      "role_zh": "W3C CSS Color 4/5 编辑主导库；支持 ΔE2000、APCA、色域映射（gamut mapping）。",
+      "previous_wrong_ref": "colorjs/colorjs.io",
+      "license_github_api": "MIT",
+      "pushed_at": "2026-12-30"
+    },
+    {
+      "repo": "danburzo/culori",
+      "url": "https://github.com/danburzo/culori",
+      "category": "轻量色彩数学库",
+      "space": "OKLCH / Lab / sRGB",
+      "cvd": true,
+      "role_zh": "零依赖函数式色空间转换与插值库，适合前端浏览器端实时检查。",
+      "previous_wrong_ref": "Evercoder/culori",
+      "license_github_api": "MIT",
+      "pushed_at": "2026-12-31"
+    },
+    {
+      "repo": "facelessuser/coloraide",
+      "url": "https://github.com/facelessuser/coloraide",
+      "category": "Python 色彩科学库",
+      "space": "OKLCH / CAM16 / Lab",
+      "cvd": true,
+      "role_zh": "Python 端高精度色空间、ΔE2000、CVD 模拟与 sRGB 色域裁剪，适合 AI-NIE CLI 集成。",
+      "license_github_api": "MIT",
+      "pushed_at": "2027-01-02"
+    },
+    {
+      "repo": "d3/d3-scale-chromatic",
+      "url": "https://github.com/d3/d3-scale-chromatic",
+      "category": "可视化色阶集合",
+      "space": "ColorBrewer / viridis",
+      "cvd": false,
+      "role_zh": "前端图表标准色表源（RdBu、PuOr、Cividis 等）。",
+      "license_github_api": "NOASSERTION (ISC in package.json)",
+      "pushed_at": "2026-12-16"
+    },
+    {
+      "repo": "gka/chroma.js",
+      "url": "https://github.com/gka/chroma.js",
+      "category": "图表插值工具",
+      "space": "Lab / LCH / OKLCH",
+      "cvd": false,
+      "role_zh": "轻量生成等距多段插值与 Bezier 修正色阶（Map/Heatmap 常用）。",
+      "license_github_api": "NOASSERTION (check repo LICENSE)",
+      "pushed_at": "2026-12-29"
+    },
+    {
+      "repo": "material-foundation/material-color-utilities",
+      "url": "https://github.com/material-foundation/material-color-utilities",
+      "category": "动态品牌色系统",
+      "space": "HCT (CAM16+L*)",
+      "cvd": false,
+      "role_zh": "Google Material 3 色调系统，保证跨品牌换肤时亮度对比阶梯稳定。",
+      "license_github_api": "Apache-2.0",
+      "pushed_at": "2026-12-30"
+    },
+    {
+      "repo": "ant-design/ant-design",
+      "url": "https://github.com/ant-design/ant-design",
+      "category": "中后台设计系统",
+      "space": "HSV 算法梯度 (@ant-design/colors)",
+      "cvd": false,
+      "role_zh": "国内 B2B 中后台生态最广泛，注意其默认 seed 并非 OKLCH 等亮且需独立过 CVD 门禁。",
+      "license_github_api": "MIT",
+      "pushed_at": "2027-01-02"
+    },
+    {
+      "repo": "callumrollo/cmcrameri",
+      "url": "https://github.com/callumrollo/cmcrameri",
+      "category": "科学色表 Python 封装",
+      "space": "CAM02-UCS (Crameri 2020)",
+      "cvd": true,
+      "role_zh": "Crameri 2020 Nature Communications 科学色表封装，适合地图/密度热力图。",
+      "license_github_api": "NOASSERTION (check repo LICENSE)",
+      "pushed_at": "2026-12-07"
+    }
+  ],
+  "decision_matrix": [
+    {
+      "data_type": "绝对规模 / 密度（人口、销量、网点数）",
+      "mark_size": "大面积面域 (≥50px) / 核密度",
+      "scale_family": "Sequential 单向顺序色阶",
+      "recommended": "sequential_warm_uniform (#FEEAAD→#7C060C) 或 cividis",
+      "rationale": "遵循 dark-is-more 心理预期（Schloss 2019）；禁止把“更高比率/更健康”默认染深红。"
+    },
+    {
+      "data_type": "有均值/零点基准的比率或同比（渗透率、增长差）",
+      "mark_size": "大面积行政区地图 (≥50px)",
+      "scale_family": "Diverging 发散色阶（两端等亮对称）",
+      "recommended": "候选A OKLCH-Sym Blue-Crimson 或 候选B Blue-Rust（搭 #E2E8F0 灰底图）",
+      "rationale": "Harrower & Brewer 2003 + Schloss 2019：两端 OKLCH L/C 须对称，防止单侧饱和度虚高误导注意力。"
+    },
+    {
+      "data_type": "有均值/零点基准的比率或同比",
+      "mark_size": "细条/小点/徽标 (6–16px)",
+      "scale_family": "Diverging bar_safe_stops（光学加深）",
+      "recommended": "候选A/B 对应的 bar_safe_stops（浅轨 #F1F5F9 上 WCAG ≥4.33:1）",
+      "rationale": "Stone 2014 + Szafir 2018：小标记感知色差衰减，需比面域更深更高对比。"
+    },
+    {
+      "data_type": "无序分类（渠道、品牌、事业部、星期）",
+      "mark_size": "折线 / 散点 / 图例 (≤8 类)",
+      "scale_family": "Qualitative 分类色板（CVD 优化）",
+      "recommended": "Okabe-Ito 8色（需描边保护浅黄 #F0E442）或 Colorgorical",
+      "rationale": "严禁直接复用 UI-BASE-SPEC 旧分类色（红绿盲 ΔE00=2.90 碰撞）。"
+    },
+    {
+      "data_type": "B2B 框架骨架 / 导航 / 按钮 / 表格线",
+      "mark_size": "UI 控件与容器",
+      "scale_family": "Radix 风格 12 阶中性 Slate",
+      "recommended": "bg #F8FAFC / card #FFFFFF / border #64748B(强框) / primary #1E293B",
+      "rationale": "中性 UI 色与业务风险红 ΔE00>31，防止界面按钮抢占数据告警注意力。"
+    }
+  ],
+  "radix_12step_mapping": [
+    {
+      "step": "1-2",
+      "role": "画布 / 卡片浅底",
+      "hex_example": "#F8FAFC / #FFFFFF",
+      "note": "最弱视觉重量，承托数据层。"
+    },
+    {
+      "step": "3-5",
+      "role": "悬停 / 选中 / 浅轨道底",
+      "hex_example": "#F1F5F9 / #E2E8F0",
+      "note": "去饱和灰底图 #E2E8F0 与蓝阶 C1 拉开 ΔE00 ≥22.9。"
+    },
+    {
+      "step": "6-8",
+      "role": "装饰分割线 / 强控件边框",
+      "hex_example": "#E4E7EC / #64748B",
+      "note": "交互控件边框 C2 使用 #64748B（4.76:1 满足 SC 1.4.11）。"
+    },
+    {
+      "step": "9-10",
+      "role": "中性主操作按钮（UI 实色）",
+      "hex_example": "#1E293B / #0F172A",
+      "note": "与候选A/B 风险红 ΔE00 = 31.3–33.4，彻底正交不撞色。"
+    },
+    {
+      "step": "11-12",
+      "role": "辅助文本 / 主标题文本",
+      "hex_example": "#64748B / #0F172A",
+      "note": "全部 ≥4.76:1（avoid #767F91 仅 4.03:1）。"
+    }
+  ],
+  "palette_benchmarks": {
+    "diverging_map_stops": [
+      {
+        "id": "current",
+        "name": "Step2当前 · diverging_blue_crimson",
+        "stops": [
+          {
+            "stop": 0,
+            "hex": "#1E4E8C",
+            "label": "#FFFFFF",
+            "oklch": [
+              0.426,
+              0.115,
+              256.3
+            ],
+            "wcag": 8.32,
+            "apca_lc": -93.0,
+            "apca_alt_white": null,
+            "wcag_alt_white": null
+          },
+          {
+            "stop": 1,
+            "hex": "#6BA3D6",
+            "label": "#0F172A",
+            "oklch": [
+              0.697,
+              0.096,
+              247.1
+            ],
+            "wcag": 6.66,
+            "apca_lc": 50.6,
+            "apca_alt_white": -57.1,
+            "wcag_alt_white": 2.68
+          },
+          {
+            "stop": 2,
+            "hex": "#F1F3F5",
+            "label": "#0F172A",
+            "oklch": [
+              0.963,
+              0.003,
+              247.9
+            ],
+            "wcag": 16.05,
+            "apca_lc": 97.3,
+            "apca_alt_white": 0.0,
+            "wcag_alt_white": 1.11
+          },
+          {
+            "stop": 3,
+            "hex": "#D97745",
+            "label": "#0F172A",
+            "oklch": [
+              0.67,
+              0.138,
+              46.3
+            ],
+            "wcag": 5.67,
+            "apca_lc": 44.5,
+            "apca_alt_white": -63.5,
+            "wcag_alt_white": 3.15
+          },
+          {
+            "stop": 4,
+            "hex": "#8B1E2D",
+            "label": "#FFFFFF",
+            "oklch": [
+              0.422,
+              0.143,
+              18.8
+            ],
+            "wcag": 9.05,
+            "apca_lc": -94.0,
+            "apca_alt_white": null,
+            "wcag_alt_white": null
+          }
+        ],
+        "adj_dE00": [
+          32.43,
+          27.46,
+          36.34,
+          32.63
+        ],
+        "min_wcag": 5.67,
+        "min_abs_apca": 44.5,
+        "l_asym": 0.004,
+        "l_inner_asym": 0.027,
+        "c_outer_asym": 0.028,
+        "c_inner_asym": 0.042,
+        "c_asym": 0.042,
+        "c1_vs_gray_basemap_E2E8F0": 24.09,
+        "c1_vs_ocean_ACCCFB": 13.03,
+        "cvd": {
+          "deutan": {
+            "min_adj": 28.97,
+            "c0_c4": 41.45
+          },
+          "protan": {
+            "min_adj": 25.55,
+            "c0_c4": 30.74
+          },
+          "tritan": {
+            "min_adj": 27.17,
+            "c0_c4": 55.35
+          }
+        }
+      },
+      {
+        "id": "candA",
+        "name": "候选A · OKLCH对称 Blue-Crimson (L0.70)",
+        "stops": [
+          {
+            "stop": 0,
+            "hex": "#114C8F",
+            "label": "#FFFFFF",
+            "oklch": [
+              0.42,
+              0.125,
+              255.2
+            ],
+            "wcag": 8.56,
+            "apca_lc": -93.5,
+            "apca_alt_white": null,
+            "wcag_alt_white": null
+          },
+          {
+            "stop": 1,
+            "hex": "#6DA4D7",
+            "label": "#0F172A",
+            "oklch": [
+              0.701,
+              0.095,
+              247.5
+            ],
+            "wcag": 6.75,
+            "apca_lc": 51.2,
+            "apca_alt_white": -56.6,
+            "wcag_alt_white": 2.64
+          },
+          {
+            "stop": 2,
+            "hex": "#EEF0F3",
+            "label": "#0F172A",
+            "oklch": [
+              0.954,
+              0.005,
+              258.3
+            ],
+            "wcag": 15.64,
+            "apca_lc": 95.5,
+            "apca_alt_white": -7.7,
+            "wcag_alt_white": 1.14
+          },
+          {
+            "stop": 3,
+            "hex": "#D28975",
+            "label": "#0F172A",
+            "oklch": [
+              0.7,
+              0.095,
+              36.0
+            ],
+            "wcag": 6.44,
+            "apca_lc": 49.3,
+            "apca_alt_white": -58.5,
+            "wcag_alt_white": 2.77
+          },
+          {
+            "stop": 4,
+            "hex": "#84292C",
+            "label": "#FFFFFF",
+            "oklch": [
+              0.421,
+              0.125,
+              22.5
+            ],
+            "wcag": 8.99,
+            "apca_lc": -94.3,
+            "apca_alt_white": null,
+            "wcag_alt_white": null
+          }
+        ],
+        "adj_dE00": [
+          33.5,
+          26.6,
+          31.2,
+          33.28
+        ],
+        "min_wcag": 6.44,
+        "min_abs_apca": 49.3,
+        "l_asym": 0.001,
+        "l_inner_asym": 0.001,
+        "c_outer_asym": 0.0,
+        "c_inner_asym": 0.0,
+        "c_asym": 0.0,
+        "c1_vs_gray_basemap_E2E8F0": 23.78,
+        "c1_vs_ocean_ACCCFB": 12.65,
+        "cvd": {
+          "deutan": {
+            "min_adj": 26.72,
+            "c0_c4": 42.5
+          },
+          "protan": {
+            "min_adj": 24.66,
+            "c0_c4": 34.0
+          },
+          "tritan": {
+            "min_adj": 28.63,
+            "c0_c4": 53.34
+          }
+        }
+      },
+      {
+        "id": "candA2",
+        "name": "候选A2 · 标签安全 Blue-Crimson (L0.78)",
+        "stops": [
+          {
+            "stop": 0,
+            "hex": "#114C8F",
+            "label": "#FFFFFF",
+            "oklch": [
+              0.42,
+              0.125,
+              255.2
+            ],
+            "wcag": 8.56,
+            "apca_lc": -93.5,
+            "apca_alt_white": null,
+            "wcag_alt_white": null
+          },
+          {
+            "stop": 1,
+            "hex": "#91BCE5",
+            "label": "#0F172A",
+            "oklch": [
+              0.779,
+              0.075,
+              247.6
+            ],
+            "wcag": 8.95,
+            "apca_lc": 63.9,
+            "apca_alt_white": -43.0,
+            "wcag_alt_white": 1.99
+          },
+          {
+            "stop": 2,
+            "hex": "#EEF0F2",
+            "label": "#0F172A",
+            "oklch": [
+              0.954,
+              0.003,
+              247.9
+            ],
+            "wcag": 15.63,
+            "apca_lc": 95.5,
+            "apca_alt_white": -7.8,
+            "wcag_alt_white": 1.14
+          },
+          {
+            "stop": 3,
+            "hex": "#E3A796",
+            "label": "#0F172A",
+            "oklch": [
+              0.78,
+              0.075,
+              36.4
+            ],
+            "wcag": 8.7,
+            "apca_lc": 62.6,
+            "apca_alt_white": -44.4,
+            "wcag_alt_white": 2.05
+          },
+          {
+            "stop": 4,
+            "hex": "#84292C",
+            "label": "#FFFFFF",
+            "oklch": [
+              0.421,
+              0.125,
+              22.5
+            ],
+            "wcag": 8.99,
+            "apca_lc": -94.3,
+            "apca_alt_white": null,
+            "wcag_alt_white": null
+          }
+        ],
+        "adj_dE00": [
+          41.21,
+          20.18,
+          24.75,
+          42.9
+        ],
+        "min_wcag": 8.56,
+        "min_abs_apca": 62.6,
+        "l_asym": 0.001,
+        "l_inner_asym": 0.001,
+        "c_outer_asym": 0.0,
+        "c_inner_asym": 0.0,
+        "c_asym": 0.0,
+        "c1_vs_gray_basemap_E2E8F0": 17.09,
+        "c1_vs_ocean_ACCCFB": 5.83,
+        "cvd": {
+          "deutan": {
+            "min_adj": 19.72,
+            "c0_c4": 42.5
+          },
+          "protan": {
+            "min_adj": 18.89,
+            "c0_c4": 34.0
+          },
+          "tritan": {
+            "min_adj": 22.78,
+            "c0_c4": 53.34
+          }
+        }
+      },
+      {
+        "id": "candB",
+        "name": "候选B · OKLCH对称 Blue-Rust (L0.70)",
+        "stops": [
+          {
+            "stop": 0,
+            "hex": "#0E518F",
+            "label": "#FFFFFF",
+            "oklch": [
+              0.431,
+              0.12,
+              252.0
+            ],
+            "wcag": 8.1,
+            "apca_lc": -92.2,
+            "apca_alt_white": null,
+            "wcag_alt_white": null
+          },
+          {
+            "stop": 1,
+            "hex": "#71A7D7",
+            "label": "#0F172A",
+            "oklch": [
+              0.709,
+              0.091,
+              246.3
+            ],
+            "wcag": 6.98,
+            "apca_lc": 52.6,
+            "apca_alt_white": -55.1,
+            "wcag_alt_white": 2.56
+          },
+          {
+            "stop": 2,
+            "hex": "#EEF0F2",
+            "label": "#0F172A",
+            "oklch": [
+              0.954,
+              0.003,
+              247.9
+            ],
+            "wcag": 15.63,
+            "apca_lc": 95.5,
+            "apca_alt_white": -7.8,
+            "wcag_alt_white": 1.14
+          },
+          {
+            "stop": 3,
+            "hex": "#CF926D",
+            "label": "#0F172A",
+            "oklch": [
+              0.711,
+              0.09,
+              52.0
+            ],
+            "wcag": 6.79,
+            "apca_lc": 51.4,
+            "apca_alt_white": -56.3,
+            "wcag_alt_white": 2.63
+          },
+          {
+            "stop": 4,
+            "hex": "#843217",
+            "label": "#FFFFFF",
+            "oklch": [
+              0.43,
+              0.12,
+              38.0
+            ],
+            "wcag": 8.57,
+            "apca_lc": -93.3,
+            "apca_alt_white": null,
+            "wcag_alt_white": null
+          }
+        ],
+        "adj_dE00": [
+          32.98,
+          25.78,
+          29.71,
+          34.1
+        ],
+        "min_wcag": 6.79,
+        "min_abs_apca": 51.4,
+        "l_asym": 0.001,
+        "l_inner_asym": 0.002,
+        "c_outer_asym": 0.0,
+        "c_inner_asym": 0.001,
+        "c_asym": 0.001,
+        "c1_vs_gray_basemap_E2E8F0": 22.86,
+        "c1_vs_ocean_ACCCFB": 11.89,
+        "cvd": {
+          "deutan": {
+            "min_adj": 27.18,
+            "c0_c4": 46.9
+          },
+          "protan": {
+            "min_adj": 23.83,
+            "c0_c4": 42.01
+          },
+          "tritan": {
+            "min_adj": 28.17,
+            "c0_c4": 53.67
+          }
+        }
+      },
+      {
+        "id": "candB2",
+        "name": "候选B2 · 标签安全 Blue-Rust (L0.78)",
+        "stops": [
+          {
+            "stop": 0,
+            "hex": "#0E518F",
+            "label": "#FFFFFF",
+            "oklch": [
+              0.431,
+              0.12,
+              252.0
+            ],
+            "wcag": 8.1,
+            "apca_lc": -92.2,
+            "apca_alt_white": null,
+            "wcag_alt_white": null
+          },
+          {
+            "stop": 1,
+            "hex": "#90BDE5",
+            "label": "#0F172A",
+            "oklch": [
+              0.781,
+              0.075,
+              245.8
+            ],
+            "wcag": 9.01,
+            "apca_lc": 64.2,
+            "apca_alt_white": -42.7,
+            "wcag_alt_white": 1.98
+          },
+          {
+            "stop": 2,
+            "hex": "#EEF0F2",
+            "label": "#0F172A",
+            "oklch": [
+              0.954,
+              0.003,
+              247.9
+            ],
+            "wcag": 15.63,
+            "apca_lc": 95.5,
+            "apca_alt_white": -7.8,
+            "wcag_alt_white": 1.14
+          },
+          {
+            "stop": 3,
+            "hex": "#DFAA8B",
+            "label": "#0F172A",
+            "oklch": [
+              0.779,
+              0.076,
+              51.6
+            ],
+            "wcag": 8.72,
+            "apca_lc": 62.7,
+            "apca_alt_white": -44.3,
+            "wcag_alt_white": 2.05
+          },
+          {
+            "stop": 4,
+            "hex": "#843217",
+            "label": "#FFFFFF",
+            "oklch": [
+              0.43,
+              0.12,
+              38.0
+            ],
+            "wcag": 8.57,
+            "apca_lc": -93.3,
+            "apca_alt_white": null,
+            "wcag_alt_white": null
+          }
+        ],
+        "adj_dE00": [
+          39.44,
+          20.09,
+          24.37,
+          41.36
+        ],
+        "min_wcag": 8.1,
+        "min_abs_apca": 62.7,
+        "l_asym": 0.001,
+        "l_inner_asym": 0.002,
+        "c_outer_asym": 0.0,
+        "c_inner_asym": 0.001,
+        "c_asym": 0.001,
+        "c1_vs_gray_basemap_E2E8F0": 17.02,
+        "c1_vs_ocean_ACCCFB": 6.12,
+        "cvd": {
+          "deutan": {
+            "min_adj": 21.15,
+            "c0_c4": 46.9
+          },
+          "protan": {
+            "min_adj": 18.56,
+            "c0_c4": 42.01
+          },
+          "tritan": {
+            "min_adj": 22.9,
+            "c0_c4": 53.67
+          }
+        }
+      },
+      {
+        "id": "rdbu5",
+        "name": "ColorBrewer RdBu-5 (Blue→Red)",
+        "stops": [
+          {
+            "stop": 0,
+            "hex": "#0571B0",
+            "label": "#FFFFFF",
+            "oklch": [
+              0.529,
+              0.129,
+              244.2
+            ],
+            "wcag": 5.26,
+            "apca_lc": -80.9,
+            "apca_alt_white": null,
+            "wcag_alt_white": null
+          },
+          {
+            "stop": 1,
+            "hex": "#92C5DE",
+            "label": "#0F172A",
+            "oklch": [
+              0.796,
+              0.064,
+              229.7
+            ],
+            "wcag": 9.58,
+            "apca_lc": 67.2,
+            "apca_alt_white": -39.4,
+            "wcag_alt_white": 1.86
+          },
+          {
+            "stop": 2,
+            "hex": "#F7F7F7",
+            "label": "#0F172A",
+            "oklch": [
+              0.976,
+              0.0,
+              0.0
+            ],
+            "wcag": 16.66,
+            "apca_lc": 99.8,
+            "apca_alt_white": 0.0,
+            "wcag_alt_white": 1.07
+          },
+          {
+            "stop": 3,
+            "hex": "#F4A582",
+            "label": "#0F172A",
+            "oklch": [
+              0.791,
+              0.106,
+              44.7
+            ],
+            "wcag": 8.97,
+            "apca_lc": 64.1,
+            "apca_alt_white": -42.8,
+            "wcag_alt_white": 1.99
+          },
+          {
+            "stop": 4,
+            "hex": "#CA0020",
+            "label": "#FFFFFF",
+            "oklch": [
+              0.529,
+              0.214,
+              25.0
+            ],
+            "wcag": 5.95,
+            "apca_lc": -82.2,
+            "apca_alt_white": null,
+            "wcag_alt_white": null
+          }
+        ],
+        "adj_dE00": [
+          28.64,
+          20.27,
+          26.67,
+          32.85
+        ],
+        "min_wcag": 5.26,
+        "min_abs_apca": 64.1,
+        "l_asym": 0.0,
+        "l_inner_asym": 0.005,
+        "c_outer_asym": 0.085,
+        "c_inner_asym": 0.042,
+        "c_asym": 0.085,
+        "c1_vs_gray_basemap_E2E8F0": 15.9,
+        "c1_vs_ocean_ACCCFB": 9.96,
+        "cvd": {
+          "deutan": {
+            "min_adj": 19.68,
+            "c0_c4": 51.42
+          },
+          "protan": {
+            "min_adj": 16.45,
+            "c0_c4": 43.73
+          },
+          "tritan": {
+            "min_adj": 24.12,
+            "c0_c4": 53.75
+          }
+        }
+      },
+      {
+        "id": "puor5",
+        "name": "ColorBrewer PuOr-5 (Purple→Orange)",
+        "stops": [
+          {
+            "stop": 0,
+            "hex": "#5E3C99",
+            "label": "#FFFFFF",
+            "oklch": [
+              0.445,
+              0.146,
+              296.9
+            ],
+            "wcag": 8.13,
+            "apca_lc": -92.4,
+            "apca_alt_white": null,
+            "wcag_alt_white": null
+          },
+          {
+            "stop": 1,
+            "hex": "#B2ABD2",
+            "label": "#0F172A",
+            "oklch": [
+              0.76,
+              0.056,
+              293.3
+            ],
+            "wcag": 8.2,
+            "apca_lc": 59.7,
+            "apca_alt_white": -47.5,
+            "wcag_alt_white": 2.18
+          },
+          {
+            "stop": 2,
+            "hex": "#F7F7F7",
+            "label": "#0F172A",
+            "oklch": [
+              0.976,
+              0.0,
+              0.0
+            ],
+            "wcag": 16.66,
+            "apca_lc": 99.8,
+            "apca_alt_white": 0.0,
+            "wcag_alt_white": 1.07
+          },
+          {
+            "stop": 3,
+            "hex": "#FDB863",
+            "label": "#0F172A",
+            "oklch": [
+              0.831,
+              0.129,
+              70.1
+            ],
+            "wcag": 10.38,
+            "apca_lc": 71.5,
+            "apca_alt_white": -34.7,
+            "wcag_alt_white": 1.72
+          },
+          {
+            "stop": 4,
+            "hex": "#E66101",
+            "label": "#FFFFFF",
+            "oklch": [
+              0.651,
+              0.184,
+              45.5
+            ],
+            "wcag": 3.46,
+            "apca_lc": -66.7,
+            "apca_alt_white": null,
+            "wcag_alt_white": null
+          }
+        ],
+        "adj_dE00": [
+          39.24,
+          23.02,
+          27.05,
+          23.01
+        ],
+        "min_wcag": 3.46,
+        "min_abs_apca": 59.7,
+        "l_asym": 0.206,
+        "l_inner_asym": 0.071,
+        "c_outer_asym": 0.038,
+        "c_inner_asym": 0.073,
+        "c_asym": 0.073,
+        "c1_vs_gray_basemap_E2E8F0": 19.13,
+        "c1_vs_ocean_ACCCFB": 14.81,
+        "cvd": {
+          "deutan": {
+            "min_adj": 15.79,
+            "c0_c4": 62.37
+          },
+          "protan": {
+            "min_adj": 21.73,
+            "c0_c4": 55.9
+          },
+          "tritan": {
+            "min_adj": 17.09,
+            "c0_c4": 38.35
+          }
+        }
+      },
+      {
+        "id": "burd5",
+        "name": "Paul Tol BuRd-5 (Classic)",
+        "stops": [
+          {
+            "stop": 0,
+            "hex": "#2166AC",
+            "label": "#FFFFFF",
+            "oklch": [
+              0.505,
+              0.13,
+              252.4
+            ],
+            "wcag": 5.9,
+            "apca_lc": -84.3,
+            "apca_alt_white": null,
+            "wcag_alt_white": null
+          },
+          {
+            "stop": 1,
+            "hex": "#92C5DE",
+            "label": "#0F172A",
+            "oklch": [
+              0.796,
+              0.064,
+              229.7
+            ],
+            "wcag": 9.58,
+            "apca_lc": 67.2,
+            "apca_alt_white": -39.4,
+            "wcag_alt_white": 1.86
+          },
+          {
+            "stop": 2,
+            "hex": "#F7F7F7",
+            "label": "#0F172A",
+            "oklch": [
+              0.976,
+              0.0,
+              0.0
+            ],
+            "wcag": 16.66,
+            "apca_lc": 99.8,
+            "apca_alt_white": 0.0,
+            "wcag_alt_white": 1.07
+          },
+          {
+            "stop": 3,
+            "hex": "#F4A582",
+            "label": "#0F172A",
+            "oklch": [
+              0.791,
+              0.106,
+              44.7
+            ],
+            "wcag": 8.97,
+            "apca_lc": 64.1,
+            "apca_alt_white": -42.8,
+            "wcag_alt_white": 1.99
+          },
+          {
+            "stop": 4,
+            "hex": "#B2182B",
+            "label": "#FFFFFF",
+            "oklch": [
+              0.492,
+              0.185,
+              22.4
+            ],
+            "wcag": 6.87,
+            "apca_lc": -86.9,
+            "apca_alt_white": null,
+            "wcag_alt_white": null
+          }
+        ],
+        "adj_dE00": [
+          32.27,
+          20.27,
+          26.67,
+          36.64
+        ],
+        "min_wcag": 5.9,
+        "min_abs_apca": 64.1,
+        "l_asym": 0.013,
+        "l_inner_asym": 0.005,
+        "c_outer_asym": 0.055,
+        "c_inner_asym": 0.042,
+        "c_asym": 0.055,
+        "c1_vs_gray_basemap_E2E8F0": 15.9,
+        "c1_vs_ocean_ACCCFB": 9.96,
+        "cvd": {
+          "deutan": {
+            "min_adj": 19.68,
+            "c0_c4": 48.77
+          },
+          "protan": {
+            "min_adj": 16.45,
+            "c0_c4": 39.7
+          },
+          "tritan": {
+            "min_adj": 24.12,
+            "c0_c4": 52.2
+          }
+        }
+      }
+    ],
+    "diverging_bar_safe_stops": [
+      {
+        "id": "current",
+        "name": "Current bar_safe_stops",
+        "hexes": [
+          "#1E4E8C",
+          "#3B78B4",
+          "#64748B",
+          "#C05621",
+          "#8B1E2D"
+        ],
+        "all_in_srgb": true,
+        "wcag_on_F8FAFC": [
+          7.95,
+          4.43,
+          4.55,
+          4.37,
+          8.65
+        ],
+        "wcag_on_F1F5F9": [
+          7.6,
+          4.23,
+          4.34,
+          4.17,
+          8.26
+        ],
+        "min_wcag_F1F5F9": 4.17,
+        "apca_on_F1F5F9": [
+          82.1,
+          65.6,
+          66.7,
+          64.8,
+          83.2
+        ],
+        "adj_dE00": [
+          14.98,
+          10.39,
+          35.99,
+          23.63
+        ],
+        "l_asym": 0.004,
+        "l_inner_asym": 0.019,
+        "c_asym": 0.037,
+        "cvd": {
+          "deutan": {
+            "min_adj": 10.8,
+            "c0_c4": 41.45
+          },
+          "protan": {
+            "min_adj": 10.18,
+            "c0_c4": 30.74
+          },
+          "tritan": {
+            "min_adj": 10.58,
+            "c0_c4": 55.35
+          }
+        }
+      },
+      {
+        "id": "candA",
+        "name": "CandA/A2 bar_safe_stops",
+        "hexes": [
+          "#114C8F",
+          "#3A75AF",
+          "#64748B",
+          "#A85747",
+          "#84292C"
+        ],
+        "all_in_srgb": true,
+        "wcag_on_F8FAFC": [
+          8.18,
+          4.62,
+          4.55,
+          4.87,
+          8.6
+        ],
+        "wcag_on_F1F5F9": [
+          7.81,
+          4.41,
+          4.34,
+          4.65,
+          8.21
+        ],
+        "min_wcag_F1F5F9": 4.34,
+        "apca_on_F1F5F9": [
+          82.6,
+          67.0,
+          66.7,
+          68.5,
+          83.5
+        ],
+        "adj_dE00": [
+          14.3,
+          10.05,
+          30.97,
+          14.31
+        ],
+        "l_asym": 0.001,
+        "l_inner_asym": 0.0,
+        "c_asym": 0.0,
+        "cvd": {
+          "deutan": {
+            "min_adj": 10.58,
+            "c0_c4": 42.5
+          },
+          "protan": {
+            "min_adj": 9.48,
+            "c0_c4": 34.0
+          },
+          "tritan": {
+            "min_adj": 10.29,
+            "c0_c4": 53.34
+          }
+        }
+      },
+      {
+        "id": "candB",
+        "name": "CandB/B2 bar_safe_stops",
+        "hexes": [
+          "#0E518F",
+          "#3B77AD",
+          "#64748B",
+          "#A55D3C",
+          "#843217"
+        ],
+        "all_in_srgb": true,
+        "wcag_on_F8FAFC": [
+          7.74,
+          4.53,
+          4.55,
+          4.74,
+          8.19
+        ],
+        "wcag_on_F1F5F9": [
+          7.39,
+          4.33,
+          4.34,
+          4.53,
+          7.82
+        ],
+        "min_wcag_F1F5F9": 4.33,
+        "apca_on_F1F5F9": [
+          81.3,
+          66.4,
+          66.7,
+          67.7,
+          82.4
+        ],
+        "adj_dE00": [
+          13.42,
+          9.94,
+          31.58,
+          13.45
+        ],
+        "l_asym": 0.001,
+        "l_inner_asym": 0.0,
+        "c_asym": 0.0,
+        "cvd": {
+          "deutan": {
+            "min_adj": 9.83,
+            "c0_c4": 46.9
+          },
+          "protan": {
+            "min_adj": 8.92,
+            "c0_c4": 42.01
+          },
+          "tritan": {
+            "min_adj": 10.49,
+            "c0_c4": 53.67
+          }
+        }
+      }
+    ],
+    "sequential_warm_uniform": {
+      "stops": [
+        {
+          "hex": "#FEEAAD",
+          "label": "#0F172A",
+          "oklch": [
+            0.935,
+            0.077,
+            83.5
+          ],
+          "wcag": 14.95,
+          "apca_lc": 92.6
+        },
+        {
+          "hex": "#E6B35B",
+          "label": "#0F172A",
+          "oklch": [
+            0.795,
+            0.121,
+            77.1
+          ],
+          "wcag": 9.32,
+          "apca_lc": 66.0
+        },
+        {
+          "hex": "#C77E19",
+          "label": "#0F172A",
+          "oklch": [
+            0.655,
+            0.137,
+            67.3
+          ],
+          "wcag": 5.46,
+          "apca_lc": 42.9
+        },
+        {
+          "hex": "#A04B01",
+          "label": "#FFFFFF",
+          "oklch": [
+            0.512,
+            0.133,
+            51.0
+          ],
+          "wcag": 6.0,
+          "apca_lc": -84.6
+        },
+        {
+          "hex": "#7C060C",
+          "label": "#FFFFFF",
+          "oklch": [
+            0.372,
+            0.148,
+            26.7
+          ],
+          "wcag": 11.12,
+          "apca_lc": -97.7
+        }
+      ],
+      "adj_dE00": [
+        14.91,
+        15.2,
+        19.09,
+        20.22
+      ],
+      "cvd": {
+        "deutan": 12.48,
+        "protan": 14.13,
+        "tritan": 13.11
+      }
+    },
+    "okabe_ito_8": {
+      "hexes": [
+        "#E69F00",
+        "#56B4E9",
+        "#009E73",
+        "#F0E442",
+        "#0072B2",
+        "#D55E00",
+        "#CC79A7",
+        "#000000"
+      ],
+      "wcag_on_FFFFFF": [
+        2.25,
+        2.31,
+        3.42,
+        1.32,
+        5.19,
+        3.87,
+        3.06,
+        21.0
+      ],
+      "cvd_min_pairwise_dE00": {
+        "deutan": 11.52,
+        "protan": 12.26,
+        "tritan": 11.13
+      }
+    },
+    "ui_base_spec_legacy_categorical": {
+      "hexes": [
+        "#2E90FA",
+        "#E5484D",
+        "#12B76A",
+        "#9E77ED",
+        "#F79009"
+      ],
+      "wcag_on_FFFFFF": [
+        3.24,
+        3.91,
+        2.62,
+        3.33,
+        2.35
+      ],
+      "cvd_min_pairwise_dE00": {
+        "deutan": 2.9,
+        "protan": 3.92,
+        "tritan": 12.54
+      }
+    },
+    "ui_neutral_slate_check": {
+      "border_C2_64748B_on_FFFFFF": 4.76,
+      "border_E4E7EC_on_FFFFFF": 1.24,
+      "border_D0D5DD_on_FFFFFF": 1.47,
+      "text_muted_767F91_on_FFFFFF": 4.03,
+      "text_muted_767F91_apca_on_FFFFFF": 67.6,
+      "text_secondary_667085_apca_on_FFFFFF": 74.4,
+      "text_primary_0F172A_apca_on_FFFFFF": 104.6,
+      "chrome_primary_1E293B_vs_candA_risk": 31.28,
+      "chrome_primary_1E293B_vs_candB_risk": 33.42,
+      "basemap_E2E8F0_vs_candA_C1": 23.78,
+      "basemap_E2E8F0_vs_candB_C1": 22.86,
+      "ocean_ACCCFB_vs_candA_C1": 12.65,
+      "ocean_ACCCFB_vs_candB_C1": 11.89
+    }
+  },
+  "existing_spec_audit": [
+    {
+      "target": "Step 2 当前 · diverging_blue_crimson",
+      "severity": "MEDIUM",
+      "finding": "修正后真实色度不对称 C_asym=0.042（内档 C3=0.138 vs C1=0.096，高 44%）；C3 配 #0F172A 的 APCA Lc=44.5（连 45 大字线都未达）；Protan c0↔c4=30.7。",
+      "fix": "若地图上直接压 10–12px 文字标签，选 CandA2/CandB2 (L=0.78, APCA ≥62.6, WCAG AAA ≥8.1:1)；若仅悬浮提示无内嵌小字且要更强色块对比，选 CandA/CandB (L=0.70)。"
+    },
+    {
+      "target": "UI-BASE-SPEC v2.1.0 · data_categorical_week",
+      "severity": "HIGH",
+      "finding": "旧分类色 [#2E90FA,#E5484D,#12B76A,#9E77ED,#F79009] 在红绿盲(deutan/protan)下最小两两 ΔE00 仅 2.90/3.92，且 #12B76A(2.62:1)、#F79009(2.35:1) 未达 WCAG 1.4.11 3:1。",
+      "fix": "新图表默认改用 Okabe-Ito（deutan=11.52, protan=12.26）或 Colorgorical，并保留旧值仅作兼容标记。"
+    },
+    {
+      "target": "UI-BASE-SPEC v2.1.0 · text_muted #767F91",
+      "severity": "MEDIUM",
+      "finding": "在纯白 #FFFFFF 上 WCAG 2.2 对比度为 4.03:1（低于 4.5:1 正文 AA 线；APCA Lc=67.6）。",
+      "fix": "正文级辅助说明文字建议加深至 #64748B（4.76:1）或更深。"
+    },
+    {
+      "target": "UI-BASE-SPEC v2.1.0 · 蓝色发散色 × 海面底图",
+      "severity": "LOW_INFO",
+      "finding": "所有蓝色发散色阶 C1 与海洋蓝 #ACCCFB 的 ΔE00 均低于 15.0（L0.70 为 11.9–13.0，L0.78 为 5.8–6.1，在海面上极难区分）。",
+      "fix": "强制搭配去饱和灰底图 #E2E8F0（实测 ΔE00：L0.70 为 22.9–24.1，L0.78 为 17.0–17.1）。"
+    }
+  ],
+  "anti_patterns": [
+    {
+      "id": "AP-01",
+      "name": "彩虹色阶 / jet",
+      "why": "亮度非单调，凭空制造虚假边界并破坏数值大小排序感知。",
+      "ref": "Rogowitz & Treinish 1998; Crameri et al. 2020"
+    },
+    {
+      "id": "AP-02",
+      "name": "红绿发散色阶",
+      "why": "约 8% 男性（红绿色觉异常）难以区分正负两端。",
+      "ref": "Harrower & Brewer 2003; Machado et al. 2009"
+    },
+    {
+      "id": "AP-03",
+      "name": "发散色阶亮度/色度不对称",
+      "why": "高饱和或更深的一侧会被误判为偏离幅度更大（dark-is-more / chroma salience 偏误）。",
+      "ref": "Schloss et al. 2019; Ottosson 2020"
+    },
+    {
+      "id": "AP-04",
+      "name": "只看 WCAG 2.2 不看 APCA",
+      "why": "中亮度暖橙（如 #D97745）WCAG 对黑字 5.67:1 看似安全，但 APCA 仅 Lc 44.5，10px 小字发糊。",
+      "ref": "Myndex/apca-w3"
+    },
+    {
+      "id": "AP-05",
+      "name": "把大面积地图色直接套用到 6px 细条",
+      "why": "小标记色差感知大幅衰减，导致中间档在浅灰轨道上几乎隐形。",
+      "ref": "Stone et al. 2014; Szafir 2018"
+    },
+    {
+      "id": "AP-06",
+      "name": "高饱和亮橙/红底上放纯白字",
+      "why": "如 ColorBrewer PuOr-5 #E66101 搭白字仅 3.46:1，低于正文 4.5:1。",
+      "ref": "WCAG 2.2 SC 1.4.3"
+    },
+    {
+      "id": "AP-07",
+      "name": "UI 按钮色撞数据告警红/异常色",
+      "why": "混淆“可操作控件”与“风险数据”，稀释真正需要排查的业务异常。",
+      "ref": "Bartram et al. 2017; AI-NIE ATTN-M01"
+    },
+    {
+      "id": "AP-08",
+      "name": "用发散中点色表示缺失/部分周期数据",
+      "why": "把 2027-01 未完整月或无数据区域画成 #EEF0F2，会被误读为“接近全国均值”。",
+      "ref": "AI-NIE B2B Data Honesty"
+    }
+  ],
+  "enterprise_benchmarks": {
+    "quantitative_diverging": [
+      {
+        "id": "vega_bo",
+        "name": "Vega blueOrange (5-stop)",
+        "source": "vega/vega palettes.js",
+        "hexes": [
+          "#134B85",
+          "#5DA2CB",
+          "#F2F0EB",
+          "#E8932F",
+          "#994A07"
+        ],
+        "oklch": [
+          [
+            0.41,
+            0.112,
+            253.2
+          ],
+          [
+            0.683,
+            0.093,
+            236.4
+          ],
+          [
+            0.955,
+            0.007,
+            88.6
+          ],
+          [
+            0.735,
+            0.148,
+            65.0
+          ],
+          [
+            0.5,
+            0.126,
+            51.8
+          ]
+        ],
+        "labels": [
+          "#FFFFFF",
+          "#0F172A",
+          "#0F172A",
+          "#0F172A",
+          "#FFFFFF"
+        ],
+        "min_wcag": 6.29,
+        "min_abs_apca": 48.8,
+        "wcags": [
+          8.85,
+          6.37,
+          15.68,
+          7.35,
+          6.29
+        ],
+        "apcas": [
+          94.3,
+          48.8,
+          95.7,
+          55.0,
+          85.9
+        ],
+        "l_asym": 0.09,
+        "l_in_asym": 0.052,
+        "c_asym": 0.055,
+        "gray_dE": 25.03,
+        "ocean_dE": 15.48,
+        "cvd": {
+          "deutan": {
+            "adj": 25.47,
+            "c04": 51.64
+          },
+          "protan": {
+            "adj": 27.54,
+            "c04": 46.23
+          },
+          "tritan": {
+            "adj": 26.02,
+            "c04": 52.22
+          }
+        }
+      },
+      {
+        "id": "carbon_rc",
+        "name": "IBM Carbon Red-Cyan (60/30/10)",
+        "source": "carbon-design-system/carbon DTCG 2025.10",
+        "hexes": [
+          "#0072C3",
+          "#82CFFF",
+          "#F4F4F4",
+          "#FFB3B8",
+          "#DA1E28"
+        ],
+        "oklch": [
+          [
+            0.543,
+            0.152,
+            249.6
+          ],
+          [
+            0.822,
+            0.102,
+            237.2
+          ],
+          [
+            0.967,
+            0.0,
+            0.0
+          ],
+          [
+            0.84,
+            0.089,
+            14.8
+          ],
+          [
+            0.569,
+            0.217,
+            25.9
+          ]
+        ],
+        "labels": [
+          "#FFFFFF",
+          "#0F172A",
+          "#0F172A",
+          "#0F172A",
+          "#FFFFFF"
+        ],
+        "min_wcag": 5.0,
+        "min_abs_apca": 72.0,
+        "wcags": [
+          5.01,
+          10.47,
+          16.23,
+          10.53,
+          5.0
+        ],
+        "apcas": [
+          79.3,
+          72.0,
+          98.0,
+          72.3,
+          77.9
+        ],
+        "l_asym": 0.026,
+        "l_in_asym": 0.018,
+        "c_asym": 0.065,
+        "gray_dE": 18.19,
+        "ocean_dE": 9.23,
+        "cvd": {
+          "deutan": {
+            "adj": 12.77,
+            "c04": 55.12
+          },
+          "protan": {
+            "adj": 12.82,
+            "c04": 46.36
+          },
+          "tritan": {
+            "adj": 24.64,
+            "c04": 54.55
+          }
+        }
+      },
+      {
+        "id": "carbon_pt",
+        "name": "IBM Carbon Purple-Teal (60/30/10)",
+        "source": "carbon-design-system/carbon DTCG 2025.10",
+        "hexes": [
+          "#007D79",
+          "#3DDBD9",
+          "#F4F4F4",
+          "#D4BBFF",
+          "#8A3FFC"
+        ],
+        "oklch": [
+          [
+            0.532,
+            0.092,
+            190.8
+          ],
+          [
+            0.813,
+            0.126,
+            193.7
+          ],
+          [
+            0.967,
+            0.0,
+            0.0
+          ],
+          [
+            0.836,
+            0.097,
+            301.2
+          ],
+          [
+            0.574,
+            0.258,
+            294.9
+          ]
+        ],
+        "labels": [
+          "#FFFFFF",
+          "#0F172A",
+          "#0F172A",
+          "#0F172A",
+          "#FFFFFF"
+        ],
+        "min_wcag": 4.99,
+        "min_abs_apca": 72.0,
+        "wcags": [
+          4.99,
+          10.48,
+          16.23,
+          10.5,
+          5.0
+        ],
+        "apcas": [
+          79.4,
+          72.3,
+          98.0,
+          72.0,
+          79.0
+        ],
+        "l_asym": 0.042,
+        "l_in_asym": 0.023,
+        "c_asym": 0.166,
+        "gray_dE": 24.21,
+        "ocean_dE": 23.78,
+        "cvd": {
+          "deutan": {
+            "adj": 16.49,
+            "c04": 21.05
+          },
+          "protan": {
+            "adj": 9.11,
+            "c04": 26.25
+          },
+          "tritan": {
+            "adj": 12.88,
+            "c04": 26.27
+          }
+        }
+      },
+      {
+        "id": "candA2",
+        "name": "AI-NIE 候选A2 Blue-Crimson (L0.78)",
+        "source": "AI-NIE AINIE-KB-COLOR-V1",
+        "hexes": [
+          "#114C8F",
+          "#91BCE5",
+          "#EEF0F2",
+          "#E3A796",
+          "#84292C"
+        ],
+        "oklch": [
+          [
+            0.42,
+            0.125,
+            255.2
+          ],
+          [
+            0.779,
+            0.075,
+            247.6
+          ],
+          [
+            0.954,
+            0.003,
+            247.9
+          ],
+          [
+            0.78,
+            0.075,
+            36.4
+          ],
+          [
+            0.421,
+            0.125,
+            22.5
+          ]
+        ],
+        "labels": [
+          "#FFFFFF",
+          "#0F172A",
+          "#0F172A",
+          "#0F172A",
+          "#FFFFFF"
+        ],
+        "min_wcag": 8.56,
+        "min_abs_apca": 62.6,
+        "wcags": [
+          8.56,
+          8.95,
+          15.63,
+          8.7,
+          8.99
+        ],
+        "apcas": [
+          93.5,
+          63.9,
+          95.5,
+          62.6,
+          94.3
+        ],
+        "l_asym": 0.001,
+        "l_in_asym": 0.001,
+        "c_asym": 0.0,
+        "gray_dE": 17.09,
+        "ocean_dE": 5.83,
+        "cvd": {
+          "deutan": {
+            "adj": 19.72,
+            "c04": 42.5
+          },
+          "protan": {
+            "adj": 18.89,
+            "c04": 34.0
+          },
+          "tritan": {
+            "adj": 22.78,
+            "c04": 53.34
+          }
+        }
+      },
+      {
+        "id": "candB2",
+        "name": "AI-NIE 候选B2 Blue-Rust (L0.78)",
+        "source": "AI-NIE AINIE-KB-COLOR-V1",
+        "hexes": [
+          "#0E518F",
+          "#90BDE5",
+          "#EEF0F2",
+          "#DFAA8B",
+          "#843217"
+        ],
+        "oklch": [
+          [
+            0.431,
+            0.12,
+            252.0
+          ],
+          [
+            0.781,
+            0.075,
+            245.8
+          ],
+          [
+            0.954,
+            0.003,
+            247.9
+          ],
+          [
+            0.779,
+            0.076,
+            51.6
+          ],
+          [
+            0.43,
+            0.12,
+            38.0
+          ]
+        ],
+        "labels": [
+          "#FFFFFF",
+          "#0F172A",
+          "#0F172A",
+          "#0F172A",
+          "#FFFFFF"
+        ],
+        "min_wcag": 8.1,
+        "min_abs_apca": 62.7,
+        "wcags": [
+          8.1,
+          9.01,
+          15.63,
+          8.72,
+          8.57
+        ],
+        "apcas": [
+          92.2,
+          64.2,
+          95.5,
+          62.7,
+          93.3
+        ],
+        "l_asym": 0.001,
+        "l_in_asym": 0.002,
+        "c_asym": 0.001,
+        "gray_dE": 17.02,
+        "ocean_dE": 6.12,
+        "cvd": {
+          "deutan": {
+            "adj": 21.15,
+            "c04": 46.9
+          },
+          "protan": {
+            "adj": 18.56,
+            "c04": 42.01
+          },
+          "tritan": {
+            "adj": 22.9,
+            "c04": 53.67
+          }
+        }
+      },
+      {
+        "id": "current",
+        "name": "AI-NIE Step 2 当前",
+        "source": "AI-NIE UI-BASE-SPEC v2.1.0",
+        "hexes": [
+          "#1E4E8C",
+          "#6BA3D6",
+          "#F1F3F5",
+          "#D97745",
+          "#8B1E2D"
+        ],
+        "oklch": [
+          [
+            0.426,
+            0.115,
+            256.3
+          ],
+          [
+            0.697,
+            0.096,
+            247.1
+          ],
+          [
+            0.963,
+            0.003,
+            247.9
+          ],
+          [
+            0.67,
+            0.138,
+            46.3
+          ],
+          [
+            0.422,
+            0.143,
+            18.8
+          ]
+        ],
+        "labels": [
+          "#FFFFFF",
+          "#0F172A",
+          "#0F172A",
+          "#0F172A",
+          "#FFFFFF"
+        ],
+        "min_wcag": 5.67,
+        "min_abs_apca": 44.5,
+        "wcags": [
+          8.32,
+          6.66,
+          16.05,
+          5.67,
+          9.05
+        ],
+        "apcas": [
+          93.0,
+          50.6,
+          97.3,
+          44.5,
+          94.0
+        ],
+        "l_asym": 0.004,
+        "l_in_asym": 0.027,
+        "c_asym": 0.042,
+        "gray_dE": 24.09,
+        "ocean_dE": 13.03,
+        "cvd": {
+          "deutan": {
+            "adj": 28.97,
+            "c04": 41.45
+          },
+          "protan": {
+            "adj": 25.55,
+            "c04": 30.74
+          },
+          "tritan": {
+            "adj": 27.17,
+            "c04": 55.35
+          }
+        }
+      }
+    ],
+    "quantitative_categorical": [
+      {
+        "id": "tableau10",
+        "name": "Salesforce / Tableau 10 (全 10 色)",
+        "source": "vega/vega palettes.js",
+        "hexes": [
+          "#4C78A8",
+          "#F58518",
+          "#E45756",
+          "#72B7B2",
+          "#54A24B",
+          "#EECA3B",
+          "#B279A2",
+          "#FF9DA6",
+          "#9D755D",
+          "#BAB0AC"
+        ],
+        "count": 10,
+        "cvd_min_pair": {
+          "deutan": 1.43,
+          "protan": 1.5,
+          "tritan": 6.76
+        },
+        "wcag_w": [
+          4.61,
+          2.55,
+          3.62,
+          2.3,
+          3.16,
+          1.6,
+          3.41,
+          1.98,
+          4.09,
+          2.12
+        ],
+        "wcag_pass_3_1": 5,
+        "min_wcag_w": 1.6
+      },
+      {
+        "id": "tableau6",
+        "name": "Salesforce / Tableau 10 (前 6 色)",
+        "source": "vega/vega palettes.js",
+        "hexes": [
+          "#4C78A8",
+          "#F58518",
+          "#E45756",
+          "#72B7B2",
+          "#54A24B",
+          "#EECA3B"
+        ],
+        "count": 6,
+        "cvd_min_pair": {
+          "deutan": 1.43,
+          "protan": 5.84,
+          "tritan": 8.15
+        },
+        "wcag_w": [
+          4.61,
+          2.55,
+          3.62,
+          2.3,
+          3.16,
+          1.6
+        ],
+        "wcag_pass_3_1": 3,
+        "min_wcag_w": 1.6
+      },
+      {
+        "id": "carbon8",
+        "name": "IBM Carbon 14 (前 8 色, DTCG)",
+        "source": "carbon-design-system/carbon DTCG 2025.10",
+        "hexes": [
+          "#6929C4",
+          "#1192E8",
+          "#005D5D",
+          "#9F1853",
+          "#FA4D56",
+          "#520408",
+          "#198038",
+          "#002D9C"
+        ],
+        "count": 8,
+        "cvd_min_pair": {
+          "deutan": 9.9,
+          "protan": 7.59,
+          "tritan": 10.56
+        },
+        "wcag_w": [
+          7.74,
+          3.33,
+          7.71,
+          7.69,
+          3.35,
+          15.22,
+          5.02,
+          11.32
+        ],
+        "wcag_pass_3_1": 8,
+        "min_wcag_w": 3.33
+      },
+      {
+        "id": "okabe8",
+        "name": "Okabe-Ito 8 色 (全 8 色)",
+        "source": "jfly.uni-koeln.de/color",
+        "hexes": [
+          "#E69F00",
+          "#56B4E9",
+          "#009E73",
+          "#F0E442",
+          "#0072B2",
+          "#D55E00",
+          "#CC79A7",
+          "#000000"
+        ],
+        "count": 8,
+        "cvd_min_pair": {
+          "deutan": 11.52,
+          "protan": 12.26,
+          "tritan": 11.13
+        },
+        "wcag_w": [
+          2.25,
+          2.31,
+          3.42,
+          1.32,
+          5.19,
+          3.87,
+          3.06,
+          21.0
+        ],
+        "wcag_pass_3_1": 5,
+        "min_wcag_w": 1.32
+      },
+      {
+        "id": "legacy5",
+        "name": "AI-NIE 旧分类色 (5 色)",
+        "source": "AI-NIE UI-BASE-SPEC v2.1.0",
+        "hexes": [
+          "#2E90FA",
+          "#E5484D",
+          "#12B76A",
+          "#9E77ED",
+          "#F79009"
+        ],
+        "count": 5,
+        "cvd_min_pair": {
+          "deutan": 2.9,
+          "protan": 3.92,
+          "tritan": 12.54
+        },
+        "wcag_w": [
+          3.24,
+          3.91,
+          2.62,
+          3.33,
+          2.35
+        ],
+        "wcag_pass_3_1": 3,
+        "min_wcag_w": 2.35
+      }
+    ],
+    "architectures": [
+      {
+        "company": "Salesforce (SLDS 2 / Cosmos + Tableau)",
+        "key_pattern": "--slds-g-color-surface-* / on-surface-* / accent-* semantic hooks; zero hardcoded hex; Tableau separates Color Blind & Orange-Blue palettes",
+        "finding": "Default Tableau 10 (6-color) has 3/6 >=3:1 on white and Deutan min dE00=1.4 — default brand aesthetics do not guarantee CVD safety."
+      },
+      {
+        "company": "IBM Carbon (DTCG 2025.10)",
+        "key_pattern": "Ordered 14-color categorical sequence + Red-Cyan (temp) & Purple-Teal (perf) diverging ramps",
+        "finding": "First 8 categorical colors hit 8/8 >=3:1 on white (min 3.33:1) with D=9.9/P=7.6/T=10.6; caveat: Purple-Teal C_asym=0.166 and Protan c0↔c4=26.2."
+      },
+      {
+        "company": "Atlassian Design System (ADS)",
+        "key_pattern": "color.chart.* strictly separated from UI chrome (color.border / color.text(.subtle))",
+        "finding": "Cleanest boundary preventing UI action colors from impersonating data series."
+      },
+      {
+        "company": "Stripe (2019 Accessible Color)",
+        "key_pattern": "CIELAB lightness/chroma decoupling across 100-900 scales with internal tooling",
+        "finding": "Direct methodological predecessor to OKLCH equal-weight diverging ramps."
+      },
+      {
+        "company": "Microsoft Fluent 2 (+ Charting)",
+        "key_pattern": "Global -> Alias layers + DataVizPalette.highError semantic override",
+        "finding": "Decouples cycling series colors from semantic alert states."
+      },
+      {
+        "company": "GitHub Primer (primer/primitives)",
+        "key_pattern": "Base -> Functional -> Component compiled from DTCG JSON",
+        "finding": "Documents >=2px mark-geometry rule for chart strokes instead of mechanical text 4.5:1."
+      },
+      {
+        "company": "Shopify Polaris",
+        "key_pattern": "Functional merchant-data tokens separated from decorative brand accents",
+        "finding": "Preserves visual salience for financial/inventory anomalies."
+      },
+      {
+        "company": "Ant Design (@ant-design/colors)",
+        "key_pattern": "10-step HSV generator (hue shift +-2 deg) + dark-theme #141414 blend matrix",
+        "finding": "HSV V != perceptual lightness; generated scales still require independent WCAG/APCA/CVD gating."
+      }
+    ]
+  }
+}
