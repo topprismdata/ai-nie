@@ -79,3 +79,4 @@ ainie_generate 产出的 spec 结构由义务编译器保证；语义槽位必�
 5. 在 spec 写入 `authoring_record`（作者、方法=仅基于任务原文、时间戳）；
 6. 作者化**不得改动结构**（FSM/绑定/章节），只填语义——结构改动必须回到编译器并重跑全部验收。
 7. 涉及 B2B 多模块页面时，核验 `CAP-B2B-001`（AppShell 模式与 `>=900px` 宽度预算）、`CAP-B2B-002`（未请求禁止假「暂无数据」）与 `CAP-B2B-003`（`known_data_caveats` / 口径差额 / `as_of` 显式披露）。
+8. 涉及页面级布局改版对照（`CAP-UIV-008` / `layout_redesign_diff`）时，在 L0 本体中显式对齐 `LayoutArchetype` / `ScreenspaceMode` / `CoordinationPattern` / `AOIRegion` 与 `LR-COMPANION-PANE` / `LR-CONTEXTUAL-DETAIL`；用 `shared/cli/ainie_layout_diff.py` 区分 `TIER_1A / TIER_1B / TIER_2 / TIER_3`，默认 `wireframe` 脱敏输出，可选 `TIER_2` 插件统一经 `shared/cli/ainie_saliency_adapter.py` 接入（无 PyTorch 捆绑）。
