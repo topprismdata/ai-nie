@@ -28,11 +28,13 @@ class TestUIBaseSpecV2(unittest.TestCase):
         self.l0 = json.loads((REPO / "kb/ontology/b2b_ui_ontology.json").read_text(encoding="utf-8"))
 
     def test_version_groups_and_governance(self):
-        self.assertEqual(self.spec["version"], "2.0.0")
+        self.assertEqual(self.spec["version"], "2.1.0")
         self.assertIn("PENDING_EXTERNAL_BLIND_REVIEW", self.spec["review_status"])
         self.assertIn("token internal consistency is not token reasonableness", self.spec["gpt_ruling"])
         self.assertIn("v1.2.0", self.spec["gpt_ruling"])
         self.assertTrue(any("WCAG 2.2" in s["system"] for s in self.spec["sources"]))
+        self.assertTrue(any("Untitled UI 500" in s["system"] and "red9" in s["system"] for s in self.spec["sources"]))
+        self.assertFalse(any(s["system"] == "Radix Colors v3" for s in self.spec["sources"]))
         toks = self.spec["tokens"]
         for group in ("shell", "density_modes", "data_table", "elevation", "motion", "a11y", "states"):
             self.assertIn(group, toks, f"missing token group: {group}")
@@ -104,9 +106,26 @@ class TestUIBaseSpecV2(unittest.TestCase):
         self.assertGreaterEqual(_cr(focus, dt["header_bg"]), 3.0)
         self.assertEqual(dt["numeric_align"], "right")
         self.assertEqual(dt["numeric_font_variant"], "tabular-nums")
+        # Hover vs selected row must be perceptually distinct (ΔE00 >= 3.0)
+        hs_de = bkg.ciede2000(
+            bkg.rgb_to_lab(bkg.hex_to_rgb(dt["hover_bg"])),
+            bkg.rgb_to_lab(bkg.hex_to_rgb(dt["selected_row_bg"])),
+        )
+        self.assertGreaterEqual(hs_de, 3.0, f"hover/selected ΔE00={hs_de:.2f} < 3.0")
+        self.assertIn(32, self.spec["tokens"]["typography"]["scale_px"])
+        div_m = self.spec["tokens"]["color"]["heatmap_palettes"]["diverging_blue_crimson"]["verified_metrics"]
+        self.assertEqual(div_m["cvd_model"], "Machado 2009 (severity=1.0)")
+        self.assertEqual(div_m["recommended_basemap_hex"], "#E2E8F0")
 
         st = self.spec["tokens"]["states"]
-        self.assertEqual(st["border_role"], "decorative_only_with_text_and_icon")
+        self.assertEqual(st["border_role"], "decorative_only_with_text_and_icon_except_border_control")
+        self.assertNotIn("border", st["error"])
+        self.assertEqual(st["error"]["border_subtle"], "#FECACA")
+        self.assertEqual(st["error"]["border_control"], "#DC2626")
+        self.assertGreaterEqual(_cr(st["error"]["border_control"], st["error"]["bg"]), 3.0)
+        self.assertGreaterEqual(_cr(st["error"]["border_control"], "#FFFFFF"), 3.0)
+        for icon_state in ("true_empty", "success", "warning", "error", "permission_blocked", "stale_data_badge"):
+            self.assertTrue(st[icon_state].get("icon"), f"{icon_state} missing non-color icon marker")
         self.assertEqual(st["skeleton"]["reduced_motion"], "disable_shimmer_static_base")
         self.assertNotEqual(st["skeleton"]["base"].upper(), st["skeleton"]["highlight"].upper())
         self.assertTrue(st["lazy_unloaded"]["forbids_empty_copy"])
@@ -132,6 +151,48 @@ class TestUIBaseSpecV2(unittest.TestCase):
         self.assertEqual(mot["reduced_motion"], "respect_prefers_reduced_motion")
         self.assertGreaterEqual(self.spec["tokens"]["a11y"]["target_size_min_px"], 24)
         self.assertTrue(self.spec["tokens"]["a11y"]["non_color_only_marker_required"])
+
+    def test_pr_d_css_and_attn_gate_hardening(self):
+        import tempfile
+        css = (REPO / "shared/ui/b2b_app_shell.css").read_text(encoding="utf-8")
+        self.assertIn("--ainie-err-bd-subtle: #FECACA", css)
+        self.assertIn("--ainie-err-bd-ctrl: #DC2626", css)
+        self.assertIn("var(--ainie-err-bd-subtle)", css)
+        self.assertIn("var(--ainie-err-bd-ctrl)", css)
+        self.assertIn("--ainie-tbl-sel-bg: #DCEBFC", css)
+        self.assertNotIn("border: 1px solid #FECACA;", css)
+
+        sys.path.insert(0, str(REPO / "shared/cli"))
+        import ainie_attn_gate as gate
+        with tempfile.TemporaryDirectory() as td:
+            p = pathlib.Path(td) / "spoof.html"
+            p.write_text('/* html,body{overflow:hidden} */ <!-- <div id="main"></div> -->', encoding="utf-8")
+            self.assertFalse(gate.probe_template(p)["viewport_fixed_workbench"])
+            self.assertFalse(gate.container_exists(p, "#main"))
+
+        # NaN / Inf / negative bypasses fail closed
+        base_facts = {
+            "facts": {
+                "attention_contract": {
+                    "fold": {"primary_task_container": "#main", "layout_strategy": "viewport_fixed_workbench", "min_viewport": {"width": float("nan"), "height": 720}},
+                    "working_memory": {"simultaneous_unsupported_units": -2},
+                }
+            }
+        }
+        bad_spec = json.loads(json.dumps(self.spec))
+        bad_spec["tokens"]["focus"]["outline_width_px"] = float("nan")
+        rep = gate.evaluate_must_gates(base_facts, bad_spec, {"CAP-UIV-003", "CAP-UIV-004", "CAP-UIV-006", "CAP-UIV-007"})
+        self.assertEqual(rep["verdict"], "REFUSE")
+        failed_ids = {v["gate_id"] for v in rep["violations"]}
+        self.assertIn("ATTN-M04-PRIMARY-TASK-IN-FOLD", failed_ids)
+        self.assertIn("ATTN-M08-FOCUS-VISIBLE", failed_ids)
+        self.assertIn("ATTN-M09-WORKING-MEMORY-LOAD", failed_ids)
+
+        # Dead ternary fixed in attention_probes_src.js
+        js = (REPO / "tests/attention_probes_src.js").read_text(encoding="utf-8")
+        self.assertIn("declaredBad.length > 0 || (hasPrecise && arcs > 0)", js)
+        self.assertIn("bsVisible", js)
+        self.assertIn("csBsVisible", js)
 
 
 if __name__ == "__main__":

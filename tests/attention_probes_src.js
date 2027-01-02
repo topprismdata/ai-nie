@@ -146,7 +146,9 @@ export const ATTENTION_PROBES_SRC = `
           const mStyle = shorthand.match(/\\b(solid|dashed|dotted|double|groove|ridge|inset|outset)\\b/);
           const ow = parseFloat(st.outlineWidth) || (mWidth ? parseFloat(mWidth[1]) : 0);
           const os = st.outlineStyle || (mStyle ? mStyle[1] : "");
-          if ((os && os !== "none" && ow >= 2) || (st.boxShadow && st.boxShadow !== "none")) {
+          const bsRaw = (st.boxShadow || "").trim();
+          const bsVisible = !!bsRaw && bsRaw !== "none" && !/transparent|rgba\\([^)]*,\\s*0(\\.0+)?\\s*\\)|\\b0(?:px)?\\s+0(?:px)?\\s+0(?:px)?(?:\\s+0(?:px)?)?\\b/i.test(bsRaw);
+          if ((os && os !== "none" && ow >= 2) || bsVisible) {
             declared = { selector: rule.selectorText, outline_width: ow, outline_style: os,
                          outline_color: st.outlineColor || shorthand, box_shadow: st.boxShadow ? st.boxShadow.slice(0, 40) : null,
                          source: st.outlineWidth ? "longhand" : "shorthand_parsed" };
@@ -163,9 +165,11 @@ export const ATTENTION_PROBES_SRC = `
       const cs = getComputedStyle(target);
       const oc = parse(cs.outlineColor); const bg = bgOf(target);
       const r = (oc && cs.outlineStyle !== "none") ? ratio(oc.a < 1 ? comp(oc, bg) : oc, bg) : 0;
+      const csBs = (cs.boxShadow || "").trim();
+      const csBsVisible = !!csBs && csBs !== "none" && !/transparent|rgba\\([^)]*,\\s*0(\\.0+)?\\s*\\)|\\b0(?:px)?\\s+0(?:px)?\\s+0(?:px)?(?:\\s+0(?:px)?)?\\b/i.test(csBs);
       measured = { focus_visible_matches: target.matches(":focus-visible"),
                    outline_width: parseFloat(cs.outlineWidth) || 0, outline_style: cs.outlineStyle,
-                   outline_contrast: +r.toFixed(2), box_shadow: cs.boxShadow !== "none" };
+                   outline_contrast: +r.toFixed(2), box_shadow: csBsVisible };
     } catch (e) { measured = { error: String(e).slice(0, 60) }; }
     const measuredOk = measured && ((measured.outline_style !== "none" && measured.outline_width >= 2 && measured.outline_contrast >= 3) || measured.box_shadow);
     const ok = !!declared || measuredOk;
@@ -206,8 +210,7 @@ export const ATTENTION_PROBES_SRC = `
     // rendered evidence: arc paths (pie/donut) present while precise comparison declared
     const arcs = document.querySelectorAll("svg path[d*='A']").length;
     const hasPrecise = charts.some(function (c) { return c.purpose === "precise_comparison"; });
-    const renderedBad = hasPrecise && arcs > 0 && declaredBad.length === 0 && charts.length > 0
-      ? false : declaredBad.length > 0;
+    const renderedBad = declaredBad.length > 0 || (hasPrecise && arcs > 0);
     pr("attn.quantitative_encoding", !renderedBad,
        { declared_offenders: declaredBad.map(function (c) { return c.id + ":" + c.form; }), arc_paths: arcs, charts: charts.length },
        renderedBad ? "precise comparison uses angle/area encoding" : "precise comparison uses position/length");

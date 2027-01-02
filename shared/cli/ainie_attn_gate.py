@@ -29,7 +29,7 @@ consoles without material distortion. Rules failing (b) are SHOULD-only by const
 See research/literature_audit/ for the per-law verification records.
 """
 from __future__ import annotations
-import json, pathlib, re
+import json, math, pathlib, re
 from typing import Any
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
@@ -356,6 +356,20 @@ _VIEWPORT_FIXED_PATTERNS = (
 )
 
 
+def _strip_comments(src: str) -> str:
+    """Remove HTML and CSS/JS block comments so commented-out stubs cannot spoof probes."""
+    out = re.sub(r"<!--[\s\S]*?-->", "", src)
+    out = re.sub(r"/\*[\s\S]*?\*/", "", out)
+    return out
+
+
+def _finite_number(val: Any) -> float | None:
+    if isinstance(val, bool) or not isinstance(val, (int, float)):
+        return None
+    f = float(val)
+    return f if math.isfinite(f) else None
+
+
 def probe_template(template_path: pathlib.Path | str | None) -> dict[str, Any]:
     """Static evidence about an archetype template. Returns UNAVAILABLE when no template
     is supplied, which callers must treat as 'cannot certify', never as PASS."""
@@ -364,7 +378,7 @@ def probe_template(template_path: pathlib.Path | str | None) -> dict[str, Any]:
     p = pathlib.Path(template_path)
     if not p.exists():
         return {"available": False, "path": str(p)}
-    src = p.read_text(errors="replace")
+    src = _strip_comments(p.read_text(errors="replace"))
     fixed = any(re.search(pat, src) for pat in _VIEWPORT_FIXED_PATTERNS)
     return {"available": True, "path": str(p),
             "viewport_fixed_workbench": fixed,
@@ -384,7 +398,7 @@ def container_exists(template_path: pathlib.Path | str | None, selector: str) ->
     p = pathlib.Path(template_path)
     if not p.exists():
         return None
-    src = p.read_text(errors="replace")
+    src = _strip_comments(p.read_text(errors="replace"))
     key = selector.lstrip("#.")
     if not key:
         return None
@@ -498,13 +512,15 @@ def evaluate_must_gates(facts_doc: dict, ui_base: dict, caps: set[str],
             primary = fold.get("primary_task_container")
             strategy = fold.get("layout_strategy")
             minvp = fold.get("min_viewport") or {}
+            mv_w = _finite_number(minvp.get("width"))
+            mv_h = _finite_number(minvp.get("height"))
             if not primary:
                 record(gate, "FAIL", "fold.primary_task_container 未声明")
             elif strategy not in ("viewport_fixed_workbench", "single_screen_no_page_scroll"):
                 record(gate, "FAIL", f"layout_strategy={strategy}：整页滚动布局无法保证主任务在首屏，必须改为视口内固定工作台",
                        {"layout_strategy": strategy})
-            elif minvp.get("width", 0) < MIN_VIEWPORT["width"] or minvp.get("height", 0) < MIN_VIEWPORT["height"]:
-                record(gate, "FAIL", f"声明的最小视口 {minvp} 低于支持下限 {MIN_VIEWPORT}", {"min_viewport": minvp})
+            elif mv_w is None or mv_h is None or mv_w < MIN_VIEWPORT["width"] or mv_h < MIN_VIEWPORT["height"]:
+                record(gate, "FAIL", f"声明的最小视口 {minvp} 低于支持下限 {MIN_VIEWPORT} 或非有限正数", {"min_viewport": minvp})
             elif tmpl["available"] and not tmpl["viewport_fixed_workbench"]:
                 # 声明与实现不符：模板本身是整页滚动，宿主声明不能替代实现证据
                 record(gate, "FAIL",
@@ -558,11 +574,12 @@ def evaluate_must_gates(facts_doc: dict, ui_base: dict, caps: set[str],
             width = focus.get("outline_width_px", attn.get("focus_outline_width_px"))
             fc = colors.get("focus_outline")
             surf = colors.get("surface")
-            if width is None or not fc:
-                record(gate, "FAIL", "缺少焦点令牌（focus.outline_width_px / color.focus_outline）")
+            width_num = _finite_number(width)
+            if width_num is None or not fc:
+                record(gate, "FAIL", "缺少合法有限数值焦点令牌（focus.outline_width_px / color.focus_outline）")
                 continue
             r = contrast_ratio(fc, surf) if surf else None
-            if float(width) < FOCUS_MIN_PX:
+            if width_num < FOCUS_MIN_PX:
                 record(gate, "FAIL", f"焦点宽度 {width}px < {FOCUS_MIN_PX}px", {"width_px": width})
             elif r is None or r < WCAG["nontext_graphic"]:
                 record(gate, "FAIL", f"焦点色对比 {r} < {WCAG['nontext_graphic']}", {"ratio": r})
@@ -574,9 +591,9 @@ def evaluate_must_gates(facts_doc: dict, ui_base: dict, caps: set[str],
             if not isinstance(wm, dict):
                 record(gate, "FAIL", "缺少 facts.attention_contract.working_memory 声明：无法证明决策点脑内负荷（fail-closed）")
                 continue
-            units = wm.get("simultaneous_unsupported_units")
-            if units is None:
-                record(gate, "FAIL", "working_memory.simultaneous_unsupported_units 未声明（计数对象=无外部支持须脑内同时比对的独立单元，非屏幕元素数）")
+            units = _finite_number(wm.get("simultaneous_unsupported_units"))
+            if units is None or units < 0:
+                record(gate, "FAIL", "working_memory.simultaneous_unsupported_units 未声明或非法（须为非负有限数；计数对象=无外部支持须脑内同时比对的独立单元，非屏幕元素数）")
                 continue
             units = int(units)
             mitigation = wm.get("mitigation")

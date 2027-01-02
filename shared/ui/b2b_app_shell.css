@@ -1,5 +1,5 @@
 /* AI-NIE B2B AppShell Stylesheet (single source of truth, zero external deps)
- * Consumes tokens aligned with shared/ui/ui_base_spec.json v2.0.0.
+ * Consumes tokens aligned with shared/ui/ui_base_spec.json v2.1.0.
  * Purely scoped under .ainie-shell-* / .ainie-honest-* / .ainie-data-table so
  * legacy templates remain untouched when app_shell_contract is omitted.
  */
@@ -24,7 +24,7 @@
   --ainie-tbl-header-fg: #334155;
   --ainie-tbl-border: #E2E8F0;
   --ainie-tbl-hover-bg: #E8EEF5;
-  --ainie-tbl-sel-bg: #E8F1FB;
+  --ainie-tbl-sel-bg: #DCEBFC;
   --ainie-tbl-sel-fg: #101828;
   --ainie-tbl-sel-fg-2: #475569;
 
@@ -40,7 +40,9 @@
   --ainie-warn-bd: #FDE68A;
   --ainie-err-fg: #991B1B;
   --ainie-err-bg: #FEF2F2;
-  --ainie-err-bd: #DC2626;
+  --ainie-err-bd-subtle: #FECACA;
+  --ainie-err-bd-ctrl: #DC2626;
+  --ainie-err-bd: var(--ainie-err-bd-ctrl);
   --ainie-perm-fg: #334155;
   --ainie-perm-bg: #F1F5F9;
   --ainie-perm-bd: #CBD5E1;
@@ -393,7 +395,7 @@ html[data-shell-collapsed="true"] .ainie-shell-nav-item {
 .ainie-honest-error {
   background: var(--ainie-err-bg);
   color: var(--ainie-err-fg);
-  border: 1px solid #FECACA;
+  border: 1px solid var(--ainie-err-bd-subtle);
 }
 
 .ainie-honest-perm {
@@ -413,7 +415,7 @@ html[data-shell-collapsed="true"] .ainie-shell-nav-item {
   min-height: 32px;
   padding: 4px 12px;
   border-radius: 6px;
-  border: 1px solid var(--ainie-err-bd);
+  border: 1px solid var(--ainie-err-bd-ctrl);
   background: #FFFFFF;
   color: var(--ainie-err-fg);
   cursor: pointer;
