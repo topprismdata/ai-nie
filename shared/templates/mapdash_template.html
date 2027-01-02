@@ -188,6 +188,7 @@ body.variant-a #footer-generated{color:#A8B0B8}
 .dr-popover .dr-law{font-size:12px;color:#8899AA;font-style:italic;margin-bottom:4px}
 .dr-popover .dr-measured{font-size:12px;color:#66BB6A}
 .dr-popover .dr-close{position:absolute;top:4px;right:8px;cursor:pointer;color:#8899AA;font-size:14px}
+/*__B2B_APP_SHELL_CSS__*/
 
 </style>
 </head>
@@ -409,6 +410,8 @@ const TASK_META = /*__TASK_META__*/{};
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s===null||s===undefined?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
 var CFG=SPEC_CONFIG||{},META=TASK_META||{},OBL=OBLIGATIONS||{};
+/*__B2B_APP_SHELL_JS__*/
+(function(){if(window.AINIE_AppShell&&CFG.app_shell_contract&&CFG.app_shell_contract.shell_mode){window.AINIE_AppShell.mount(CFG);}})();
 /* UI_BASE_SPEC token consumption (single source of truth; schema: shared/ui/ui_base_spec.json) */
 (function () {
   const ub = CFG.ui_base;

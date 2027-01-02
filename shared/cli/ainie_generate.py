@@ -23,6 +23,8 @@ TEMPLATES = {
     "form": REPO / "shared/templates/form_workbench_template.html",
     "mapdash": REPO / "shared/templates/mapdash_template.html",
 }
+APP_SHELL_CSS = REPO / "shared/ui/b2b_app_shell.css"
+APP_SHELL_JS = REPO / "shared/ui/b2b_app_shell.js"
 
 
 def build_mapdash_payload(slug: str, query: str, facts_doc: dict, spec: dict) -> dict:
@@ -536,10 +538,18 @@ def render_proto(slug: str, payload: dict, archetype: str = "ops") -> pathlib.Pa
     if not template.exists():
         raise FileNotFoundError(f"template missing: {template}")
     html = template.read_text()
+    shell_css = APP_SHELL_CSS.read_text(encoding="utf-8") if APP_SHELL_CSS.exists() else ""
+    shell_js = APP_SHELL_JS.read_text(encoding="utf-8") if APP_SHELL_JS.exists() else ""
+    if "</style>" in shell_css.lower():
+        raise ValueError("b2b_app_shell.css must not contain </style>")
+    if "</script>" in shell_js.lower():
+        raise ValueError("b2b_app_shell.js must not contain </script>")
+    html = html.replace("/*__B2B_APP_SHELL_CSS__*/", shell_css)
+    html = html.replace("/*__B2B_APP_SHELL_JS__*/", shell_js)
     html = html.replace("/*__SPEC_CONFIG__*/{}", json.dumps(payload["spec_config"], ensure_ascii=False))
     html = html.replace("/*__OBLIGATIONS__*/{}", json.dumps(payload["obligations"], ensure_ascii=False))
     html = html.replace("/*__TASK_META__*/{}", json.dumps(payload["task_meta"], ensure_ascii=False))
-    for ph in ("/*__SPEC_CONFIG__*/", "/*__OBLIGATIONS__*/", "/*__TASK_META__*/"):
+    for ph in ("/*__SPEC_CONFIG__*/", "/*__OBLIGATIONS__*/", "/*__TASK_META__*/", "/*__B2B_APP_SHELL_CSS__*/", "/*__B2B_APP_SHELL_JS__*/"):
         if ph in html:
             raise ValueError(f"placeholder not substituted: {ph}")
     out_dir = OUT_ROOT / slug
@@ -586,6 +596,8 @@ def main():
         else:
             payload = build_proto_payload(args.slug, args.query, facts_doc, result["spec"])
         payload["spec_config"]["ui_base"] = {"spec_id": UI_BASE_SPEC["spec_id"], "version": UI_BASE_SPEC["version"], "tokens": UI_BASE_SPEC["tokens"]}
+        if result["spec"].get("app_shell_contract"):
+            payload["spec_config"]["app_shell_contract"] = result["spec"]["app_shell_contract"]
         payload["spec_config"]["design_rationale"] = DESIGN_RATIONALE
         # SHOULD-tier attention knowledge travels with the artifact as a post-render tuning plan.
         payload["spec_config"]["attention_refinement_plan"] = ag.get("refinement_plan", {"targets": [], "target_count": 0})
