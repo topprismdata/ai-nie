@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_id": "synth-b2b-after-1280",
+  "label": "Synthetic B2B Operations Dashboard (Stratified Paired Workbench)",
+  "source_kind": "LOCAL_HTML",
+  "captured_at_utc": "2027-01-02T00:05:00Z",
+  "sanitized_url": "https://<host-redacted>/ops/overview-v2",
+  "share_safe": true,
+  "redaction_notes": ["100% synthetic fixture — contains zero real customer or company data."],
+  "layout_meta": {
+    "archetype": "STRATIFIED",
+    "screenspace": "SCREENFIT",
+    "shell_mode": "FULL_COLLAPSIBLE",
+    "coordination": ["OVERVIEW_DETAIL", "CUE_BASED"]
+  },
+  "viewport": {
+    "w": 1280,
+    "h": 720,
+    "inner_w": 1265,
+    "inner_h": 720,
+    "scroll_w": 1265,
+    "scroll_h": 720,
+    "device_pixel_ratio": 1,
+    "scrollbar_px": 15
+  },
+  "inaccessible_frames": [],
+  "geometry_budget": {
+    "expected_inner_w": 1265,
+    "tolerance_px": 2,
+    "segments": [
+      { "name": "padding_left", "px": 12 },
+      { "name": "primary_visual", "px": 650.5 },
+      { "name": "gutter", "px": 8 },
+      { "name": "companion_view", "px": 582.5 },
+      { "name": "padding_right", "px": 12 }
+    ]
+  },
+  "tier_1a_zero_contract": {
+    "overflow_x": false,
+    "sticky_bar_height_px": 36,
+    "sticky_overlap_count": 0,
+    "contrast_violations": 0,
+    "focus_visible_gaps": 0,
+    "false_empty_count": 0,
+    "iframe_depth": 0,
+    "canvas_count": 0,
+    "svg_count": 3
+  },
+  "tier_1b_anchored_dom": {
+    "anchor_source": "DATA_ATTR",
+    "metrics": {
+      "primary_kpi_y_px": 116,
+      "scroll_to_primary_px": 0,
+      "cross_view_distance_px": 8,
+      "distractor_nav_count": 3,
+      "primary_views_in_fold": 3
+    }
+  },
+  "aois": [
+    {
+      "aoi_id": "aoi-filter-new",
+      "role": "FILTER_BAR",
+      "label": "Compact single-row filter bar",
+      "bbox": { "x": 0, "y": 44, "w": 1265, "h": 36 },
+      "in_fold": true,
+      "scroll_y_to_view": 0
+    },
+    {
+      "aoi_id": "aoi-kpi-new",
+      "role": "PRIMARY_KPI",
+      "label": "Top-left KPI strip",
+      "bbox": { "x": 12, "y": 116, "w": 1241, "h": 54 },
+      "in_fold": true,
+      "scroll_y_to_view": 0
+    },
+    {
+      "aoi_id": "aoi-visual-new",
+      "role": "PRIMARY_VISUAL",
+      "label": "Primary analytical canvas",
+      "bbox": { "x": 12, "y": 178, "w": 650.5, "h": 522 },
+      "in_fold": true,
+      "scroll_y_to_view": 0
+    },
+    {
+      "aoi_id": "aoi-companion-new",
+      "role": "COMPANION_VIEW",
+      "label": "Paired comparison view",
+      "bbox": { "x": 670.5, "y": 178, "w": 582.5, "h": 522 },
+      "in_fold": true,
+      "scroll_y_to_view": 0
+    }
+  ],
+  "screenshot_ref": null,
+  "saliency_ref": null
+}

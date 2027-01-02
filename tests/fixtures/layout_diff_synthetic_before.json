@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_id": "synth-b2b-before-1280",
+  "label": "Synthetic B2B Operations Dashboard (Legacy Scrollable Layout)",
+  "source_kind": "LOCAL_HTML",
+  "captured_at_utc": "2027-01-02T00:00:00Z",
+  "sanitized_url": "https://<host-redacted>/ops/overview",
+  "share_safe": true,
+  "redaction_notes": ["100% synthetic fixture — contains zero real customer or company data."],
+  "layout_meta": {
+    "archetype": "OPEN",
+    "screenspace": "OVERFLOW",
+    "shell_mode": "FULL_FIXED",
+    "coordination": ["NONE"]
+  },
+  "viewport": {
+    "w": 1280,
+    "h": 720,
+    "inner_w": 1265,
+    "inner_h": 720,
+    "scroll_w": 1265,
+    "scroll_h": 2800,
+    "device_pixel_ratio": 1,
+    "scrollbar_px": 15
+  },
+  "inaccessible_frames": [
+    {
+      "frame_label": "top/iframe[0]",
+      "status": "CROSS_ORIGIN_UNREACHABLE"
+    }
+  ],
+  "geometry_budget": {
+    "expected_inner_w": 1265,
+    "tolerance_px": 2,
+    "segments": [
+      { "name": "sidebar", "px": 200 },
+      { "name": "main", "px": 1065 }
+    ]
+  },
+  "tier_1a_zero_contract": {
+    "overflow_x": false,
+    "sticky_bar_height_px": 96,
+    "sticky_overlap_count": 2,
+    "contrast_violations": 5,
+    "focus_visible_gaps": 1,
+    "false_empty_count": 6,
+    "iframe_depth": 2,
+    "canvas_count": 4,
+    "svg_count": 1
+  },
+  "tier_1b_anchored_dom": {
+    "anchor_source": "DATA_ATTR",
+    "metrics": {
+      "primary_kpi_y_px": 860,
+      "scroll_to_primary_px": 240,
+      "cross_view_distance_px": 1240,
+      "distractor_nav_count": 10,
+      "primary_views_in_fold": 1
+    }
+  },
+  "aois": [
+    {
+      "aoi_id": "aoi-filter-old",
+      "role": "FILTER_BAR",
+      "label": "Tall sticky filter bar",
+      "bbox": { "x": 200, "y": 48, "w": 1065, "h": 96 },
+      "in_fold": true,
+      "scroll_y_to_view": 0
+    },
+    {
+      "aoi_id": "aoi-kpi-old",
+      "role": "PRIMARY_KPI",
+      "label": "Primary KPI cards below fold",
+      "bbox": { "x": 216, "y": 860, "w": 1033, "h": 110 },
+      "in_fold": false,
+      "scroll_y_to_view": 240
+    }
+  ],
+  "screenshot_ref": null,
+  "saliency_ref": null
+}

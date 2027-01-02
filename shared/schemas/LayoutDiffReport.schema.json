@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-nie.local/schemas/LayoutDiffReport.schema.json",
+  "title": "LayoutDiffReport",
+  "description": "Structured Before/After layout architecture and attention-shift comparison report. Strictly separates TIER_1A_ZERO_CONTRACT, TIER_1B_ANCHORED_DOM, TIER_2_MODEL_SALIENCY, and TIER_3_CONCEPTUAL_HYPOTHESIS so conceptual sketches or System-1 models can never masquerade as measured eye tracking or DOM metrics.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "diff_id",
+    "generated_at_utc",
+    "before_snapshot_ref",
+    "after_snapshot_ref",
+    "share_safe",
+    "requires_internal_override",
+    "cross_origin_gaps",
+    "tier_1a_deltas",
+    "tier_1b_deltas",
+    "tier_2_saliency_status",
+    "tier_3_annotations",
+    "geometry_checks",
+    "tasks",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "diff_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{1,63}$" },
+    "generated_at_utc": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$" },
+    "before_snapshot_ref": { "type": "string", "minLength": 1 },
+    "after_snapshot_ref": { "type": "string", "minLength": 1 },
+    "share_safe": { "type": "boolean" },
+    "requires_internal_override": { "type": "boolean" },
+    "cross_origin_gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["side", "frame_label", "status"],
+        "properties": {
+          "side": { "enum": ["BEFORE", "AFTER"] },
+          "frame_label": { "type": "string", "minLength": 1 },
+          "status": { "const": "CROSS_ORIGIN_UNREACHABLE" }
+        }
+      }
+    },
+    "tier_1a_deltas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tier", "metric", "status", "before", "after", "delta", "direction"],
+        "properties": {
+          "tier": { "const": "TIER_1A_ZERO_CONTRACT" },
+          "metric": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["MEASURED", "NOT_APPLICABLE"] },
+          "before": { "type": ["number", "boolean", "null"] },
+          "after": { "type": ["number", "boolean", "null"] },
+          "delta": { "type": ["number", "null"] },
+          "direction": { "enum": ["IMPROVED", "REGRESSED", "UNCHANGED", "NEUTRAL", "NOT_APPLICABLE"] }
+        }
+      }
+    },
+    "tier_1b_deltas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tier", "metric", "status", "before", "after", "delta", "direction"],
+        "properties": {
+          "tier": { "const": "TIER_1B_ANCHORED_DOM" },
+          "metric": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["MEASURED", "NOT_APPLICABLE"] },
+          "before": { "type": ["number", "null"] },
+          "after": { "type": ["number", "null"] },
+          "delta": { "type": ["number", "null"] },
+          "direction": { "enum": ["IMPROVED", "REGRESSED", "UNCHANGED", "NEUTRAL", "NOT_APPLICABLE"] }
+        }
+      }
+    },
+    "tier_2_saliency_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tier", "available", "note"],
+      "properties": {
+        "tier": { "const": "TIER_2_MODEL_SALIENCY" },
+        "available": { "type": "boolean" },
+        "before_model_id": { "type": ["string", "null"] },
+        "after_model_id": { "type": ["string", "null"] },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "tier_3_annotations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tier", "id", "title", "problem", "change", "impact"],
+        "properties": {
+          "tier": { "const": "TIER_3_CONCEPTUAL_HYPOTHESIS" },
+          "id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "problem": { "type": "string", "minLength": 1 },
+          "change": { "type": "string", "minLength": 1 },
+          "impact": { "type": "string", "minLength": 1 },
+          "law_refs": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "before_aoi_id": { "type": ["string", "null"] },
+          "after_aoi_id": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "geometry_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["side", "status", "expected_inner_w", "sum_px", "tolerance_px", "diff_px"],
+        "properties": {
+          "side": { "enum": ["BEFORE", "AFTER"] },
+          "status": { "enum": ["PASS", "FAIL", "NOT_APPLICABLE"] },
+          "expected_inner_w": { "type": ["number", "null"] },
+          "sum_px": { "type": ["number", "null"] },
+          "tolerance_px": { "type": "number", "minimum": 0 },
+          "diff_px": { "type": ["number", "null"] }
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["task_id", "title", "before_steps", "after_steps"],
+        "properties": {
+          "task_id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "before_steps": { "type": "array", "items": { "type": "string" } },
+          "after_steps": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    }
+  }
+}
