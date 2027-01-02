@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ainie_layout_diff.py — Domain-neutral Layout Architecture & Attention-Shift Diff Engine (PR-1b).
+ainie_layout_diff.py — Domain-neutral Layout Architecture & Attention-Shift Diff Engine (PR-1b/1c).
 
 Boundaries vs existing ainie_kb.py commands:
   - ainie_kb.py analyze    : SessionTrace A/B behavioral trace comparison.
@@ -9,21 +9,24 @@ Boundaries vs existing ainie_kb.py commands:
                              evidence-tier separation (TIER_1A / TIER_1B / TIER_2 / TIER_3).
 
 Dependencies:
-  - diff     : Python stdlib only (no numpy, no ainie_kb import).
-  - validate : Requires `jsonschema` (Draft 2020-12), consistent with ainie_kb.py.
+  - diff        : Python stdlib only (no numpy, no ainie_kb import).
+  - render-html : Python stdlib only (wireframe | orca-inline | bundle).
+  - validate    : Requires `jsonschema` (Draft 2020-12), consistent with ainie_kb.py.
 
-`render-html` and `layout_snapshot_probe_src.js` land separately in PR-1c.
+Browser collector lives in `tests/layout_snapshot_probe_src.js`.
 """
 from __future__ import annotations
 
 import argparse
 import datetime as _dt
 import hashlib
+import html as _html
 import json
 import math
 import os
 import pathlib
 import re
+import shutil
 import sys
 import tempfile
 from typing import Any
@@ -62,6 +65,7 @@ TIER_1B_POLARITY: dict[str, str] = {
 }
 
 DEFAULT_GEOMETRY_TOLERANCE_PX = 2.0
+ALLOWED_IMAGE_EXTS = frozenset({".png", ".jpg", ".jpeg", ".webp", ".gif"})
 
 
 def _reject_json_constant(val: str) -> Any:
@@ -563,10 +567,12 @@ def _load_json(path: pathlib.Path) -> Any:
 
 
 def _atomic_write_text(out_path: pathlib.Path, content: str) -> None:
+    if out_path.is_symlink():
+        raise ValueError(f"--out path must not be a symlink: {out_path}")
     if out_path.exists() and out_path.is_dir():
         raise ValueError(f"--out path is a directory, expected a file: {out_path}")
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp_name = tempfile.mkstemp(dir=str(out_path.parent), prefix=".ainie_tmp_", suffix=".json")
+    fd, tmp_name = tempfile.mkstemp(dir=str(out_path.parent), prefix=".ainie_tmp_", suffix=out_path.suffix or ".tmp")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             f.write(content)
@@ -575,6 +581,333 @@ def _atomic_write_text(out_path: pathlib.Path, content: str) -> None:
         if os.path.exists(tmp_name):
             os.unlink(tmp_name)
         raise
+
+
+def _atomic_copy_file(src: pathlib.Path, dest: pathlib.Path, bundle_root: pathlib.Path) -> None:
+    cur = bundle_root
+    rel_parts = dest.relative_to(bundle_root).parts
+    for part in rel_parts:
+        cur = cur / part
+        if cur.is_symlink():
+            raise ValueError(f"bundle destination contains symlink component: {cur}")
+    if dest.exists() and dest.is_dir():
+        raise ValueError(f"bundle asset destination is a directory: {dest}")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(dir=str(dest.parent), prefix=".ainie_asset_", suffix=dest.suffix or ".tmp")
+    try:
+        with src.open("rb") as fsrc, os.fdopen(fd, "wb") as fdst:
+            shutil.copyfileobj(fsrc, fdst)
+        os.replace(tmp_name, dest)
+    except Exception:
+        if os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+        raise
+
+
+def _has_valid_image_magic(path: pathlib.Path) -> bool:
+    ext = path.suffix.lower()
+    with path.open("rb") as f:
+        header = f.read(12)
+    if ext == ".png":
+        return header.startswith(b"\x89PNG\r\n\x1a\n")
+    if ext in (".jpg", ".jpeg"):
+        return header.startswith(b"\xff\xd8\xff")
+    if ext == ".gif":
+        return header.startswith((b"GIF87a", b"GIF89a"))
+    if ext == ".webp":
+        return len(header) >= 12 and header[:4] == b"RIFF" and header[8:12] == b"WEBP"
+    return False
+
+
+def _resolve_safe_asset(base_dir: pathlib.Path, rel_path: str, label: str) -> pathlib.Path:
+    errs = _validate_safe_rel_path(rel_path, label)
+    if errs:
+        raise ValueError("; ".join(errs))
+    rel = pathlib.PurePosixPath(rel_path)
+    cur = base_dir
+    for part in rel.parts:
+        cur = cur / part
+        if cur.is_symlink():
+            raise ValueError(f"{label}: symlink assets are rejected: {rel_path!r}")
+    root = base_dir.resolve()
+    resolved = cur.resolve()
+    if not resolved.is_relative_to(root):
+        raise ValueError(f"{label}: asset escapes asset root: {rel_path!r}")
+    if not resolved.is_file():
+        raise ValueError(f"{label}: asset file not found: {rel_path!r}")
+    if resolved.suffix.lower() not in ALLOWED_IMAGE_EXTS:
+        raise ValueError(
+            f"{label}: unsupported image extension {resolved.suffix!r}; "
+            f"allowed: {sorted(ALLOWED_IMAGE_EXTS)}"
+        )
+    if not _has_valid_image_magic(resolved):
+        raise ValueError(f"{label}: file header does not match image extension {resolved.suffix!r}: {rel_path!r}")
+    return resolved
+
+
+def _esc(val: Any) -> str:
+    return _html.escape(str(val)).replace("\u2028", " ").replace("\u2029", " ")
+
+
+def _render_aoi_svg(snap: dict[str, Any], max_w: int = 420) -> str:
+    vp = snap.get("viewport") or {}
+    vw = max(float(vp.get("inner_w") or vp.get("w") or 1280), 1.0)
+    vh = max(float(vp.get("h") or 720), 1.0)
+    colors = {
+        "PRIMARY_KPI": ("#dbeafe", "#1d4ed8"),
+        "FILTER_BAR": ("#fef3c7", "#b45309"),
+        "PRIMARY_VISUAL": ("#e2e8f0", "#334155"),
+        "COMPANION_VIEW": ("#d1fae5", "#047857"),
+        "DETAIL_PANE": ("#e0e7ff", "#4338ca"),
+        "NAV_CHROME": ("#f1f5f9", "#64748b"),
+        "NOISE_CHROME": ("#fee2e2", "#b91c1c"),
+        "OTHER": ("#f8fafc", "#94a3b8"),
+    }
+    rects = [
+        f'<svg viewBox="0 0 {vw:.0f} {vh:.0f}" width="100%" style="max-width:{max_w}px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;display:block" role="img" aria-label="{_esc(snap.get("label") or "wireframe")}">'
+    ]
+    rects.append(f'<rect x="0" y="0" width="{vw:.0f}" height="{vh:.0f}" fill="#f8fafc"/>')
+    for aoi in snap.get("aois") or []:
+        b = aoi.get("bbox") or {}
+        x, y, w, h = float(b.get("x", 0)), float(b.get("y", 0)), float(b.get("w", 0)), float(b.get("h", 0))
+        if y >= vh:
+            continue
+        vis_h = min(h, vh - y)
+        fill, stroke = colors.get(str(aoi.get("role")), colors["OTHER"])
+        lbl = _esc(str(aoi.get("label") or aoi.get("role") or aoi.get("aoi_id"))[:28])
+        rects.append(
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{max(vis_h, 4):.1f}" '
+            f'fill="{fill}" stroke="{stroke}" stroke-width="2" rx="4"/>'
+        )
+        if w >= 40 and vis_h >= 18:
+            rects.append(
+                f'<text x="{x + 8:.1f}" y="{y + min(vis_h / 2 + 5, 22):.1f}" '
+                f'font-size="18" fill="{stroke}" font-family="sans-serif">{lbl}</text>'
+            )
+    rects.append("</svg>")
+    return "".join(rects)
+
+
+def _metric_rows_html(rows: list[dict[str, Any]], badge_label: str) -> str:
+    out: list[str] = []
+    for r in rows:
+        b = "N/A" if r["before"] is None else _esc(r["before"])
+        a = "N/A" if r["after"] is None else _esc(r["after"])
+        d = "—" if r["delta"] is None else _esc(r["delta"])
+        dir_val = _esc(r["direction"])
+        cls = "ok" if r["direction"] == "IMPROVED" else ("bad" if r["direction"] == "REGRESSED" else "mut")
+        out.append(
+            f"<tr><td><code>{_esc(r['metric'])}</code></td>"
+            f"<td><span class='pill'>{_esc(badge_label)}</span></td>"
+            f"<td>{b}</td><td>{a}</td><td>{d}</td><td class='{cls}'>{dir_val}</td></tr>"
+        )
+    return "".join(out)
+
+
+def _shared_css() -> str:
+    return (
+        "*{box-sizing:border-box}"
+        "body{margin:0;padding:16px;font:13px/1.45 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;"
+        "background:var(--background,#fff);color:var(--foreground,#171717)}"
+        "h1{font-size:16px;margin:0 0 8px}h2{font-size:14px;margin:16px 0 8px}"
+        ".banner{padding:8px 12px;border-radius:6px;margin:8px 0;font-size:12px}"
+        ".warn{background:#fef3c7;border:1px solid #f59e0b;color:#92400e}"
+        ".danger{background:#fee2e2;border:1px solid #dc2626;color:#991b1b;font-weight:700}"
+        ".sbs{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:760px){.sbs{grid-template-columns:1fr}}"
+        ".card{border:1px solid var(--border,#cbd5e1);border-radius:8px;padding:12px;background:var(--card,#f8fafc)}"
+        ".card img{max-width:100%;height:auto;display:block;border:1px solid #cbd5e1;border-radius:6px}"
+        "table{width:100%;border-collapse:collapse;font-size:12px;background:var(--card,#f8fafc)}"
+        "th,td{padding:6px 8px;border:1px solid var(--border,#e2e8f0);text-align:left;vertical-align:top}"
+        "th{background:var(--muted,#f1f5f9)}"
+        ".pill{font-size:10px;padding:1px 6px;border-radius:999px;background:#e2e8f0;color:#1e293b;white-space:nowrap}"
+        ".ok{color:#047857;font-weight:700}.bad{color:#b91c1c;font-weight:700}.mut{color:#64748b}"
+        ".psi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}"
+        "@media(max-width:700px){.psi{grid-template-columns:1fr}}"
+        ".tab-radio{display:none}.tab-lbl{display:inline-block;padding:5px 10px;border:1px solid #cbd5e1;"
+        "border-radius:6px 6px 0 0;cursor:pointer;margin-right:4px;background:#f1f5f9;font-size:12px}"
+        ".tab-panel{display:none;margin-top:8px}"
+        "#t-sbs:checked~.tab-labels label[for=t-sbs],#t-metrics:checked~.tab-labels label[for=t-metrics],"
+        "#t-psi:checked~.tab-labels label[for=t-psi]{background:#2563eb;color:#fff;font-weight:700;border-bottom:2px solid #facc15}"
+        "#t-sbs:checked~#p-sbs,#t-metrics:checked~#p-metrics,#t-psi:checked~#p-psi{display:block}"
+        ".onion{position:relative;overflow:hidden;border-radius:6px}.onion img.top{opacity:.5;position:absolute;inset:0}"
+    )
+
+
+def render_html(
+    report: dict[str, Any],
+    before: dict[str, Any],
+    after: dict[str, Any],
+    *,
+    mode: str = "wireframe",
+    out_path: pathlib.Path,
+    assets_root: pathlib.Path | None = None,
+    allow_unredacted_internal: bool = False,
+) -> pathlib.Path:
+    """Render LayoutDiffReport in one of three honest modes: wireframe | orca-inline | bundle."""
+    if mode not in ("wireframe", "orca-inline", "bundle"):
+        raise ValueError(f"Unsupported mode: {mode!r}")
+
+    has_bitmap = bool(before.get("screenshot_ref") or after.get("screenshot_ref"))
+    if mode == "orca-inline" and has_bitmap:
+        raise ValueError(
+            "orca-inline mode does not support bitmap screenshot_ref assets "
+            "(use --mode bundle for local images or --mode wireframe for zero-bitmap inline output)."
+        )
+    effective_share_safe = bool(
+        report.get("share_safe", False)
+        and before.get("share_safe", False)
+        and after.get("share_safe", False)
+    )
+    unsafe_bitmap = has_bitmap and not effective_share_safe
+    if mode == "bundle" and unsafe_bitmap and not allow_unredacted_internal:
+        raise ValueError(
+            "Refusing to package share_safe=false bitmap screenshot(s). "
+            "Use --mode wireframe for safe external sharing or pass --allow-unredacted-internal for internal-only review."
+        )
+
+    title = f"AI-NIE LayoutDiff · {report['diff_id']}"
+    banners: list[str] = [
+        '<div class="banner warn">证据声明：TIER_1A/1B 为 DOM 实测；TIER_2 为 System-1 预测显著性（非眼动仪）；TIER_3 为规则推导概念假设（非实测）。</div>'
+    ]
+    if mode == "bundle" and unsafe_bitmap and allow_unredacted_internal:
+        banners.append(
+            '<div class="banner danger">内部评审专用（未脱敏截图）— share_safe=false，严禁外发或提交至公开仓库！</div>'
+        )
+    if report.get("cross_origin_gaps"):
+        banners.append(
+            f'<div class="banner warn">存在 {len(report["cross_origin_gaps"])} 个跨域 iframe 不可达（CROSS_ORIGIN_UNREACHABLE），绝不计作 0 违例。</div>'
+        )
+
+    before_visual = _render_aoi_svg(before)
+    after_visual = _render_aoi_svg(after)
+    copied_assets: list[tuple[pathlib.Path, str]] = []
+    if mode == "bundle":
+        root = assets_root if assets_root is not None else pathlib.Path(".")
+        for side, snap in (("before", before), ("after", after)):
+            ref = snap.get("screenshot_ref")
+            if ref:
+                src = _resolve_safe_asset(root, ref, f"{side}.screenshot_ref")
+                ext = src.suffix.lower()
+                rel_dest = f"assets/{side}{ext}"
+                copied_assets.append((src, rel_dest))
+                img_tag = f'<img src="{_esc(rel_dest)}" alt="{_esc(side)} screenshot"/>'
+                if side == "before":
+                    before_visual = img_tag
+                else:
+                    after_visual = img_tag
+
+    t1a_html = _metric_rows_html(report["tier_1a_deltas"], "实测 DOM·零配置")
+    t1b_html = _metric_rows_html(report["tier_1b_deltas"], "实测 DOM·带锚点")
+    psi_html = "".join(
+        f'<details class="card" open><summary><b>{_esc(a["id"])}. {_esc(a["title"])}</b> '
+        f'<span class="pill">概念假设</span></summary>'
+        f'<div class="psi"><div class="card"><b>原问题</b><div>{_esc(a["problem"])}</div></div>'
+        f'<div class="card"><b>改动</b><div>{_esc(a["change"])}</div></div>'
+        f'<div class="card"><b>预期影响（假设）</b><div>{_esc(a["impact"])}</div></div></div></details>'
+        for a in report.get("tier_3_annotations") or []
+    ) or '<p class="mut">无 TIER_3 概念注释。</p>'
+    tasks_html = "".join(
+        f'<tr><td><b>{_esc(t["task_id"])}</b> {_esc(t["title"])}</td>'
+        f'<td>{_esc(" → ".join(t["before_steps"]))}</td>'
+        f'<td>{_esc(" → ".join(t["after_steps"]))}</td></tr>'
+        for t in report.get("tasks") or []
+    )
+    lim_html = "".join(f"<li>{_esc(x)}</li>" for x in report.get("limitations") or [])
+
+    if mode == "orca-inline":
+        doc = (
+            f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/>'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1"/>'
+            f'<title>{_esc(title)}</title><style>{_shared_css()}</style></head><body>'
+            f'<h1>{_esc(title)} <span class="pill">orca-inline · 纯 CSS 无脚本</span></h1>'
+            + "".join(banners)
+            + '<input class="tab-radio" type="radio" name="t" id="t-sbs" checked/>'
+            + '<input class="tab-radio" type="radio" name="t" id="t-metrics"/>'
+            + '<input class="tab-radio" type="radio" name="t" id="t-psi"/>'
+            + '<div class="tab-labels"><label class="tab-lbl" for="t-sbs">并排对照</label>'
+            + '<label class="tab-lbl" for="t-metrics">实测指标差值</label>'
+            + '<label class="tab-lbl" for="t-psi">原因卡 (TIER_3)</label></div>'
+            + f'<div class="tab-panel" id="p-sbs"><div class="sbs">'
+            + f'<div class="card"><b>Before · {_esc(before["label"])}</b>{before_visual}</div>'
+            + f'<div class="card"><b>After · {_esc(after["label"])}</b>{after_visual}</div></div></div>'
+            + f'<div class="tab-panel" id="p-metrics"><table><thead><tr><th>指标</th><th>证据层</th><th>Before</th><th>After</th><th>Delta</th><th>变化</th></tr></thead><tbody>{t1a_html}{t1b_html}</tbody></table></div>'
+            + f'<div class="tab-panel" id="p-psi">{psi_html}'
+            + (f'<h2>任务步骤对比</h2><table><thead><tr><th>任务</th><th>Before</th><th>After</th></tr></thead><tbody>{tasks_html}</tbody></table>' if tasks_html else "")
+            + f'<h2>局限声明</h2><ul>{lim_html}</ul></div></body></html>'
+        )
+        html_bytes = doc.encode("utf-8")
+        if len(html_bytes) > 512 * 1024:
+            raise ValueError(f"orca-inline HTML exceeds 512 KB limit ({len(html_bytes)} bytes)")
+        _atomic_write_text(out_path, doc)
+        return out_path
+
+    payload = _safe_inline_json({"report": report, "mode": mode, "effective_share_safe": effective_share_safe})
+    js = (
+        "(function(){"
+        "var D=JSON.parse(document.getElementById('ainie-diff-data').textContent);"
+        "var btns=document.querySelectorAll('[data-view]');"
+        "for(var i=0;i<btns.length;i++){btns[i].addEventListener('click',function(){"
+        "var v=this.getAttribute('data-view');"
+        "var ps=document.querySelectorAll('[data-panel]');"
+        "for(var j=0;j<ps.length;j++){ps[j].style.display=ps[j].getAttribute('data-panel')===v?'block':'none';}"
+        "for(var k=0;k<btns.length;k++){btns[k].style.fontWeight=btns[k]===this?'700':'400';}"
+        "});}"
+        "var rng=document.getElementById('onion-range');"
+        "var topImg=document.getElementById('onion-top');"
+        "if(rng&&topImg){rng.addEventListener('input',function(){topImg.style.opacity=(Number(this.value)/100).toFixed(2);});}"
+        "var meta=document.getElementById('js-meta');"
+        "if(meta){meta.textContent='mode='+D.mode+' | share_safe='+String(D.effective_share_safe);}"
+        "})();"
+    )
+    onion_block = ""
+    if mode == "bundle" and copied_assets:
+        onion_block = (
+            '<div data-panel="onion" style="display:none;margin-top:8px">'
+            '<label>叠图透明度 <input id="onion-range" type="range" min="0" max="100" value="50"/></label>'
+            f'<div class="onion">{before_visual}<div id="onion-top" class="top" style="position:absolute;inset:0;opacity:0.5">{after_visual}</div></div>'
+            '</div>'
+        )
+    doc = (
+        f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/>'
+        f'<meta name="viewport" content="width=device-width,initial-scale=1"/>'
+        f'<title>{_esc(title)}</title><style>{_shared_css()}</style></head><body>'
+        f'<h1>{_esc(title)} <span class="pill" id="js-meta"></span></h1>'
+        + "".join(banners)
+        + '<div style="margin:8px 0;display:flex;gap:6px;flex-wrap:wrap">'
+        + '<button class="tab-lbl" data-view="sbs" style="font-weight:700">并排对照</button>'
+        + ('<button class="tab-lbl" data-view="onion">叠图透视</button>' if onion_block else "")
+        + '<button class="tab-lbl" data-view="metrics">实测指标差值</button>'
+        + '<button class="tab-lbl" data-view="psi">原因卡 (TIER_3)</button></div>'
+        + f'<div data-panel="sbs"><div class="sbs">'
+        + f'<div class="card"><b>Before · {_esc(before["label"])}</b>{before_visual}</div>'
+        + f'<div class="card"><b>After · {_esc(after["label"])}</b>{after_visual}</div></div></div>'
+        + onion_block
+        + f'<div data-panel="metrics" style="display:none"><table><thead><tr><th>指标</th><th>证据层</th><th>Before</th><th>After</th><th>Delta</th><th>变化</th></tr></thead><tbody>{t1a_html}{t1b_html}</tbody></table></div>'
+        + f'<div data-panel="psi" style="display:none">{psi_html}'
+        + (f'<h2>任务步骤对比</h2><table><thead><tr><th>任务</th><th>Before</th><th>After</th></tr></thead><tbody>{tasks_html}</tbody></table>' if tasks_html else "")
+        + f'<h2>局限声明</h2><ul>{lim_html}</ul></div>'
+        + f'<script type="application/json" id="ainie-diff-data">{payload}</script>'
+        + f'<script>{js}</script></body></html>'
+    )
+
+    if mode == "wireframe":
+        html_bytes = doc.encode("utf-8")
+        if len(html_bytes) > 512 * 1024:
+            raise ValueError(f"wireframe HTML exceeds 512 KB limit ({len(html_bytes)} bytes)")
+        _atomic_write_text(out_path, doc)
+        return out_path
+
+    if out_path.is_symlink():
+        raise ValueError(f"--out directory must not be a symlink: {out_path}")
+    if out_path.exists() and not out_path.is_dir():
+        raise ValueError(f"--out path is a file, expected a directory for bundle mode: {out_path}")
+    out_path.mkdir(parents=True, exist_ok=True)
+    for src, rel_dest in copied_assets:
+        dest = out_path / rel_dest
+        _atomic_copy_file(src, dest, out_path)
+    _atomic_write_text(out_path / "report.json", json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
+    _atomic_write_text(out_path / "index.html", doc)
+    return out_path / "index.html"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -592,6 +925,16 @@ def main(argv: list[str] | None = None) -> int:
     p_val = sub.add_parser("validate", help="Validate LayoutSnapshot or LayoutDiffReport JSON (requires jsonschema)")
     p_val.add_argument("--kind", choices=("snapshot", "diff"), required=True)
     p_val.add_argument("--input", required=True, type=pathlib.Path)
+
+    p_ren = sub.add_parser("render-html", help="Render LayoutDiffReport as wireframe | orca-inline | bundle (stdlib only)")
+    p_ren.add_argument("--before", required=True, type=pathlib.Path)
+    p_ren.add_argument("--after", required=True, type=pathlib.Path)
+    p_ren.add_argument("--annotations", type=pathlib.Path, default=None)
+    p_ren.add_argument("--tasks", type=pathlib.Path, default=None)
+    p_ren.add_argument("--mode", choices=("wireframe", "orca-inline", "bundle"), default="wireframe")
+    p_ren.add_argument("--assets-root", type=pathlib.Path, default=None)
+    p_ren.add_argument("--allow-unredacted-internal", action="store_true")
+    p_ren.add_argument("--out", required=True, type=pathlib.Path)
 
     args = parser.parse_args(argv)
     try:
@@ -621,6 +964,31 @@ def main(argv: list[str] | None = None) -> int:
             errors = validate_snapshot(doc, args.input.name) if args.kind == "snapshot" else validate_diff_report(doc)
             print(json.dumps({"verdict": "PASS" if not errors else "FAIL", "errors": errors}, ensure_ascii=False, indent=2, allow_nan=False))
             return 0 if not errors else 1
+
+        if args.cmd == "render-html":
+            before = _load_json(args.before)
+            after = _load_json(args.after)
+            annotations = _load_json(args.annotations) if args.annotations else None
+            tasks = _load_json(args.tasks) if args.tasks else None
+            report = compute_diff(
+                before,
+                after,
+                before_ref=args.before.name,
+                after_ref=args.after.name,
+                annotations=annotations,
+                tasks=tasks,
+            )
+            written = render_html(
+                report,
+                before,
+                after,
+                mode=args.mode,
+                out_path=args.out,
+                assets_root=args.assets_root,
+                allow_unredacted_internal=args.allow_unredacted_internal,
+            )
+            print(json.dumps({"verdict": "PASS", "mode": args.mode, "output": str(written)}, ensure_ascii=False))
+            return 0
     except (ValueError, OSError, json.JSONDecodeError, RuntimeError) as exc:
         print(json.dumps({"verdict": "ERROR", "error": str(exc)}, ensure_ascii=False), file=sys.stderr)
         return 1
