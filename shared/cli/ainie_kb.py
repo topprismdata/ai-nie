@@ -2232,6 +2232,8 @@ CONTEXT_TAG_LEXICON = {
     "shared_record": ["共享记录", "多人共享", "共同维护"],
     "concurrent_editing": ["并发编辑", "多人编辑", "多人同时修改", "协同编辑"],
     "reversible_actions": ["撤销", "Undo", "可逆操作", "可撤销"],
+    "sell_in_reporting": ["Sell-In", "出货业绩", "厂家出货", "压货风险", "渠道库存周转"],
+    "spirit_scan_rate": ["盖内码", "箱盖码", "五码关联", "扫码动销", "开瓶扫码率"],
 }
 
 
@@ -2254,16 +2256,17 @@ def _merged_lexicon() -> Dict[str, List[str]]:
     return _LEXICON_EXT_CACHE
 
 
-_NEGATED_TAG_RE = re.compile(r"(?:禁止|严禁|不可逆|不可|不支持|无需|不要|不允许|不设)[^，。；、]{0,6}$")
-_NEGATION_SENSITIVE_TAGS = frozenset({"concurrent_editing", "reversible_actions"})
+_NEGATED_TAG_RE = re.compile(r"(?:禁止|严禁|不可逆|不可|不涉及|不含|不需要|不支持|无需|不要|不允许|不设|非)[^，。；、]{0,6}$")
+_NEGATION_SENSITIVE_TAGS = frozenset({"concurrent_editing", "reversible_actions", "sell_in_reporting", "spirit_scan_rate"})
 
 
 def _kw_present_unnegated(query: str, kw: str, check_negation: bool) -> bool:
+    ql, kl = query.lower(), kw.lower()
     if not check_negation:
-        return kw in query
+        return kl in ql
     start = 0
     while True:
-        idx = query.find(kw, start)
+        idx = ql.find(kl, start)
         if idx == -1:
             return False
         prefix = query[max(0, idx - 10):idx]
@@ -2354,6 +2357,8 @@ def compute_design_obligations(query: str, facts_doc: Dict[str, Any]) -> Dict[st
         fired.append(rule["rule_id"])
         cap_ids = [rule["capability"]] if "capability" in rule else list(rule.get("obligations", []))
         cap_ids += rule.get("also", [])
+        rule_ont_refs = list(rule.get("ontology_refs") or [])
+        rule_nec = rule.get("necessity", "MUST")
         for cid in cap_ids:
             if cid not in obligations:
                 obligations[cid] = {
@@ -2361,15 +2366,21 @@ def compute_design_obligations(query: str, facts_doc: Dict[str, Any]) -> Dict[st
                     "name_zh": caps[cid]["name_zh"] if cid in caps else "UNKNOWN_CAPABILITY",
                     "observable_acceptance": caps[cid].get("observable_acceptance", "") if cid in caps else "",
                     "law_refs": caps[cid].get("law_refs", []) if cid in caps else [],
-                    "necessity": rule.get("necessity", "MUST"),
+                    "necessity": rule_nec,
                     "phase": rule.get("phase", ""),
                     "scope": rule.get("scope", ""),
                     "support_tier": rule.get("support_tier", "ENGINEERING_DERIVED"),
                     "applicability": "APPLICABLE",
                     "fired_by": [rule["rule_id"]],
+                    "ontology_refs": list(rule_ont_refs),
                 }
             else:
                 obligations[cid]["fired_by"].append(rule["rule_id"])
+                if rule_nec == "MUST":
+                    obligations[cid]["necessity"] = "MUST"
+                for oref in rule_ont_refs:
+                    if oref not in obligations[cid]["ontology_refs"]:
+                        obligations[cid]["ontology_refs"].append(oref)
 
     return {
         "governance_decision": decision,

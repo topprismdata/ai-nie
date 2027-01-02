@@ -37,6 +37,9 @@
     {"id": "HR-07-NO-RAINBOW", "type": "PerceptualRule", "label": "禁用彩虹色阶表达定量标量", "evidence_class": "LITERATURE_VERIFIED_DOI", "summary": "量化连续/顺序图禁用 jet/rainbow；但多色相均匀色阶在特定读值任务中优于单色相。"},
     {"id": "HR-08-CLASS-MATCH", "type": "PerceptualRule", "label": "分档方法匹配偏度并显式展示断点", "evidence_class": "LITERATURE_VERIFIED_DOI", "summary": "强右偏禁用盲目五分位/等距掩盖头部；图例必须默认可见且标注真实数值区间与个数。"},
     {"id": "HR-09-DEBIASED-RATE", "type": "PerceptualRule", "label": "小样本与空间结构不确定性校正", "evidence_class": "LITERATURE_VERIFIED_DOI", "summary": "分母差异大时展示样本量/不确定性或应用贝叶斯平滑（Bayesian Surprise），防小样本假极值。"},
+    {"id": "HR-10-MAUP-AWARE", "type": "PerceptualRule", "label": "警惕可变面积单元问题（MAUP）与面积错觉", "evidence_class": "LITERATURE_VERIFIED_DOI", "summary": "行政区划面积与人口/业务权重不成正比，且聚合边界变动会改变统计结论；需提示空间单元口径或改用等面积网格。"},
+    {"id": "HR-11-ZERO-VS-MISSING", "type": "PerceptualRule", "label": "严格区分真零值（0）与缺失/未落区（N/A）", "evidence_class": "FOUNDATIONAL_TEXT_NO_DOI", "summary": "禁止将缺失或未归属区域涂成最低数值色档；须用独立中性灰/斜纹与图例说明。"},
+    {"id": "HR-12-DIVERGING-MIDPOINT", "type": "PerceptualRule", "label": "发散色阶中点必须锚定有意义基准", "evidence_class": "LITERATURE_VERIFIED_DOI", "summary": "中性浅灰中点须固定于 0 或全国/大盘均值，禁止随当前筛选极值漂移导致符号误读。"},
 
     {"id": "AP-HM-01", "type": "AntiPattern", "label": "名称误导：填色图冒充核密度热力图", "summary": "标题叫“用户热力分布”，实际绘制行政区划分级填色图且无图例默认展开。"},
     {"id": "AP-HM-02", "type": "AntiPattern", "label": "蓝海撞蓝图（图形-背景塌陷）", "summary": "在高德浅蓝海洋底图上叠加浅蓝单色相顺序层，低值区与海面 ΔE 极小融为一体。"},
@@ -45,6 +48,7 @@
     {"id": "AP-HM-05", "type": "AntiPattern", "label": "五分位掩盖超级头部断层", "summary": "右偏分布硬切 20% 等频，把最高区与次高区 2.35x 差距涂成同一最深色。"},
     {"id": "AP-HM-06", "type": "AntiPattern", "label": "绝对量填色图伪装成渗透图", "summary": "高人口/大面积区域自然霸占最深色，实际上只是画了一张人口分布图。"},
     {"id": "AP-HM-07", "type": "AntiPattern", "label": "双尺度/双轴叠压误导趋势", "summary": "在同一坐标系叠加不同量纲双 Y 轴，破坏统一空间映射并易造成伪相关错觉。"},
+    {"id": "AP-HM-08-AREA-ILLUSION", "type": "AntiPattern", "label": "大面积低密度行政区视觉主导误导（面积错觉/MAUP）", "summary": "幅员辽阔但样本稀疏的行政多边形占据最大视觉面积，掩盖高密度小面积核心市场。"},
 
     {"id": "EV-LIU-HEER-2018", "type": "EvidenceSource", "label": "Liu & Heer (CHI 2018)", "doi": "10.1145/3173574.3174172", "evidence_class": "LITERATURE_VERIFIED_DOI", "summary": "Somewhere Over the Rainbow: 实证评估定量色阶，证明均匀多色相/亮度单调色阶优于彩虹。"},
     {"id": "EV-SCHLOSS-2019", "type": "EvidenceSource", "label": "Schloss et al. (IEEE TVCG 2019)", "doi": "10.1109/TVCG.2018.2865147", "evidence_class": "LITERATURE_VERIFIED_DOI", "summary": "提出并验证 Dark-is-More 认知偏置及背景色/不透明度对极性推断的调节效应。"},
@@ -148,6 +152,12 @@
     {"src": "CASE-JP-05", "pred": "EXHIBITS", "dst": "AP-HM-06"},
     {"src": "CASE-JP-05", "pred": "EXHIBITS", "dst": "AP-HM-01"},
     {"src": "CASE-JP-06", "pred": "EXHIBITS", "dst": "AP-HM-07"},
-    {"src": "AP-HM-07", "pred": "SUPPORTED_BY", "dst": "EV-ISENBERG-2011"}
+    {"src": "AP-HM-07", "pred": "SUPPORTED_BY", "dst": "EV-ISENBERG-2011"},
+    {"src": "HR-10-MAUP-AWARE", "pred": "SUPPORTED_BY", "dst": "EV-BEECHAM-2017"},
+    {"src": "HR-10-MAUP-AWARE", "pred": "MITIGATES", "dst": "AP-HM-08-AREA-ILLUSION"},
+    {"src": "HF-GRID-BIN", "pred": "MITIGATES", "dst": "AP-HM-08-AREA-ILLUSION"},
+    {"src": "HR-11-ZERO-VS-MISSING", "pred": "SUPPORTED_BY", "dst": "EV-MACEACHREN-1995"},
+    {"src": "HR-12-DIVERGING-MIDPOINT", "pred": "SUPPORTED_BY", "dst": "EV-MORELAND-2009"},
+    {"src": "CS-DIVERGING", "pred": "REQUIRES", "dst": "HR-12-DIVERGING-MIDPOINT"}
   ]
 }
