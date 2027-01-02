@@ -296,7 +296,7 @@ class TestS3RulesAndCapabilities(unittest.TestCase):
 
     def test_rules_v230_honest_tier_and_scoped_triggers(self):
         doc = json.loads(RULES_PATH.read_text(encoding="utf-8"))
-        self.assertEqual(doc["rule_version"], "2.3.0")
+        self.assertEqual(doc["rule_version"], "2.3.1")
         rules = {r["rule_id"]: r for r in doc["rules"]}
         for rid, cid in (
             ("OBL-B2B-SHELL-01", "CAP-B2B-001"),

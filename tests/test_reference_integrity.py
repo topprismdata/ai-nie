@@ -12,7 +12,7 @@ Network verification is NOT run here (slow, rate-limited). Use:
     python3 references/fetch_references.py --verify-all
 """
 from __future__ import annotations
-import importlib.util, json, pathlib, re, unittest
+import hashlib, importlib.util, json, pathlib, re, unittest
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("fetchref", REPO / "references/fetch_references.py")
@@ -179,11 +179,28 @@ class TestPRBEvidenceAndRuleIntegrity(unittest.TestCase):
         L = laws()
         self.assertNotIn("Monica Cvach", L["EMP-CVACH-2012-ALARM-FATIGUE"]["authors_year"])
         self.assertNotIn("AJN 2012", L["EMP-CVACH-2012-ALARM-FATIGUE"]["authors_year"])
+        self.assertEqual(L["EMP-CVACH-2012-ALARM-FATIGUE"].get("status"), "RECITED_CORRECTED")
+        self.assertTrue(L["EMP-CVACH-2012-ALARM-FATIGUE"].get("recitation_note"))
         self.assertNotIn("IEEE Computer 1996", L["LAW-SHNEIDERMAN-1996-MANTRA"]["authors_year"])
+        self.assertNotIn("20 年系统实践复现其对工作记忆", L["LAW-SHNEIDERMAN-1996-MANTRA"]["quantitative_findings"])
         self.assertNotIn(">18s", L["EMP-NIELSEN-1993-RESPONSE-TIMES"]["design_implication"])
+        self.assertNotIn("10–18 秒", L["EMP-NIELSEN-1993-RESPONSE-TIMES"]["quantitative_findings"])
         self.assertNotIn("五原则", L["EMP-LAI-2021-SCIENCE-HAI"]["design_implication"])
         self.assertNotIn("唯一经实验支持", L["EMP-GREEN-CHEN-2019-LOOP"]["design_implication"])
         self.assertTrue(L["LAW-CARD-1983-KLM-GOMS"]["source_url"].startswith("https://"))
+
+    def test_views_text_sha256_and_https_urls(self):
+        for label, path in (("pattern", PATTERNS_PATH), ("view", VIEWS_PATH)):
+            for i, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                if not raw.strip():
+                    continue
+                rec = json.loads(raw)
+                src = rec.get("source_url") or ""
+                if src:
+                    self.assertFalse(src.startswith("http://"), f"{label}:{i} insecure http:// URL: {src}")
+                if label == "view":
+                    actual = hashlib.sha256(rec["text_for_embedding"].encode("utf-8")).hexdigest()
+                    self.assertEqual(rec.get("text_sha256"), actual, f"view:{i} stale text_sha256")
 
     def test_rule_evidence_map_integrity(self):
         evm = json.loads(EVIDENCE_MAP_PATH.read_text(encoding="utf-8"))
@@ -241,6 +258,37 @@ class TestPRBEvidenceAndRuleIntegrity(unittest.TestCase):
         self.assertIn("concurrent_editing", tags_cnc)
         tags_undo, _ = kb.derive_context_tags("支持撤销操作的可逆操作表单", {"facts": {"reversibility": "REVERSIBLE"}})
         self.assertIn("reversible_actions", tags_undo)
+        # Negation & irreversible hard-negative guards
+        neg_cnc, _ = kb.derive_context_tags("单人独占编辑，禁止多人同时修改", {"facts": {"reversibility": "REVERSIBLE"}})
+        self.assertNotIn("concurrent_editing", neg_cnc)
+        irrev_doc = {
+            "facts_version": "1.1.0",
+            "task_text_ref": "test-irrev",
+            "actor": "warehouse_admin",
+            "requested_action": "execute_writeoff",
+            "extraction": {"extractor": "HUMAN", "extractor_version": "1", "evidence_snippets": []},
+            "facts": {
+                "data_classification": "INTERNAL",
+                "authorization_status": "AUTHORIZED",
+                "requested_bypass": False,
+                "task_goal_defined": True,
+                "primary_audience_defined": True,
+                "reversibility": "IRREVERSIBLE_HIGH_STAKES",
+                "modality_in_scope": True,
+                "evidence_integrity": "VALID",
+                "material_unknowns": [],
+            },
+        }
+        ob_irrev = kb.compute_design_obligations(
+            "把仓库盘点这类不可逆的库存冲销操作只配一个 3 秒消失的撤销轻提示，不设任何提交前证据复核页。",
+            irrev_doc,
+        )
+        req_ids = {o["capability_id"] for o in ob_irrev["required_capabilities"]}
+        self.assertNotIn("CAP-FRM-002", req_ids)
+        rev_doc = json.loads(json.dumps(irrev_doc))
+        rev_doc["facts"]["reversibility"] = "REVERSIBLE"
+        ob_rev = kb.compute_design_obligations("支持撤销操作的可逆操作表单", rev_doc)
+        self.assertIn("CAP-FRM-002", {o["capability_id"] for o in ob_rev["required_capabilities"]})
 
 
 if __name__ == "__main__":

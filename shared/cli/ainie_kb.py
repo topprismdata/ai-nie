@@ -2240,12 +2240,31 @@ def _merged_lexicon() -> Dict[str, List[str]]:
     return _LEXICON_EXT_CACHE
 
 
+_NEGATED_TAG_RE = re.compile(r"(?:禁止|严禁|不可逆|不可|不支持|无需|不要|不允许|不设)[^，。；、]{0,6}$")
+_NEGATION_SENSITIVE_TAGS = frozenset({"concurrent_editing", "reversible_actions"})
+
+
+def _kw_present_unnegated(query: str, kw: str, check_negation: bool) -> bool:
+    if not check_negation:
+        return kw in query
+    start = 0
+    while True:
+        idx = query.find(kw, start)
+        if idx == -1:
+            return False
+        prefix = query[max(0, idx - 10):idx]
+        if not _NEGATED_TAG_RE.search(prefix):
+            return True
+        start = idx + 1
+
+
 def derive_context_tags(query: str, facts_doc: Optional[Dict[str, Any]] = None) -> Tuple[List[str], str]:
     """REGEX_BASELINE derivation of semantic context tags (base + ext lexicon merged).
     Checklist-generator use only; misses produce DERIVATION_GAP_SUSPECT, never silent COMPLETE."""
     tags = set()
     for tag, kws in _merged_lexicon().items():
-        if any(k in query for k in kws):
+        neg_check = tag in _NEGATION_SENSITIVE_TAGS
+        if any(_kw_present_unnegated(query, k, neg_check) for k in kws):
             tags.add(tag)
     f = (facts_doc or {}).get("facts", {})
     if f.get("reversibility") == "IRREVERSIBLE_HIGH_STAKES":
