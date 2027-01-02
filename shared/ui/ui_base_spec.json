@@ -2,7 +2,9 @@
   "spec_id": "UI-BASE-SPEC",
   "version": "2.0.0",
   "status": "L0_HARD_L1_DEFAULT_L2_REVIEW_FLAG",
-  "gpt_ruling": "APPROVE WITH INDEPENDENT VALIDATION (2026-11-09): tokens require schema+runtime+external(WCAG) independent checks; token internal consistency is not token reasonableness",
+  "review_status": "PENDING_EXTERNAL_BLIND_REVIEW_FOR_V2_TOKENS",
+  "consumption_status": "SHELL_DENSITY_TABLE_STATES_PENDING_S3_TEMPLATE_WIRING",
+  "gpt_ruling": "v1.1.0 APPROVED WITH INDEPENDENT VALIDATION (2026-11-09); v2.0.0 additive B2B tokens audited internally via adversarial agent, awaiting S3 wiring and external blind review.",
   "sources": [
     {
       "system": "GitHub Primer primitives",
@@ -29,10 +31,16 @@
       "ref": "carbon-design-system/carbon"
     },
     {
-      "system": "WCAG 2.1",
+      "system": "WCAG 2.2 AA",
       "license": "W3C standard",
-      "borrowed": "contrast thresholds 4.5:1 / 3:1 - independent of tokens",
-      "ref": "w3.org/TR/WCAG21"
+      "borrowed": "SC 1.4.3 (4.5:1 / 3:1 text), SC 1.4.1 (non-color-only), SC 1.4.11 (3:1 non-text UI), SC 2.4.11 (focus not obscured), SC 2.5.8 (24px target size) - independent of tokens",
+      "ref": "w3.org/TR/WCAG22"
+    },
+    {
+      "system": "AI-NIE L0 B2B Ontology (AINIE-ONT-B2B-V1)",
+      "license": "repo",
+      "borrowed": "AppShell width budgets, density profiles, data table semantics, and async state honesty tokens",
+      "ref": "kb/ontology/b2b_ui_ontology.json"
     },
     {
       "system": "Rosenholtz 2007 (feature congestion)",
@@ -168,7 +176,8 @@
     "spacing": {
       "base_px": 8,
       "min_step_px": 4,
-      "card_padding": "16-20px",
+      "default_density_note": "STANDARD defaults; COMPACT/SPACIOUS override via tokens.density_modes",
+      "card_padding": "16px (STANDARD; see density_modes for COMPACT=12 / SPACIOUS=24)",
       "card_gap": 16,
       "page_margin": "20-24px",
       "control_height": "32-40px",
@@ -182,9 +191,12 @@
       "design_width": 1100,
       "breakpoints": {
         "stack_below": 1100,
-        "two_col_above": 1280
+        "two_col_above": 1280,
+        "two_col_with_sidebar_above": 1440,
+        "two_col_note": "1280px allows two columns ONLY without a persistent left sidebar (sidebar_free=1280-332=948>=900); with fixed 200px left sidebar + 332px drawer, >=1440px is required (908>=900)."
       },
-      "side_rail_min_width": 360,
+      "side_rail_min_width": 332,
+      "side_rail_standalone_preferred_px": 360,
       "reading_order": [
         "conclusion",
         "delta",
@@ -220,12 +232,21 @@
       "right_drawer_px": 332,
       "sticky_filter_max_height_px": 64,
       "min_canvas_px": 900,
+      "nav_item_fg": "#334155",
+      "nav_item_hover_bg": "#F1F5F9",
+      "nav_item_active_fg": "#175CD3",
+      "nav_item_active_bg": "#E8F1FB",
+      "breadcrumb_fg": "#475569",
+      "breadcrumb_active_fg": "#0F172A",
       "z_index": {
         "canvas": 1,
+        "sticky_filter": 10,
         "dock": 20,
         "drawer": 25,
         "nav": 30,
+        "popover": 35,
         "tooltip": 40,
+        "toast": 45,
         "modal": 50
       }
     },
@@ -235,6 +256,7 @@
         "card_pad_px": 12,
         "gap_px": 12,
         "body_px": 13,
+        "line_height_px": 20,
         "control_height_px": 32
       },
       "STANDARD": {
@@ -242,13 +264,15 @@
         "card_pad_px": 16,
         "gap_px": 16,
         "body_px": 14,
+        "line_height_px": 22,
         "control_height_px": 36
       },
       "SPACIOUS": {
         "row_height_px": 52,
         "card_pad_px": 24,
         "gap_px": 24,
-        "body_px": 15,
+        "body_px": 16,
+        "line_height_px": 24,
         "control_height_px": 40
       }
     },
@@ -256,11 +280,16 @@
       "header_bg": "#F1F5F9",
       "header_text": "#334155",
       "header_height_px": 40,
+      "cell_pad_x_px": 12,
       "row_border": "#E2E8F0",
-      "hover_bg": "#F8FAFC",
+      "row_border_role": "decorative_divider_only",
+      "hover_bg": "#F1F5F9",
+      "selected_row_bg": "#E8F1FB",
+      "selected_row_text": "#101828",
       "numeric_align": "right",
       "numeric_font_variant": "tabular-nums",
-      "pinned_shadow": "0 0 10px rgba(15, 23, 42, 0.08)"
+      "pinned_shadow": "0 0 10px rgba(15, 23, 42, 0.08)",
+      "theme_override_note": "When brand_theme_warm_crimson is active, override header_bg to #EFECE6."
     },
     "elevation": {
       "flat": "none",
@@ -269,10 +298,23 @@
       "backdrop_blur_max_px": 12,
       "forbid_blur_in_dense_tables": true
     },
+    "motion": {
+      "duration_fast_ms": 120,
+      "duration_base_ms": 200,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)",
+      "reduced_motion": "respect_prefers_reduced_motion"
+    },
+    "a11y": {
+      "target_size_min_px": 24,
+      "touch_preferred_px": 44,
+      "non_color_only_marker_required": true
+    },
     "states": {
+      "border_role": "decorative_only_with_text_and_icon",
       "skeleton": {
         "base": "#E2E8F0",
-        "highlight": "#F1F5F9"
+        "highlight": "#F1F5F9",
+        "reduced_motion": "disable_shimmer_static_base"
       },
       "true_empty": {
         "fg": "#475569",
@@ -281,6 +323,16 @@
       "lazy_unloaded": {
         "forbids_empty_copy": true,
         "fallback": "skeleton"
+      },
+      "success": {
+        "fg": "#065F46",
+        "bg": "#ECFDF5",
+        "border": "#A7F3D0"
+      },
+      "warning": {
+        "fg": "#92400E",
+        "bg": "#FFFBEB",
+        "border": "#FDE68A"
       },
       "error": {
         "fg": "#991B1B",
@@ -342,6 +394,26 @@
     {
       "check": "real_screenshot_review",
       "where": "GPT visual gate + owner (independent, cannot be replaced by tokens)"
+    },
+    {
+      "check": "shell_width_budget>=900",
+      "token": "shell.min_canvas_px",
+      "where": "test_ui_base_spec_v2.py + ainie_kb.py SHELL-WIDTH-BUDGET"
+    },
+    {
+      "check": "density_4px_grid_and_scale",
+      "token": "density_modes",
+      "where": "test_ui_base_spec_v2.py"
+    },
+    {
+      "check": "data_table_and_state_wcag_aa",
+      "token": "data_table/states",
+      "where": "test_ui_base_spec_v2.py"
+    },
+    {
+      "check": "elevation_no_blur_in_dense_tables",
+      "token": "elevation.forbid_blur_in_dense_tables",
+      "where": "test_ui_base_spec_v2.py (pending S3 template wiring)"
     }
   ],
   "necessity_split_gates": "MUST attention gates are evaluated at compile time by shared/cli/ainie_attn_gate.py; SHOULD targets emitted as post-generation refinement plan. WCAG thresholds remain independent of these tokens.",
