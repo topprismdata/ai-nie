@@ -9,7 +9,7 @@ Key file (NOT shown to judges): blind_key.json
 """
 import json, shutil, hashlib, pathlib
 
-ROOT = pathlib.Path("/Users/ghb/ai-nie/research/pilot/C_ROUTE_PANEL_DRYRUN_R1")
+ROOT = pathlib.Path(__file__).resolve().parent
 ARMS = {"A": ROOT / "arms/A_generic.html", "B": ROOT / "arms/B_designsystem.html",
         "C": ROOT / "arms/C_full_ainie.html", "D": ROOT / "arms/D_owner.html"}
 ORDERS = {"J1": ["A", "B", "C", "D"], "J2": ["D", "C", "B", "A"], "J3": ["B", "D", "A", "C"]}

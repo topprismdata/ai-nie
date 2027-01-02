@@ -2,7 +2,7 @@
 
 以业务任务语义与实证文献驱动的 AI 交互设计工程套件：**知识检索 → 义务感知 spec 编译 → 原型生成 → 分层验收 → 外部盲评**。
 
-**当前状态：RC3.2 / TRL 4/9 / SCIENTIFIC_NOT_ESTABLISHED**（尚无真人对照实验，详见 §6 诚实边界）。
+**当前状态：RC3.2+ / TRL 4/9 / SCIENTIFIC_NOT_ESTABLISHED**（尚无真人对照实验，详见 §6 诚实边界）。
 
 ---
 
@@ -40,10 +40,11 @@ flowchart LR
 | 交互模式 | **59** | `kb/patterns/AI-NIE_pattern_catalog_v2_2.jsonl` |
 | 索引视图 | **236** | `kb/views/AI-NIE_v2_4_index_views_SEED.jsonl` |
 | 实证定律 | **66**（66/66 完成核查，其中仅 **18 条 CONFIRMED**） | `kb/evidence/AI-NIE_empirical_ux_laws.jsonl` |
-| 能力族 | **66** | `kb/capabilities/AI-NIE_required_capabilities.jsonl` |
-| 义务规则 | **47**（v2.2.3，MUST 39 / SHOULD 8） | `kb/rules/design_obligation_rules.json` |
+| 能力族 | **69** | `kb/capabilities/AI-NIE_required_capabilities.jsonl` |
+| 义务规则 | **53**（v2.3.2，MUST 42 / SHOULD 11） | `kb/rules/design_obligation_rules.json` |
 | 案例卡 | **253** | `kb/cases/AI-NIE_curated_ux_cases.jsonl` |
 | 教学单元 | 10 | `kb/pedagogy/` |
+| 分层本体图谱 | **157 节点 / 225 边**（联邦挂载热力图 KG 70/70） | `kb/ontology/layered_knowledge_graph.json` |
 
 规范源：SAP Fiori、GOV.UK GDS、IBM Carbon、Red Hat PatternFly、Microsoft HAX、W3C WAI-ARIA/WCAG 2.2、Salesforce SLDS、Tableau、Primer、Radix Colors、Ant Design（均开源许可或公开规范）。
 
@@ -56,7 +57,7 @@ flowchart LR
 | MISATTRIBUTED | 9 |
 | OVERSTATED | 5 |
 
-授权分布：`MUST_GATE_OK` 27 / `SHOULD_ONLY` 31 / `NOT_USABLE` 8（**全部已重引，0 遗留撤稿**）。
+授权分布：`MUST_GATE_OK` 27 / `SHOULD_ONLY` 35 / `NOT_USABLE` 4（**全部已重引，0 遗留撤稿**）。
 
 **18 条 DOI/归属错误**，其中 14 条解析到无关论文或不解析；**2 条结论方向相反**（Bateman 2010 装饰图原文"理解无损"、Green-Chen 2019 原文"算法辅助显著提升准确率"）；1 条营销博客被引 9 次冒充实证。全部留痕重引，详见 `research/literature_audit/AUDIT_SUMMARY.md`。
 
@@ -69,7 +70,7 @@ flowchart LR
 | **`ainie_attn_gate.py`** | `shared/cli/` | **9 个 MUST 注意力门 + 7 个 SHOULD 目标**，三类授权自检 |
 | `ainie_pilot_ledger.py` | `shared/cli/` | C_accepted 全成本记账，无基线时机器拒绝效率结论 |
 | 4 个 Skill | `skills/` | ainie-spec / ainie-proto / ainie-audit / ainie-mentor |
-| 令牌单一事实源 | `shared/ui/ui_base_spec.json` | v1.1.0，含 WCAG 独立阈值与令牌修复日志 |
+| 令牌单一事实源 | `shared/ui/ui_base_spec.json` | v2.1.0，含 WCAG 独立阈值、AppShell/热力图色板与令牌修复日志 |
 
 ### 三类授权（反伪造归属机制）
 
@@ -97,7 +98,7 @@ python3 shared/cli/ainie_generate.py spec --facts <facts.json> --query "<task>" 
 # 生成原型（含注意力精修计划注入）
 python3 shared/cli/ainie_generate.py proto --facts <facts.json> --query "<task>" --slug my-task --archetype mapdash
 
-# 全套测试（14 套件）
+# 全套测试（23 套件）
 for t in tests/test_*.py; do python3 "$t"; done
 ```
 
@@ -112,7 +113,7 @@ for t in tests/test_*.py; do python3 "$t"; done
 | 注意力门控 | 9 MUST + 授权自检 | 36/36 PASS，授权 CLEAN |
 | 运行时探针 | 9 probe × 5 视口/主题 | 全 PASS |
 | 试点记账纪律 | 效率结论门禁 | 20/20 PASS |
-| 全套 | 14 套件 | **14/14 PASS** |
+| 全套 | 23 套件 | **23/23 PASS** |
 
 **外部盲评实例**：门店挖掘控制台 GPT 盲评 R1 91/100 FAIL → 五项整改 → R2 **95/100 PASS**（业主门禁 ≥95）。全过程含事故留痕，见 `examples/store-opportunity-console/evidence/review/REVIEW_LOG.md`。
 
@@ -133,7 +134,7 @@ for t in tests/test_*.py; do python3 "$t"; done
 |---|---|
 | [docs/index.md](docs/index.md) | 四条阅读路径（业务 / 工程 / 理论 / 评审） |
 | [系统架构](docs/architecture/SYSTEM_ARCHITECTURE.md) | 从一张图追踪到代码、规则、探针、测试 |
-| [理论基座](docs/research/THEORY_FOUNDATIONS.md) | GPT 顾问主笔，52 节；每条定律的实验域→效应量→机制→迁移边界→规则地位 |
+| [理论基座](docs/research/THEORY_FOUNDATIONS.md) | GPT 顾问主笔，47 编号节；每条定律的实验域→效应量→机制→迁移边界→规则地位 |
 | [证据与边界](docs/research/EVIDENCE_AND_LIMITS.md) | 核查方法、14 条归属错误类型学、为何不能声称节省 |
 | [文献库](references/BIBLIOGRAPHY.md) | 66 条核实引用与真实 DOI；获取政策见 [references/README.md](references/README.md) |
 | `RELEASE_NOTES_RC1.md` | RC1.0 → RC3.2 全量演进与裁决记录（历史，非当前规范） |

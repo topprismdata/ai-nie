@@ -209,6 +209,27 @@ class TestPRBEvidenceAndRuleIntegrity(unittest.TestCase):
         pie = evm["pie_many_categories_and_embellishment_forbidden"]
         self.assertNotIn("EMP-BATEMAN-2010-EMBELLISHMENT", pie["law_ids"])
         self.assertNotEqual(pie["support_tier"], "DIRECTLY_SUPPORTED")
+        # Every NORMATIVE_REQUIREMENT must be backed by at least one MUST_GATE_OK law
+        auth = json.loads(AUTH_PATH.read_text(encoding="utf-8"))
+        for rule_key, entry in evm.items():
+            if entry.get("support_tier") == "NORMATIVE_REQUIREMENT":
+                ok = any(auth.get(lid, {}).get("gate_eligibility") == "MUST_GATE_OK" for lid in entry["law_ids"])
+                self.assertTrue(ok, f"NORMATIVE_REQUIREMENT {rule_key} lacks MUST_GATE_OK law: {entry['law_ids']}")
+
+    def test_no_hardcoded_local_user_paths(self):
+        pat = re.compile(r"(/Users/[A-Za-z0-9._-]+/|/home/[A-Za-z0-9._-]+/|[A-Za-z]:\\Users\\)")
+        skip_suffixes = {".sqlite", ".pyc", ".png", ".jpg", ".svg", ".pdf", ".woff2"}
+        skip_dirs = {".git", "__pycache__", "node_modules"}
+        offenders = []
+        for p in REPO.rglob("*"):
+            if not p.is_file() or any(d in p.parts for d in skip_dirs) or p.suffix.lower() in skip_suffixes:
+                continue
+            if p.resolve() == pathlib.Path(__file__).resolve():
+                continue
+            txt = p.read_text(encoding="utf-8", errors="ignore")
+            if pat.search(txt):
+                offenders.append(str(p.relative_to(REPO)))
+        self.assertEqual(offenders, [], f"hardcoded local user paths found: {offenders}")
 
     def test_cases_042_and_253_cleaned(self):
         cases = {

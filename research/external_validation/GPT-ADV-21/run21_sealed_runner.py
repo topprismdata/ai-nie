@@ -9,7 +9,7 @@ GPT-ADV-21 sealed single-pass runner (Protocol v1.0 compliant).
 """
 import json, pathlib, hashlib, subprocess, sys, time, datetime
 
-REPO = pathlib.Path("/Users/ghb/ai-nie")
+REPO = pathlib.Path(__file__).resolve().parents[3]
 EXT = REPO / "research/external_validation/GPT-ADV-21"
 FACTS = EXT / "facts_run21"
 

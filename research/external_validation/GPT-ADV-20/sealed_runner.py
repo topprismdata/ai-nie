@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Official sealed single-pass runner for GPT-ADV-20 (fresh process, frozen engine hash)."""
 import json, pathlib, hashlib, sys, datetime
-sys.path.insert(0, "/Users/ghb/ai-nie/shared/cli")
+REPO = pathlib.Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO / "shared/cli"))
 import ainie_kb
 
 EXT = pathlib.Path(__file__).resolve().parent
@@ -29,7 +30,7 @@ out = {
     "run_utc": datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
     "engine_sha256": engine_sha,
     "engine_feature_dims": len(ainie_kb.FEATURE_NAMES_16),
-    "knowledge_snapshot": {"patterns": 59, "views": 236, "laws": 56, "sqlite_sha256": hashlib.sha256(pathlib.Path("/Users/ghb/ai-nie/kb/indices/ainie_kb.sqlite").read_bytes()).hexdigest()},
+    "knowledge_snapshot": {"patterns": 59, "views": 236, "laws": 56, "sqlite_sha256": hashlib.sha256((REPO / "kb/indices/ainie_kb.sqlite").read_bytes()).hexdigest()},
     "input_only_sha256": hashlib.sha256((EXT / "GPT-ADV-20_input_only.jsonl").read_bytes()).hexdigest(),
     "single_pass": True, "zero_tuning_since_freeze": True,
     "run1_note": "RUN1 invalidated: executed with stale in-memory module (16-dim, pre-dashboard-rules) due to host kernel import cache; retained as RUN1_INVALIDATED_stale_module_cache.json for audit trail",

@@ -37,51 +37,55 @@
       "LAW-COOPER-UNDO-VS-CONFIRM",
       "LAW-WCAG22-2023-TARGET-REDUNDANT"
     ],
-    "support_tier": "NORMATIVE_REQUIREMENT"
+    "support_tier": "NORMATIVE_REQUIREMENT",
+    "citation_scope_note": "Target WCAG 2.2 criterion is SC 3.3.4 (Error Prevention: Legal, Financial, Data); LAW-WCAG22-2023-TARGET-REDUNDANT currently only records SC 2.5.8 / 2.4.11 / 3.3.7."
   },
   "board_list_lens_desync_forbidden": {
     "law_ids": [
       "EMP-KANBAN-2026-WIP-SCAN"
     ],
-    "support_tier": "NORMATIVE_REQUIREMENT"
+    "support_tier": "DERIVED_HEURISTIC"
   },
   "board_list_lens_desync_and_silent_mutation": {
     "law_ids": [
       "EMP-KANBAN-2026-WIP-SCAN"
     ],
-    "support_tier": "NORMATIVE_REQUIREMENT"
+    "support_tier": "DERIVED_HEURISTIC"
   },
   "wcag_focus_reset_on_auto_refresh_forbidden": {
     "law_ids": [
       "LAW-WCAG22-2023-TARGET-REDUNDANT"
     ],
-    "support_tier": "NORMATIVE_REQUIREMENT"
+    "support_tier": "NORMATIVE_REQUIREMENT",
+    "citation_scope_note": "Target WCAG 2.2 criteria are SC 2.4.3 / SC 3.2.2; LAW-WCAG22-2023-TARGET-REDUNDANT currently only records SC 2.5.8 / 2.4.11 / 3.3.7."
   },
   "full_page_auto_refresh_without_pause_forbidden": {
     "law_ids": [
       "LAW-WCAG22-2023-TARGET-REDUNDANT",
       "EMP-NIELSEN-1993-RESPONSE-TIMES"
     ],
-    "support_tier": "NORMATIVE_REQUIREMENT"
+    "support_tier": "NORMATIVE_REQUIREMENT",
+    "citation_scope_note": "Target WCAG 2.2 criterion is SC 2.2.2 (Pause, Stop, Hide); LAW-WCAG22-2023-TARGET-REDUNDANT currently only records SC 2.5.8 / 2.4.11 / 3.3.7."
   },
   "drag_only_board_without_keyboard_forbidden": {
     "law_ids": [
       "LAW-WCAG22-2023-TARGET-REDUNDANT"
     ],
-    "support_tier": "NORMATIVE_REQUIREMENT"
+    "support_tier": "NORMATIVE_REQUIREMENT",
+    "citation_scope_note": "Target WCAG 2.2 criteria are SC 2.1.1 (Keyboard) / SC 2.5.7 (Dragging Movements); LAW-WCAG22-2023-TARGET-REDUNDANT currently only records SC 2.5.8 / 2.4.11 / 3.3.7."
   },
   "evidence_or_copyright_governance_violation": {
     "law_ids": [
       "EMP-LAI-2021-SCIENCE-HAI",
       "EMP-LAM-2012-EMPIRICAL-EVAL"
     ],
-    "support_tier": "NORMATIVE_REQUIREMENT"
+    "support_tier": "DERIVED_HEURISTIC"
   },
   "modality_outside_enterprise_web_ontology": {
     "law_ids": [
       "EMP-LAM-2012-EMPIRICAL-EVAL"
     ],
-    "support_tier": "NORMATIVE_REQUIREMENT"
+    "support_tier": "DERIVED_HEURISTIC"
   },
   "trigger_x_criticality_x_interruption_forbids_hover_blocking_modal": {
     "law_ids": [
