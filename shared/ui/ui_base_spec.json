@@ -1,6 +1,6 @@
 {
   "spec_id": "UI-BASE-SPEC",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "status": "L0_HARD_L1_DEFAULT_L2_REVIEW_FLAG",
   "review_status": "PENDING_EXTERNAL_BLIND_REVIEW_FOR_V2_TOKENS",
   "consumption_status": "WIRED_IN_S3_VIA_b2b_app_shell_CSS_JS_AND_3_TEMPLATES_AUDIT_PROBES_PENDING_S4",
@@ -13,10 +13,10 @@
       "ref": "primer/primitives@main src/tokens/base/typography/typography.json5"
     },
     {
-      "system": "Radix Colors v3",
+      "system": "Untitled UI 500 + Radix Colors v3 (red9)",
       "license": "MIT",
-      "borrowed": "data categorical palette method (step-6 low-saturation)",
-      "ref": "radix-ui/colors@3 blue/red/green/amber/purple step6 = #2E90FA/#E5484D/#12B76A/#9E77ED/#F79009"
+      "borrowed": "legacy categorical palette hexes retained for chart contract compatibility (#2E90FA/#12B76A/#9E77ED/#F79009 match Untitled UI 500; #E5484D matches Radix red9 — NOT Radix step-6). WARNING: #12B76A and #F79009 collide (ΔE00=0.00) with semantic.success/warning and fall below WCAG 1.4.11 3:1 on #FFFFFF (2.62:1 / 2.35:1).",
+      "ref": "untitledui.com/colors (500) + radix-ui/colors@3 red9"
     },
     {
       "system": "Ant Design 5 seed",
@@ -113,7 +113,9 @@
             "L_step_ratio": 1.01,
             "min_delta_E00": 14.91,
             "min_ocean_blue_delta_E00": 41.8,
+            "gray_basemap_hex_used": "#E9ECEF",
             "min_gray_basemap_delta_E00": 20.97,
+            "cvd_model": "Machado 2009 (severity=1.0)",
             "cvd_min_deutan_E00": 12.48,
             "cvd_min_protan_E00": 14.13,
             "min_label_contrast": 5.46
@@ -127,8 +129,14 @@
           "midpoint_index": 2,
           "verified_metrics": {
             "min_delta_E00": 27.46,
+            "cvd_model": "Machado 2009 (severity=1.0)",
             "cvd_min_deutan_E00": 28.97,
             "cvd_min_protan_E00": 25.55,
+            "recommended_basemap_hex": "#E2E8F0",
+            "stop_c1_gray_basemap_delta_E00": 24.09,
+            "midpoint_gray_basemap_delta_E00": 3.85,
+            "ocean_blue_stop_c1_delta_E00": 13.03,
+            "basemap_warning": "#6BA3D6 vs ocean #ACCCFB is ΔE00=13.03 (<15.0); pair with desaturated gray basemap #E2E8F0 (stop C1 ΔE00=24.09; neutral midpoint #F1F3F5 is ΔE00=3.85 by design).",
             "min_label_contrast": 5.67
           }
         },
@@ -157,7 +165,8 @@
         16,
         20,
         24,
-        28
+        28,
+        32
       ],
       "card_title": "16px/24px 600",
       "section_title": "20px/28px 600",
@@ -193,7 +202,7 @@
         "stack_below": 1100,
         "two_col_above": 1280,
         "two_col_with_sidebar_above": 1440,
-        "two_col_note": "1280px allows two columns ONLY without a persistent left sidebar (sidebar_free=1280-332=948>=900); with fixed 200px left sidebar + 332px drawer, >=1440px is required (908>=900)."
+        "two_col_note": "1100-1279px stays single-column/stacked (no persistent left sidebar + right drawer). 1280px allows two columns ONLY without a persistent left sidebar (sidebar_free=1280-332=948>=900); with fixed 200px left sidebar + 332px drawer, >=1440px is required (908>=900)."
       },
       "side_rail_min_width": 332,
       "side_rail_standalone_preferred_px": 360,
@@ -286,9 +295,11 @@
       "row_border": "#E2E8F0",
       "row_border_role": "decorative_divider_only",
       "hover_bg": "#E8EEF5",
-      "selected_row_bg": "#E8F1FB",
+      "selected_row_bg": "#DCEBFC",
       "selected_row_text": "#101828",
       "selected_row_secondary_text": "#475569",
+      "hover_secondary_text_note": "Use #475569 on hovered rows (#E8EEF5); color.text_secondary (#667085) falls below 4.5:1 on #E8EEF5.",
+      "selected_hover_delta_E00": 4.61,
       "numeric_align": "right",
       "numeric_font_variant": "tabular-nums",
       "pinned_shadow": "0 0 10px rgba(15, 23, 42, 0.08)",
@@ -313,13 +324,14 @@
       "non_color_only_marker_required": true
     },
     "states": {
-      "border_role": "decorative_only_with_text_and_icon",
+      "border_role": "decorative_only_with_text_and_icon_except_border_control",
       "skeleton": {
         "base": "#E2E8F0",
         "highlight": "#F1F5F9",
         "reduced_motion": "disable_shimmer_static_base"
       },
       "true_empty": {
+        "icon": "inbox",
         "fg": "#475569",
         "bg": "#F8FAFC"
       },
@@ -328,6 +340,7 @@
         "fallback": "skeleton"
       },
       "success": {
+        "icon": "check-circle",
         "fg": "#065F46",
         "bg": "#ECFDF5",
         "border": "#A7F3D0"
@@ -342,7 +355,9 @@
         "icon": "circle-x",
         "fg": "#991B1B",
         "bg": "#FEF2F2",
-        "border": "#FECACA"
+        "border_subtle": "#FECACA",
+        "border_control": "#DC2626",
+        "border_note": "border_subtle (#FECACA) is decorative container border only; interactive controls (e.g. Retry) MUST use border_control (#DC2626, 4.41:1 on #FEF2F2 / 4.83:1 on #FFFFFF)."
       },
       "permission_blocked": {
         "icon": "lock",

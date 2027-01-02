@@ -130,6 +130,32 @@ export const ATTENTION_PROBES_SRC = `
   // trigger it, so measuring after .focus() alone reports a false FAIL. We verify the
   // declared :focus-visible rule AND measure the ring with keyboard modality forced.
   (function () {
+    const hasVisibleBoxShadow = function (raw) {
+      const s = String(raw || "").trim();
+      if (!s || s === "none") return false;
+      const layers = [];
+      let depth = 0, cur = "";
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        if (ch === "(") depth++;
+        else if (ch === ")" && depth > 0) depth--;
+        if (ch === "," && depth === 0) { layers.push(cur.trim()); cur = ""; }
+        else cur += ch;
+      }
+      if (cur.trim()) layers.push(cur.trim());
+      return layers.some(function (layer) {
+        if (!layer) return false;
+        if (/\\btransparent\\b/i.test(layer)) return false;
+        const alphaComma = layer.match(/(?:rgba|hsla)\\([^)]*,\\s*([\\d.]+)\\s*\\)/i);
+        if (alphaComma && parseFloat(alphaComma[1]) <= 0) return false;
+        const alphaSlash = layer.match(/(?:rgb|hsl)\\([^)]*\\/\\s*([\\d.]+)\\s*\\)/i);
+        if (alphaSlash && parseFloat(alphaSlash[1]) <= 0) return false;
+        const withoutFuncs = layer.replace(/[a-z-]+\\([^)]*\\)/gi, " ").replace(/#[0-9a-f]{3,8}\\b/gi, " ");
+        const lens = withoutFuncs.match(/(?:^|\\s)-?\\d*\\.?\\d+(?:px|em|rem|vw|vh|%)?(?=\\s|$)/gi) || [];
+        const hasNonZeroLen = lens.some(function (t) { return parseFloat(t) !== 0; });
+        return hasNonZeroLen;
+      });
+    };
     const target = document.querySelector(".scard[tabindex], button, a[href], input, select, [tabindex='0']");
     if (!target) { pr("attn.focus_visible", false, { found: false }, "no focusable control found"); return; }
     let declared = null;
@@ -146,7 +172,8 @@ export const ATTENTION_PROBES_SRC = `
           const mStyle = shorthand.match(/\\b(solid|dashed|dotted|double|groove|ridge|inset|outset)\\b/);
           const ow = parseFloat(st.outlineWidth) || (mWidth ? parseFloat(mWidth[1]) : 0);
           const os = st.outlineStyle || (mStyle ? mStyle[1] : "");
-          if ((os && os !== "none" && ow >= 2) || (st.boxShadow && st.boxShadow !== "none")) {
+          const bsVisible = hasVisibleBoxShadow(st.boxShadow);
+          if ((os && os !== "none" && ow >= 2) || bsVisible) {
             declared = { selector: rule.selectorText, outline_width: ow, outline_style: os,
                          outline_color: st.outlineColor || shorthand, box_shadow: st.boxShadow ? st.boxShadow.slice(0, 40) : null,
                          source: st.outlineWidth ? "longhand" : "shorthand_parsed" };
@@ -163,9 +190,10 @@ export const ATTENTION_PROBES_SRC = `
       const cs = getComputedStyle(target);
       const oc = parse(cs.outlineColor); const bg = bgOf(target);
       const r = (oc && cs.outlineStyle !== "none") ? ratio(oc.a < 1 ? comp(oc, bg) : oc, bg) : 0;
+      const csBsVisible = hasVisibleBoxShadow(cs.boxShadow);
       measured = { focus_visible_matches: target.matches(":focus-visible"),
                    outline_width: parseFloat(cs.outlineWidth) || 0, outline_style: cs.outlineStyle,
-                   outline_contrast: +r.toFixed(2), box_shadow: cs.boxShadow !== "none" };
+                   outline_contrast: +r.toFixed(2), box_shadow: csBsVisible };
     } catch (e) { measured = { error: String(e).slice(0, 60) }; }
     const measuredOk = measured && ((measured.outline_style !== "none" && measured.outline_width >= 2 && measured.outline_contrast >= 3) || measured.box_shadow);
     const ok = !!declared || measuredOk;
@@ -203,11 +231,18 @@ export const ATTENTION_PROBES_SRC = `
     const charts = enc.quantitative_charts || [];
     const banned = ["pie", "donut", "bubble", "area_only", "treemap"];
     const declaredBad = charts.filter(function (c) { return c.purpose === "precise_comparison" && banned.indexOf(c.form) >= 0; });
-    // rendered evidence: arc paths (pie/donut) present while precise comparison declared
-    const arcs = document.querySelectorAll("svg path[d*='A']").length;
+    // rendered evidence: arc paths (pie/donut) inside chart SVGs (skip small UI icons)
+    const arcs = Array.prototype.slice.call(document.querySelectorAll("svg")).filter(function (svg) {
+      if (svg.getAttribute("aria-hidden") === "true" || (svg.classList && svg.classList.contains("icon"))) return false;
+      const r = svg.getBoundingClientRect ? svg.getBoundingClientRect() : { width: 100, height: 100 };
+      const w = r.width || parseFloat(svg.getAttribute("width")) || 100;
+      const h = r.height || parseFloat(svg.getAttribute("height")) || 100;
+      return Math.max(w, h) > 32;
+    }).reduce(function (acc, svg) {
+      return acc + svg.querySelectorAll("path[d*='A'], path[d*='a']").length;
+    }, 0);
     const hasPrecise = charts.some(function (c) { return c.purpose === "precise_comparison"; });
-    const renderedBad = hasPrecise && arcs > 0 && declaredBad.length === 0 && charts.length > 0
-      ? false : declaredBad.length > 0;
+    const renderedBad = declaredBad.length > 0 || (hasPrecise && arcs > 0);
     pr("attn.quantitative_encoding", !renderedBad,
        { declared_offenders: declaredBad.map(function (c) { return c.id + ":" + c.form; }), arc_paths: arcs, charts: charts.length },
        renderedBad ? "precise comparison uses angle/area encoding" : "precise comparison uses position/length");
