@@ -210,27 +210,71 @@ class TestPRASecurity(unittest.TestCase):
 
     def test_blackbox_probe_redacts_fragment_secrets(self):
         probe_uri = (REPO / "tests" / "blackbox_dom_probes_src.js").as_uri()
+        jwt = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
         script = f"""
 import {{ BLACKBOX_PROBES_SRC }} from {json.dumps(probe_uri)};
-const m = BLACKBOX_PROBES_SRC.match(/const SECRET_PARAM_RE =[\\s\\S]*?return \\(basePart \\+ "\\?" \\+ redactPairs\\(noHash\\.slice\\(qIdx \\+ 1\\)\\) \\+ tail\\)\\.slice\\(0, 180\\);\\s*\\}};/);
-if (!m) throw new Error("sanitizeUrl block not found");
-const fn = new Function(m[0].replace(/\\\\\\\\/g, "\\\\") + "\\nreturn sanitizeUrl;");
-const sanitizeUrl = fn();
+const starts = (BLACKBOX_PROBES_SRC.match(/\\/\\/ BEGIN_SANITIZE_URL/g) || []).length;
+const ends = (BLACKBOX_PROBES_SRC.match(/\\/\\/ END_SANITIZE_URL/g) || []).length;
+if (starts !== 1 || ends !== 1) throw new Error("expected exactly 1 BEGIN/END marker pair");
+const m = BLACKBOX_PROBES_SRC.match(/\\/\\/ BEGIN_SANITIZE_URL([\\s\\S]*?)\\/\\/ END_SANITIZE_URL/);
+const fn = new Function(m[1] + "\\nreturn {{ sanitizeUrl, redactSampleText, redactError, redactPath }};");
+const {{ sanitizeUrl, redactSampleText, redactError, redactPath }} = fn();
+const t0 = Date.now();
+redactPath("/" + "a@".repeat(10000) + "?");
+const redosMs = Date.now() - t0;
 console.log(JSON.stringify({{
-  u1: sanitizeUrl("https://example.com/app?token=QSEC#access_token=FSEC"),
+  redosMs,
+  u1: sanitizeUrl("https://internal.corp.example/app?token=QSEC#access_token=FSEC"),
   u2: sanitizeUrl("https://example.com/app#/route?secret=HSEC&ok=1"),
   u3: sanitizeUrl("https://example.com/app#access_token=NOQSEC"),
   u4: sanitizeUrl("https://example.com/app#/{"A"*52}/view"),
   u5: sanitizeUrl("https://example.com/app?a=1;token=SEMISEC%26jwt=JWTSEC#code=CODESEC"),
   u6: sanitizeUrl("https://example.com/app;jsessionid=JSEC"),
+  u7: sanitizeUrl("https://corp-bi.internal/t/acme-prod/customers/10293847/123e4567-e89b-12d3-a456-426614174000/13800138000/alice@corp.io"),
+  u8: sanitizeUrl("https://example.com/app#/route;tenant=ACME;orderNo=SO999"),
+  u9: sanitizeUrl("https://example.com/app?openid=OIDSEC&csrf=CSRFSEC&signature=SIGSEC&key=KEYSEC&sid2=SID2SEC"),
+  u10: sanitizeUrl("https://example.com/app?payload=%7B%22token%22%3A%22JSONSEC%22%7D"),
+  u11: sanitizeUrl("https://example.com/app?a=1%3Btoken%3DENCSEC%23sig%3DHENCSEC"),
+  u12: sanitizeUrl("http://localhost:8080/app?ok=1"),
+  u13: sanitizeUrl("https://example.com/app#token=AAA/BBB"),
+  u14: sanitizeUrl("https://example.com/app#13800138000"),
+  u15: sanitizeUrl("https://example.com/app#alice@corp.io"),
+  u16: sanitizeUrl("https://example.com/app?payload=%E0%A4%A%7B%22token%22%3A%22BADUTF_SEC%22%7D"),
+  u17: sanitizeUrl("https://example.com/app?a=1%2526token%253DDOUBLE_SEC"),
+  u18: sanitizeUrl("https://example.com/app?%74oken=KEYENC_SEC"),
+  u19: sanitizeUrl("https://example.com/tok/{jwt}"),
+  u20: sanitizeUrl("https://example.com/app?pass=PSEC&pin=PINSEC&otp=OTPSEC&bearer=BSEC"),
+  u21: sanitizeUrl("https://example.com/t/acme-corp;v=1/dashboard"),
+  u22: sanitizeUrl("wss://corp-ws.internal/ws?token=WSSEC"),
+  u23: sanitizeUrl("//corp-proto.internal/api?token=PRSEC"),
+  u24: sanitizeUrl("https://example.com/app?aside=1&sidebar=left&resident=yes"),
+  sample: redactSampleText("张三 13800138000 ￥123,456"),
+  err1: redactError("Fetch failed for https://corp-bi.internal/api?token=ERRSEC"),
+  err2: redactError("WebSocket wss://corp-ws.internal/ws token=RAWERR alice@corp.io"),
 }}));
 """
         proc = subprocess.run(["node", "--input-type=module", "-e", script], capture_output=True, text=True, timeout=15)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         res = json.loads(proc.stdout.strip())
+        self.assertLess(res.pop("redosMs"), 100, "PATH_EMAIL_RE ReDoS regression")
+        secrets = (
+            "QSEC", "FSEC", "HSEC", "NOQSEC", "A" * 52, "SEMISEC", "JWTSEC", "CODESEC", "JSEC",
+            "internal.corp.example", "corp-bi.internal", "corp-ws.internal", "corp-proto.internal",
+            "acme-prod", "acme-corp", "10293847", "123e4567-e89b-12d3-a456-426614174000",
+            "13800138000", "alice@corp.io", "ACME", "SO999", "OIDSEC", "CSRFSEC", "SIGSEC",
+            "KEYSEC", "SID2SEC", "JSONSEC", "ENCSEC", "HENCSEC", "AAA/BBB", "BADUTF_SEC",
+            "DOUBLE_SEC", "KEYENC_SEC", jwt, "PSEC", "PINSEC", "OTPSEC", "BSEC", "WSSEC", "PRSEC",
+            "张三", "123,456", "ERRSEC", "RAWERR",
+        )
         for k, val in res.items():
-            for secret in ("QSEC", "FSEC", "HSEC", "NOQSEC", "A"*52, "SEMISEC", "JWTSEC", "CODESEC", "JSEC"):
+            for secret in secrets:
                 self.assertNotIn(secret, val, f"{k} leaked {secret}: {val}")
+        self.assertIn("localhost:8080", res["u12"])
+        self.assertIn("aside=1", res["u24"])
+        self.assertIn("sidebar=left", res["u24"])
+        self.assertIn("resident=yes", res["u24"])
+        self.assertIn("<text len=", res["sample"])
+        self.assertIn("<host-redacted>", res["err1"])
 
 
 if __name__ == "__main__":

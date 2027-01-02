@@ -37,28 +37,110 @@ export const BLACKBOX_PROBES_SRC = `
     });
   };
 
-  const SECRET_PARAM_RE = /(token|auth|secret|passwd|password|pwd|ticket|session|cookie|user|email|phone|mobile|account|api_?key|jwt|code|sid$|jsessionid|sid_)/i;
-  const PATH_TOKEN_RE = /\\/[A-Za-z0-9_-]{48,}(?=\\/|$)/g;
+  // BEGIN_SANITIZE_URL
+  const ZERO_WIDTH_RE = /[\\u200B-\\u200F\\u2060\\u00AD\\u034F\\u180E\\uFEFF]/g;
+  const SECRET_PARAM_RE = /(token|auth|secret|passwd|password|pwd|pass(?:word)?$|(?<![a-z])pass(?![a-z])|pin$|otp$|totp|mfa|bearer|credential|access_?key|private_?key|x-api-key|ticket|session|cookie|user|email|phone|mobile|account|api_?key|^key$|jwt|code|(?:^|[_-])sid\\d*(?:$|[_-])|jsessionid|openid|unionid|tenant|org|dealer|name|id_?card|ssn|csrf|nonce|^sig$|signature|x-amz-signature|x-oss-expires)/i;
+  const NESTED_SECRET_RE = /["']?(token|auth|secret|passwd|password|pwd|pass|pin|otp|totp|mfa|bearer|credential|key|sig|signature|user|ticket|session|cookie|email|phone|mobile|account|api_?key|jwt|openid|unionid|tenant|id_?card|ssn|csrf)["']?\\s*[:=]/i;
+  const JWT_RE = /eyJ[A-Za-z0-9_-]{6,}(?:\\.[A-Za-z0-9_-]{6,}){1,2}/g;
+  const BEARER_RE = /\\bbearer\\s+[^\\s&#;]+/gi;
+  const INLINE_EMAIL_RE = /[^/?#\\s@<>"']+@[^/?#\\s@<>"']+\\.[^/?#\\s@<>"']+/g;
+  const PATH_TOKEN_RE = /\\/[A-Za-z0-9_+=-]{48,}(?=\\/|;|(?:\\.[A-Za-z0-9]{1,8})*(?:\\/|;|$)|$)/g;
+  const PATH_UUID_RE = /\\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?=\\/|;|(?:\\.[A-Za-z0-9]{1,8})*(?:\\/|;|$)|$)/gi;
+  const PATH_EMAIL_RE = /\\/[^/?#\\s@;]+@[^/?#\\s;]+(?=\\/|;|(?:\\.[A-Za-z0-9]{1,8})*(?:\\/|;|$)|$)/g;
+  const PATH_PHONE_RE = /\\/(?:\\+?86)?1[3-9]\\d{9}(?=\\/|;|(?:\\.[A-Za-z0-9]{1,8})*(?:\\/|;|$)|$)/g;
+  const PATH_NUM_ID_RE = /\\/\\d{6,}(?=\\/|;|(?:\\.[A-Za-z0-9]{1,8})*(?:\\/|;|$)|$)/g;
+  const PATH_TENANT_RE = /(\\/(?:t|tenant|org|cust|customer|user|users|dealer|account)s?\\/)[^/?#;]+(?=\\/|;|$)/gi;
+  const URL_INLINE_RE = /(?:(?:https?|wss?|ftp):\\/\\/|(?<![A-Za-z0-9:])\\/\\/)[^\\s"'<>]+/gi;
+  const SAFE_HOST_RE = /^(localhost|127\\.0\\.0\\.1|\\[::1\\])(:\\d+)?$/i;
+  const shortHash = function (s) {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(16).padStart(8, "0");
+  };
+  const safeDecodeOnce = function (s) {
+    return String(s || "").replace(/(%[0-9A-Fa-f]{2})+/g, function (seq) {
+      try { return decodeURIComponent(seq); } catch (e) { return seq; }
+    });
+  };
+  const safeDecode = function (s) {
+    let cur = String(s || "");
+    for (let i = 0; i < 2; i++) {
+      const next = safeDecodeOnce(cur);
+      if (next === cur) break;
+      cur = next;
+    }
+    return cur;
+  };
+  const redactPath = function (p) {
+    const dp = safeDecode(String(p || "")).replace(ZERO_WIDTH_RE, "");
+    return dp
+      .replace(JWT_RE, "<jwt-redacted>")
+      .replace(PATH_TENANT_RE, "$1<id-redacted>")
+      .replace(PATH_EMAIL_RE, "/<email-redacted>")
+      .replace(PATH_UUID_RE, "/<uuid-redacted>")
+      .replace(PATH_PHONE_RE, "/<phone-redacted>")
+      .replace(PATH_NUM_ID_RE, "/<id-redacted>")
+      .replace(PATH_TOKEN_RE, "/<path-token-redacted>")
+      .replace(/;[^/?#;=]+=[^/?;#]*/g, ";<matrix-redacted>");
+  };
+  const maskHost = function (urlNoHash) {
+    return String(urlNoHash || "").replace(/^((?:https?|wss?|ftp):\\/\\/|\\/\\/)([^/?#]+)/i, function (_, scheme, host) {
+      return SAFE_HOST_RE.test(host) ? scheme + host : scheme + "<host-redacted>";
+    });
+  };
+  const hasSecretValue = function (dv) {
+    return (
+      NESTED_SECRET_RE.test(dv) ||
+      JWT_RE.test(dv) ||
+      BEARER_RE.test(dv) ||
+      /(?:^|[^0-9])(?:\\+?86)?1[3-9]\\d{9}(?:[^0-9]|$)/.test(dv) ||
+      /\\d{11,}/.test(dv) ||
+      /@/.test(dv)
+    );
+  };
   const redactPairs = function (qs) {
-    return qs.replace(/%26/gi, "&").split(/[;&]/).map(function (part) {
+    const raw = String(qs || "");
+    const decodedWhole = safeDecode(raw);
+    const norm = (/%[0-9A-Fa-f]{2}/.test(raw) && /[&;=]/.test(decodedWhole) ? decodedWhole : raw)
+      .replace(/%26/gi, "&")
+      .replace(/%3B/gi, ";");
+    return norm.split(/[;&]/).map(function (part) {
       if (!part) return part;
       const eq = part.indexOf("=");
-      if (eq === -1) return part;
-      const k = part.slice(0, eq);
-      const v = part.slice(eq + 1);
+      if (eq === -1) {
+        const dp = safeDecode(part).replace(ZERO_WIDTH_RE, "");
+        return (SECRET_PARAM_RE.test(dp) || hasSecretValue(dp)) ? "<redacted>" : part;
+      }
+      const kRaw = part.slice(0, eq);
+      const vRaw = part.slice(eq + 1);
+      const k = safeDecode(kRaw).replace(ZERO_WIDTH_RE, "");
+      const dv = safeDecode(vRaw).replace(ZERO_WIDTH_RE, "");
+      JWT_RE.lastIndex = 0;
+      BEARER_RE.lastIndex = 0;
       if (SECRET_PARAM_RE.test(k)) return k + "=<redacted>";
-      if (/%3F|%26|https?:/i.test(v)) return k + "=<url-redacted>";
-      return part;
+      if (/%3F|%26|(?:https?|wss?|ftp):/i.test(vRaw) || /(?:https?|wss?|ftp):/i.test(dv)) return k + "=<url-redacted>";
+      if (hasSecretValue(dv)) return k + "=<nested-redacted>";
+      return kRaw + "=" + vRaw;
     }).join("&");
   };
   const redactHash = function (h) {
     if (!h) return "";
-    return h.split("#").slice(1).map(function (seg) {
+    return h.split("#").slice(1).map(function (rawSeg) {
+      const seg = safeDecode(rawSeg).replace(ZERO_WIDTH_RE, "");
       const q = seg.indexOf("?");
       if (q !== -1) {
-        return seg.slice(0, q).replace(PATH_TOKEN_RE, "/<path-token-redacted>") + "?" + redactPairs(seg.slice(q + 1));
+        return redactPath("/" + seg.slice(0, q)).slice(1) + "?" + redactPairs(seg.slice(q + 1));
       }
-      return redactPairs(seg.replace(PATH_TOKEN_RE, "/<path-token-redacted>"));
+      if (/^[A-Za-z0-9_.-]+=/.test(seg)) {
+        return redactPairs(seg);
+      }
+      if (seg.indexOf("=") !== -1 && seg.indexOf(";") === -1 && seg.indexOf("/") === -1) {
+        return redactPairs(seg);
+      }
+      return redactPath("/" + seg).slice(1);
     }).map(function (s) { return "#" + s; }).join("");
   };
   const sanitizeUrl = function (raw) {
@@ -67,12 +149,26 @@ export const BLACKBOX_PROBES_SRC = `
     const noHash = hashIdx === -1 ? s : s.slice(0, hashIdx);
     const tail = hashIdx === -1 ? "" : redactHash(s.slice(hashIdx));
     const qIdx = noHash.indexOf("?");
-    const basePart = (qIdx === -1 ? noHash : noHash.slice(0, qIdx))
-      .replace(/;[A-Za-z0-9_.-]+=[^/?;#]*/g, ";<matrix-redacted>")
-      .replace(PATH_TOKEN_RE, "/<path-token-redacted>");
+    const basePart = maskHost(redactPath(qIdx === -1 ? noHash : noHash.slice(0, qIdx)));
     if (qIdx === -1) return (basePart + tail).slice(0, 180);
     return (basePart + "?" + redactPairs(noHash.slice(qIdx + 1)) + tail).slice(0, 180);
   };
+  const redactSampleText = function (raw) {
+    const s = String(raw || "").trim();
+    // Non-cryptographic fingerprint for grouping duplicate contrast violations only (never PII).
+    return "<text len=" + s.length + " h=" + shortHash(s) + ">";
+  };
+  const redactError = function (err) {
+    return String(err || "")
+      .replace(URL_INLINE_RE, function (u) { return sanitizeUrl(u); })
+      .replace(JWT_RE, "<jwt-redacted>")
+      .replace(BEARER_RE, "Bearer <redacted>")
+      .replace(INLINE_EMAIL_RE, "<email-redacted>")
+      .replace(/(token|auth|secret|pass(?:wd|word)?|pwd|pin|otp|api_?key|key|sid\\d*|cookie|session)\\s*[:=]\\s*[^\\s,;&]+/gi, "$1=<redacted>")
+      .replace(/\\b(?:[A-Za-z0-9-]+\\.)+(?:internal|local|corp|lan|intranet)\\b/gi, "<host-redacted>")
+      .slice(0, 120);
+  };
+  // END_SANITIZE_URL
 
   const parse = function (s) {
     const m = String(s || "").match(/[\\d.]+/g);
@@ -133,7 +229,9 @@ export const BLACKBOX_PROBES_SRC = `
     }
   };
 
-  const EMPTY_RE = /(暂无数据|无数据|No data|No results|Empty state)/gi;
+  // Aligned with shared/ui/b2b_app_shell.js:43-44 zero-width strip + 当前无数据
+  // Note: preserves line breaks so cross-line "本模块无数据\\n异常告警如下" is still detected.
+  const EMPTY_RE = /(?:(?:暂|当[ \\t\\u3000]*前)?[ \\t\\u3000]*无[ \\t\\u3000]*数[ \\t\\u3000]*据)(?![ \\t\\u3000]*(?:异常|错误|问题|丢失|延迟|差异|差额|偏差|波动|缺失|泄露|风险|故障|冲突|重复|权限))|\\b(?:no[ \\t\\u3000]+data|no[ \\t\\u3000]+results|empty[ \\t\\u3000]+state)\\b/gi;
   const DIRTY_PARAM_RE = /[?&][^=&]+=(?:undefined|null|NaN)(?:&|#|$)/;
   const TILE_SKIP_RE = /(autonavi\\.com|wms\\?|tile\\?)/;
   const META_API_RE = /(auth\\/token|field_setting|tag\\/list|theme\\/setting|customize\\/table\\/detail|\\/detail\\/|configuration\\/)/i;
@@ -176,7 +274,10 @@ export const BLACKBOX_PROBES_SRC = `
       totalSvgs += svgs;
       totalChartLikeSvgs += chartLikeSvgs;
 
-      const bodyText = doc.body.innerText || "";
+      const bodyText = (doc.body.innerText || "").replace(ZERO_WIDTH_RE, function (ch, idx, str) {
+        const prev = str[idx - 1] || "", next = str[idx + 1] || "";
+        return (/[A-Za-z]/.test(prev) && /[A-Za-z]/.test(next)) ? " " : "";
+      }).replace(/[ \\t]+/g, " ");
       const emptyHits = (bodyText.match(EMPTY_RE) || []).length;
       totalEmptyHits += emptyHits;
 
@@ -203,7 +304,7 @@ export const BLACKBOX_PROBES_SRC = `
         if (r < (large ? 3.0 : 4.5)) {
           fFail++; contrastFail++;
           if (contrastSamples.length < 8) {
-            contrastSamples.push({ frame: label, text: txt.slice(0, 20), ratio: +r.toFixed(2), font_px: Math.round(fs) });
+            contrastSamples.push({ frame: label, text: redactSampleText(txt), ratio: +r.toFixed(2), font_px: Math.round(fs) });
           }
         }
       });
@@ -272,7 +373,8 @@ export const BLACKBOX_PROBES_SRC = `
           apiCounts[base] = (apiCounts[base] || 0) + 1;
           allResources.push({ frame: label, url: sanitizeUrl(e.name), dur: dur, ttfb: ttfb, size: e.transferSize || 0 });
         } else if (dec >= 512000) {
-          const fname = e.name.split("/").pop().split("?")[0];
+          const cleanPath = e.name.split(/[?#]/, 1)[0];
+          const fname = redactPath("/" + (cleanPath.split("/").pop() || "")).slice(1);
           bundleCounts[fname] = (bundleCounts[fname] || 0) + 1;
           oversizedAssets.push({ frame: label, file: fname, decoded_kb: Math.round(dec / 1024), dur: dur });
         }
@@ -310,7 +412,7 @@ export const BLACKBOX_PROBES_SRC = `
         if (cw) walk(cw, label + "/iframe[" + i + "]", depth + 1);
       }
     } catch (err) {
-      R.frames.push({ label: label, depth: depth, inaccessible: true, error: String(err).slice(0, 120) });
+      R.frames.push({ label: label, depth: depth, inaccessible: true, error: redactError(err) });
     }
   }
 
