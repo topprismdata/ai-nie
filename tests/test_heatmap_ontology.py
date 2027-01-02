@@ -117,9 +117,22 @@ class TestHeatmapOntology(unittest.TestCase):
         next(n for n in k_bd["nodes"] if n["id"] == "EV-LIU-HEER-2018")["doi"] = "10.1097/01.NAJ.0000413931.05937.7d"
         self.assertIn("BANNED_DOI", " ".join(bkg.validate_kg(ont, k_bd)["problems"]))
 
-        for bad_hex in ("#123", "red", "#GGGGGG", ""):
+        for bad_hex in ("#123", "red", "#GGGGGG", "", "#ABCDEF\n", " #ABCDEF "):
             with self.assertRaises(ValueError):
                 bkg.hex_to_rgb(bad_hex)
+
+        # Non-dict root, unhashable IDs, bool True==1 spoof, empty/flat audit_ramp
+        self.assertEqual(bkg.validate_kg(ont, "bad")["verdict"], "FAIL")
+        k_unhash = copy.deepcopy(kg)
+        k_unhash["nodes"].append({"id": {"bad": 1}, "type": "HeatmapFamily"})
+        self.assertEqual(bkg.validate_kg(ont, k_unhash)["verdict"], "FAIL")
+        k_bool = copy.deepcopy(kg)
+        k_bool["nodes"].append({"id": True, "type": "HeatmapFamily"})
+        k_bool["edges"].append({"src": 1, "pred": "APPLIES_TO", "dst": "HF-MATRIX"})
+        self.assertEqual(bkg.validate_kg(ont, k_bool)["verdict"], "FAIL")
+        self.assertIn("10.1287/mksc.1080.0436", bkg._known_bad_dois())
+        self.assertFalse(bkg.audit_ramp([])["monotone_L"])
+        self.assertEqual(bkg.audit_ramp(["#FFFFFF", "#FFFFFF", "#000000"])["L_step_ratio"], float("inf"))
 
 
 if __name__ == "__main__":

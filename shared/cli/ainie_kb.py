@@ -1780,7 +1780,12 @@ def _validate_s1_ontology_and_shell(
                     raise FileNotFoundError("company_adapter.schema.json missing")
                 adapter_schema = json.loads(schema_path.read_text(encoding="utf-8"))
                 loaded = json.loads(ap.read_text(encoding="utf-8"))
-                aerrs = blk.validate_adapter(loaded, adapter_schema, set(kg.get("canonical_lifecycle_tiers", [])))
+                aerrs = blk.validate_adapter(
+                    loaded,
+                    adapter_schema,
+                    set(kg.get("canonical_lifecycle_tiers", [])),
+                    kg_node_types={nid: n["type"] for nid, n in nodes_by_id.items()},
+                )
                 if aerrs:
                     for ae in aerrs:
                         findings.append({"rule_id": "ADAPTER-INVALID", "severity": "P0", "status": "FAIL", "message": ae})
@@ -1875,8 +1880,17 @@ def query_layered_ontology(
     if not kg_path.is_file():
         return {"error": "layered_knowledge_graph.json missing", "count": 0, "nodes": [], "edges": []}
     kg = json.loads(kg_path.read_text(encoding="utf-8"))
-    avail_layers = sorted({n.get("layer", "") for n in kg.get("nodes", []) if n.get("layer")})
-    avail_types = sorted({n.get("type", "") for n in kg.get("nodes", []) if n.get("type")})
+    all_nodes = list(kg.get("nodes", []))
+    all_edges = list(kg.get("edges", []))
+    for mid, meta in (kg.get("mounted_sub_ontologies") or {}).items():
+        if isinstance(meta, dict):
+            for fn in meta.get("federated_nodes", []):
+                all_nodes.append({**fn, "layer": fn.get("layer", f"MOUNTED:{mid}")})
+            for fe in meta.get("federated_edges", []):
+                all_edges.append(fe)
+
+    avail_layers = sorted({n.get("layer", "") for n in all_nodes if n.get("layer")})
+    avail_types = sorted({n.get("type", "") for n in all_nodes if n.get("type")})
     warnings: List[str] = []
 
     lay = layer.strip() if isinstance(layer, str) and layer.strip() else None
@@ -1888,7 +1902,7 @@ def query_layered_ontology(
 
     ql = q.strip().lower()
     nodes = []
-    for n in kg.get("nodes", []):
+    for n in all_nodes:
         if lay and n.get("layer") != lay:
             continue
         if nt and n.get("type") != nt:
@@ -1898,9 +1912,9 @@ def query_layered_ontology(
         nodes.append(n)
     ids = {n["id"] for n in nodes}
     if edge_mode == "induced":
-        edges = [e for e in kg.get("edges", []) if e.get("from") in ids and e.get("to") in ids]
+        edges = [e for e in all_edges if e.get("from") in ids and e.get("to") in ids]
     else:
-        edges = [e for e in kg.get("edges", []) if e.get("from") in ids or e.get("to") in ids]
+        edges = [e for e in all_edges if e.get("from") in ids or e.get("to") in ids]
     res: Dict[str, Any] = {
         "kg_id": kg.get("kg_id"),
         "count": len(nodes),

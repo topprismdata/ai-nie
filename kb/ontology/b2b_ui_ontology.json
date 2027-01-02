@@ -9,9 +9,7 @@
       "ontology_id": "AINIE-ONT-HEATMAP-V1",
       "path": "kb/ontology/heatmap_ontology.json",
       "kg_path": "kb/ontology/heatmap_knowledge_graph.json",
-      "node_aliases": {
-        "EV-WCAG22": "EV-WCAG-22"
-      },
+      "node_aliases": {},
       "note": "Mounted and federated as domain sub-ontology for choropleth/heatmap visualization; its native edge schema uses src/pred/dst (translated to from/predicate/to when federated)."
     }
   ],

@@ -14,8 +14,14 @@ HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 DOI_RE = re.compile(r"^10\.\d{4,9}/[^\s<>\"']+$")
 
 
+SESSION_CAUGHT_BAD_DOIS = {
+    "10.1287/mksc.1080.0436",
+    "10.1287/mksc.19.3.274.11797",
+}
+
+
 def _known_bad_dois() -> set[str]:
-    bad: set[str] = set()
+    bad = set(SESSION_CAUGHT_BAD_DOIS)
     tri_path = REPO / "tests/test_reference_integrity.py"
     if tri_path.exists():
         spec = importlib.util.spec_from_file_location("tri_hm_bad", tri_path)
@@ -107,9 +113,9 @@ def ciede2000(lab1: tuple[float, float, float], lab2: tuple[float, float, float]
 
 
 def hex_to_rgb(h: str) -> tuple[int, int, int]:
-    if not isinstance(h, str) or not HEX_COLOR_RE.fullmatch(h.strip()):
+    if not isinstance(h, str) or not HEX_COLOR_RE.fullmatch(h):
         raise ValueError(f"invalid 6-digit hex color: {h!r}")
-    s = h.strip().lstrip("#")
+    s = h.lstrip("#")
     return (int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16))
 
 
@@ -121,9 +127,14 @@ def audit_ramp(hex_stops: Iterable[str], basemap_hex: str | None = None) -> dict
     Ls = [l[0] for l in labs]
     dLs = [round(Ls[i] - Ls[i - 1], 2) for i in range(1, len(Ls))]
     dEs = [round(ciede2000(labs[i - 1], labs[i]), 2) for i in range(1, len(labs))]
-    monotone_down = all(x < 0 for x in dLs)
-    monotone_up = all(x > 0 for x in dLs)
-    uniformity_ratio = round(max(abs(x) for x in dLs) / max(0.01, min(abs(x) for x in dLs)), 2) if dLs else 0.0
+    monotone_down = bool(dLs) and all(x < 0 for x in dLs)
+    monotone_up = bool(dLs) and all(x > 0 for x in dLs)
+    if dLs:
+        min_abs = min(abs(x) for x in dLs)
+        max_abs = max(abs(x) for x in dLs)
+        uniformity_ratio = round(max_abs / min_abs, 2) if min_abs > 0 else float("inf")
+    else:
+        uniformity_ratio = 0.0
     out = {
         "stops": stops,
         "L_star": [round(x, 1) for x in Ls],
@@ -144,15 +155,17 @@ def audit_ramp(hex_stops: Iterable[str], basemap_hex: str | None = None) -> dict
 
 # ---------------------------------------------------------------- KG validation
 def validate_kg(ont: dict | None = None, kg: dict | None = None) -> dict:
-    ont = ont or json.loads(ONT_PATH.read_text(encoding="utf-8"))
-    kg = kg or json.loads(KG_PATH.read_text(encoding="utf-8"))
-    node_types = set(ont["node_types"])
-    preds = set(ont["edge_predicates"])
+    ont = json.loads(ONT_PATH.read_text(encoding="utf-8")) if ont is None else ont
+    kg = json.loads(KG_PATH.read_text(encoding="utf-8")) if kg is None else kg
+    if not isinstance(ont, dict) or not isinstance(kg, dict):
+        return {"verdict": "FAIL", "node_count": 0, "edge_count": 0, "problems": ["MALFORMED_ROOT"]}
+    node_types = set(ont.get("node_types", []))
+    preds = set(ont.get("edge_predicates", []))
     bad_dois = _known_bad_dois()
     ids: dict[str, dict] = {}
     problems = []
     for n in kg.get("nodes", []):
-        if not isinstance(n, dict) or "id" not in n or "type" not in n:
+        if not isinstance(n, dict) or not isinstance(n.get("id"), str) or not isinstance(n.get("type"), str):
             problems.append(f"MALFORMED_NODE:{n!r}")
             continue
         nid = n["id"]
@@ -170,7 +183,12 @@ def validate_kg(ont: dict | None = None, kg: dict | None = None) -> dict:
     deg = {nid: 0 for nid in ids}
     seen_edges: set[tuple[str, str, str]] = set()
     for e in kg.get("edges", []):
-        if not isinstance(e, dict) or not {"src", "pred", "dst"}.issubset(e):
+        if (
+            not isinstance(e, dict)
+            or not isinstance(e.get("src"), str)
+            or not isinstance(e.get("pred"), str)
+            or not isinstance(e.get("dst"), str)
+        ):
             problems.append(f"MALFORMED_EDGE:{e!r}")
             continue
         src, pred, dst = e["src"], e["pred"], e["dst"]
@@ -379,7 +397,10 @@ if __name__ == "__main__":
     ap.add_argument("--audit-jingpai", action="store_true")
     args = ap.parse_args()
     if args.validate:
-        print(json.dumps(validate_kg(), ensure_ascii=False, indent=2))
+        vres = validate_kg()
+        print(json.dumps(vres, ensure_ascii=False, indent=2))
+        if vres["verdict"] != "PASS":
+            raise SystemExit(1)
     if args.audit_jingpai:
         print("JINGPAI CURRENT:", json.dumps(audit_ramp(["#D4E4F8", "#B0CCF4", "#68A4E4", "#5C8CD0", "#4470BC"], "#ACCCFB"), ensure_ascii=False))
         print("OPTION A (Warm):", json.dumps(audit_ramp(["#FEF3C7", "#FCD34D", "#F59E0B", "#C2410C", "#7F1D1D"], "#ACCCFB"), ensure_ascii=False))

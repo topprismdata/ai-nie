@@ -35,7 +35,7 @@ LAYER_RANK = {
     "L1_INDUSTRY_FMCG": 1,
     "L2_SUBINDUSTRY_BAIJIU": 2,
 }
-DOI_RE = re.compile(r"^10\.\d{4,9}/[^\s<>\"']+$")
+DOI_RE = re.compile(r"10\.\d{4,9}/[^\s<>\"']+")
 SESSION_CAUGHT_BAD_DOIS = {
     "10.1287/mksc.1080.0436",
     "10.1287/mksc.19.3.274.11797",
@@ -49,7 +49,7 @@ MAINLAND_31_PROVINCES = frozenset({
     "重庆市", "四川省", "贵州省", "云南省", "西藏自治区",
     "陕西省", "甘肃省", "青海省", "宁夏回族自治区", "新疆维吾尔自治区",
 })
-NON_NEGATIVE_UNITS = frozenset({"pct", "users", "count", "outlets", "ratio", "cny"})
+NON_NEGATIVE_UNITS = frozenset({"%", "pct", "users", "count", "outlets", "ratio", "cny"})
 ACYCLIC_PREDICATES = frozenset({"EXTENDS", "CONTAINS", "DECOMPOSES_INTO"})
 PREDICATE_DOMAIN_RANGE: dict[str, tuple[set[str] | None, set[str] | None]] = {
     "SUPPORTED_BY": (None, {"EvidenceSource"}),
@@ -85,7 +85,14 @@ def _valid_calendar_date(raw: Any) -> bool:
 
 
 def _safe_repo_path(rel_path: str) -> pathlib.Path | None:
-    if not isinstance(rel_path, str) or not rel_path or rel_path.startswith("/") or ".." in pathlib.PurePosixPath(rel_path).parts:
+    if (
+        not isinstance(rel_path, str)
+        or not rel_path
+        or rel_path.startswith("/")
+        or rel_path.startswith("~")
+        or "\\" in rel_path
+        or ".." in pathlib.PurePosixPath(rel_path).parts
+    ):
         return None
     repo_res = REPO.resolve()
     target = (repo_res / rel_path).resolve()
@@ -121,24 +128,31 @@ def build_layered_kg() -> dict[str, Any]:
         layer_tag = doc["layer"]
         ont_id = doc["ontology_id"]
         for n in doc.get("nodes", []):
+            if not isinstance(n, dict) or not isinstance(n.get("id"), str):
+                continue
             entry = dict(n)
             entry["layer"] = layer_tag
             entry["source_ontology"] = ont_id
             nodes.append(entry)
         for e in doc.get("edges", []):
+            if not isinstance(e, dict) or not {"from", "predicate", "to"}.issubset(e):
+                continue
             ee = dict(e)
             ee["source_ontology"] = ont_id
             edges.append(ee)
 
-    l0_ids = {n["id"] for n in nodes}
+    base_ids = {n["id"] for n in nodes}
     mounted: dict[str, Any] = {}
     for m in l0.get("mounted_sub_ontologies", []):
+        if not isinstance(m, dict) or not isinstance(m.get("ontology_id"), str):
+            continue
         mid = m["ontology_id"]
-        mpath = _safe_repo_path(m["path"])
+        mpath = _safe_repo_path(m.get("path", ""))
         sub = _load(mpath) if (mpath and mpath.exists()) else {}
-        aliases = dict(m.get("node_aliases") or {})
+        raw_aliases = m.get("node_aliases")
+        aliases = dict(raw_aliases) if isinstance(raw_aliases, dict) else {}
         meta: dict[str, Any] = {
-            "path": m["path"],
+            "path": m.get("path", ""),
             "node_types": sub.get("node_types", []),
             "note": m.get("note", ""),
         }
@@ -148,25 +162,34 @@ def build_layered_kg() -> dict[str, Any]:
             meta["node_aliases"] = aliases
             if kg_p and kg_p.exists():
                 sub_kg = _load(kg_p)
-                fed_nodes = []
-                for sn in sub_kg.get("nodes", []):
-                    nid = aliases.get(sn["id"], sn["id"])
-                    fed_nodes.append({**sn, "id": nid, "native_id": sn["id"], "source_ontology": mid})
-                fed_edges = [
-                    {
-                        "from": aliases.get(se["src"], se["src"]),
-                        "predicate": se["pred"],
-                        "to": aliases.get(se["dst"], se["dst"]),
-                        "source_ontology": mid,
-                    }
-                    for se in sub_kg.get("edges", [])
-                ]
-                fed_ids = {n["id"] for n in fed_nodes}
-                meta["federated_node_count"] = len(fed_nodes)
-                meta["federated_edge_count"] = len(fed_edges)
-                meta["shared_canonical_nodes"] = sorted(l0_ids & fed_ids)
-                meta["federated_nodes"] = fed_nodes
-                meta["federated_edges"] = fed_edges
+                if isinstance(sub_kg, dict):
+                    fed_nodes = []
+                    seen_fed_ids: set[str] = set()
+                    alias_collisions: list[str] = []
+                    for sn in sub_kg.get("nodes", []):
+                        if not isinstance(sn, dict) or not isinstance(sn.get("id"), str):
+                            continue
+                        nid = aliases.get(sn["id"], sn["id"])
+                        if nid in seen_fed_ids:
+                            alias_collisions.append(f"{sn['id']}->{nid}")
+                        seen_fed_ids.add(nid)
+                        fed_nodes.append({**sn, "id": nid, "native_id": sn["id"], "source_ontology": mid})
+                    fed_edges = [
+                        {
+                            "from": aliases.get(se["src"], se["src"]),
+                            "predicate": se["pred"],
+                            "to": aliases.get(se["dst"], se["dst"]),
+                            "source_ontology": mid,
+                        }
+                        for se in sub_kg.get("edges", [])
+                        if isinstance(se, dict) and {"src", "pred", "dst"}.issubset(se)
+                    ]
+                    meta["federated_node_count"] = len(seen_fed_ids)
+                    meta["federated_edge_count"] = len(fed_edges)
+                    meta["alias_collisions"] = alias_collisions
+                    meta["shared_canonical_nodes"] = sorted(base_ids & seen_fed_ids)
+                    meta["federated_nodes"] = fed_nodes
+                    meta["federated_edges"] = fed_edges
         mounted[mid] = meta
 
     return {
@@ -208,6 +231,17 @@ def validate_adapter(
     if not _valid_calendar_date(adapter.get("as_of_date")):
         problems.append(f"invalid calendar as_of_date: {adapter.get('as_of_date')!r}")
 
+    if not str(adapter.get("company_name", "")).strip():
+        problems.append("company_name must not be blank")
+
+    seen_pl: set[str] = set()
+    for pl in adapter.get("product_lines") or []:
+        if not isinstance(pl, str) or not pl.strip():
+            problems.append("product_lines entry must not be blank")
+        elif pl in seen_pl:
+            problems.append(f"duplicate product_line: {pl}")
+        seen_pl.add(pl)
+
     cov = adapter.get("coverage_scope") or {}
     excluded = set(cov.get("excluded_regions") or [])
     seen_codes: set[int] = set()
@@ -240,23 +274,35 @@ def validate_adapter(
     seen_roles: set[str] = set()
     for r in adapter.get("decision_roles", []):
         rr = r.get("role_ref")
+        if not str(r.get("local_title", "")).strip():
+            problems.append(f"decision_role local_title must not be blank: {rr}")
         if rr in seen_roles:
             problems.append(f"duplicate decision_role: {rr}")
         seen_roles.add(rr)
 
     seen_caveats: set[str] = set()
     for cv in adapter.get("known_data_caveats", []):
-        cid = cv.get("id")
-        if cid in seen_caveats:
+        cid = str(cv.get("id", "")).strip()
+        if not cid:
+            problems.append("known_data_caveats id must not be blank")
+        elif cid in seen_caveats:
             problems.append(f"duplicate caveat id: {cid}")
+        if not str(cv.get("gap_note", "")).strip():
+            problems.append(f"known_data_caveats gap_note must not be blank: {cid}")
         seen_caveats.add(cid)
 
     declared_lines = set(adapter.get("product_lines") or [])
+    seen_metrics: set[str] = set()
     for thr in adapter.get("owner_thresholds", []):
         mref = thr.get("metric_ref")
         pl = thr.get("product_line")
         val = thr.get("value")
-        unit = thr.get("unit")
+        unit = str(thr.get("unit", "")).strip().lower()
+        if not str(thr.get("denominator_note", "")).strip():
+            problems.append(f"owner_threshold denominator_note must not be blank: {mref}")
+        if mref in seen_metrics:
+            problems.append(f"duplicate owner_threshold metric_ref: {mref}")
+        seen_metrics.add(mref)
         if pl not in declared_lines:
             problems.append(f"owner_threshold product_line not declared in product_lines: {pl}")
         if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val):
@@ -269,11 +315,15 @@ def validate_adapter(
                 problems.append(f"owner_threshold metric_ref must reference CommercialMetric: {mref} (got {mtype})")
 
     ssr = adapter.get("scale_split_reference")
-    if isinstance(ssr, dict) and kg_node_types is not None:
-        oref = ssr.get("object_ref")
-        otype = kg_node_types.get(oref)
-        if otype != "DomainObject":
-            problems.append(f"scale_split_reference object_ref must reference DomainObject: {oref} (got {otype})")
+    if isinstance(ssr, dict):
+        sval = ssr.get("value")
+        if isinstance(sval, bool) or not isinstance(sval, (int, float)) or not math.isfinite(sval) or sval < 0:
+            problems.append(f"scale_split_reference value must be finite non-negative number: {sval!r}")
+        if kg_node_types is not None:
+            oref = ssr.get("object_ref")
+            otype = kg_node_types.get(oref)
+            if otype != "DomainObject":
+                problems.append(f"scale_split_reference object_ref must reference DomainObject: {oref} (got {otype})")
 
     # Cross-check lifecycle aliases against L1 canonical tiers
     for k, v in (adapter.get("lifecycle_aliases") or {}).items():
@@ -335,9 +385,9 @@ def validate_layered_kg(check_disk_parity: bool = False, validate_adapters: bool
             if ec not in allowed_ev:
                 problems.append(f"invalid evidence_class: {nid} -> {ec}")
             if doi is not None:
-                if not DOI_RE.match(str(doi)):
-                    problems.append(f"malformed DOI: {nid} -> {doi}")
-                if doi in bad_dois:
+                if not isinstance(doi, str) or not DOI_RE.fullmatch(doi):
+                    problems.append(f"malformed DOI: {nid} -> {doi!r}")
+                elif doi in bad_dois:
                     problems.append(f"banned/bad DOI: {nid} -> {doi}")
             if ec == "LITERATURE_VERIFIED_DOI" and not doi:
                 problems.append(f"LITERATURE_VERIFIED_DOI missing DOI: {nid}")
@@ -379,28 +429,45 @@ def validate_layered_kg(check_disk_parity: bool = False, validate_adapters: bool
             visited.add(cur)
             cur = layer_map.get(cur)
 
-    # Verify mounted sub-ontologies exist and validate federated heatmap KG
+    # Verify mounted sub-ontologies exist and validate federated sub-ontology KGs generically
     for sub_id, meta in kg["mounted_sub_ontologies"].items():
-        mp = _safe_repo_path(meta["path"])
+        mp = _safe_repo_path(meta.get("path", ""))
         if mp is None or not mp.exists():
-            problems.append(f"missing mounted sub-ontology: {sub_id} ({meta['path']})")
+            problems.append(f"missing mounted sub-ontology: {sub_id} ({meta.get('path', '')})")
+            continue
         kg_rel = meta.get("kg_path")
         if kg_rel:
             kp = _safe_repo_path(kg_rel)
             if kp is None or not kp.exists():
                 problems.append(f"missing mounted sub-ontology KG: {sub_id} ({kg_rel})")
-            elif sub_id == "AINIE-ONT-HEATMAP-V1":
-                hm_path = REPO / "kb/ontology/build_heatmap_kg.py"
-                if hm_path.exists():
-                    spec = importlib.util.spec_from_file_location("hm_kg_fed", hm_path)
-                    if spec and spec.loader:
-                        hm = importlib.util.module_from_spec(spec)
-                        spec.loader.exec_module(hm)
-                        hm_res = hm.validate_kg(ont=_load(mp), kg=_load(kp))
-                        if hm_res["verdict"] != "PASS":
-                            problems.append(f"mounted sub-ontology {sub_id} invalid: {hm_res['problems']}")
-                if not meta.get("shared_canonical_nodes"):
-                    problems.append(f"mounted sub-ontology {sub_id} has zero shared canonical nodes with L0-L2")
+                continue
+            hm_path = REPO / "kb/ontology/build_heatmap_kg.py"
+            if hm_path.exists():
+                spec = importlib.util.spec_from_file_location("hm_kg_fed", hm_path)
+                if spec and spec.loader:
+                    hm = importlib.util.module_from_spec(spec)
+                    spec.loader.exec_module(hm)
+                    hm_res = hm.validate_kg(ont=_load(mp), kg=_load(kp))
+                    if hm_res["verdict"] != "PASS":
+                        problems.append(f"mounted sub-ontology {sub_id} invalid: {hm_res['problems']}")
+            if meta.get("alias_collisions"):
+                problems.append(f"mounted sub-ontology {sub_id} alias collisions: {meta['alias_collisions']}")
+            if not meta.get("shared_canonical_nodes"):
+                problems.append(f"mounted sub-ontology {sub_id} has zero shared canonical nodes with L0-L2")
+            for fn in meta.get("federated_nodes", []):
+                fid = fn.get("id")
+                if fid in by_id:
+                    base_n = by_id[fid]
+                    if fn.get("type") != base_n.get("type"):
+                        problems.append(
+                            f"shared canonical node type mismatch ({sub_id}): {fid} "
+                            f"{fn.get('type')} != {base_n.get('type')}"
+                        )
+                    if base_n.get("type") == "EvidenceSource":
+                        if fn.get("evidence_class") != base_n.get("evidence_class") or fn.get("doi") != base_n.get("doi"):
+                            problems.append(
+                                f"shared canonical EvidenceSource metadata mismatch ({sub_id}): {fid}"
+                            )
 
     dangling: list[dict[str, Any]] = []
     invalid_preds: list[dict[str, Any]] = []

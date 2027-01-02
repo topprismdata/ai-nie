@@ -41,11 +41,10 @@
       ],
       "note": "Mounted and federated as domain sub-ontology for choropleth/heatmap visualization; its native edge schema uses src/pred/dst (translated to from/predicate/to when federated).",
       "kg_path": "kb/ontology/heatmap_knowledge_graph.json",
-      "node_aliases": {
-        "EV-WCAG22": "EV-WCAG-22"
-      },
+      "node_aliases": {},
       "federated_node_count": 66,
       "federated_edge_count": 64,
+      "alias_collisions": [],
       "shared_canonical_nodes": [
         "EV-WCAG-22"
       ],

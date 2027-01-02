@@ -309,6 +309,62 @@ class TestLayeredOntology(unittest.TestCase):
             self.assertEqual(res["verdict"], "FAIL")
             self.assertTrue(any("symlink" in p for p in res["adapter_problems"]))
 
+        # PR-C pstack fixes: DOI trailing newline, ssr NaN/Inf, unit normalization, alias collision,
+        # shared canonical type/metadata mismatch, missing mounted path crash, and live ontology-query
+        doi_nl = copy.deepcopy(base_l0)
+        next(x for x in doi_nl["nodes"] if x["id"] == "EV-GRUBER-1993")["doi"] = "10.1287/mksc.1080.0436\n"
+        self.assertEqual(run_with(doi_nl, base_l1, base_l2)["verdict"], "FAIL")
+
+        bad_ssr_nan = copy.deepcopy(jp)
+        bad_ssr_nan["scale_split_reference"]["value"] = float("nan")
+        self.assertTrue(any("scale_split_reference" in p for p in blk.validate_adapter(bad_ssr_nan, schema, canonical, kg_node_types)))
+        bad_ssr_inf = copy.deepcopy(jp)
+        bad_ssr_inf["scale_split_reference"]["value"] = float("inf")
+        self.assertTrue(any("scale_split_reference" in p for p in blk.validate_adapter(bad_ssr_inf, schema, canonical, kg_node_types)))
+
+        bad_unit = copy.deepcopy(jp)
+        bad_unit["owner_thresholds"][0]["unit"] = " PCT "
+        bad_unit["owner_thresholds"][0]["value"] = -5
+        self.assertTrue(any("negative" in p for p in blk.validate_adapter(bad_unit, schema, canonical, kg_node_types)))
+        bad_pct = copy.deepcopy(jp)
+        bad_pct["owner_thresholds"][0]["unit"] = "%"
+        bad_pct["owner_thresholds"][0]["value"] = -1
+        self.assertTrue(any("negative" in p for p in blk.validate_adapter(bad_pct, schema, canonical, kg_node_types)))
+
+        bad_ws = copy.deepcopy(jp)
+        bad_ws["company_name"] = "   "
+        self.assertTrue(any("company_name" in p for p in blk.validate_adapter(bad_ws, schema, canonical, kg_node_types)))
+
+        bad_dup_pl = copy.deepcopy(jp)
+        bad_dup_pl["product_lines"].append(bad_dup_pl["product_lines"][0])
+        self.assertTrue(any("duplicate product_line" in p for p in blk.validate_adapter(bad_dup_pl, schema, canonical, kg_node_types)))
+
+        bad_hm_type = copy.deepcopy(hm_kg)
+        next(n for n in bad_hm_type["nodes"] if n["id"] == "EV-WCAG-22")["type"] = "AntiPattern"
+        self.assertTrue(any("type mismatch" in p for p in run_with(base_l0, base_l1, base_l2, mhm=bad_hm_type)["problems"]))
+
+        bad_alias_col = copy.deepcopy(base_l0)
+        bad_alias_col["mounted_sub_ontologies"][0]["node_aliases"] = {"HF-MATRIX": "HF-KDE"}
+        self.assertTrue(any("alias collisions" in p for p in run_with(bad_alias_col, base_l1, base_l2)["problems"]))
+
+        bad_mp = copy.deepcopy(base_l0)
+        bad_mp["mounted_sub_ontologies"][0]["path"] = ""
+        self.assertEqual(run_with(bad_mp, base_l1, base_l2)["verdict"], "FAIL")
+
+        self.assertIsNone(blk._safe_repo_path("..\\..\\etc\\hosts"))
+        self.assertIsNone(blk._safe_repo_path("~/foo"))
+
+        # Verify ainie_kb.ontology-query sees federated heatmap nodes & live adapter passes kg_node_types
+        import importlib.util as _ilu
+        kb_spec = _ilu.spec_from_file_location("ainie_kb_prc", REPO / "shared/cli/ainie_kb.py")
+        kb_mod = _ilu.module_from_spec(kb_spec)
+        kb_spec.loader.exec_module(kb_mod)
+        qres = kb_mod.query_layered_ontology(q="HF-CHOROPLETH")
+        self.assertGreaterEqual(qres["count"], 1)
+        self.assertTrue(any(n["id"] == "HF-CHOROPLETH" for n in qres["nodes"]))
+        qwcag = kb_mod.query_layered_ontology(q="EV-WCAG-22")
+        self.assertTrue(any(e.get("from") == "HR-03-ADAPTIVE-LABEL" for e in qwcag["edges"]))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
