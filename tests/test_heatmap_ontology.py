@@ -90,6 +90,50 @@ class TestHeatmapOntology(unittest.TestCase):
             self.assertIn("AINIE-KG-HEATMAP-V1", txt)
             self.assertIn("HR-01-NORM-RATE", txt)
 
+    def test_pr_c_heatmap_validator_and_semantics(self):
+        import copy
+        ont = json.loads((REPO / "kb/ontology/heatmap_ontology.json").read_text(encoding="utf-8"))
+        kg = json.loads((REPO / "kb/ontology/heatmap_knowledge_graph.json").read_text(encoding="utf-8"))
+        ids = {n["id"] for n in kg["nodes"]}
+        self.assertIn("EV-WCAG-22", ids)
+        self.assertNotIn("EV-WCAG22", ids)
+        edges = {(e["src"], e["pred"], e["dst"]) for e in kg["edges"]}
+        self.assertIn(("HF-CHOROPLETH", "FORBIDS", "DS-RAW-COUNT"), edges)
+        self.assertIn(("DS-NORM-RATE", "FORBIDS", "CS-RAINBOW"), edges)
+        self.assertIn(("DS-SIGNED-DEV", "FORBIDS", "CS-RAINBOW"), edges)
+        self.assertNotIn(("HF-GRID-BIN", "MITIGATES", "AP-HM-06"), edges)
+        jp03 = next(n for n in kg["nodes"] if n["id"] == "CASE-JP-03")
+        self.assertIn("ΔE00=7.66", jp03["summary"])
+        self.assertIn("-1.4 漂到 +9.2", jp03["summary"])
+
+        # Self-loop, dup edge, banned DOI rejected
+        k_sl = copy.deepcopy(kg)
+        k_sl["edges"].append({"src": "HF-MATRIX", "pred": "APPLIES_TO", "dst": "HF-MATRIX"})
+        self.assertIn("SELF_LOOP", " ".join(bkg.validate_kg(ont, k_sl)["problems"]))
+        k_dp = copy.deepcopy(kg)
+        k_dp["edges"].append(copy.deepcopy(k_dp["edges"][0]))
+        self.assertIn("DUPLICATE_EDGE", " ".join(bkg.validate_kg(ont, k_dp)["problems"]))
+        k_bd = copy.deepcopy(kg)
+        next(n for n in k_bd["nodes"] if n["id"] == "EV-LIU-HEER-2018")["doi"] = "10.1097/01.NAJ.0000413931.05937.7d"
+        self.assertIn("BANNED_DOI", " ".join(bkg.validate_kg(ont, k_bd)["problems"]))
+
+        for bad_hex in ("#123", "red", "#GGGGGG", "", "#ABCDEF\n", " #ABCDEF "):
+            with self.assertRaises(ValueError):
+                bkg.hex_to_rgb(bad_hex)
+
+        # Non-dict root, unhashable IDs, bool True==1 spoof, empty/flat audit_ramp
+        self.assertEqual(bkg.validate_kg(ont, "bad")["verdict"], "FAIL")
+        k_unhash = copy.deepcopy(kg)
+        k_unhash["nodes"].append({"id": {"bad": 1}, "type": "HeatmapFamily"})
+        self.assertEqual(bkg.validate_kg(ont, k_unhash)["verdict"], "FAIL")
+        k_bool = copy.deepcopy(kg)
+        k_bool["nodes"].append({"id": True, "type": "HeatmapFamily"})
+        k_bool["edges"].append({"src": 1, "pred": "APPLIES_TO", "dst": "HF-MATRIX"})
+        self.assertEqual(bkg.validate_kg(ont, k_bool)["verdict"], "FAIL")
+        self.assertIn("10.1287/mksc.1080.0436", bkg._known_bad_dois())
+        self.assertFalse(bkg.audit_ramp([])["monotone_L"])
+        self.assertEqual(bkg.audit_ramp(["#FFFFFF", "#FFFFFF", "#000000"])["L_step_ratio"], float("inf"))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

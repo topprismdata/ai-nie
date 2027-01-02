@@ -39,7 +39,996 @@
         "DiagnosticMetric",
         "CaseFinding"
       ],
-      "note": "Mounted as domain sub-ontology for choropleth/heatmap visualization; its native edge schema uses src/pred/dst (adapter-mapped when federated)."
+      "note": "Mounted and federated as domain sub-ontology for choropleth/heatmap visualization; its native edge schema uses src/pred/dst (translated to from/predicate/to when federated).",
+      "kg_path": "kb/ontology/heatmap_knowledge_graph.json",
+      "node_aliases": {},
+      "federated_node_count": 66,
+      "federated_edge_count": 64,
+      "alias_collisions": [],
+      "shared_canonical_nodes": [
+        "EV-WCAG-22"
+      ],
+      "federated_nodes": [
+        {
+          "id": "HF-MATRIX",
+          "type": "HeatmapFamily",
+          "label": "矩阵/聚类热力图",
+          "en": "Matrix / Cluster Heat Map",
+          "summary": "行列交叉单元格以颜色编码标量，常配合层次聚类重排。",
+          "native_id": "HF-MATRIX",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "HF-CHOROPLETH",
+          "type": "HeatmapFamily",
+          "label": "行政区划分级填色图",
+          "en": "Choropleth Map",
+          "summary": "用预定义行政多边形填色表达区域统计指标；中文BI常误称为“热力图”。",
+          "native_id": "HF-CHOROPLETH",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "HF-KDE",
+          "type": "HeatmapFamily",
+          "label": "核密度点热力图",
+          "en": "Kernel Density Heatmap",
+          "summary": "对离散坐标点经核函数与带宽 h 平滑生成连续密度表面。",
+          "native_id": "HF-KDE",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "HF-GRID-BIN",
+          "type": "HeatmapFamily",
+          "label": "网格/蜂窝聚合热力图",
+          "en": "Grid / Hexbin Heatmap",
+          "summary": "用等面积方格或六边形（蜂窝/H3）消除行政区划面积不均带来的视觉偏差。",
+          "native_id": "HF-GRID-BIN",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "DS-RAW-COUNT",
+          "type": "DataSemantics",
+          "label": "原始绝对数量",
+          "en": "Raw Count",
+          "summary": "未经人口/面积/门店数归一化的总量（如总用户数、总订单数）。",
+          "native_id": "DS-RAW-COUNT",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "DS-NORM-RATE",
+          "type": "DataSemantics",
+          "label": "归一化比率",
+          "en": "Normalized Rate / Density",
+          "summary": "按分母标准化后的比率（如渗透率=用户/常住人口、扫码率=扫码/用户）。",
+          "native_id": "DS-NORM-RATE",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "DS-SIGNED-DEV",
+          "type": "DataSemantics",
+          "label": "有符号偏差/增速",
+          "en": "Signed Deviation / YoY",
+          "summary": "相对有意义零点或均值上下偏离的数据（如同比增长率、相对全国均值差）。",
+          "native_id": "DS-SIGNED-DEV",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "DS-SKEWED",
+          "type": "DataSemantics",
+          "label": "强右偏/重尾分布",
+          "en": "Right-Skewed / Heavy-Tail",
+          "summary": "少数极值头部远高于中位数（如偏度>1、max/min>5x）。",
+          "native_id": "DS-SKEWED",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "DS-SMALL-N",
+          "type": "DataSemantics",
+          "label": "小分母/高方差样本",
+          "en": "Heterogeneous Small-n Rates",
+          "summary": "不同区域样本量悬殊，导致小区域比率极易因偶然波动出现假极值。",
+          "native_id": "DS-SMALL-N",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "DS-CATEGORICAL",
+          "type": "DataSemantics",
+          "label": "无序类别",
+          "en": "Categorical / Nominal",
+          "summary": "无大小顺序之分的离散类别（如大区类型、主导渠道）。",
+          "native_id": "DS-CATEGORICAL",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "CS-SEQ-SINGLE",
+          "type": "ColorScale",
+          "label": "单色相顺序色阶",
+          "en": "Single-Hue Sequential",
+          "summary": "同一色相按感知明度 L* 单调递减（低值浅、高值深）；必须配去饱和底图。",
+          "native_id": "CS-SEQ-SINGLE",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "CS-SEQ-MULTI",
+          "type": "ColorScale",
+          "label": "多色相感知均匀顺序色阶",
+          "en": "Multi-Hue Perceptually Uniform Sequential",
+          "summary": "如 Viridis / Cividis / YlOrRd，兼顾单调明度与轻微色相跃迁以提升辨识度。",
+          "native_id": "CS-SEQ-MULTI",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "CS-DIVERGING",
+          "type": "ColorScale",
+          "label": "发散色阶",
+          "en": "Diverging Color Scale",
+          "summary": "如 RdBu / BrBG / Coolwarm，两端高饱和、中心为中性浅灰/白（锚定 0 或均值）。",
+          "native_id": "CS-DIVERGING",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "CS-QUALITATIVE",
+          "type": "ColorScale",
+          "label": "定性分类色板",
+          "en": "Qualitative Palette",
+          "summary": "等明度、强色相区分，仅适用于无序类别。",
+          "native_id": "CS-QUALITATIVE",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "CS-RAINBOW",
+          "type": "ColorScale",
+          "label": "彩虹色阶（反模式）",
+          "en": "Rainbow / Jet Colormap",
+          "summary": "明度非单调、存在伪边界与色盲不可辨缺陷。",
+          "native_id": "CS-RAINBOW",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "CM-QUANTILE",
+          "type": "ClassificationMethod",
+          "label": "五分位/等频分档",
+          "en": "Quantile Classification",
+          "summary": "每档区域数相等；在强右偏分布下会将超级头部与次高区混为一档。",
+          "native_id": "CM-QUANTILE",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "CM-EQUAL",
+          "type": "ClassificationMethod",
+          "label": "等距分档",
+          "en": "Equal-Interval Classification",
+          "summary": "每档数值宽度相等；在强右偏分布下会把大部分区域压入最低档。",
+          "native_id": "CM-EQUAL",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "CM-JENKS",
+          "type": "ClassificationMethod",
+          "label": "自然断点（Jenks）",
+          "en": "Fisher-Jenks Natural Breaks",
+          "summary": "最小化组内方差、最大化组间方差，适合单张偏态图识别自然集群（需配 GVF）。",
+          "native_id": "CM-JENKS",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "CM-LOG-HEADTAIL",
+          "type": "ClassificationMethod",
+          "label": "对数/头尾分档",
+          "en": "Log / Head-Tail Breaks",
+          "summary": "面向重尾分布（如销量、人口）保留头部差异并展开长尾细节。",
+          "native_id": "CM-LOG-HEADTAIL",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "CM-UNCLASSED",
+          "type": "ClassificationMethod",
+          "label": "无分档连续映射",
+          "en": "Unclassed Continuous",
+          "summary": "不人为切分断点，直接连续映射到色阶；保真但精确查档较弱。",
+          "native_id": "CM-UNCLASSED",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "HR-01-NORM-RATE",
+          "type": "PerceptualRule",
+          "label": "填色图必须归一化比率",
+          "evidence_class": "FOUNDATIONAL_TEXT_NO_DOI",
+          "summary": "禁止直接用原始绝对量填满行政多边形；规模应改用比例符号/气泡或并列条图。",
+          "native_id": "HR-01-NORM-RATE",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "HR-02-FIG-GROUND",
+          "type": "PerceptualRule",
+          "label": "底图与数据层图形-背景分离",
+          "evidence_class": "FOUNDATIONAL_TEXT_NO_DOI",
+          "summary": "底图海洋/陆地须去饱和中性化，或数据色阶避开底图色相（目标 ΔE00 ≥ 15）。",
+          "native_id": "HR-02-FIG-GROUND",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "HR-03-ADAPTIVE-LABEL",
+          "type": "PerceptualRule",
+          "label": "多边形内标签自适应对比度",
+          "evidence_class": "NORMATIVE_STANDARD",
+          "summary": "禁止全图死绑纯白文字；须按填充亮度自动切换深墨/白字，达到 WCAG ≥ 4.5:1。",
+          "native_id": "HR-03-ADAPTIVE-LABEL",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "HR-04-UNIFORM-L",
+          "type": "PerceptualRule",
+          "label": "感知明度单调且步长均匀",
+          "evidence_class": "LITERATURE_VERIFIED_DOI",
+          "summary": "顺序色阶必须单调 L*、用 CIEDE2000 (ΔE00) 评估均匀性，避免断崖跳变与挤压。",
+          "native_id": "HR-04-UNIFORM-L",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "HR-05-CVD-SAFE",
+          "type": "PerceptualRule",
+          "label": "色盲安全（CVD）",
+          "evidence_class": "LITERATURE_VERIFIED_DOI",
+          "summary": "在 Deuteranopia/Protanopia 模拟下相邻阶 ΔE00 仍应可辨，优先 Cividis/RdBu/YlOrRd。",
+          "native_id": "HR-05-CVD-SAFE",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "HR-06-DARK-IS-MORE",
+          "type": "PerceptualRule",
+          "label": "暗即多认知偏置对齐",
+          "evidence_class": "LITERATURE_VERIFIED_DOI",
+          "summary": "浅底色下用户默认“越深数值越大”；若使用透明渐变或深底色需防范极性反转误解。",
+          "native_id": "HR-06-DARK-IS-MORE",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "HR-07-NO-RAINBOW",
+          "type": "PerceptualRule",
+          "label": "禁用彩虹色阶表达定量标量",
+          "evidence_class": "LITERATURE_VERIFIED_DOI",
+          "summary": "量化连续/顺序图禁用 jet/rainbow；但多色相均匀色阶在特定读值任务中优于单色相。",
+          "native_id": "HR-07-NO-RAINBOW",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "HR-08-CLASS-MATCH",
+          "type": "PerceptualRule",
+          "label": "分档方法匹配偏度并显式展示断点",
+          "evidence_class": "LITERATURE_VERIFIED_DOI",
+          "summary": "强右偏禁用盲目五分位/等距掩盖头部；图例必须默认可见且标注真实数值区间与个数。",
+          "native_id": "HR-08-CLASS-MATCH",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "HR-09-DEBIASED-RATE",
+          "type": "PerceptualRule",
+          "label": "小样本与空间结构不确定性校正",
+          "evidence_class": "LITERATURE_VERIFIED_DOI",
+          "summary": "分母差异大时展示样本量/不确定性或应用贝叶斯平滑（Bayesian Surprise），防小样本假极值。",
+          "native_id": "HR-09-DEBIASED-RATE",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "AP-HM-01",
+          "type": "AntiPattern",
+          "label": "名称误导：填色图冒充核密度热力图",
+          "summary": "标题叫“用户热力分布”，实际绘制行政区划分级填色图且无图例默认展开。",
+          "native_id": "AP-HM-01",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "AP-HM-02",
+          "type": "AntiPattern",
+          "label": "蓝海撞蓝图（图形-背景塌陷）",
+          "summary": "在高德浅蓝海洋底图上叠加浅蓝单色相顺序层，低值区与海面 ΔE 极小融为一体。",
+          "native_id": "AP-HM-02",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "AP-HM-03",
+          "type": "AntiPattern",
+          "label": "全图硬编码白字压浅色填充",
+          "summary": "浅色低值区白字对比度跌至 1.29:1~2.62:1，仅靠极细描边勉强辨认。",
+          "native_id": "AP-HM-03",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "AP-HM-04",
+          "type": "AntiPattern",
+          "label": "彩虹/非均匀阶梯伪造边界",
+          "summary": "相邻色阶 ΔL* 断崖跳变或挤压，诱导用户高估跳变处差距、忽略挤压处差异。",
+          "native_id": "AP-HM-04",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "AP-HM-05",
+          "type": "AntiPattern",
+          "label": "五分位掩盖超级头部断层",
+          "summary": "右偏分布硬切 20% 等频，把最高区与次高区 2.35x 差距涂成同一最深色。",
+          "native_id": "AP-HM-05",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "AP-HM-06",
+          "type": "AntiPattern",
+          "label": "绝对量填色图伪装成渗透图",
+          "summary": "高人口/大面积区域自然霸占最深色，实际上只是画了一张人口分布图。",
+          "native_id": "AP-HM-06",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "AP-HM-07",
+          "type": "AntiPattern",
+          "label": "双尺度/双轴叠压误导趋势",
+          "summary": "在同一坐标系叠加不同量纲双 Y 轴，破坏统一空间映射并易造成伪相关错觉。",
+          "native_id": "AP-HM-07",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "EV-LIU-HEER-2018",
+          "type": "EvidenceSource",
+          "label": "Liu & Heer (CHI 2018)",
+          "doi": "10.1145/3173574.3174172",
+          "evidence_class": "LITERATURE_VERIFIED_DOI",
+          "summary": "Somewhere Over the Rainbow: 实证评估定量色阶，证明均匀多色相/亮度单调色阶优于彩虹。",
+          "native_id": "EV-LIU-HEER-2018",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "EV-SCHLOSS-2019",
+          "type": "EvidenceSource",
+          "label": "Schloss et al. (IEEE TVCG 2019)",
+          "doi": "10.1109/TVCG.2018.2865147",
+          "evidence_class": "LITERATURE_VERIFIED_DOI",
+          "summary": "提出并验证 Dark-is-More 认知偏置及背景色/不透明度对极性推断的调节效应。",
+          "native_id": "EV-SCHLOSS-2019",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "EV-BREWER-PICKLE-2002",
+          "type": "EvidenceSource",
+          "label": "Brewer & Pickle (Annals AAG 2002)",
+          "doi": "10.1111/1467-8306.00310",
+          "evidence_class": "LITERATURE_VERIFIED_DOI",
+          "summary": "评估流行病学分级填色图 7 种分档方法（Quantile/Jenks/Equal 等）在不同读图任务下的优劣。",
+          "native_id": "EV-BREWER-PICKLE-2002",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "EV-NUNEZ-2018",
+          "type": "EvidenceSource",
+          "label": "Nuñez, Anderton & Renslow (PLOS ONE 2018)",
+          "doi": "10.1371/journal.pone.0199239",
+          "evidence_class": "LITERATURE_VERIFIED_DOI",
+          "summary": "设计 CVD 色盲友好且亮度线性的 cividis 色阶，使红绿色盲与正常视觉获得近乎一致解读。",
+          "native_id": "EV-NUNEZ-2018",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "EV-BORLAND-2007",
+          "type": "EvidenceSource",
+          "label": "Borland & Taylor (IEEE CG&A 2007)",
+          "doi": "10.1109/MCG.2007.323435",
+          "evidence_class": "LITERATURE_VERIFIED_DOI",
+          "summary": "系统论证彩虹色阶（rainbow）因非单调亮度、混淆边界与色盲问题损害科学解读。",
+          "native_id": "EV-BORLAND-2007",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "EV-WILKINSON-2009",
+          "type": "EvidenceSource",
+          "label": "Wilkinson & Friendly (Am. Stat. 2009)",
+          "doi": "10.1198/tas.2009.0033",
+          "evidence_class": "LITERATURE_VERIFIED_DOI",
+          "summary": "聚类矩阵热力图（Cluster Heat Map）历史与方法学正典。",
+          "native_id": "EV-WILKINSON-2009",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "EV-SHARMA-2005",
+          "type": "EvidenceSource",
+          "label": "Sharma, Wu & Dalal (CR&A 2005)",
+          "doi": "10.1002/col.20070",
+          "evidence_class": "LITERATURE_VERIFIED_DOI",
+          "summary": "CIEDE2000 (ΔE00) 国际标准色差公式及官方测试基准点。",
+          "native_id": "EV-SHARMA-2005",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "EV-REDA-SZAFIR-2021",
+          "type": "EvidenceSource",
+          "label": "Reda & Szafir (IEEE TVCG 2021)",
+          "doi": "10.1109/TVCG.2020.3030439",
+          "evidence_class": "LITERATURE_VERIFIED_DOI",
+          "summary": "Rainbows Revisited：指出色相变化对特定“特征识别/命名”有辅助作用，须区分任务目标。",
+          "native_id": "EV-REDA-SZAFIR-2021",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "EV-MORELAND-2009",
+          "type": "EvidenceSource",
+          "label": "Moreland (ISVC 2009)",
+          "doi": "10.1007/978-3-642-10520-3_9",
+          "evidence_class": "LITERATURE_VERIFIED_DOI",
+          "summary": "Cool-to-Warm 发散色阶设计原理，避免传统蓝红中间发暗/偏灰问题。",
+          "native_id": "EV-MORELAND-2009",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "EV-EICHER-BREWER-2001",
+          "type": "EvidenceSource",
+          "label": "Eicher & Brewer (CaGIS 2001)",
+          "doi": "10.1559/152304001782173727",
+          "evidence_class": "LITERATURE_VERIFIED_DOI",
+          "summary": "密度面域插值（Dasymetric Mapping）降低行政区划多边形内部异质性偏差。",
+          "native_id": "EV-EICHER-BREWER-2001",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "EV-BEECHAM-2017",
+          "type": "EvidenceSource",
+          "label": "Beecham et al. (IEEE TVCG 2017)",
+          "doi": "10.1109/TVCG.2016.2598862",
+          "evidence_class": "LITERATURE_VERIFIED_DOI",
+          "summary": "Map LineUps：N=361 评估不规则行政区划几何结构与空间自相关对视觉推断的扰动。",
+          "native_id": "EV-BEECHAM-2017",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "EV-CORRELL-HEER-2017",
+          "type": "EvidenceSource",
+          "label": "Correll & Heer (IEEE TVCG 2017)",
+          "doi": "10.1109/TVCG.2016.2598618",
+          "evidence_class": "LITERATURE_VERIFIED_DOI",
+          "summary": "Surprise! Bayesian Weighting：修正小样本区域在填色图上造成的误导性极值。",
+          "native_id": "EV-CORRELL-HEER-2017",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "EV-HARROWER-BREWER-2003",
+          "type": "EvidenceSource",
+          "label": "Harrower & Brewer (Cartogr. J. 2003)",
+          "doi": "10.1179/000870403235002042",
+          "evidence_class": "LITERATURE_VERIFIED_DOI",
+          "summary": "ColorBrewer.org：正式建立 Sequential / Diverging / Qualitative 三分法专题地图色阶标准。",
+          "native_id": "EV-HARROWER-BREWER-2003",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "EV-ISENBERG-2011",
+          "type": "EvidenceSource",
+          "label": "Isenberg et al. (IEEE TVCG 2011)",
+          "doi": "10.1109/TVCG.2011.160",
+          "evidence_class": "LITERATURE_VERIFIED_DOI",
+          "summary": "双尺度/双轴图表实证研究：跨尺度坡度与距离比较存在严重误读风险。",
+          "native_id": "EV-ISENBERG-2011",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "EV-MONMONIER-BOOK",
+          "type": "EvidenceSource",
+          "label": "Monmonier, How to Lie with Maps",
+          "doi": null,
+          "evidence_class": "FOUNDATIONAL_TEXT_NO_DOI",
+          "summary": "经典制图学专著：论证原始计数填色图伪装人口图与分档断点操纵效应。",
+          "native_id": "EV-MONMONIER-BOOK",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "EV-MACEACHREN-1995",
+          "type": "EvidenceSource",
+          "label": "MacEachren, How Maps Work (1995)",
+          "doi": null,
+          "evidence_class": "FOUNDATIONAL_TEXT_NO_DOI",
+          "summary": "扩展 Bertin 视觉变量，引入透明度（transparency）与清晰度（crispness）表达不确定性。",
+          "native_id": "EV-MACEACHREN-1995",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "EV-SILVERMAN-1986",
+          "type": "EvidenceSource",
+          "label": "Silverman, Density Estimation (1986)",
+          "doi": null,
+          "evidence_class": "FOUNDATIONAL_TEXT_NO_DOI",
+          "summary": "核密度估计（KDE）与带宽 h 选择奠基专著。",
+          "native_id": "EV-SILVERMAN-1986",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "EV-WCAG-22",
+          "type": "EvidenceSource",
+          "label": "W3C WCAG 2.2 (2023/2024)",
+          "doi": null,
+          "evidence_class": "NORMATIVE_STANDARD",
+          "summary": "SC 1.4.3 文本对比度 ≥4.5:1 / 大字 ≥3:1；SC 1.4.11 非文本图形对比度 ≥3:1。",
+          "native_id": "EV-WCAG-22",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "DM-DELTA-E00",
+          "type": "DiagnosticMetric",
+          "label": "CIEDE2000 色差 ΔE00",
+          "summary": "计算相邻色阶差、色盲模拟差、以及数据填充 vs 底图海洋/陆地色差。",
+          "native_id": "DM-DELTA-E00",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "DM-DL-UNIFORM",
+          "type": "DiagnosticMetric",
+          "label": "明度单调性与 ΔL* 均匀比",
+          "summary": "检查 L* 是否严格单调及 max(|ΔL*|) / min(|ΔL*|) 是否 ≤ 1.5。",
+          "native_id": "DM-DL-UNIFORM",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "DM-LABEL-CR",
+          "type": "DiagnosticMetric",
+          "label": "多边形标签对比度 WCAG CR",
+          "summary": "逐色阶计算标签文字与多边形实际渲染 RGB 的 α 合成对比度。",
+          "native_id": "DM-LABEL-CR",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "DM-CVD-DE",
+          "type": "DiagnosticMetric",
+          "label": "CVD 色盲最小相邻 ΔE00",
+          "summary": "在 Deuteranopia / Protanopia 矩阵变换下计算最小相邻色差。",
+          "native_id": "DM-CVD-DE",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "DM-SKEW-GVF",
+          "type": "DiagnosticMetric",
+          "label": "偏度 / Jenks GVF / max-min 比",
+          "summary": "量化数据分布偏态程度，指导选定分档策略与断层提示。",
+          "native_id": "DM-SKEW-GVF",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "DM-LEGEND-HEALTH",
+          "type": "DiagnosticMetric",
+          "label": "图例可见性与数值完整性",
+          "summary": "核验图例默认是否可见、是否含真实数值断点及每档区域个数（非 --个）。",
+          "native_id": "DM-LEGEND-HEALTH",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "CASE-JP-01",
+          "type": "CaseFinding",
+          "label": "劲牌: 蓝海撞C2 (ΔE00=1.54)",
+          "summary": "黄海/东海 #ACCCFB (L*=81.2) vs 黑吉办 #B0CCF4 (L*=81.3)，CIEDE2000 ΔE00=1.54（低于肉眼可觉察阈值）。",
+          "native_id": "CASE-JP-01",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "CASE-JP-02",
+          "type": "CaseFinding",
+          "label": "劲牌: 全图白字对比度崩盘",
+          "summary": "C1 白字 1.29:1、C2 1.64:1、C3(36.78%面积) 2.62:1，仅 C5 达 4.90:1。",
+          "native_id": "CASE-JP-02",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "CASE-JP-03",
+          "type": "CaseFinding",
+          "label": "劲牌: C2→C3 断崖 / C3→C4 挤压",
+          "summary": "ΔL*=-8.72/-15.44/-8.18/-10.08（L_step_ratio=1.89）；C3→C4 ΔE00=7.66（CIE76=9.74）；a* 从 -1.4 漂到 +9.2。",
+          "native_id": "CASE-JP-03",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "CASE-JP-04",
+          "type": "CaseFinding",
+          "label": "劲牌: 折叠图例+五分位掩盖粤海",
+          "summary": "图例默认折叠、全显示 --个、漏 %；粤海 778.9万 与山东 331.2万 同属 C5（2.35x 差）。",
+          "native_id": "CASE-JP-04",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "CASE-JP-05",
+          "type": "CaseFinding",
+          "label": "劲牌: 绝对人数填色伪装热力图",
+          "summary": "标题为“用户热力分布”，实际用绝对用户总量对 23 个不规则行政区填色。",
+          "native_id": "CASE-JP-05",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "id": "CASE-JP-06",
+          "type": "CaseFinding",
+          "label": "劲牌: 近12月新增双轴叠压",
+          "summary": "左轴用户量与右轴增长率叠压，掩盖 2026-04~10 同比骤降至 -68.55% 的警报。",
+          "native_id": "CASE-JP-06",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        }
+      ],
+      "federated_edges": [
+        {
+          "from": "HF-CHOROPLETH",
+          "predicate": "CONFUSED_WITH",
+          "to": "HF-KDE",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HF-CHOROPLETH",
+          "predicate": "CONFUSED_WITH",
+          "to": "HF-MATRIX",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HF-MATRIX",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-WILKINSON-2009",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HF-KDE",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-SILVERMAN-1986",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HF-GRID-BIN",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-BEECHAM-2017",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HF-CHOROPLETH",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-HARROWER-BREWER-2003",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HF-CHOROPLETH",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-EICHER-BREWER-2001",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HF-CHOROPLETH",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-BEECHAM-2017",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HF-CHOROPLETH",
+          "predicate": "FORBIDS",
+          "to": "DS-RAW-COUNT",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "DS-NORM-RATE",
+          "predicate": "APPLIES_TO",
+          "to": "HF-CHOROPLETH",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "DS-NORM-RATE",
+          "predicate": "PREFERS",
+          "to": "CS-SEQ-MULTI",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "DS-SIGNED-DEV",
+          "predicate": "REQUIRES",
+          "to": "CS-DIVERGING",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "DS-CATEGORICAL",
+          "predicate": "REQUIRES",
+          "to": "CS-QUALITATIVE",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "DS-SKEWED",
+          "predicate": "DISCOURAGED_FOR",
+          "to": "CM-QUANTILE",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "DS-SKEWED",
+          "predicate": "DISCOURAGED_FOR",
+          "to": "CM-EQUAL",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "DS-SKEWED",
+          "predicate": "PREFERS",
+          "to": "CM-JENKS",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "DS-SKEWED",
+          "predicate": "PREFERS",
+          "to": "CM-LOG-HEADTAIL",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "DS-SMALL-N",
+          "predicate": "REQUIRES",
+          "to": "HR-09-DEBIASED-RATE",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "CS-DIVERGING",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-MORELAND-2009",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "CS-DIVERGING",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-HARROWER-BREWER-2003",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "CS-SEQ-SINGLE",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-HARROWER-BREWER-2003",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "CS-SEQ-SINGLE",
+          "predicate": "REQUIRES",
+          "to": "HR-02-FIG-GROUND",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "CS-SEQ-MULTI",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-NUNEZ-2018",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "CS-SEQ-MULTI",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-LIU-HEER-2018",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "DS-NORM-RATE",
+          "predicate": "FORBIDS",
+          "to": "CS-RAINBOW",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "DS-SIGNED-DEV",
+          "predicate": "FORBIDS",
+          "to": "CS-RAINBOW",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-01-NORM-RATE",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-MONMONIER-BOOK",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-01-NORM-RATE",
+          "predicate": "MITIGATES",
+          "to": "AP-HM-06",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-02-FIG-GROUND",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-SHARMA-2005",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-02-FIG-GROUND",
+          "predicate": "MITIGATES",
+          "to": "AP-HM-02",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-02-FIG-GROUND",
+          "predicate": "MEASURED_BY",
+          "to": "DM-DELTA-E00",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-03-ADAPTIVE-LABEL",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-WCAG-22",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-03-ADAPTIVE-LABEL",
+          "predicate": "MITIGATES",
+          "to": "AP-HM-03",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-03-ADAPTIVE-LABEL",
+          "predicate": "MEASURED_BY",
+          "to": "DM-LABEL-CR",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-04-UNIFORM-L",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-LIU-HEER-2018",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-04-UNIFORM-L",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-SHARMA-2005",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-04-UNIFORM-L",
+          "predicate": "MEASURED_BY",
+          "to": "DM-DL-UNIFORM",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-04-UNIFORM-L",
+          "predicate": "MITIGATES",
+          "to": "AP-HM-04",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-05-CVD-SAFE",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-NUNEZ-2018",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-05-CVD-SAFE",
+          "predicate": "MEASURED_BY",
+          "to": "DM-CVD-DE",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-06-DARK-IS-MORE",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-SCHLOSS-2019",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-07-NO-RAINBOW",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-BORLAND-2007",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-07-NO-RAINBOW",
+          "predicate": "NUANCED_BY",
+          "to": "EV-REDA-SZAFIR-2021",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-07-NO-RAINBOW",
+          "predicate": "MITIGATES",
+          "to": "AP-HM-04",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-08-CLASS-MATCH",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-BREWER-PICKLE-2002",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-08-CLASS-MATCH",
+          "predicate": "MITIGATES",
+          "to": "AP-HM-05",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-08-CLASS-MATCH",
+          "predicate": "MEASURED_BY",
+          "to": "DM-SKEW-GVF",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-08-CLASS-MATCH",
+          "predicate": "MEASURED_BY",
+          "to": "DM-LEGEND-HEALTH",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-09-DEBIASED-RATE",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-CORRELL-HEER-2017",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-09-DEBIASED-RATE",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-BEECHAM-2017",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "HR-09-DEBIASED-RATE",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-MACEACHREN-1995",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "CM-QUANTILE",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-BREWER-PICKLE-2002",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "CM-JENKS",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-BREWER-PICKLE-2002",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "CM-EQUAL",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-BREWER-PICKLE-2002",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "CM-LOG-HEADTAIL",
+          "predicate": "MITIGATES",
+          "to": "AP-HM-05",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "CM-UNCLASSED",
+          "predicate": "APPLIES_TO",
+          "to": "HF-KDE",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "CASE-JP-01",
+          "predicate": "EXHIBITS",
+          "to": "AP-HM-02",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "CASE-JP-02",
+          "predicate": "EXHIBITS",
+          "to": "AP-HM-03",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "CASE-JP-03",
+          "predicate": "EXHIBITS",
+          "to": "AP-HM-04",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "CASE-JP-04",
+          "predicate": "EXHIBITS",
+          "to": "AP-HM-05",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "CASE-JP-05",
+          "predicate": "EXHIBITS",
+          "to": "AP-HM-06",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "CASE-JP-05",
+          "predicate": "EXHIBITS",
+          "to": "AP-HM-01",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "CASE-JP-06",
+          "predicate": "EXHIBITS",
+          "to": "AP-HM-07",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        },
+        {
+          "from": "AP-HM-07",
+          "predicate": "SUPPORTED_BY",
+          "to": "EV-ISENBERG-2011",
+          "source_ontology": "AINIE-ONT-HEATMAP-V1"
+        }
+      ]
     }
   },
   "evidence_classes": [
@@ -58,7 +1047,9 @@
     "NORMATIVE_REQUIREMENT",
     "RESEARCH_SUPPORTED",
     "ENGINEERING_DERIVED",
-    "OWNER_MANDATE_MEASURED"
+    "ENGINEERING_PROXY",
+    "OWNER_MANDATE_MEASURED",
+    "UNVALIDATED_HYPOTHESIS"
   ],
   "allowed_node_types": [
     "OntologyModule",

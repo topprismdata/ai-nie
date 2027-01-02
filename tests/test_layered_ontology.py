@@ -178,6 +178,193 @@ class TestLayeredOntology(unittest.TestCase):
                 self.assertIn(marker, txt)
             self.assertIn('id="edges"', txt)
 
+    def test_pr_c_hardened_mutations_and_federation(self):
+        base_l0 = _load("b2b_ui_ontology.json")
+        base_l1 = _load("fmcg_ontology.json")
+        base_l2 = _load("baijiu_extension.json")
+        hm_kg = _load("heatmap_knowledge_graph.json")
+        schema = _load("company_adapter.schema.json")
+        jp = _load("adapters/jingpai_adapter.example.json")
+        canonical = set(base_l1["canonical_lifecycle_tiers"])
+        kg = blk.build_layered_kg()
+        kg_node_types = {n["id"]: n["type"] for n in kg["nodes"]}
+
+        # Federation parity & shared canonical EV-WCAG-22
+        fed = kg["mounted_sub_ontologies"]["AINIE-ONT-HEATMAP-V1"]
+        self.assertEqual(fed["federated_node_count"], 66)
+        self.assertEqual(fed["federated_edge_count"], 64)
+        self.assertEqual(fed["shared_canonical_nodes"], ["EV-WCAG-22"])
+        self.assertIn("ENGINEERING_PROXY", kg["support_tier_enum"])
+        self.assertIn("UNVALIDATED_HYPOTHESIS", kg["support_tier_enum"])
+
+        # Adapter honesty checks
+        cav_lc = next(c for c in jp["known_data_caveats"] if c["id"] == "CAV-JP-LIFECYCLE-DEF")
+        self.assertEqual(cav_lc["severity"], "HIGH")
+        scan_thr = next(t for t in jp["owner_thresholds"] if t["metric_ref"] == "MET-BJ-CAP-SCAN-RATE")
+        self.assertEqual(scan_thr["status"], "PROVISIONAL_P75_TRIAL")
+        self.assertIn("80.55%", scan_thr["denominator_note"])
+        self.assertEqual(jp["scale_split_reference"]["object_ref"], "DO-FMCG-TERRITORY")
+        self.assertEqual(blk.validate_adapter(jp, schema, canonical, kg_node_types=kg_node_types), [])
+
+        def run_with(m0, m1, m2, mhm=hm_kg):
+            hm_kg_p = REPO / "kb/ontology/heatmap_knowledge_graph.json"
+            def fake_load(p: pathlib.Path):
+                if p == blk.L0_PATH: return m0
+                if p == blk.L1_PATH: return m1
+                if p == blk.L2_PATH: return m2
+                if p == hm_kg_p: return mhm
+                return json.loads(p.read_text(encoding="utf-8"))
+            with patch.object(blk, "_load", side_effect=fake_load):
+                return blk.validate_layered_kg(check_disk_parity=False, validate_adapters=False)
+
+        # Self-loop
+        s0 = copy.deepcopy(base_l0)
+        s0["edges"].append({"from": "MOD-L0-B2B", "predicate": "CONTAINS", "to": "MOD-L0-B2B"})
+        self.assertIn("self-loop", " ".join(run_with(s0, base_l1, base_l2)["problems"]))
+
+        # Duplicate parallel edge
+        d0 = copy.deepcopy(base_l0)
+        d0["edges"].append(copy.deepcopy(d0["edges"][0]))
+        self.assertIn("duplicate parallel edge", " ".join(run_with(d0, base_l1, base_l2)["problems"]))
+
+        # Predicate domain/range violation
+        dr0 = copy.deepcopy(base_l0)
+        dr0["edges"].append({"from": "MOD-L0-B2B", "predicate": "SUPPORTED_BY", "to": "ROLE-EXEC-RGM"})
+        self.assertIn("range violation", " ".join(run_with(dr0, base_l1, base_l2)["problems"]))
+
+        # Directed cycle on CONTAINS
+        cy0 = copy.deepcopy(base_l0)
+        cy0["edges"].append({"from": "SH-FULL-FIXED", "predicate": "CONTAINS", "to": "MOD-L0-B2B"})
+        self.assertIn("directed cycle", " ".join(run_with(cy0, base_l1, base_l2)["problems"]))
+
+        # Absolute / traversal ref_path
+        rp0 = copy.deepcopy(base_l0)
+        next(x for x in rp0["nodes"] if x["id"] == "PRB-BLACKBOX-DOM")["ref_path"] = "/etc/hosts"
+        self.assertIn("escapes repository", " ".join(run_with(rp0, base_l1, base_l2)["problems"]))
+
+        # String / bool year
+        y0 = copy.deepcopy(base_l0)
+        next(x for x in y0["nodes"] if x["id"] == "EV-GRUBER-1993")["year"] = "1993"
+        self.assertIn("invalid EvidenceSource year", " ".join(run_with(y0, base_l1, base_l2)["problems"]))
+        y0b = copy.deepcopy(base_l0)
+        next(x for x in y0b["nodes"] if x["id"] == "EV-GRUBER-1993")["year"] = True
+        self.assertIn("invalid EvidenceSource year", " ".join(run_with(y0b, base_l1, base_l2)["problems"]))
+
+        # L2 skipping L1
+        sk2 = copy.deepcopy(base_l2)
+        sk2["extends"] = "AINIE-ONT-B2B-V1"
+        self.assertIn("layer jump", " ".join(run_with(base_l0, base_l1, sk2)["problems"]))
+
+        # Tampered federated heatmap KG fails layered validator
+        bad_hm = copy.deepcopy(hm_kg)
+        bad_hm["edges"].append({"src": "HF-MATRIX", "pred": "APPLIES_TO", "dst": "HF-MATRIX"})
+        self.assertEqual(run_with(base_l0, base_l1, base_l2, mhm=bad_hm)["verdict"], "FAIL")
+
+        # Adapter semantic mutations
+        bad_m = copy.deepcopy(jp)
+        bad_m["owner_thresholds"][0]["metric_ref"] = "DO-FMCG-TERRITORY"
+        self.assertTrue(any("CommercialMetric" in p for p in blk.validate_adapter(bad_m, schema, canonical, kg_node_types)))
+
+        bad_pl = copy.deepcopy(jp)
+        bad_pl["owner_thresholds"][0]["product_line"] = "不存在的品类"
+        self.assertTrue(any("product_line" in p for p in blk.validate_adapter(bad_pl, schema, canonical, kg_node_types)))
+
+        bad_neg = copy.deepcopy(jp)
+        bad_neg["owner_thresholds"][0]["value"] = -1.5
+        self.assertTrue(any("negative" in p for p in blk.validate_adapter(bad_neg, schema, canonical, kg_node_types)))
+
+        bad_dt = copy.deepcopy(jp)
+        bad_dt["as_of_date"] = "2026-02-31"
+        self.assertTrue(any("as_of_date" in p for p in blk.validate_adapter(bad_dt, schema, canonical, kg_node_types)))
+
+        bad_dt2 = copy.deepcopy(jp)
+        bad_dt2["as_of_date"] = "2099-99"
+        self.assertTrue(any("as_of_date" in p for p in blk.validate_adapter(bad_dt2, schema, canonical, kg_node_types)))
+
+        bad_miss = copy.deepcopy(jp)
+        bad_miss["territory_mappings"] = bad_miss["territory_mappings"][:-2]
+        self.assertTrue(any("missing mainland provinces" in p for p in blk.validate_adapter(bad_miss, schema, canonical, kg_node_types)))
+
+        bad_hmt = copy.deepcopy(jp)
+        bad_hmt["territory_mappings"].append({"code": 9998, "local_name": "测试办", "provinces": ["香港特别行政区"]})
+        self.assertTrue(any("excluded region" in p for p in blk.validate_adapter(bad_hmt, schema, canonical, kg_node_types)))
+
+        bad_cav = copy.deepcopy(jp)
+        bad_cav["known_data_caveats"].append(copy.deepcopy(bad_cav["known_data_caveats"][0]))
+        self.assertTrue(any("duplicate caveat" in p for p in blk.validate_adapter(bad_cav, schema, canonical, kg_node_types)))
+
+        bad_role = copy.deepcopy(jp)
+        bad_role["decision_roles"].append(copy.deepcopy(bad_role["decision_roles"][0]))
+        self.assertTrue(any("duplicate decision_role" in p for p in blk.validate_adapter(bad_role, schema, canonical, kg_node_types)))
+
+        # Symlink adapter escaping adapters/ refused
+        with tempfile.TemporaryDirectory() as td:
+            fake_dir = pathlib.Path(td) / "adapters"
+            fake_dir.mkdir()
+            outside = pathlib.Path(td) / "outside.json"
+            outside.write_text(json.dumps(jp), encoding="utf-8")
+            (fake_dir / "link.json").symlink_to(outside)
+            with patch.object(blk, "ADAPTERS_DIR", fake_dir):
+                res = blk.validate_layered_kg(check_disk_parity=False, validate_adapters=True)
+            self.assertEqual(res["verdict"], "FAIL")
+            self.assertTrue(any("symlink" in p for p in res["adapter_problems"]))
+
+        # PR-C pstack fixes: DOI trailing newline, ssr NaN/Inf, unit normalization, alias collision,
+        # shared canonical type/metadata mismatch, missing mounted path crash, and live ontology-query
+        doi_nl = copy.deepcopy(base_l0)
+        next(x for x in doi_nl["nodes"] if x["id"] == "EV-GRUBER-1993")["doi"] = "10.1287/mksc.1080.0436\n"
+        self.assertEqual(run_with(doi_nl, base_l1, base_l2)["verdict"], "FAIL")
+
+        bad_ssr_nan = copy.deepcopy(jp)
+        bad_ssr_nan["scale_split_reference"]["value"] = float("nan")
+        self.assertTrue(any("scale_split_reference" in p for p in blk.validate_adapter(bad_ssr_nan, schema, canonical, kg_node_types)))
+        bad_ssr_inf = copy.deepcopy(jp)
+        bad_ssr_inf["scale_split_reference"]["value"] = float("inf")
+        self.assertTrue(any("scale_split_reference" in p for p in blk.validate_adapter(bad_ssr_inf, schema, canonical, kg_node_types)))
+
+        bad_unit = copy.deepcopy(jp)
+        bad_unit["owner_thresholds"][0]["unit"] = " PCT "
+        bad_unit["owner_thresholds"][0]["value"] = -5
+        self.assertTrue(any("negative" in p for p in blk.validate_adapter(bad_unit, schema, canonical, kg_node_types)))
+        bad_pct = copy.deepcopy(jp)
+        bad_pct["owner_thresholds"][0]["unit"] = "%"
+        bad_pct["owner_thresholds"][0]["value"] = -1
+        self.assertTrue(any("negative" in p for p in blk.validate_adapter(bad_pct, schema, canonical, kg_node_types)))
+
+        bad_ws = copy.deepcopy(jp)
+        bad_ws["company_name"] = "   "
+        self.assertTrue(any("company_name" in p for p in blk.validate_adapter(bad_ws, schema, canonical, kg_node_types)))
+
+        bad_dup_pl = copy.deepcopy(jp)
+        bad_dup_pl["product_lines"].append(bad_dup_pl["product_lines"][0])
+        self.assertTrue(any("duplicate product_line" in p for p in blk.validate_adapter(bad_dup_pl, schema, canonical, kg_node_types)))
+
+        bad_hm_type = copy.deepcopy(hm_kg)
+        next(n for n in bad_hm_type["nodes"] if n["id"] == "EV-WCAG-22")["type"] = "AntiPattern"
+        self.assertTrue(any("type mismatch" in p for p in run_with(base_l0, base_l1, base_l2, mhm=bad_hm_type)["problems"]))
+
+        bad_alias_col = copy.deepcopy(base_l0)
+        bad_alias_col["mounted_sub_ontologies"][0]["node_aliases"] = {"HF-MATRIX": "HF-KDE"}
+        self.assertTrue(any("alias collisions" in p for p in run_with(bad_alias_col, base_l1, base_l2)["problems"]))
+
+        bad_mp = copy.deepcopy(base_l0)
+        bad_mp["mounted_sub_ontologies"][0]["path"] = ""
+        self.assertEqual(run_with(bad_mp, base_l1, base_l2)["verdict"], "FAIL")
+
+        self.assertIsNone(blk._safe_repo_path("..\\..\\etc\\hosts"))
+        self.assertIsNone(blk._safe_repo_path("~/foo"))
+
+        # Verify ainie_kb.ontology-query sees federated heatmap nodes & live adapter passes kg_node_types
+        import importlib.util as _ilu
+        kb_spec = _ilu.spec_from_file_location("ainie_kb_prc", REPO / "shared/cli/ainie_kb.py")
+        kb_mod = _ilu.module_from_spec(kb_spec)
+        kb_spec.loader.exec_module(kb_mod)
+        qres = kb_mod.query_layered_ontology(q="HF-CHOROPLETH")
+        self.assertGreaterEqual(qres["count"], 1)
+        self.assertTrue(any(n["id"] == "HF-CHOROPLETH" for n in qres["nodes"]))
+        qwcag = kb_mod.query_layered_ontology(q="EV-WCAG-22")
+        self.assertTrue(any(e.get("from") == "HR-03-ADAPTIVE-LABEL" for e in qwcag["edges"]))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
