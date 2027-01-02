@@ -1,5 +1,5 @@
 {
- "rule_version": "2.3.2",
+ "rule_version": "2.4.0",
  "semantics": "Obligations fire on BUSINESS-OPERATION NATURE (facts + context tags), never on governance action label alone. Each obligation carries applicability (APPLICABLE/NOT_APPLICABLE+reason/UNKNOWN) SEPARATE from verification (VERIFIED_STATIC_SPEC/RUNTIME_UI/BACKEND_INTEGRATION/HUMAN_OUTCOME/FAILED/UNVERIFIED). O_total = O_baseline(platform norms, not per-task enumerated) ∪ O_task. PROCEED with empty O_task is a DIAGNOSTIC SIGNAL (explain why empty; complexity may trigger human review), not an automatic failure.",
  "support_tiers": {
   "NORMATIVE_REQUIREMENT": "standard/spec mandate",
@@ -1336,6 +1336,81 @@
    "law_refs": [],
    "ontology_refs": [
     "DR-BJ-SCAN-NOT-EQUAL-OFFTAKE"
+   ]
+  },
+  {
+   "rule_id": "OBL-UIV-DIFF-01",
+   "capability": "CAP-UIV-008",
+   "necessity": "SHOULD",
+   "phase": "BEFORE_EXECUTION",
+   "scope": "DESIGN_REVIEW",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "page-level layout redesign diff should separate TIER_1A/1B/2/3 evidence and default to safe wireframe output",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "layout_redesign_diff"
+    ]
+   },
+   "not_applicable_when": "trivial text/typo fix with zero layout geometry or AOI changes",
+   "law_refs": [
+    "EMP-YANG-2025-DVSAL",
+    "EMP-FOSCO-2020-UMSI",
+    "EMP-MATZEN-2018-DVS"
+   ],
+   "ontology_refs": [
+    "DR-B2B-LAYOUT-DIFF-TIERS"
+   ]
+  },
+  {
+   "rule_id": "OBL-B2B-PARSIMONY-01",
+   "capability": "CAP-UIV-008",
+   "necessity": "SHOULD",
+   "phase": "AT_DESIGN_TIME",
+   "scope": "ANALYTICAL_UI",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "multi-view dashboard redesigns should apply view parsimony and progressive disclosure to reduce concurrent clutter",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "view_parsimony_audit"
+    ]
+   },
+   "not_applicable_when": "single-chart view with no secondary panels",
+   "law_refs": [
+    "LAW-BALDONADO-2000-MULTIVIEW",
+    "LAW-BI-GRID-BASELINES"
+   ],
+   "ontology_refs": [
+    "DR-B2B-VIEW-PARSIMONY"
+   ]
+  },
+  {
+   "rule_id": "OBL-B2B-FRESHNESS-01",
+   "capability": "CAP-B2B-003",
+   "necessity": "SHOULD",
+   "phase": "ALL",
+   "scope": "DATA_HONESTY",
+   "support_tier": "ENGINEERING_DERIVED",
+   "trigger": "dashboards mixing complete snapshots with partially populated or lagging periods should distinguish freshness states explicitly",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "partial_data_freshness"
+    ]
+   },
+   "not_applicable_when": "all cards refresh atomically from one verified snapshot",
+   "law_refs": [
+    "LAW-BI-GRID-BASELINES"
+   ],
+   "ontology_refs": [
+    "DR-B2B-PARTIAL-FRESHNESS"
    ]
   }
  ],

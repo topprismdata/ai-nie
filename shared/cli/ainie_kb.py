@@ -2256,8 +2256,16 @@ def _merged_lexicon() -> Dict[str, List[str]]:
     return _LEXICON_EXT_CACHE
 
 
-_NEGATED_TAG_RE = re.compile(r"(?:禁止|严禁|不可逆|不可|不涉及|不含|不需要|不支持|无需|不要|不允许|不设|非)[^，。；、]{0,6}$")
-_NEGATION_SENSITIVE_TAGS = frozenset({"concurrent_editing", "reversible_actions", "sell_in_reporting", "spirit_scan_rate"})
+_NEGATED_TAG_RE = re.compile(r"(?:禁止|严禁|不可逆|不可|不是|并非|不做|不涉及|不含|不需要|不支持|无需|不要|不允许|不设|非)[^，。；、]{0,6}$")
+_NEGATION_SENSITIVE_TAGS = frozenset({
+    "concurrent_editing",
+    "reversible_actions",
+    "sell_in_reporting",
+    "spirit_scan_rate",
+    "layout_redesign_diff",
+    "partial_data_freshness",
+    "view_parsimony_audit",
+})
 
 
 def _kw_present_unnegated(query: str, kw: str, check_negation: bool) -> bool:
