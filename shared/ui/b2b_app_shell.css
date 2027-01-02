@@ -339,6 +339,10 @@ html[data-shell-collapsed="true"] .ainie-shell-nav-item {
   background: var(--ainie-tbl-hover-bg);
 }
 
+.ainie-data-table tbody tr:hover .ainie-tbl-secondary {
+  color: var(--ainie-tbl-sel-fg-2);
+}
+
 .ainie-data-table tbody tr[aria-selected="true"] {
   background: var(--ainie-tbl-sel-bg);
   color: var(--ainie-tbl-sel-fg);

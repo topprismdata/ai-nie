@@ -357,9 +357,10 @@ _VIEWPORT_FIXED_PATTERNS = (
 
 
 def _strip_comments(src: str) -> str:
-    """Remove HTML and CSS/JS block comments so commented-out stubs cannot spoof probes."""
-    out = re.sub(r"<!--[\s\S]*?-->", "", src)
-    out = re.sub(r"/\*[\s\S]*?\*/", "", out)
+    """Remove <script>/<noscript>, HTML comments, and CSS comments (unclosed stripped safely)."""
+    out = re.sub(r"<(script|noscript)\b[^>]*>[\s\S]*?</\1>", "", src, flags=re.I)
+    out = re.sub(r"<!--[\s\S]*?(?:-->|$)", "", out)
+    out = re.sub(r"/\*[\s\S]*?(?:\*/|$)", "", out)
     return out
 
 
@@ -403,13 +404,13 @@ def container_exists(template_path: pathlib.Path | str | None, selector: str) ->
     if not key:
         return None
     if selector.startswith("#"):
-        patterns = [rf'id\s*=\s*["\']{re.escape(key)}["\']',
-                    rf'id\s*=\s*\\["\']{re.escape(key)}\\["\']']
+        patterns = [rf'(?<=[\s<])id\s*=\s*["\']{re.escape(key)}["\']',
+                    rf'(?<=[\s<])id\s*=\s*\\["\']{re.escape(key)}\\["\']']
     elif selector.startswith("."):
-        patterns = [rf'class\s*=\s*["\'][^"\']*\b{re.escape(key)}\b[^"\']*["\']']
+        patterns = [rf'(?<=[\s<])class\s*=\s*["\'](?:[^"\']*\s)?{re.escape(key)}(?:\s[^"\']*)?["\']']
     else:
-        patterns = [rf'id\s*=\s*["\']{re.escape(key)}["\']',
-                    rf'class\s*=\s*["\'][^"\']*\b{re.escape(key)}\b[^"\']*["\']']
+        patterns = [rf'(?<=[\s<])id\s*=\s*["\']{re.escape(key)}["\']',
+                    rf'(?<=[\s<])class\s*=\s*["\'](?:[^"\']*\s)?{re.escape(key)}(?:\s[^"\']*)?["\']']
     return any(re.search(pat, src) for pat in patterns)
 
 def _tokens_for(ui_base: dict) -> dict:
@@ -527,8 +528,8 @@ def evaluate_must_gates(facts_doc: dict, ui_base: dict, caps: set[str],
                        f"契约声明 layout_strategy={strategy}，但模板 {pathlib.Path(tmpl['path']).name} 无视口固定证据"
                        f"（未匹配 overflow:hidden / 100vh）：声明不构成实现证明",
                        {"declared": strategy, "template": tmpl["path"], "template_viewport_fixed": False})
-            elif tmpl["available"] and container_exists(template_path, primary) is False:
-                record(gate, "FAIL", f"契约声明的主任务容器 {primary} 在模板中不存在",
+            elif tmpl["available"] and container_exists(template_path, primary) is not True:
+                record(gate, "FAIL", f"契约声明的主任务容器 {primary} 在模板中不存在或非法",
                        {"primary_task_container": primary, "template": tmpl["path"]})
             else:
                 record(gate, "PASS", f"主任务 {primary} 在 {minvp} 首屏内，布局={strategy}"
@@ -549,8 +550,8 @@ def evaluate_must_gates(facts_doc: dict, ui_base: dict, caps: set[str],
                 record(gate, "FAIL", "conclusion.in_first_screen 非真：结论不在首屏")
             elif concl.get("restates_numbers"):
                 record(gate, "FAIL", "conclusion.restates_numbers 为真：结论句复述数值，数值应由差值/核验行唯一承载")
-            elif tmpl["available"] and container_exists(template_path, concl["container"]) is False:
-                record(gate, "FAIL", f"契约声明的结论容器 {concl['container']} 在模板中不存在",
+            elif tmpl["available"] and container_exists(template_path, concl["container"]) is not True:
+                record(gate, "FAIL", f"契约声明的结论容器 {concl['container']} 在模板中不存在或非法",
                        {"container": concl["container"], "template": tmpl["path"]})
             else:
                 record(gate, "PASS", f"结论容器 {concl['container']} 位于首屏且不复述数值",
@@ -591,11 +592,11 @@ def evaluate_must_gates(facts_doc: dict, ui_base: dict, caps: set[str],
             if not isinstance(wm, dict):
                 record(gate, "FAIL", "缺少 facts.attention_contract.working_memory 声明：无法证明决策点脑内负荷（fail-closed）")
                 continue
-            units = _finite_number(wm.get("simultaneous_unsupported_units"))
-            if units is None or units < 0:
-                record(gate, "FAIL", "working_memory.simultaneous_unsupported_units 未声明或非法（须为非负有限数；计数对象=无外部支持须脑内同时比对的独立单元，非屏幕元素数）")
+            units_raw = _finite_number(wm.get("simultaneous_unsupported_units"))
+            if units_raw is None or units_raw < 0 or not units_raw.is_integer():
+                record(gate, "FAIL", "working_memory.simultaneous_unsupported_units 未声明或非法（须为非负整数；计数对象=无外部支持须脑内同时比对的独立单元，非屏幕元素数）")
                 continue
-            units = int(units)
+            units = int(units_raw)
             mitigation = wm.get("mitigation")
             if units > WORKING_MEMORY_MAX and mitigation not in ("same_view_juxtaposition", "pinned_summary", "reentry_summary"):
                 record(gate, "FAIL",
@@ -638,7 +639,7 @@ def evaluate_must_gates(facts_doc: dict, ui_base: dict, caps: set[str],
             banned = {"pie", "donut", "bubble", "area_only", "treemap"}
             bad = [c for c in charts if isinstance(c, dict)
                    and c.get("purpose") == "precise_comparison"
-                   and c.get("form") in banned]
+                   and str(c.get("form", "")).strip().lower() in banned]
             coarse = [c for c in charts if isinstance(c, dict) and c.get("purpose") == "coarse_share"]
             if bad:
                 record(gate, "FAIL", f"{len(bad)} 个精确比较图表用了角度/面积编码",

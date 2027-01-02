@@ -113,12 +113,11 @@
             "L_step_ratio": 1.01,
             "min_delta_E00": 14.91,
             "min_ocean_blue_delta_E00": 41.8,
+            "gray_basemap_hex_used": "#E9ECEF",
             "min_gray_basemap_delta_E00": 20.97,
             "cvd_model": "Machado 2009 (severity=1.0)",
             "cvd_min_deutan_E00": 12.48,
             "cvd_min_protan_E00": 14.13,
-            "cvd_vienot1999_min_deutan_E00": 9.57,
-            "cvd_vienot1999_min_protan_E00": 10.25,
             "min_label_contrast": 5.46
           }
         },
@@ -133,12 +132,11 @@
             "cvd_model": "Machado 2009 (severity=1.0)",
             "cvd_min_deutan_E00": 28.97,
             "cvd_min_protan_E00": 25.55,
-            "cvd_vienot1999_min_deutan_E00": 24.18,
-            "cvd_vienot1999_min_protan_E00": 25.5,
             "recommended_basemap_hex": "#E2E8F0",
-            "min_gray_basemap_delta_E00": 24.09,
+            "stop_c1_gray_basemap_delta_E00": 24.09,
+            "midpoint_gray_basemap_delta_E00": 3.85,
             "ocean_blue_stop_c1_delta_E00": 13.03,
-            "basemap_warning": "#6BA3D6 vs ocean #ACCCFB is ΔE00=13.03 (<15.0); MUST pair with desaturated gray basemap #E2E8F0 (ΔE00=24.09).",
+            "basemap_warning": "#6BA3D6 vs ocean #ACCCFB is ΔE00=13.03 (<15.0); pair with desaturated gray basemap #E2E8F0 (stop C1 ΔE00=24.09; neutral midpoint #F1F3F5 is ΔE00=3.85 by design).",
             "min_label_contrast": 5.67
           }
         },
