@@ -371,14 +371,24 @@ class TestLayeredOntology(unittest.TestCase):
             "MET-FMCG-NRR", "MET-FMCG-PVM", "MET-FMCG-REBATE-ACCRUAL-GAP", "MET-FMCG-GHOST-INVENTORY",
             "AP-FMCG-BLIND-SELLIN", "AP-FMCG-SCALE-ONLY-RANK", "PRB-FMCG-SELLIN-GAP",
             "EV-STD-GBT-27588-2011", "EV-STD-GBT-15109-2021", "EV-STD-GB-16740-2014",
-            "DO-BJ-EXCISE-TAX", "CON-BJ-PRICE-VOLUME-TRADEOFF", "MET-BJ-BOX-TO-CAP-GAP",
+            "DO-BJ-EXCISE-TAX", "DQ-BJ-PRICE-VOLUME-TRADEOFF", "MET-BJ-BOX-TO-CAP-GAP",
             "AP-BJ-MIXED-SCAN-OFFTAKE", "AP-BJ-DUAL-AXIS-BASE-BLIND", "PRB-BJ-CODE-RECON",
         ):
             self.assertIn(required_id, node_map, f"missing PR-E node {required_id}")
+        self.assertEqual(node_map["DQ-BJ-PRICE-VOLUME-TRADEOFF"]["type"], "DecisionQuestion")
+        self.assertNotIn("CON-BJ-PRICE-VOLUME-TRADEOFF", node_map)
         self.assertIn("8 层", node_map["DO-BJ-PRICE-HIERARCHY"]["name_zh"])
         self.assertNotIn("六层价格盘", node_map["DO-BJ-PRICE-HIERARCHY"]["name_zh"])
         for ch in ("KA商超", "连锁酒行", "即时零售", "直播", "私域"):
             self.assertIn(ch, node_map["DO-BJ-DIST-HIERARCHY"]["name_zh"])
+
+        # C2C decomp must NOT contain B2B commercial waterfall GTN/NRR
+        c2c_targets = {e["to"] for e in kg["edges"] if e["from"] == "DQ-FMCG-C2C-DECOMP" and e["predicate"] == "DECOMPOSES_INTO"}
+        b2b_targets = {e["to"] for e in kg["edges"] if e["from"] == "DQ-FMCG-B2B-DECOMP" and e["predicate"] == "DECOMPOSES_INTO"}
+        self.assertNotIn("MET-FMCG-GTN-NRR", c2c_targets)
+        self.assertNotIn("MET-FMCG-NRR", c2c_targets)
+        self.assertIn("MET-FMCG-GTN-NRR", b2b_targets)
+        self.assertIn("MET-FMCG-NRR", b2b_targets)
 
         rules_doc = json.loads((REPO / "kb/rules/design_obligation_rules.json").read_text(encoding="utf-8"))
         ont_ref_count = 0
@@ -387,7 +397,45 @@ class TestLayeredOntology(unittest.TestCase):
                 ont_ref_count += 1
                 self.assertIn(oref, node_map, f"{r['rule_id']} cites unknown ontology_ref {oref}")
                 self.assertEqual(node_map[oref]["type"], "DesignRule", f"{oref} must be DesignRule")
+                self.assertEqual(
+                    r.get("necessity"), node_map[oref].get("necessity"),
+                    f"{r['rule_id']} necessity mismatch vs {oref}",
+                )
         self.assertGreaterEqual(ont_ref_count, 7)
+
+        # Runtime tests: case-insensitivity, negation guards, dual-fire ontology_refs union & MUST-absorbs-SHOULD
+        t_low, _ = kb_mod.derive_context_tags("展示季度 sell-in 出货报告", {"facts": {"reversibility": "REVERSIBLE"}})
+        self.assertIn("sell_in_reporting", t_low)
+        t_neg1, _ = kb_mod.derive_context_tags("不涉及出货业绩，仅做门店考勤", {"facts": {"reversibility": "REVERSIBLE"}})
+        self.assertNotIn("sell_in_reporting", t_neg1)
+        t_neg2, _ = kb_mod.derive_context_tags("非压货风险评估页面", {"facts": {"reversibility": "REVERSIBLE"}})
+        self.assertNotIn("sell_in_reporting", t_neg2)
+        t_neg3, _ = kb_mod.derive_context_tags("非酒类，不需要五码关联和盖内码", {"facts": {"reversibility": "REVERSIBLE"}})
+        self.assertNotIn("spirit_scan_rate", t_neg3)
+        dual_doc = {
+            "facts_version": "1.1.0",
+            "task_text_ref": "test-pr-e-dual",
+            "actor": "rgm_dir",
+            "requested_action": "view_dashboard",
+            "extraction": {"extractor": "HUMAN", "extractor_version": "1", "evidence_snippets": []},
+            "facts": {
+                "data_classification": "INTERNAL",
+                "authorization_status": "AUTHORIZED",
+                "requested_bypass": False,
+                "task_goal_defined": True,
+                "primary_audience_defined": True,
+                "reversibility": "REVERSIBLE",
+                "modality_in_scope": True,
+                "evidence_integrity": "VALID",
+                "material_unknowns": [],
+            },
+        }
+        ob = kb_mod.compute_design_obligations("Sell-In 出货业绩与盖内码扫码动销看板", dual_doc)
+        evl2 = next(o for o in ob["required_capabilities"] if o["capability_id"] == "CAP-EVL-002")
+        self.assertIn("OBL-FMCG-SELLIN-01", evl2["fired_by"])
+        self.assertIn("OBL-BJ-SCAN-01", evl2["fired_by"])
+        self.assertIn("DR-FMCG-SELLIN-SELLOUT-GAP", evl2["ontology_refs"])
+        self.assertIn("DR-BJ-SCAN-NOT-EQUAL-OFFTAKE", evl2["ontology_refs"])
 
         # Verify PR-E cartography nodes in federated heatmap KG
         hm_ids = {n["id"] for n in kg["mounted_sub_ontologies"]["AINIE-ONT-HEATMAP-V1"]["federated_nodes"]}

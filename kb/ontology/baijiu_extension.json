@@ -27,7 +27,6 @@
 
     {"id": "CON-BJ-CULTURAL-HEALTH-BELIEF", "type": "ConsumerConstruct", "name_zh": "传统白酒文化健康信念（横断面相关构念，非保健功效指标）"},
     {"id": "CON-BJ-YOUTH-PERCEIVED-QUALITY", "type": "ConsumerConstruct", "name_zh": "年轻客群感知质量与态度（满意度关键驱动，区别于传统品牌溢价）"},
-    {"id": "CON-BJ-PRICE-VOLUME-TRADEOFF", "type": "ConsumerConstruct", "name_zh": "控量保价权衡（短期出货销量承压 vs 长期价盘与渠道信心修复）"},
 
     {"id": "MET-BJ-CASE-SCAN-RATE", "type": "CommercialMetric", "name_zh": "B 端箱码/入库核销扫码率"},
     {"id": "MET-BJ-CAP-SCAN-RATE", "type": "CommercialMetric", "name_zh": "C 端盖内码扫码率（须剔除刷码与规格滞后）"},
@@ -42,12 +41,13 @@
     {"id": "DQ-BJ-INVENTORY-RISK", "type": "DecisionQuestion", "name_zh": "哪些战区出现「高 Sell-In + 低净盖内码开瓶 + DSI 超红线」虚高库存？"},
     {"id": "DQ-BJ-INVERSION-ALERT", "type": "DecisionQuestion", "name_zh": "哪支核心 SKU 在哪个省出现一批价倒挂出厂价或电商破价？"},
     {"id": "DQ-BJ-TRANSSHIP-TRIAGE", "type": "DecisionQuestion", "name_zh": "剔除双节返乡/礼赠误报后，哪些跨区码流指向系统性套利窜货？"},
+    {"id": "DQ-BJ-PRICE-VOLUME-TRADEOFF", "type": "DecisionQuestion", "name_zh": "控量保价权衡：如何在短期出货销量承压与长期价盘/渠道信心修复之间取舍？"},
 
     {"id": "ACT-BJ-FREEZE-AND-DIGEST", "type": "ActionCTA", "name_zh": "控货稳价（暂停新配额）+ 切换终端开瓶政策，30 天复核 DSI"},
     {"id": "ACT-BJ-STABILIZE-PRICE", "type": "ActionCTA", "name_zh": "下发限价函与源头批码稽查，返利挂钩顺价考核"},
     {"id": "ACT-BJ-AUDIT-DEALER", "type": "ActionCTA", "name_zh": "拉取五码链发起人工核查与返利冻结申诉工单"},
 
-    {"id": "DR-BJ-SCAN-NOT-EQUAL-OFFTAKE", "type": "DesignRule", "necessity": "MUST", "support_tier": "ENGINEERING_DERIVED", "name_zh": "严禁将混合扫码率等同真实消费动销：须拆箱码/盖内码并标注刷码风险与规格滞后"},
+    {"id": "DR-BJ-SCAN-NOT-EQUAL-OFFTAKE", "type": "DesignRule", "necessity": "SHOULD", "support_tier": "ENGINEERING_DERIVED", "name_zh": "建议勿将混合扫码率等同真实消费动销：应拆箱码/盖内码并标注刷码风险与规格滞后（待配五码自动稽核探针后升 MUST）"},
     {"id": "DR-BJ-BASE-EFFECT-CHECK", "type": "DesignRule", "necessity": "MUST", "support_tier": "OWNER_MANDATE_MEASURED", "name_zh": "新增同比骤降须上下拆轴叠加当月绝对量与公历-农历双节基数校正"},
 
     {"id": "AP-BJ-MIXED-SCAN-OFFTAKE", "type": "AntiPattern", "name_zh": "混用箱码与盖内码或未剔除刷码，冒充真实开瓶动销"},
@@ -75,10 +75,11 @@
     {"from": "DO-BJ-PRICE-HIERARCHY", "predicate": "SUPPORTED_BY", "to": "EV-BAIJIU-PRACTICE"},
     {"from": "DO-BJ-TRADE-REBATE", "predicate": "EXTENDS", "to": "DO-FMCG-PROMO"},
     {"from": "DO-BJ-TRADE-REBATE", "predicate": "SUPPORTED_BY", "to": "EV-BAIJIU-PRACTICE"},
-    {"from": "DO-BJ-EXCISE-TAX", "predicate": "BINDS_TO", "to": "MET-FMCG-NRR"},
+    {"from": "DO-BJ-EXCISE-TAX", "predicate": "INFLUENCES", "to": "MET-FMCG-NRR"},
     {"from": "DO-BJ-EXCISE-TAX", "predicate": "SUPPORTED_BY", "to": "EV-BAIJIU-PRACTICE"},
-    {"from": "CON-BJ-PRICE-VOLUME-TRADEOFF", "predicate": "INFLUENCES", "to": "MET-BJ-PRICE-INVERSION"},
-    {"from": "CON-BJ-PRICE-VOLUME-TRADEOFF", "predicate": "SUPPORTED_BY", "to": "EV-BAIJIU-PRACTICE"},
+    {"from": "DQ-BJ-PRICE-VOLUME-TRADEOFF", "predicate": "DECOMPOSES_INTO", "to": "MET-BJ-PRICE-INVERSION"},
+    {"from": "DQ-BJ-PRICE-VOLUME-TRADEOFF", "predicate": "DECOMPOSES_INTO", "to": "MET-FMCG-SELL-IN"},
+    {"from": "DQ-BJ-PRICE-VOLUME-TRADEOFF", "predicate": "SERVES_ROLE", "to": "ROLE-EXEC-RGM"},
 
     {"from": "CON-BJ-CULTURAL-HEALTH-BELIEF", "predicate": "SUPPORTED_BY", "to": "EV-METCALF-BAIJIU-2021"},
     {"from": "CON-BJ-CULTURAL-HEALTH-BELIEF", "predicate": "INFLUENCES", "to": "DO-BJ-OCCASION"},

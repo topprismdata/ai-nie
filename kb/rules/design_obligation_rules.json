@@ -1301,7 +1301,7 @@
    "phase": "ALL",
    "scope": "DATA_HONESTY",
    "support_tier": "ENGINEERING_DERIVED",
-   "trigger": "FMCG shipment / Sell-In reporting requires Sell-Out and DSI / ghost-inventory cross-check",
+   "trigger": "FMCG shipment / Sell-In reporting should pair Sell-Out and DSI / ghost-inventory cross-check",
    "when": {
     "decision_in": [
      "PROCEED"
@@ -1323,7 +1323,7 @@
    "phase": "ALL",
    "scope": "DATA_HONESTY",
    "support_tier": "ENGINEERING_DERIVED",
-   "trigger": "Baijiu / health-spirit scan-rate dashboards must separate box-code vs cap-code, flag box-to-cap gap and fake-scan risk",
+   "trigger": "Baijiu / health-spirit scan-rate dashboards should separate box-code vs cap-code, flag box-to-cap gap and fake-scan risk",
    "when": {
     "decision_in": [
      "PROCEED"
