@@ -4,7 +4,7 @@
   "status": "L0_HARD_L1_DEFAULT_L2_REVIEW_FLAG",
   "review_status": "PENDING_EXTERNAL_BLIND_REVIEW_FOR_V2_TOKENS",
   "consumption_status": "SHELL_DENSITY_TABLE_STATES_PENDING_S3_TEMPLATE_WIRING",
-  "gpt_ruling": "v1.1.0 APPROVED WITH INDEPENDENT VALIDATION (2026-11-09); v2.0.0 additive B2B tokens audited internally via adversarial agent, awaiting S3 wiring and external blind review.",
+  "gpt_ruling": "APPROVE WITH INDEPENDENT VALIDATION (2026-11-09, v1.1.0; extended with v1.2.0 PR #3): tokens require schema+runtime+external(WCAG) independent checks; token internal consistency is not token reasonableness. v2.0.0 additive B2B tokens (with two explicit changes: layout.side_rail_min_width 360->332, spacing.card_padding string note) await S3 wiring and external blind review.",
   "sources": [
     {
       "system": "GitHub Primer primitives",
@@ -235,7 +235,9 @@
       "nav_item_fg": "#334155",
       "nav_item_hover_bg": "#F1F5F9",
       "nav_item_active_fg": "#175CD3",
+      "nav_item_active_secondary_fg": "#475569",
       "nav_item_active_bg": "#E8F1FB",
+      "nav_secondary_note": "Use nav_item_active_secondary_fg (#475569) on #E8F1FB; color.text_secondary (#667085) fails 4.5:1 (4.36:1).",
       "breadcrumb_fg": "#475569",
       "breadcrumb_active_fg": "#0F172A",
       "z_index": {
@@ -283,13 +285,14 @@
       "cell_pad_x_px": 12,
       "row_border": "#E2E8F0",
       "row_border_role": "decorative_divider_only",
-      "hover_bg": "#F1F5F9",
+      "hover_bg": "#E8EEF5",
       "selected_row_bg": "#E8F1FB",
       "selected_row_text": "#101828",
+      "selected_row_secondary_text": "#475569",
       "numeric_align": "right",
       "numeric_font_variant": "tabular-nums",
       "pinned_shadow": "0 0 10px rgba(15, 23, 42, 0.08)",
-      "theme_override_note": "When brand_theme_warm_crimson is active, override header_bg to #EFECE6."
+      "theme_override_note": "When brand_theme_warm_crimson is active, override header_bg to #EFECE6 and secondary text to #475569 (forbid #667085 on #EFECE6: 4.22:1 < 4.5:1)."
     },
     "elevation": {
       "flat": "none",
@@ -330,24 +333,28 @@
         "border": "#A7F3D0"
       },
       "warning": {
+        "icon": "triangle-alert",
         "fg": "#92400E",
         "bg": "#FFFBEB",
         "border": "#FDE68A"
       },
       "error": {
+        "icon": "circle-x",
         "fg": "#991B1B",
         "bg": "#FEF2F2",
         "border": "#FECACA"
       },
       "permission_blocked": {
+        "icon": "lock",
         "fg": "#334155",
         "bg": "#F1F5F9",
         "border": "#CBD5E1"
       },
       "stale_data_badge": {
-        "fg": "#92400E",
-        "bg": "#FFFBEB",
-        "border": "#FDE68A"
+        "icon": "clock-alert",
+        "fg": "#6B21A8",
+        "bg": "#FAF5FF",
+        "border": "#E9D5FF"
       }
     }
   },
@@ -398,7 +405,7 @@
     {
       "check": "shell_width_budget>=900",
       "token": "shell.min_canvas_px",
-      "where": "test_ui_base_spec_v2.py + ainie_kb.py SHELL-WIDTH-BUDGET"
+      "where": "test_ui_base_spec_v2.py (parity with b2b_ui_ontology.json)"
     },
     {
       "check": "density_4px_grid_and_scale",
