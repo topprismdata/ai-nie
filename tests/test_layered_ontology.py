@@ -1,175 +1,182 @@
 #!/usr/bin/env python3
-"""Integrity, DOI, inheritance, conflict-rule, and L3-adapter tests for the
-4-layer AI-NIE ontology stack (L0 B2B UI -> L1 FMCG -> L2 Baijiu -> L3 Company Adapter).
+"""Comprehensive integrity, mutation, JSON-Schema, temporal, domain-boundary,
+viewport-budget, and SVG-graph-export tests for the 4-layer AI-NIE ontology stack.
 """
 from __future__ import annotations
-import importlib.util
+import copy
 import json
 import pathlib
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+
+from jsonschema import Draft202012Validator
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 ONT_DIR = REPO / "kb/ontology"
 sys.path.insert(0, str(ONT_DIR))
-
-# Reuse KNOWN_BAD_DOIS from repository reference integrity suite.
-spec = importlib.util.spec_from_file_location("tri", REPO / "tests/test_reference_integrity.py")
-tri = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(tri)
-
-# Explicitly ban the 2 bad snippet DOIs caught during live Crossref verification on 2027-01-02.
-SESSION_CAUGHT_BAD_DOIS = {
-    "10.1287/mksc.1080.0436",
-    "10.1287/mksc.19.3.274.11797",
-}
+import build_layered_kg as blk
 
 
-def _load_builder():
-    import build_layered_kg as blk
-    return blk
+def _load(name: str) -> dict:
+    return json.loads((ONT_DIR / name).read_text(encoding="utf-8"))
 
 
 class TestLayeredOntology(unittest.TestCase):
-    def test_all_four_layers_and_adapter_exist_and_chain(self):
-        l0 = json.loads((ONT_DIR / "b2b_ui_ontology.json").read_text(encoding="utf-8"))
-        l1 = json.loads((ONT_DIR / "fmcg_ontology.json").read_text(encoding="utf-8"))
-        l2 = json.loads((ONT_DIR / "baijiu_extension.json").read_text(encoding="utf-8"))
-        l3_schema = json.loads((ONT_DIR / "company_adapter.schema.json").read_text(encoding="utf-8"))
-        jp = json.loads((ONT_DIR / "adapters/jingpai_adapter.example.json").read_text(encoding="utf-8"))
-
+    def test_four_layers_chain_and_disk_parity(self):
+        l0, l1, l2 = _load("b2b_ui_ontology.json"), _load("fmcg_ontology.json"), _load("baijiu_extension.json")
         self.assertEqual(l0["ontology_id"], "AINIE-ONT-B2B-V1")
-        self.assertEqual(l0["layer"], "L0_UNIVERSAL_B2B")
-        self.assertIn("AINIE-ONT-HEATMAP-V1", l0["mounted_sub_ontologies"])
-
-        self.assertEqual(l1["ontology_id"], "AINIE-ONT-FMCG-V1")
-        self.assertEqual(l1["layer"], "L1_INDUSTRY_FMCG")
         self.assertEqual(l1["extends"], "AINIE-ONT-B2B-V1")
-
-        self.assertEqual(l2["ontology_id"], "AINIE-ONT-BAIJIU-V1")
-        self.assertEqual(l2["layer"], "L2_SUBINDUSTRY_BAIJIU")
         self.assertEqual(l2["extends"], "AINIE-ONT-FMCG-V1")
+        self.assertEqual(l0["mounted_sub_ontologies"][0]["ontology_id"], "AINIE-ONT-HEATMAP-V1")
+        disk = _load("layered_knowledge_graph.json")
+        self.assertEqual(disk, blk.build_layered_kg())
 
-        self.assertEqual(l3_schema["$id"], "AINIE-SCHEMA-COMPANY-ADAPTER-V1")
-        self.assertEqual(jp["extends"], "AINIE-ONT-BAIJIU-V1")
-
-    def test_layered_kg_structural_integrity(self):
-        blk = _load_builder()
-        res = blk.validate_layered_kg()
-        self.assertEqual(res["verdict"], "PASS", res.get("problems"))
+    def test_kg_integrity_and_no_unused_vocabulary(self):
+        res = blk.validate_layered_kg(check_disk_parity=True, validate_adapters=True)
+        self.assertEqual(res["verdict"], "PASS", res["problems"])
         self.assertEqual(res["orphan_nodes"], [])
         self.assertEqual(res["dangling_edges"], [])
         self.assertEqual(res["invalid_predicates"], [])
-        self.assertEqual(res["duplicate_ids"], [])
-        self.assertGreaterEqual(res["node_count"], 60)
-        self.assertGreaterEqual(res["edge_count"], 65)
+        self.assertEqual(res["reverse_cross_layer_edges"], [])
+        self.assertEqual(res["anachronistic_edges"], [])
+        self.assertEqual(res["rules_missing_evidence"], [])
+        self.assertEqual(res["adapter_problems"], [])
+        self.assertEqual(res["unused_node_types"], [])
+        self.assertEqual(res["unused_predicates"], [])
+        self.assertEqual(res["connected_components"], 1, f"expected 1 cohesive component, got {res['connected_components']}")
 
-    def test_all_dois_well_formed_and_not_known_bad(self):
-        blk = _load_builder()
+    def test_dois_and_evidence_class_honesty(self):
         kg = blk.build_layered_kg()
         ev_nodes = [n for n in kg["nodes"] if n["type"] == "EvidenceSource"]
         doi_nodes = [n for n in ev_nodes if n.get("doi") is not None]
-        self.assertGreaterEqual(len(doi_nodes), 13)
-        for n in doi_nodes:
-            doi = n["doi"]
-            self.assertRegex(doi, r"^10\.\d{4,9}/\S+$", n["id"])
-            self.assertNotIn(doi, tri.KNOWN_BAD_DOIS, n["id"])
-            self.assertNotIn(doi, SESSION_CAUGHT_BAD_DOIS, n["id"])
-
-    def test_evidence_class_honesty(self):
-        blk = _load_builder()
-        kg = blk.build_layered_kg()
-        for n in kg["nodes"]:
-            if n["type"] != "EvidenceSource":
-                continue
-            ec = n.get("evidence_class")
+        self.assertEqual(len(doi_nodes), 15)  # 1 L0 + 12 L1 + 2 L2
+        for n in ev_nodes:
+            ec = n["evidence_class"]
             if ec == "LITERATURE_VERIFIED_DOI":
-                self.assertTrue(bool(n.get("doi")), f"{n['id']} claims LITERATURE_VERIFIED_DOI without doi")
-            elif ec == "INDUSTRY_PRACTICE":
-                self.assertIsNone(n.get("doi"), f"{n['id']} INDUSTRY_PRACTICE must not carry fabricated doi")
-            elif ec == "FOUNDATIONAL_TEXT_NO_DOI":
-                self.assertIsNone(n.get("doi"), f"{n['id']} FOUNDATIONAL_TEXT_NO_DOI must have doi=None")
-            self.assertIn(ec, {
-                "LITERATURE_VERIFIED_DOI",
-                "NORMATIVE_STANDARD",
-                "FOUNDATIONAL_TEXT_NO_DOI",
-                "INDUSTRY_PRACTICE",
-                "CASE_MEASURED_EVIDENCE",
-            }, n["id"])
+                self.assertRegex(n["doi"], r"^10\.\d{4,9}/\S+$")
+            elif ec in {"INDUSTRY_PRACTICE", "FOUNDATIONAL_TEXT_NO_DOI", "CASE_MEASURED_EVIDENCE"}:
+                self.assertIsNone(n.get("doi"))
 
-    def test_shell_viewport_conflict_rule(self):
-        blk = _load_builder()
-        # At 1366px, fixed 220px left sidebar + permanent 332px right drawer leaves 814px < 900px min canvas!
-        bad = blk.check_shell_viewport_conflict(
-            shell_mode="FULL_FIXED",
-            viewport_width=1366,
-            left_sidebar_px=220,
-            persistent_right_drawer_px=332,
-        )
-        self.assertEqual(bad["status"], "CONFLICT")
-        self.assertLess(bad["remaining_canvas_px"], bad["min_canvas_px"])
+    def test_validator_rejects_mutations(self):
+        base_l0 = _load("b2b_ui_ontology.json")
+        base_l1 = _load("fmcg_ontology.json")
+        base_l2 = _load("baijiu_extension.json")
 
-        # Collapsible sidebar (56px rail) resolves the 1366px budget cleanly.
-        ok_collapse = blk.check_shell_viewport_conflict(
-            shell_mode="FULL_COLLAPSIBLE",
-            viewport_width=1366,
-            left_sidebar_px=56,
-            persistent_right_drawer_px=332,
-        )
-        self.assertEqual(ok_collapse["status"], "PASS")
+        def run_with(m0, m1, m2):
+            def fake_load(p: pathlib.Path):
+                if p == blk.L0_PATH: return m0
+                if p == blk.L1_PATH: return m1
+                if p == blk.L2_PATH: return m2
+                return json.loads(p.read_text(encoding="utf-8"))
+            with patch.object(blk, "_load", side_effect=fake_load):
+                return blk.validate_layered_kg(check_disk_parity=False, validate_adapters=False)
 
-        # On-demand drawer (0px persistent) with fixed 200px sidebar also passes cleanly.
-        ok_drawer = blk.check_shell_viewport_conflict(
-            shell_mode="FULL_FIXED",
-            viewport_width=1366,
-            left_sidebar_px=200,
-            persistent_right_drawer_px=0,
-        )
-        self.assertEqual(ok_drawer["status"], "PASS")
+        # 1. Cycle in extends
+        c0, c1, c2 = copy.deepcopy(base_l0), copy.deepcopy(base_l1), copy.deepcopy(base_l2)
+        c0["extends"] = c1["ontology_id"]
+        res = run_with(c0, c1, c2)
+        self.assertEqual(res["verdict"], "FAIL")
+        self.assertTrue(any("cycle" in p for p in res["problems"]))
 
-    def test_jingpai_thin_adapter_conforms_and_stays_thin(self):
-        schema = json.loads((ONT_DIR / "company_adapter.schema.json").read_text(encoding="utf-8"))
-        jp = json.loads((ONT_DIR / "adapters/jingpai_adapter.example.json").read_text(encoding="utf-8"))
+        # 2. Reverse cross-layer edge (L0 -> L2)
+        r0, r1, r2 = copy.deepcopy(base_l0), copy.deepcopy(base_l1), copy.deepcopy(base_l2)
+        r0["edges"].append({"from": "MOD-L0-B2B", "predicate": "CONTAINS", "to": "DO-BJ-FIVE-CODE"})
+        res = run_with(r0, r1, r2)
+        self.assertEqual(res["verdict"], "FAIL")
+        self.assertTrue(res["reverse_cross_layer_edges"])
 
-        for req in schema["required"]:
-            self.assertIn(req, jp, f"missing required field: {req}")
+        # 3. Anachronistic SUPPORTED_BY (1993 -> 2021)
+        a0, a1, a2 = copy.deepcopy(base_l0), copy.deepcopy(base_l1), copy.deepcopy(base_l2)
+        a0["edges"].append({"from": "EV-GRUBER-1993", "predicate": "SUPPORTED_BY", "to": "EV-ISO-BFO-2021"})
+        res = run_with(a0, a1, a2)
+        self.assertEqual(res["verdict"], "FAIL")
+        self.assertTrue(res["anachronistic_edges"])
 
-        # Must map territory rollup without redefining L1/L2 formulas.
-        self.assertEqual(len(jp["territory_mappings"]), 23)
-        yuehai = next(t for t in jp["territory_mappings"] if t["local_name"] == "粤海办")
-        self.assertEqual(yuehai["provinces"], ["广东省", "海南省"])
+        # 4. Banned DOI inside INDUSTRY_PRACTICE
+        b0, b1, b2 = copy.deepcopy(base_l0), copy.deepcopy(base_l1), copy.deepcopy(base_l2)
+        b2["nodes"][3]["doi"] = "10.1287/mksc.1080.0436"
+        res = run_with(b0, b1, b2)
+        self.assertEqual(res["verdict"], "FAIL")
+        self.assertTrue(any("banned/bad DOI" in p for p in res["problems"]))
 
-        # Must map A1..A5 to standardized L1 lifecycle tiers.
-        lc_map = jp["lifecycle_aliases"]
-        for k in ("A1", "A2", "A3", "A4", "A5"):
-            self.assertIn(k, lc_map)
+        # 5. Invalid DesignRule necessity
+        n0, n1, n2 = copy.deepcopy(base_l0), copy.deepcopy(base_l1), copy.deepcopy(base_l2)
+        next(x for x in n0["nodes"] if x["id"] == "DR-B2B-WIDTH-BUDGET")["necessity"] = "PREFERS"
+        res = run_with(n0, n1, n2)
+        self.assertEqual(res["verdict"], "FAIL")
+        self.assertTrue(any("necessity" in p for p in res["problems"]))
 
-        # Must declare shell_mode explicitly (prevents silently dropping left sidebar!).
-        self.assertIn(jp["shell_config"]["shell_mode"], {
-            "FULL_COLLAPSIBLE",
-            "FULL_FIXED",
-            "EMBEDDED_IN_PORTAL",
-            "STANDALONE_WALL",
-        })
-        # Thin adapter discipline: forbidden from embedding raw KPI formula redefinitions.
-        self.assertNotIn("metric_formulas", jp)
-        self.assertNotIn("empirical_laws", jp)
+        # 6. Missing ref_path
+        p0, p1, p2 = copy.deepcopy(base_l0), copy.deepcopy(base_l1), copy.deepcopy(base_l2)
+        next(x for x in p0["nodes"] if x["id"] == "PRB-BLACKBOX-DOM")["ref_path"] = "no/such/file.js"
+        res = run_with(p0, p1, p2)
+        self.assertEqual(res["verdict"], "FAIL")
+        self.assertTrue(any("missing ref_path" in p for p in res["problems"]))
 
-    def test_html_export_succeeds(self):
-        blk = _load_builder()
+    def test_shell_viewport_conflict_and_bounds(self):
+        # 1280px cannot fit even 56px rail + 332px drawer (892 < 900)
+        self.assertEqual(blk.check_shell_viewport_conflict("FULL_COLLAPSIBLE", 1280, 56, 332)["status"], "CONFLICT")
+        # Exact boundary 899 vs 900
+        self.assertEqual(blk.check_shell_viewport_conflict("FULL_COLLAPSIBLE", 1287, 56, 332)["status"], "CONFLICT")
+        self.assertEqual(blk.check_shell_viewport_conflict("FULL_COLLAPSIBLE", 1288, 56, 332)["status"], "PASS")
+        # 1366px: fixed 200px + 332px drawer fails; 56px rail passes; fixed + 0px drawer passes
+        self.assertEqual(blk.check_shell_viewport_conflict("FULL_FIXED", 1366, 200, 332)["status"], "CONFLICT")
+        self.assertEqual(blk.check_shell_viewport_conflict("FULL_COLLAPSIBLE", 1366, 56, 332)["status"], "PASS")
+        self.assertEqual(blk.check_shell_viewport_conflict("FULL_FIXED", 1366, 200, 0)["status"], "PASS")
+        # 1440px: fixed 200px + 332px drawer = 908px PASS
+        self.assertEqual(blk.check_shell_viewport_conflict("FULL_FIXED", 1440, 200, 332)["status"], "PASS")
+        # Mismatched sidebar width for FULL_FIXED & EMBEDDED_IN_PORTAL host_sidebar_px
+        self.assertEqual(blk.check_shell_viewport_conflict("FULL_FIXED", 1366, 56, 0)["status"], "CONFLICT")
+        self.assertEqual(blk.check_shell_viewport_conflict("EMBEDDED_IN_PORTAL", 1366, 0, 332, host_sidebar_px=200)["status"], "CONFLICT")
+        # Invalid inputs rejected
+        with self.assertRaises(ValueError):
+            blk.check_shell_viewport_conflict("FAKE_MODE", 1366, 0, 0)
+        with self.assertRaises(ValueError):
+            blk.check_shell_viewport_conflict("FULL_FIXED", 1366, -10, 0)
+
+    def test_adapter_schema_strict_draft202012(self):
+        schema = _load("company_adapter.schema.json")
+        jp = _load("adapters/jingpai_adapter.example.json")
+        l1 = _load("fmcg_ontology.json")
+        canonical = set(l1["canonical_lifecycle_tiers"])
+
+        self.assertEqual(blk.validate_adapter(jp, schema, canonical), [])
+        # Confirm 31 mainland provinces declared honestly
+        provs = [p for t in jp["territory_mappings"] for p in t["provinces"]]
+        self.assertEqual(len(provs), 31)
+        self.assertEqual(len(jp["coverage_scope"]["excluded_regions"]), 3)
+
+        # Negative: nested formula smuggling rejected
+        smug = copy.deepcopy(jp)
+        smug["shell_config"]["metric_formulas"] = {"x": "1+1"}
+        self.assertTrue(blk.validate_adapter(smug, schema, canonical))
+
+        # Negative: contradictory shell_mode + left_sidebar_default rejected
+        contra = copy.deepcopy(jp)
+        contra["shell_config"]["shell_mode"] = "FULL_FIXED"
+        contra["shell_config"]["left_sidebar_default"] = "hidden_in_host"
+        self.assertTrue(blk.validate_adapter(contra, schema, canonical))
+
+        # Negative: duplicate province mapping rejected
+        dup = copy.deepcopy(jp)
+        dup["territory_mappings"].append({"code": 9999, "local_name": "重复办", "provinces": ["广东省"]})
+        self.assertTrue(blk.validate_adapter(dup, schema, canonical))
+
+        # Negative: invalid lifecycle enum rejected
+        bad_lc = copy.deepcopy(jp)
+        bad_lc["lifecycle_aliases"]["A2"] = "UNKNOWN_TIER"
+        self.assertTrue(blk.validate_adapter(bad_lc, schema, canonical))
+
+    def test_html_export_renders_svg_edges_and_nodes(self):
         with tempfile.TemporaryDirectory() as td:
             out = pathlib.Path(td) / "layered_kg.html"
             blk.export_html(out)
             txt = out.read_text(encoding="utf-8")
-            for marker in (
-                "AINIE-KG-LAYERED-V1",
-                "AINIE-ONT-B2B-V1",
-                "AINIE-ONT-FMCG-V1",
-                "AINIE-ONT-BAIJIU-V1",
-                "AINIE-ONT-HEATMAP-V1",
-            ):
+            for marker in ("AINIE-KG-LAYERED-V1", "AINIE-ONT-HEATMAP-V1", "<svg", 'class="edge', 'class="node"'):
                 self.assertIn(marker, txt)
+            self.assertIn('id="edges"', txt)
 
 
 if __name__ == "__main__":

@@ -1,12 +1,27 @@
 {
   "adapter_id": "AINIE-ADAPTER-JINGPAI-V1",
-  "company_name": "劲牌（保健酒 · 营销数据地图）",
+  "company_name": "劲牌（营销数据地图 · 保健酒视图）",
   "extends": "AINIE-ONT-BAIJIU-V1",
+  "as_of_date": "2026-12",
+  "product_lines": [
+    "保健酒（当前线上视图口径）",
+    "草本白酒/露酒（需独立分线核算，禁与 125ml 保健酒混算）"
+  ],
+  "coverage_scope": {
+    "label": "中国大陆 31 个省级行政区（归并为 23 个区域办）",
+    "excluded_regions": ["香港特别行政区", "澳门特别行政区", "台湾省"]
+  },
   "shell_config": {
     "shell_mode": "FULL_COLLAPSIBLE",
     "left_sidebar_default": "expanded",
     "breadcrumb_root": ["生意洞察", "用户热力分布"]
   },
+  "decision_roles": [
+    {"role_ref": "ROLE-EXEC-RGM", "local_title": "总部营销VP / RGM"},
+    {"role_ref": "ROLE-REGIONAL-DIR", "local_title": "区域办总监（23办）"},
+    {"role_ref": "ROLE-CITY-MGR", "local_title": "城市经理 / 业代"},
+    {"role_ref": "ROLE-DATA-OPS", "local_title": "CRM / 数仓治理"}
+  ],
   "territory_mappings": [
     {"code": 745,  "local_name": "粤海办", "provinces": ["广东省", "海南省"]},
     {"code": 748,  "local_name": "河南办", "provinces": ["河南省"]},
@@ -34,19 +49,58 @@
   ],
   "lifecycle_aliases": {
     "A1": "PROSPECT_POOL",
-    "A2": "ACTIVE_TRIAL_OR_SHALLOW",
-    "A3": "REPEAT_BUYER",
+    "A2": "FIRST_TIME_OR_SHALLOW",
+    "A3": "ACTIVE_REPEAT",
     "A4": "HIGH_VALUE",
     "A5": "CORE_LOYAL"
   },
-  "owner_thresholds": {
-    "a4a5_target_p75_pct": 3.35,
-    "scan_rate_target_p75_pct": 82.2,
-    "large_market_users_cutoff": 2300000
-  },
+  "owner_thresholds": [
+    {
+      "metric_ref": "MET-FMCG-PENETRATION",
+      "value": 3.35,
+      "unit": "pct",
+      "product_line": "保健酒（当前线上视图口径）",
+      "denominator_note": "23办已落区用户口径（A4A5/区域办用户），P75 试算线，非官方 KPI"
+    },
+    {
+      "metric_ref": "MET-BJ-CAP-SCAN-RATE",
+      "value": 82.2,
+      "unit": "pct",
+      "product_line": "保健酒（当前线上视图口径）",
+      "denominator_note": "线上报表字段「扫码用户/用户数量」，待确认是否混入箱码或未剔除刷码"
+    },
+    {
+      "metric_ref": "DO-FMCG-TERRITORY",
+      "value": 2300000,
+      "unit": "users",
+      "product_line": "保健酒（当前线上视图口径）",
+      "denominator_note": "大盘/小盘参考分割值（按 23 办规模中位数上沿近似设定）"
+    }
+  ],
   "known_data_caveats": [
-    "顶层累计用户 8,155.23万 vs 23办已落区合计 5,632.50万（差额 2,522.73万 未归因到具体区域办）",
-    "人口画像标签样本占总用户不足 0.3%，仅代表已采集子集",
-    "收入分档存在重叠区间（6001~12000 与 6001~8000 / 8001~12000），会员等级暂缺映射"
+    {
+      "id": "CAV-JP-UNATTRIBUTED",
+      "severity": "CRITICAL",
+      "gap_note": "顶层累计用户 8,155.23万 vs 23办已落区 5,632.50万（差额 2,522.73万，占比 30.93% 未归因到区域办）",
+      "ui_gate": "BADGE_AND_FOOTNOTE"
+    },
+    {
+      "id": "CAV-JP-PROFILE-SAMPLE",
+      "severity": "HIGH",
+      "gap_note": "人口画像标签样本占总用户不足 0.3%，仅代表已采集子集，禁做全量投放依据",
+      "ui_gate": "DEGRADE_CONFIDENCE"
+    },
+    {
+      "id": "CAV-JP-INCOME-OVERLAP",
+      "severity": "HIGH",
+      "gap_note": "收入分档存在重叠区间（6001~12000 与 6001~8000 / 8001~12000），会员等级暂缺映射",
+      "ui_gate": "BLOCK_RANKING"
+    },
+    {
+      "id": "CAV-JP-LIFECYCLE-DEF",
+      "severity": "MEDIUM",
+      "gap_note": "A1–A5 与字节 5A 认知漏斗同名易混，暂映射为 RFM 价值分层别名，待数仓确认真实时间窗与 SQL 口径",
+      "ui_gate": "BADGE_AND_FOOTNOTE"
+    }
   ]
 }
