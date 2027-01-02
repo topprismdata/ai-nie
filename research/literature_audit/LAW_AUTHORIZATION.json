@@ -334,7 +334,8 @@
   "EMP-LAM-2012-EMPIRICAL-EVAL": {
     "gate_eligibility": "SHOULD_ONLY",
     "claim_verdict": "MISATTRIBUTED",
-    "report": "report_H_normative_systems.json"
+    "report": "report_H_normative_systems.json",
+    "recitation": "2026-11-12 重引：真实 DOI/结论已核实"
   },
   "LAW-ZEIGARNIK-1927-MASICAMPO-2011": {
     "gate_eligibility": "MUST_GATE_OK",

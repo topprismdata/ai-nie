@@ -20,9 +20,16 @@ fr = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fr)
 
 LAWS_PATH = REPO / "kb/evidence/AI-NIE_empirical_ux_laws.jsonl"
+PATTERNS_PATH = REPO / "kb/patterns/AI-NIE_pattern_catalog_v2_2.jsonl"
+VIEWS_PATH = REPO / "kb/views/AI-NIE_v2_4_index_views_SEED.jsonl"
+AUTH_PATH = REPO / "research/literature_audit/LAW_AUTHORIZATION.json"
+EVIDENCE_MAP_PATH = REPO / "kb/rules/rule_evidence_map.json"
+CASES_PATH = REPO / "kb/cases/AI-NIE_curated_ux_cases.jsonl"
+RULES_PATH = REPO / "kb/rules/design_obligation_rules.json"
+CAPS_PATH = REPO / "kb/capabilities/AI-NIE_required_capabilities.jsonl"
 
-# DOIs that Crossref resolved to a DIFFERENT paper. Regression guard: these must never
-# be used as a law's source_url again. Each was a real defect found in this project.
+# DOIs that Crossref resolved to a DIFFERENT paper or HTTP 404. Regression guard: these must never
+# be used as a law/pattern/view source_url again. Each was a real defect found in this project.
 KNOWN_BAD_DOIS = {
     "10.1145/3359221": "Mulligan et al., This Thing Called Fairness (not Green & Chen)",
     "10.1145/3449212": "Murthy et al., Individually Vulnerable (not Lai et al.)",
@@ -34,6 +41,7 @@ KNOWN_BAD_DOIS = {
     "10.1515/9783110816938": "Hippel, Kreuz- und Querzüge (not Bertin)",
     "10.1145/3173574.3173698": "Ghosh et al., Safety vs Surveillance (not AIM)",
     "10.1111/1467-9280.1994.tb00384.x": "does not resolve (not Palmer 1992 common region)",
+    "10.1097/01.NAJ.0000413931.05937.7d": "HTTP 404 (not Cvach 2012 BI&T)",
 }
 
 
@@ -71,6 +79,22 @@ class TestKnownBadDois(unittest.TestCase):
                     offenders.append({"law_id": lid, "doi": bad, "resolves_to": why})
         self.assertEqual(offenders, [], "a law cites a DOI known to resolve elsewhere")
 
+    def test_no_pattern_or_view_uses_known_bad_doi(self):
+        offenders = []
+        for label, path, id_key in (
+            ("pattern", PATTERNS_PATH, "pattern_id"),
+            ("view", VIEWS_PATH, "retrieval_id"),
+        ):
+            for line_no, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                if not raw.strip():
+                    continue
+                rec = json.loads(raw)
+                src = rec.get("source_url") or ""
+                for bad, why in KNOWN_BAD_DOIS.items():
+                    if bad in src:
+                        offenders.append({"kind": label, "line": line_no, "id": rec.get(id_key), "doi": bad, "why": why})
+        self.assertEqual(offenders, [], "pattern/view cites a DOI known to be wrong or 404")
+
     def test_corrected_dois_are_in_place(self):
         L = laws()
         expect = {
@@ -80,6 +104,8 @@ class TestKnownBadDois(unittest.TestCase):
             "LAW-SHNEIDERMAN-1996-MANTRA": "10.1109/VL.1996.545307",
             "EMP-LAI-TAN-2019-XAI-LIMITS": "10.1145/3287560.3287590",
             "EMP-LAM-2012-EMPIRICAL-EVAL": "10.1109/TVCG.2011.279",
+            "EMP-CVACH-2012-ALARM-FATIGUE": "10.2345/0899-8205-46.4.268",
+            "LAW-CARD-1983-KLM-GOMS": "10.1145/358886.358895",
             "LAW-GESTALT-COMMON-REGION": "10.1016/0010-0285(92)90014-S",
             "LAW-BERTIN-1967-VISUAL-VARIABLES": "10.1080/00690805.1987.10438353",
         }
@@ -135,6 +161,86 @@ class TestBibliographyCoverage(unittest.TestCase):
                 self.assertRegex(doi, r"^10\.\d{4,9}/\S+$")
                 self.assertNotIn("。", doi)
                 self.assertNotIn("（", doi)
+
+
+class TestPRBEvidenceAndRuleIntegrity(unittest.TestCase):
+    def test_recited_gate_drift_laws_have_recitation_note(self):
+        auth = json.loads(AUTH_PATH.read_text(encoding="utf-8"))
+        for lid in (
+            "EMP-LAI-TAN-2019-XAI-LIMITS",
+            "EMP-LAI-2021-SCIENCE-HAI",
+            "EMP-GREEN-CHEN-2019-LOOP",
+            "EMP-LAM-2012-EMPIRICAL-EVAL",
+        ):
+            self.assertEqual(auth[lid]["gate_eligibility"], "SHOULD_ONLY", lid)
+            self.assertTrue(auth[lid].get("recitation"), f"{lid} missing recitation note")
+
+    def test_laws_stale_contradictions_cleaned(self):
+        L = laws()
+        self.assertNotIn("Monica Cvach", L["EMP-CVACH-2012-ALARM-FATIGUE"]["authors_year"])
+        self.assertNotIn("AJN 2012", L["EMP-CVACH-2012-ALARM-FATIGUE"]["authors_year"])
+        self.assertNotIn("IEEE Computer 1996", L["LAW-SHNEIDERMAN-1996-MANTRA"]["authors_year"])
+        self.assertNotIn(">18s", L["EMP-NIELSEN-1993-RESPONSE-TIMES"]["design_implication"])
+        self.assertNotIn("五原则", L["EMP-LAI-2021-SCIENCE-HAI"]["design_implication"])
+        self.assertNotIn("唯一经实验支持", L["EMP-GREEN-CHEN-2019-LOOP"]["design_implication"])
+        self.assertTrue(L["LAW-CARD-1983-KLM-GOMS"]["source_url"].startswith("https://"))
+
+    def test_rule_evidence_map_integrity(self):
+        evm = json.loads(EVIDENCE_MAP_PATH.read_text(encoding="utf-8"))
+        self.assertNotIn("audience_scope_unknown_material_clarify", evm)
+        self.assertNotEqual(evm["critical_alert_auto_dismiss_forbidden"]["support_tier"], "DIRECTLY_SUPPORTED")
+        pie = evm["pie_many_categories_and_embellishment_forbidden"]
+        self.assertNotIn("EMP-BATEMAN-2010-EMBELLISHMENT", pie["law_ids"])
+        self.assertNotEqual(pie["support_tier"], "DIRECTLY_SUPPORTED")
+
+    def test_cases_042_and_253_cleaned(self):
+        cases = {
+            json.loads(l)["case_id"]: json.loads(l)
+            for l in CASES_PATH.read_text(encoding="utf-8").splitlines()
+            if l.strip()
+        }
+        self.assertEqual(cases["CASE-042"]["positive_patterns"], [])
+        self.assertEqual(cases["CASE-042"]["conditional_pattern_refs"], ["PAT-HAX-ADAPT-021"])
+        self.assertEqual(cases["CASE-253"]["positive_patterns"], [])
+        self.assertEqual(
+            cases["CASE-253"]["required_capabilities"],
+            ["CAP-UIV-003", "CAP-UIV-004", "CAP-UIV-005"],
+        )
+
+    def test_obligation_rules_tiers_orphans_and_attn_refs(self):
+        rdoc = json.loads(RULES_PATH.read_text(encoding="utf-8"))
+        declared = set(rdoc["support_tiers"].keys())
+        used_caps = set()
+        by_id = {}
+        for r in rdoc["rules"]:
+            self.assertIn(r["support_tier"], declared, r["rule_id"])
+            used_caps.add(r["capability"])
+            used_caps.update(r.get("also", []))
+            by_id[r["rule_id"]] = r
+
+        caps = {
+            json.loads(l)["capability_id"]
+            for l in CAPS_PATH.read_text(encoding="utf-8").splitlines()
+            if l.strip()
+        }
+        self.assertEqual(sorted(caps - used_caps), [], "orphan capabilities found")
+
+        l0 = by_id["OBL-UIV-L0-HARD"]
+        self.assertIn("ATTN-M11-QUANTITATIVE-ENCODING", l0["gate_ids"])
+        self.assertNotIn("ATTN-M02-CATEGORICAL-BUDGET", l0["gate_ids"])
+        self.assertNotIn("ATTN-M07-SALIENCE-BUDGET", l0["gate_ids"])
+        l2 = by_id["OBL-UIV-L2-ATTN-TUNE"]
+        self.assertIn("ATTN-S06-CATEGORICAL-BUDGET", l2["target_ids"])
+        self.assertIn("ATTN-S07-SALIENCE-BUDGET", l2["target_ids"])
+
+        spec = importlib.util.spec_from_file_location("ainie_kb_prb", REPO / "shared/cli/ainie_kb.py")
+        kb = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(kb)
+        tags_cnc, _ = kb.derive_context_tags("多人协同编辑共享记录", {"facts": {"reversibility": "REVERSIBLE"}})
+        self.assertIn("shared_record", tags_cnc)
+        self.assertIn("concurrent_editing", tags_cnc)
+        tags_undo, _ = kb.derive_context_tags("支持撤销操作的可逆操作表单", {"facts": {"reversibility": "REVERSIBLE"}})
+        self.assertIn("reversible_actions", tags_undo)
 
 
 if __name__ == "__main__":

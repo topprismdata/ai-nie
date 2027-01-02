@@ -2215,6 +2215,9 @@ CONTEXT_TAG_LEXICON = {
     "data_quality_dispute": ["更正", "申诉", "纠错"],
     "approval_decision_point": ["审批", "复核", "核准", "批准", "签批", "审定", "负责人确认", "主管确认"],
     "multi_party_approval": ["会签", "签章", "多方确认"],
+    "shared_record": ["共享记录", "多人共享", "共同维护"],
+    "concurrent_editing": ["并发编辑", "多人编辑", "多人同时修改", "协同编辑"],
+    "reversible_actions": ["撤销", "Undo", "可逆操作", "可撤销"],
 }
 
 
