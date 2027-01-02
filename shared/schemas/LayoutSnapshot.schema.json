@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-nie.local/schemas/LayoutSnapshot.schema.json",
+  "title": "LayoutSnapshot",
+  "description": "Domain-neutral snapshot of a single B2B/BI page layout and observable DOM metrics. Splits zero-contract DOM measurements (tier_1a) from anchor-mapped measurements (tier_1b) and optional System-1 saliency outputs (tier_2). Never store unredacted PII, input values, data-* attributes, or raw hostnames/tokens.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "label",
+    "source_kind",
+    "captured_at_utc",
+    "sanitized_url",
+    "share_safe",
+    "viewport",
+    "tier_1a_zero_contract",
+    "tier_1b_anchored_dom",
+    "aois"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "snapshot_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{1,63}$" },
+    "label": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "source_kind": { "enum": ["LIVE_URL", "LOCAL_HTML", "SCREENSHOT_ONLY"] },
+    "captured_at_utc": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$" },
+    "sanitized_url": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "pattern": "^(?!(?:javascript|data|vbscript|file):)(?!.*://[^/?#]*@)(?!.*(?:token|secret|passwd|password|jwt|access_token)=)[^\\s\\x00]+$"
+    },
+    "share_safe": { "type": "boolean" },
+    "redaction_notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "layout_meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "archetype": { "enum": ["STRATIFIED", "GROUPED", "OPEN", "TABLE", "SCHEMATIC", "UNKNOWN"] },
+        "screenspace": { "enum": ["SCREENFIT", "OVERFLOW", "UNKNOWN"] },
+        "shell_mode": { "enum": ["FULL_COLLAPSIBLE", "FULL_FIXED", "EMBEDDED_IN_PORTAL", "STANDALONE_WALL", "UNKNOWN"] },
+        "coordination": {
+          "type": "array",
+          "items": { "enum": ["OVERVIEW_DETAIL", "ZOOMING_ZUI", "FOCUS_CONTEXT", "CUE_BASED", "NONE"] }
+        }
+      }
+    },
+    "viewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["w", "h", "inner_w", "inner_h", "scroll_w", "scroll_h"],
+      "properties": {
+        "w": { "type": "number", "exclusiveMinimum": 0 },
+        "h": { "type": "number", "exclusiveMinimum": 0 },
+        "inner_w": { "type": "number", "exclusiveMinimum": 0 },
+        "inner_h": { "type": "number", "exclusiveMinimum": 0 },
+        "scroll_w": { "type": "number", "minimum": 0 },
+        "scroll_h": { "type": "number", "minimum": 0 },
+        "device_pixel_ratio": { "type": "number", "exclusiveMinimum": 0 },
+        "scrollbar_px": { "type": "number", "minimum": 0 }
+      }
+    },
+    "inaccessible_frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["frame_label", "status"],
+        "properties": {
+          "frame_label": { "type": "string", "minLength": 1 },
+          "status": { "const": "CROSS_ORIGIN_UNREACHABLE" }
+        }
+      }
+    },
+    "geometry_budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["expected_inner_w", "segments"],
+      "properties": {
+        "expected_inner_w": { "type": "number", "exclusiveMinimum": 0 },
+        "tolerance_px": { "type": "number", "minimum": 0, "maximum": 10 },
+        "segments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "px"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "px": { "type": "number", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "tier_1a_zero_contract": {
+      "description": "Zero-contract objective DOM measurements. Must be null when source_kind is SCREENSHOT_ONLY.",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": [
+        "overflow_x",
+        "sticky_bar_height_px",
+        "sticky_overlap_count",
+        "contrast_violations",
+        "focus_visible_gaps",
+        "false_empty_count",
+        "iframe_depth",
+        "canvas_count"
+      ],
+      "properties": {
+        "overflow_x": { "type": "boolean" },
+        "sticky_bar_height_px": { "type": "number", "minimum": 0 },
+        "sticky_overlap_count": { "type": "integer", "minimum": 0 },
+        "contrast_violations": { "type": "integer", "minimum": 0 },
+        "focus_visible_gaps": { "type": "integer", "minimum": 0 },
+        "false_empty_count": { "type": "integer", "minimum": 0 },
+        "iframe_depth": { "type": "integer", "minimum": 0 },
+        "canvas_count": { "type": "integer", "minimum": 0 },
+        "svg_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "tier_1b_anchored_dom": {
+      "description": "Anchor-mapped DOM measurements requiring explicit aoi_map / data-ainie-aoi selectors. Null metrics mean NOT_APPLICABLE, never 0.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["anchor_source", "metrics"],
+      "properties": {
+        "anchor_source": { "enum": ["AOI_MAP_JSON", "DATA_ATTR", "NONE"] },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "primary_kpi_y_px": { "type": ["number", "null"], "minimum": 0 },
+            "scroll_to_primary_px": { "type": ["number", "null"], "minimum": 0 },
+            "cross_view_distance_px": { "type": ["number", "null"], "minimum": 0 },
+            "distractor_nav_count": { "type": ["integer", "null"], "minimum": 0 },
+            "primary_views_in_fold": { "type": ["integer", "null"], "minimum": 0 }
+          }
+        }
+      }
+    },
+    "aois": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["aoi_id", "role", "bbox", "in_fold"],
+        "properties": {
+          "aoi_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{1,63}$" },
+          "role": {
+            "enum": [
+              "PRIMARY_KPI",
+              "FILTER_BAR",
+              "PRIMARY_VISUAL",
+              "COMPANION_VIEW",
+              "DETAIL_PANE",
+              "NAV_CHROME",
+              "NOISE_CHROME",
+              "OTHER"
+            ]
+          },
+          "label": { "type": "string", "maxLength": 120 },
+          "bbox": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["x", "y", "w", "h"],
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "w": { "type": "number", "minimum": 0 },
+              "h": { "type": "number", "minimum": 0 }
+            }
+          },
+          "in_fold": { "type": "boolean" },
+          "scroll_y_to_view": { "type": "number", "minimum": 0 },
+          "redact": { "type": "boolean" },
+          "redacted_summary": { "type": "string", "maxLength": 120 }
+        }
+      }
+    },
+    "screenshot_ref": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "pattern": "^(?!/)(?![A-Za-z][A-Za-z0-9+.-]*:)(?!.*\\\\)(?!.*\\x00)(?!.*[?#])(?!.*(?:^|/)\\.\\.(?:/|$))[^\\s].*$",
+      "description": "Relative POSIX file path to local screenshot file (never data URI, absolute path, traversal, or query/fragment)."
+    },
+    "saliency_ref": {
+      "description": "Optional System-1 predictive saliency artifact (TIER_2_MODEL_SALIENCY). Never real eye tracking.",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["tier", "model_id", "dataset_domain", "artifact_path"],
+      "properties": {
+        "tier": { "const": "TIER_2_MODEL_SALIENCY" },
+        "model_id": { "type": "string", "minLength": 1 },
+        "dataset_domain": { "type": "string", "minLength": 1 },
+        "benchmark_auc": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "artifact_path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?![A-Za-z][A-Za-z0-9+.-]*:)(?!.*\\\\)(?!.*\\x00)(?!.*[?#])(?!.*(?:^|/)\\.\\.(?:/|$))[^\\s].*$"
+        }
+      }
+    }
+  }
+}
