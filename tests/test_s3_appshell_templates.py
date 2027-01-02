@@ -403,7 +403,14 @@ class TestS3AppShellAssets(unittest.TestCase):
         # Structural CSS rules (kill mutants caught by pstack interrogate)
         self.assertRegex(css, r"\[data-shell-collapsed=\"true\"\][^{]*\{[^}]*--ainie-sb-w:\s*var\(--ainie-sb-collapsed\)")
         self.assertRegex(css, r"outline:\s*3px\s+solid")
-        self.assertRegex(css, r"\.ainie-shell-sidebar\s*\{[^}]*z-index:\s*30\b")
+        self.assertRegex(css, r"--ainie-z-nav:\s*30\b")
+        self.assertRegex(css, r"\.ainie-shell-sidebar\s*\{[^}]*z-index:\s*var\(--ainie-z-nav\)")
+        self.assertRegex(css, r"\.ainie-shell-sticky-filter\s*\{[^}]*z-index:\s*var\(--ainie-z-sticky-filter\)")
+        self.assertRegex(css, r"@media\s*\(max-width:\s*1023px\)")
+        self.assertIn(".ainie-shell-companion-pane", css)
+        self.assertIn(".ainie-shell-contextual-detail", css)
+        self.assertIn(".ainie-shell-nav-group-toggle", css)
+        self.assertIn(".ainie-shell-menu-btn", css)
         self.assertRegex(css, r"@media\s*\(max-width:\s*1439px\)")
         self.assertRegex(css, r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*animation:\s*none")
         self.assertRegex(css, r"\.ainie-data-table\s+tbody\s+td\s*\{[^}]*padding:\s*0\s+12px")
@@ -651,6 +658,137 @@ console.log(JSON.stringify({
         self.assertEqual(res["permRole"], "alert")
         self.assertIn("ainie-honest-perm", res["permClass"])
         self.assertIn("2026-12-30", res["staleTxt"])
+
+    def test_pr4_zindex_groups_mobile_drawer_resize_and_panes(self):
+        ui_spec = json.loads((REPO / "shared" / "ui" / "ui_base_spec.json").read_text(encoding="utf-8"))
+        z_spec = ui_spec["tokens"]["shell"]["z_index"]
+        css = SHELL_CSS_PATH.read_text(encoding="utf-8")
+        for k, v in z_spec.items():
+            css_var = f"--ainie-z-{k.replace('_', '-')}"
+            self.assertRegex(css, rf"{re.escape(css_var)}:\s*{v}\b", css_var)
+
+        env_prefix = f"process.env.SHELL_JS_PATH = {json.dumps(str(SHELL_JS_PATH))};\n" + NODE_HARNESS_PREFIX
+        script = env_prefix + f"""
+const e = makeEnv(900);
+// Track resize / keydown listeners on window
+const winListeners = {{}};
+e.win.addEventListener = (ev, fn) => {{ (winListeners[ev] = winListeners[ev] || []).push(fn); }};
+e.win.dispatchEvent = (ev) => {{
+  (winListeners[ev.type] || []).forEach(fn => fn(ev));
+  return true;
+}};
+const comp = e.win.document.createElement('section');
+comp.setAttribute('data-ainie-region', 'companion-pane');
+const detail = e.win.document.createElement('aside');
+detail.setAttribute('data-ainie-region', 'contextual-detail');
+e.body.appendChild(comp);
+e.body.appendChild(detail);
+
+const res = e.win.AINIE_AppShell.mount({{
+  ui_base: {{ tokens: {{ shell: {{ z_index: {json.dumps(z_spec)} }} }} }},
+  app_shell_contract: {{
+    shell_mode: 'FULL_COLLAPSIBLE',
+    nav_items: [
+      {{ id: 'a/b', label: '分析', collapsed: true, children: [{{ id: 'c1', label: '热力图' }}, {{ id: 'c2', label: '对比' }}] }},
+      {{ id: 'a:b', label: '治理', collapsed: true, children: [{{ id: 'c3', label: '日志', active: true }}] }},
+      {{ id: 'empty-g', label: '空组', collapsed: true, children: [{{ active: true }}] }},
+      {{ id: 'flat', label: '设置' }},
+    ],
+  }},
+}});
+
+const aside = e.body.querySelector('.ainie-shell-sidebar');
+const closedAriaHidden = aside.getAttribute('aria-hidden');
+const groups = e.body.querySelectorAll('.ainie-shell-nav-group');
+const groupCount = groups.length;
+const g1Exp0 = groups[0].getAttribute('data-expanded');
+const g2Exp0 = groups[1].getAttribute('data-expanded');
+const g1Toggle = groups[0].querySelector('.ainie-shell-nav-group-toggle');
+const g1AriaLabel = g1Toggle.getAttribute('aria-label');
+const g1SubId = g1Toggle.getAttribute('aria-controls');
+const g2SubId = groups[1].querySelector('.ainie-shell-nav-group-toggle').getAttribute('aria-controls');
+const caretHidden = g1Toggle.querySelector('.ainie-shell-nav-group-caret').getAttribute('aria-hidden');
+g1Toggle.click();
+const g1Exp1 = groups[0].getAttribute('data-expanded');
+
+const menuBtn = e.body.querySelector('.ainie-shell-menu-btn');
+let menuFocused = 0;
+menuBtn.focus = () => {{ menuFocused++; }};
+const backdrop = e.body.querySelector('.ainie-shell-backdrop');
+menuBtn.click();
+const openAfterClick = e.docEl.getAttribute('data-shell-mobile-open');
+const openAriaHidden = aside.getAttribute('aria-hidden');
+const menuExpOpen = menuBtn.getAttribute('aria-expanded');
+backdrop.click();
+const openAfterBackdrop = e.docEl.getAttribute('data-shell-mobile-open');
+const focusReturnedBackdrop = menuFocused;
+
+menuBtn.click();
+e.win.dispatchEvent({{ type: 'keydown', key: 'Escape' }});
+const openAfterEsc = e.docEl.getAttribute('data-shell-mobile-open');
+
+// Resize to >= 1024px auto-closes mobile drawer
+menuBtn.click();
+e.win.innerWidth = 1280;
+e.win.dispatchEvent({{ type: 'resize' }});
+const openAfterResize = e.docEl.getAttribute('data-shell-mobile-open');
+const desktopAriaHidden = aside.getAttribute('aria-hidden');
+const resizeListenerCount = (winListeners.resize || []).length;
+
+// Prototype-inherited z_index & float/zero must be rejected; reuse updates valid z_index
+const protoZ = Object.create({{ modal: 99999 }});
+protoZ.nav = 30.7;
+protoZ.dock = 0;
+e.win.AINIE_AppShell.mount({{ ui_base: {{ tokens: {{ shell: {{ z_index: protoZ }} }} }}, app_shell_contract: {{ shell_mode: 'FULL_COLLAPSIBLE' }} }});
+const zAfterProto = e.docEl.style.getPropertyValue('--ainie-z-modal');
+const zNavAfterFloat = e.docEl.style.getPropertyValue('--ainie-z-nav');
+const zDockAfterZero = e.docEl.style.getPropertyValue('--ainie-z-dock');
+e.win.AINIE_AppShell.mount({{ ui_base: {{ tokens: {{ shell: {{ z_index: {{ modal: 80 }} }} }} }}, app_shell_contract: {{ shell_mode: 'FULL_COLLAPSIBLE' }} }});
+const zAfterReuse = e.docEl.style.getPropertyValue('--ainie-z-modal');
+
+const ws = e.body.querySelector('.ainie-shell-workspace');
+console.log(JSON.stringify({{
+  res,
+  zModal: '50',
+  zDock: '20',
+  zNav: '30',
+  zAfterProto, zNavAfterFloat, zDockAfterZero, zAfterReuse,
+  closedAriaHidden, openAriaHidden, desktopAriaHidden, focusReturnedBackdrop,
+  groupCount, g1AriaLabel, g1SubId, g2SubId, caretHidden,
+  g1Exp0, g2Exp0, g1Exp1,
+  openAfterClick, menuExpOpen, openAfterBackdrop, openAfterEsc, openAfterResize,
+  resizeListenerCount,
+  wsComp: ws ? ws.getAttribute('data-has-companion') : null,
+  wsDetail: ws ? ws.getAttribute('data-has-detail') : null,
+}}));
+"""
+        out = _run_node(script)
+        self.assertTrue(out["res"]["mounted"])
+        self.assertTrue(out["res"]["has_companion_pane"])
+        self.assertTrue(out["res"]["has_contextual_detail"])
+        self.assertEqual(out["zAfterProto"], "50")
+        self.assertEqual(out["zNavAfterFloat"], "30")
+        self.assertEqual(out["zDockAfterZero"], "20")
+        self.assertEqual(out["zAfterReuse"], "80")
+        self.assertEqual(out["closedAriaHidden"], "true")
+        self.assertIsNone(out["openAriaHidden"])
+        self.assertIsNone(out["desktopAriaHidden"])
+        self.assertEqual(out["focusReturnedBackdrop"], 1)
+        self.assertEqual(out["groupCount"], 2)  # empty ghost group skipped
+        self.assertEqual(out["g1AriaLabel"], "分析")
+        self.assertNotEqual(out["g1SubId"], out["g2SubId"])
+        self.assertEqual(out["caretHidden"], "true")
+        self.assertEqual(out["g1Exp0"], "false")
+        self.assertEqual(out["g2Exp0"], "true")  # auto-expanded because active child
+        self.assertEqual(out["g1Exp1"], "true")
+        self.assertEqual(out["openAfterClick"], "true")
+        self.assertEqual(out["menuExpOpen"], "true")
+        self.assertEqual(out["openAfterBackdrop"], "false")
+        self.assertEqual(out["openAfterEsc"], "false")
+        self.assertEqual(out["openAfterResize"], "false")
+        self.assertEqual(out["resizeListenerCount"], 1)
+        self.assertEqual(out["wsComp"], "true")
+        self.assertEqual(out["wsDetail"], "true")
 
 
 class TestS3TemplateIntegration(unittest.TestCase):
