@@ -200,12 +200,16 @@ def export_html(out_path: pathlib.Path) -> None:
 <div id="left"><div class="legend" id="legend"></div><svg id="g"></svg></div>
 <div id="panel"><h1>AI-NIE 热力图本体与知识图谱</h1><div class="kv" id="info">点击任意节点查看定义、关系、验证 DOI 与劲牌实测映射。</div></div>
 <script>
-const KG = {json.dumps(kg, ensure_ascii=False)};
-const COLORS = {json.dumps(colors)};
+const KG = {json.dumps(kg, ensure_ascii=False).replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")};
+const COLORS = {json.dumps(colors).replace("<", "\\u003c")};
 const legend = document.getElementById("legend");
 Object.entries(COLORS).forEach(([t,c]) => {{
   const s = document.createElement("span");
-  s.innerHTML = `<i class="dot" style="background:${{c}}"></i>${{t}}`;
+  const dot = document.createElement("i");
+  dot.className = "dot";
+  dot.style.background = c;
+  s.appendChild(dot);
+  s.appendChild(document.createTextNode(t));
   legend.appendChild(s);
 }});
 const svg = document.getElementById("g");
@@ -270,9 +274,60 @@ nodes.forEach(n => {{
   g.onclick = () => {{
     document.querySelectorAll(".node.sel").forEach(x => x.classList.remove("sel"));
     g.classList.add("sel");
-    const rels = KG.edges.filter(e => e.src === n.id || e.dst === n.id).map(e => `<li><code>${{e.src}}</code> —<b>${{e.pred}}</b>→ <code>${{e.dst}}</code></li>`).join("");
-    const doi = n.doi ? `<div>DOI: <a href="https://doi.org/${{n.doi}}" target="_blank">${{n.doi}}</a></div>` : "";
-    document.getElementById("info").innerHTML = `<div class="badge" style="background:${{COLORS[n.type]}}">${{n.type}}</div><h2>${{n.label}}</h2><div><code>${{n.id}}</code></div><p>${{n.summary||""}}</p>${{doi}}${{n.evidence_class?`<div>证据等级: <b>${{n.evidence_class}}</b></div>`:""}}<h4>关联关系</h4><ul>${{rels}}</ul>`;
+    const info = document.getElementById("info");
+    info.textContent = "";
+    const badge = document.createElement("div");
+    badge.className = "badge";
+    badge.style.background = COLORS[n.type] || "#334155";
+    badge.textContent = n.type || "";
+    info.appendChild(badge);
+    const h2 = document.createElement("h2");
+    h2.textContent = n.label || "";
+    info.appendChild(h2);
+    const idDiv = document.createElement("div");
+    const idCode = document.createElement("code");
+    idCode.textContent = n.id || "";
+    idDiv.appendChild(idCode);
+    info.appendChild(idDiv);
+    const p = document.createElement("p");
+    p.textContent = n.summary || "";
+    info.appendChild(p);
+    if (n.doi && /^10\\.\\d{{4,9}}\\/[^\\s<>"']+$/.test(String(n.doi))) {{
+      const dd = document.createElement("div");
+      dd.appendChild(document.createTextNode("DOI: "));
+      const a = document.createElement("a");
+      a.href = "https://doi.org/" + encodeURIComponent(String(n.doi));
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = String(n.doi);
+      dd.appendChild(a);
+      info.appendChild(dd);
+    }}
+    if (n.evidence_class) {{
+      const ev = document.createElement("div");
+      ev.appendChild(document.createTextNode("证据等级: "));
+      const b = document.createElement("b");
+      b.textContent = String(n.evidence_class);
+      ev.appendChild(b);
+      info.appendChild(ev);
+    }}
+    const h4 = document.createElement("h4");
+    h4.textContent = "关联关系";
+    info.appendChild(h4);
+    const ul = document.createElement("ul");
+    KG.edges.filter(e => e.src === n.id || e.dst === n.id).forEach(e => {{
+      const li = document.createElement("li");
+      const c1 = document.createElement("code"); c1.textContent = e.src || "";
+      const bp = document.createElement("b"); bp.textContent = e.pred || "";
+      const c2 = document.createElement("code"); c2.textContent = e.dst || "";
+      li.appendChild(c1);
+      li.appendChild(document.createTextNode(" —"));
+      li.appendChild(bp);
+      li.appendChild(document.createTextNode("→ "));
+      li.appendChild(c2);
+      ul.appendChild(li);
+    }});
+    info.appendChild(ul);
   }};
   svg.appendChild(g);
 }});

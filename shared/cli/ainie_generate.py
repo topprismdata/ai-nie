@@ -565,6 +565,19 @@ def build_form_payload(slug: str, query: str, facts_doc: dict, spec: dict) -> di
     return {"spec_config": spec_config, "obligations": obligations, "task_meta": task_meta}
 
 
+_SAFE_SLUG_RE = re.compile(r"^[a-zA-Z0-9_-]{1,64}$")
+
+
+def _safe_out_dir(slug: str) -> pathlib.Path:
+    if not isinstance(slug, str) or not _SAFE_SLUG_RE.match(slug):
+        raise ValueError(f"invalid slug {slug!r}: must match ^[a-zA-Z0-9_-]{{1,64}}$")
+    out_root_res = OUT_ROOT.resolve()
+    out_dir = (out_root_res / slug).resolve()
+    if not out_dir.is_relative_to(out_root_res) or out_dir == out_root_res:
+        raise ValueError(f"slug escapes OUT_ROOT: {slug!r}")
+    return out_dir
+
+
 def _safe_inline_json(obj) -> str:
     """Serialize JSON safely for embedding inside an HTML <script> block."""
     raw = json.dumps(obj, ensure_ascii=False)
@@ -604,7 +617,7 @@ def render_proto(slug: str, payload: dict, archetype: str = "ops") -> pathlib.Pa
             raise ValueError(f"placeholder {ph} expected once in template {template.name}, found {cnt}")
     pattern = re.compile("|".join(re.escape(k) for k in replacements))
     html = pattern.sub(lambda m: replacements[m.group(0)], html)
-    out_dir = OUT_ROOT / slug
+    out_dir = _safe_out_dir(slug)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "prototype.html").write_text(html)
     (out_dir / "SPEC_CONFIG.json").write_text(json.dumps(payload["spec_config"], ensure_ascii=False, indent=2) + "\n")
@@ -622,7 +635,7 @@ def main():
     result = compile_spec(args.query, facts_doc, args.slug, getattr(args, "archetype", None))
     if "error" in result:
         print(json.dumps(result, ensure_ascii=False, indent=2)); sys.exit(1)
-    out_dir = OUT_ROOT / args.slug; out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir = _safe_out_dir(args.slug); out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "InteractionSpec.generated.json").write_text(json.dumps(result["spec"], ensure_ascii=False, indent=2) + "\n")
     (out_dir / "GenerationReport.json").write_text(json.dumps({k: v for k, v in result.items() if k != "spec"}, ensure_ascii=False, indent=2) + "\n")
     ag = result["spec"].get("attention_gate", {})

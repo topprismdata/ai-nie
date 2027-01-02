@@ -33,7 +33,7 @@ LAYER_RANK = {
     "L1_INDUSTRY_FMCG": 1,
     "L2_SUBINDUSTRY_BAIJIU": 2,
 }
-DOI_RE = re.compile(r"^10\.\d{4,9}/\S+$")
+DOI_RE = re.compile(r"^10\.\d{4,9}/[^\s<>\"']+$")
 SESSION_CAUGHT_BAD_DOIS = {
     "10.1287/mksc.1080.0436",
     "10.1287/mksc.19.3.274.11797",
@@ -487,11 +487,49 @@ document.querySelectorAll('.node').forEach(g => g.addEventListener('click', () =
     if (e.dataset.from === id) out.push(e.dataset.pred + ' → ' + e.dataset.to);
     if (e.dataset.to === id) inc.push(e.dataset.from + ' → ' + e.dataset.pred);
   }});
-  const doi = n.doi ? `<p>DOI：<a href="https://doi.org/${{encodeURIComponent(n.doi)}}" target="_blank" rel="noopener">${{n.doi}}</a></p>` : '';
-  const tags = [n.layer, n.type, n.evidence_class, n.necessity, n.support_tier].filter(Boolean).map(t => `<span class="tag">${{t}}</span>`).join('');
-  insp.innerHTML = `<h3 style="margin:0 0 6px">${{n.id}}</h3><div>${{tags}}</div><p>${{n.label}}</p>${{doi}}`
-    + `<b>出边 (${{out.length}})</b><ul>${{out.map(x=>`<li><code>${{x}}</code></li>`).join('')}}</ul>`
-    + `<b>入边 (${{inc.length}})</b><ul>${{inc.map(x=>`<li><code>${{x}}</code></li>`).join('')}}</ul>`;
+  insp.textContent = '';
+  const h3 = document.createElement('h3');
+  h3.style.margin = '0 0 6px';
+  h3.textContent = n.id || '';
+  insp.appendChild(h3);
+  const tagBox = document.createElement('div');
+  [n.layer, n.type, n.evidence_class, n.necessity, n.support_tier].filter(Boolean).forEach(t => {{
+    const sp = document.createElement('span');
+    sp.className = 'tag';
+    sp.textContent = String(t);
+    tagBox.appendChild(sp);
+  }});
+  insp.appendChild(tagBox);
+  const lp = document.createElement('p');
+  lp.textContent = n.label || '';
+  insp.appendChild(lp);
+  if (n.doi && /^10\\.\\d{{4,9}}\\/[^\\s<>"']+$/.test(String(n.doi))) {{
+    const dp = document.createElement('p');
+    dp.appendChild(document.createTextNode('DOI：'));
+    const a = document.createElement('a');
+    a.href = 'https://doi.org/' + encodeURIComponent(String(n.doi));
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = String(n.doi);
+    dp.appendChild(a);
+    insp.appendChild(dp);
+  }}
+  const mkList = (title, items) => {{
+    const b = document.createElement('b');
+    b.textContent = title + ' (' + items.length + ')';
+    insp.appendChild(b);
+    const ul = document.createElement('ul');
+    items.forEach(x => {{
+      const li = document.createElement('li');
+      const code = document.createElement('code');
+      code.textContent = x;
+      li.appendChild(code);
+      ul.appendChild(li);
+    }});
+    insp.appendChild(ul);
+  }};
+  mkList('出边', out);
+  mkList('入边', inc);
 }}));
 </script></body></html>"""
     out_path.write_text(doc, encoding="utf-8")

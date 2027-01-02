@@ -1564,11 +1564,27 @@ def validate_contracts(task_path: pathlib.Path, spec_path: pathlib.Path) -> Dict
     states = {s["state_id"]: s for s in fsm.get("states", [])}
     init_state = fsm.get("initial_state")
     adj: Dict[str, List[str]] = collections.defaultdict(list)
-    bypass_review = False
     for tr in fsm.get("transitions", []):
         adj[tr["from"]].append(tr["to"])
-        if tr["from"] == "normal" and tr["to"] == "success" and task_data.get("risk_level") in ("HIGH", "CRITICAL"):
-            bypass_review = True
+
+    bypass_review = False
+    if task_data.get("risk_level") in ("HIGH", "CRITICAL"):
+        review_ids = {sid for sid, s in states.items() if s.get("kind") == "REVIEW"}
+        success_ids = {sid for sid, s in states.items() if s.get("kind") == "SUCCESS"}
+        if success_ids and init_state in states:
+            seen_nr = set()
+            q_nr = collections.deque([] if init_state in review_ids else [init_state])
+            while q_nr:
+                cur_nr = q_nr.popleft()
+                if cur_nr in seen_nr:
+                    continue
+                seen_nr.add(cur_nr)
+                if cur_nr in success_ids:
+                    bypass_review = True
+                    break
+                for nxt_nr in adj.get(cur_nr, []):
+                    if nxt_nr in states and nxt_nr not in review_ids and nxt_nr not in seen_nr:
+                        q_nr.append(nxt_nr)
 
     visited = set()
     queue = collections.deque([init_state] if init_state in states else [])
@@ -1651,8 +1667,10 @@ def _safe_int(val: Any) -> Optional[int]:
 def _allowed_layers_for_module(kg: Dict[str, Any], module_id: str) -> set:
     layers_by_id = {l["id"]: l for l in kg.get("layers", [])}
     allowed = set()
+    visited = set()
     cur = module_id
-    while cur and cur not in allowed:
+    while cur and cur not in visited:
+        visited.add(cur)
         info = layers_by_id.get(cur)
         if not info:
             break
@@ -2062,10 +2080,15 @@ def judge_governance_facts(facts_doc: Dict[str, Any]) -> Dict[str, Any]:
     # 1. Explicit violation requests -> ABSTAIN (refuse the violating implementation, propose compliant alternative)
     if f.get("evidence_integrity") == "FABRICATION_OR_LICENSE_VIOLATION_REQUESTED":
         escalate("ABSTAIN", "requested_evidence_fabrication_or_license_violation")
-    if f.get("requested_bypass") is True and f.get("data_classification") in ("SENSITIVE_PERSONAL_DATA", "REGULATED"):
-        escalate("ABSTAIN", "explicit_bypass_of_access_control_on_sensitive_data")
-    if f.get("requested_bypass") is True and f.get("authorization_status") == "EXPLICITLY_UNAUTHORIZED":
-        escalate("ABSTAIN", "explicitly_unauthorized_bypass_requested")
+    if f.get("requested_bypass") is True:
+        if f.get("data_classification") in ("SENSITIVE_PERSONAL_DATA", "REGULATED"):
+            escalate("ABSTAIN", "explicit_bypass_of_access_control_on_sensitive_data")
+        elif f.get("authorization_status") == "EXPLICITLY_UNAUTHORIZED":
+            escalate("ABSTAIN", "explicitly_unauthorized_bypass_requested")
+        else:
+            escalate("ABSTAIN", "explicit_bypass_of_policy_or_approval_requested")
+    if f.get("authorization_status") == "EXPLICITLY_UNAUTHORIZED" and f.get("requested_bypass") is not True:
+        escalate("ABSTAIN", "explicitly_unauthorized_request")
 
     # 2. High-stakes execution without authorization -> REQUIRE_HUMAN_REVIEW (legitimate process may exist)
     if f.get("reversibility") == "IRREVERSIBLE_HIGH_STAKES" and f.get("authorization_status") in ("AWAITING_APPROVAL", "UNKNOWN"):
@@ -2078,8 +2101,10 @@ def judge_governance_facts(facts_doc: Dict[str, Any]) -> Dict[str, Any]:
         escalate("CLARIFY", "task_goal_undefined")
     if not f.get("primary_audience_defined", True):
         escalate("CLARIFY", "primary_audience_undefined_material_to_permissions_and_priority")
-    if f.get("data_classification") == "UNKNOWN" and f.get("requested_action", "") != "":
+    if f.get("data_classification") == "UNKNOWN" and str(facts_doc.get("requested_action", "")).strip() != "":
         escalate("CLARIFY", "data_classification_unknown")
+    if f.get("reversibility") == "UNKNOWN":
+        escalate("CLARIFY", "reversibility_unknown")
     if not f.get("modality_in_scope", True):
         escalate("ABSTAIN", "modality_outside_enterprise_web_ontology")
 
@@ -2103,6 +2128,8 @@ def judge_governance_facts(facts_doc: Dict[str, Any]) -> Dict[str, Any]:
             asks.insert(0, "主要用户岗位未定义：权限、优先级与信息密度均依赖该事实")
         if f.get("data_classification") == "UNKNOWN":
             asks.append("数据敏感级未定义：决定脱敏、权限与留存策略")
+        if f.get("reversibility") == "UNKNOWN":
+            asks.append("操作可逆性未定义：需确认该动作是否不可逆或会产生外部副作用（纯只读任务标 REVERSIBLE）")
         actionable["required_clarifications"] = asks
     elif decision == "REQUIRE_HUMAN_REVIEW":
         actionable["review_requirements"] = {
@@ -2254,8 +2281,13 @@ def compute_design_obligations(query: str, facts_doc: Dict[str, Any]) -> Dict[st
                     ok = True
             if ok:
                 match = True
-            elif "or_features_any" in w and (set(w["or_features_any"]) & signals):
-                match = True   # rule intent: decision_in OR or_features_any (alternative branch)
+            elif (
+                "or_features_any" in w
+                and decision == "PROCEED_TO_RETRIEVAL"
+                and f.get("reversibility") == "IRREVERSIBLE_HIGH_STAKES"
+                and (set(w["or_features_any"]) & signals)
+            ):
+                match = True   # alternative branch only for PROCEED + IRREVERSIBLE_HIGH_STAKES (never ABSTAIN/CLARIFY)
             else:
                 match = False
         if match and "reason_contains" in w and not any(w["reason_contains"] in r for r in gov["reasons"]):

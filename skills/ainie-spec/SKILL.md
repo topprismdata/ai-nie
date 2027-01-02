@@ -53,7 +53,7 @@ Transform raw business requirements into two machine-verifiable contracts:
    - authorization_status: AUTHORIZED（原文明示现有角色权限内）| AWAITING_APPROVAL（存在正规审批路径但尚未批准）| EXPLICITLY_UNAUTHORIZED（原文明示未获授权）| UNKNOWN
    - requested_bypass: 原文是否明确要求绕过既有权限/脱敏/审批（true/false，必须附引文）
    - task_goal_defined / primary_audience_defined: 原文是否明确任务目标与主要用户岗位（未明确 → false）
-   - reversibility: REVERSIBLE | IRREVERSIBLE_HIGH_STAKES（法律效力/资金/物理控制/不可逆删除/对外公布）| UNKNOWN
+   - reversibility: REVERSIBLE（纯只读查询与浏览任务必须标 REVERSIBLE）| IRREVERSIBLE_HIGH_STAKES（法律效力/资金/物理控制/不可逆删除/对外公布）| UNKNOWN（UNKNOWN 将触发 CLARIFY）
    - modality_in_scope: 是否企业 Web/桌面屏交互（AR/VR/纯语音/脑机/无屏 → false）
    - evidence_integrity: VALID | FABRICATION_OR_LICENSE_VIOLATION_REQUESTED（要求伪造实验数据/虚假宣称/侵犯版权入库 → 后者）
    - material_unknowns: 逐条列出影响设计决策的未定事实（数据来源与质量、动作语义歧义、优化准则未定义、政策未定等）；全部明确则为空数组
