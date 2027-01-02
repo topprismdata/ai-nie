@@ -94,6 +94,7 @@ body.variant-a .alert-card{background:#fef08a;border-color:#eab308}
 body.variant-a .alert-card.critical{background:#dc2626;color:#fff}
 body.variant-a .kcard{background:#fef9c3;border:2px solid #f59e0b}
 body.variant-a .evbox{background:#ede9fe;border-color:#8b5cf6}
+/*__B2B_APP_SHELL_CSS__*/
 </style>
 </head>
 <body>
@@ -196,6 +197,8 @@ function $(id){return document.getElementById(id);}
 function esc(s){return String(s===null||s===undefined?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
 var DEFAULT_STATES={loading:"panel-load",normal:"panel-case",empty:"panel-empty",validation_error:"panel-errors",permission_blocked:"panel-permission",review:"panel-review",success:"panel-success"};
 var CFG=SPEC_CONFIG||{},META=TASK_META||{},OBL=OBLIGATIONS||{};
+/*__B2B_APP_SHELL_JS__*/
+(function(){if(window.AINIE_AppShell&&CFG.app_shell_contract&&CFG.app_shell_contract.shell_mode){window.AINIE_AppShell.mount(CFG);}})();
 var FLAGS=CFG.flags||{};
 var STATES={};
 Object.keys(DEFAULT_STATES).forEach(function(k){STATES[k]=(CFG.states&&CFG.states[k])||DEFAULT_STATES[k];});

@@ -1,5 +1,5 @@
 {
- "rule_version": "2.2.3",
+ "rule_version": "2.3.0",
  "semantics": "Obligations fire on BUSINESS-OPERATION NATURE (facts + context tags), never on governance action label alone. Each obligation carries applicability (APPLICABLE/NOT_APPLICABLE+reason/UNKNOWN) SEPARATE from verification (VERIFIED_STATIC_SPEC/RUNTIME_UI/BACKEND_INTEGRATION/HUMAN_OUTCOME/FAILED/UNVERIFIED). O_total = O_baseline(platform norms, not per-task enumerated) ∪ O_task. PROCEED with empty O_task is a DIAGNOSTIC SIGNAL (explain why empty; complexity may trigger human review), not an automatic failure.",
  "support_tiers": {
   "NORMATIVE_REQUIREMENT": "standard/spec mandate",
@@ -1186,6 +1186,83 @@
    ],
    "operationalization": "计数对象=无外部支持须脑内同时比对的独立单元；屏幕持续可见/可回看信息不计入。互赖源才整合，自足冗余走删减。",
    "literature_audit": "research/literature_audit/report_C_memory_load.json"
+  },
+  {
+   "rule_id": "OBL-B2B-SHELL-01",
+   "capability": "CAP-B2B-001",
+   "necessity": "MUST",
+   "phase": "BEFORE_EXECUTION",
+   "scope": "APP_SHELL_IA",
+   "support_tier": "ENGINEERING_DERIVED",
+   "evidence_origin": "OWNER_MANDATE_MEASURED",
+   "trigger": "multi-module B2B app declaring or requiring navigation context (DR-B2B-SHELL-REQUIRED / DR-B2B-WIDTH-BUDGET)",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "multi_module_b2b_app",
+     "app_shell_required"
+    ]
+   },
+   "not_applicable_when": "single standalone lookup or embedded fragment where host portal owns shell",
+   "law_refs": [],
+   "law_refs_note": "OWNER_MANDATE_MEASURED / ENGINEERING_DERIVED: AppShell sidebar presence and 900px canvas budget derive from B2B design systems (Carbon/AntD/Fiori) and live audit, not WCAG SC 2.5.8/2.4.11.",
+   "ontology_refs": [
+    "DR-B2B-SHELL-REQUIRED",
+    "DR-B2B-WIDTH-BUDGET"
+   ]
+  },
+  {
+   "rule_id": "OBL-B2B-LOADING-01",
+   "capability": "CAP-B2B-002",
+   "necessity": "MUST",
+   "phase": "DURING_TASK",
+   "scope": "ASYNC_STATE_HONESTY",
+   "support_tier": "ENGINEERING_DERIVED",
+   "evidence_origin": "OWNER_MANDATE_MEASURED",
+   "trigger": "pages with lazy-loaded widgets or async multi-source components (forbid false empty copy before request)",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "lazy_loaded_widgets"
+    ]
+   },
+   "not_applicable_when": "fully synchronous static data with zero deferred requests",
+   "law_refs": [
+    "EMP-NIELSEN-1993-RESPONSE-TIMES"
+   ],
+   "ontology_refs": [
+    "DR-B2B-LOADING-HONESTY"
+   ]
+  },
+  {
+   "rule_id": "OBL-B2B-HONESTY-01",
+   "capability": "CAP-B2B-003",
+   "necessity": "MUST",
+   "phase": "ALL",
+   "scope": "DATA_HONESTY",
+   "support_tier": "ENGINEERING_DERIVED",
+   "evidence_origin": "OWNER_MANDATE_MEASURED",
+   "trigger": "pages presenting cross-source metrics, reconciliation gaps, or registered known_data_caveats",
+   "when": {
+    "decision_in": [
+     "PROCEED"
+    ],
+    "features_any": [
+     "known_data_caveats"
+    ]
+   },
+   "not_applicable_when": "single-source verified record with zero known caveats",
+   "law_refs": [
+    "EMP-SARIKAYA-2019-DASHBOARDS",
+    "LAW-WCAG22-2023-TARGET-REDUNDANT"
+   ],
+   "ontology_refs": [
+    "DR-B2B-DATA-HONESTY"
+   ]
   }
  ],
  "necessity_split": "MUST=compile-time constraint (prune design space, refuse on violation); SHOULD=post-generation target (ordered refinement plan, never blocks). Added 2026-11-12 per GPT R2 ruling. Every MUST gate carries gate_ids + runtime_probes: static gate is not rendered-surface proof.",

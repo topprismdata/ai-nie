@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "status": "L0_HARD_L1_DEFAULT_L2_REVIEW_FLAG",
   "review_status": "PENDING_EXTERNAL_BLIND_REVIEW_FOR_V2_TOKENS",
-  "consumption_status": "SHELL_DENSITY_TABLE_STATES_PENDING_S3_TEMPLATE_WIRING",
+  "consumption_status": "WIRED_IN_S3_VIA_b2b_app_shell_CSS_JS_AND_3_TEMPLATES_AUDIT_PROBES_PENDING_S4",
   "gpt_ruling": "APPROVE WITH INDEPENDENT VALIDATION (2026-11-09, v1.1.0; extended with v1.2.0 PR #3): tokens require schema+runtime+external(WCAG) independent checks; token internal consistency is not token reasonableness. v2.0.0 additive B2B tokens (with two explicit changes: layout.side_rail_min_width 360->332, spacing.card_padding string note) await S3 wiring and external blind review.",
   "sources": [
     {
