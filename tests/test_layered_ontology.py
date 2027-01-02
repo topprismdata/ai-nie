@@ -51,7 +51,7 @@ class TestLayeredOntology(unittest.TestCase):
         kg = blk.build_layered_kg()
         ev_nodes = [n for n in kg["nodes"] if n["type"] == "EvidenceSource"]
         doi_nodes = [n for n in ev_nodes if n.get("doi") is not None]
-        self.assertEqual(len(doi_nodes), 15)  # 1 L0 + 12 L1 + 2 L2
+        self.assertEqual(len(doi_nodes), 21)  # 7 L0 + 12 L1 + 2 L2
         for n in ev_nodes:
             ec = n["evidence_class"]
             if ec == "LITERATURE_VERIFIED_DOI":

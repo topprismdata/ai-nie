@@ -1861,5 +1861,207 @@
         "note": "引用格式 'Nowell, L., Hetzler, E., & Tanasse, T. (2001)'——第三方引用亦为 Tanasse，无任何来源出现 Marquini"
       }
     ]
+  },
+  {
+    "law_id": "EMP-YANG-2025-DVSAL",
+    "citation": "Yang, M., Hou, Y., Li, L., Chang, R., & Zeng, W. (2025). Dashboard Vision: Using Eye-Tracking to Understand and Predict Dashboard Viewing Behaviors. IEEE Transactions on Visualization and Computer Graphics, 31(10), 6930-6945. DOI: 10.1109/TVCG.2025.3532497",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [],
+    "paywall_urls": [
+      "https://doi.org/10.1109/TVCG.2025.3532497"
+    ],
+    "all_sources": [
+      {
+        "url": "https://api.crossref.org/works/10.1109/TVCG.2025.3532497",
+        "kind": "Crossref DOI metadata",
+        "note": "Verified title/authors/volume/issue/page/year; full PDF not audited."
+      },
+      {
+        "url": "https://doi.org/10.1109/TVCG.2025.3532497",
+        "kind": "doi",
+        "note": "Publisher/DOI landing page (paywalled)."
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-BALDONADO-2000-MULTIVIEW",
+    "citation": "Wang Baldonado, M. Q., Woodruff, A., & Kuchinsky, A. (2000). Guidelines for using multiple views in information visualization. Proceedings of the working conference on Advanced visual interfaces (AVI '00), pp. 110-119. ACM. DOI: 10.1145/345513.345271",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [],
+    "paywall_urls": [
+      "https://doi.org/10.1145/345513.345271"
+    ],
+    "all_sources": [
+      {
+        "url": "https://api.crossref.org/works/10.1145/345513.345271",
+        "kind": "Crossref DOI metadata",
+        "note": "Verified metadata; qualitative guideline framework."
+      },
+      {
+        "url": "https://doi.org/10.1145/345513.345271",
+        "kind": "doi",
+        "note": "Publisher/DOI landing page (paywalled)."
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-COCKBURN-2009-FOC",
+    "citation": "Cockburn, A., Karlson, A., & Bederson, B. B. (2009). A review of overview+detail, zooming, and focus+context interfaces. ACM Computing Surveys, 41(1), 1-31. DOI: 10.1145/1456650.1456652",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [],
+    "paywall_urls": [
+      "https://doi.org/10.1145/1456650.1456652"
+    ],
+    "all_sources": [
+      {
+        "url": "https://api.crossref.org/works/10.1145/1456650.1456652",
+        "kind": "Crossref DOI metadata",
+        "note": "Verified metadata; survey paper."
+      },
+      {
+        "url": "https://doi.org/10.1145/1456650.1456652",
+        "kind": "doi",
+        "note": "Publisher/DOI landing page (paywalled)."
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-FOSCO-2020-UMSI",
+    "citation": "Fosco, C., Casser, V., Bedi, A. K., O'Donovan, P., Hertzmann, A., & Bylinskii, Z. (2020). Predicting Visual Importance Across Graphic Design Types. Proceedings of the 33rd Annual ACM Symposium on User Interface Software and Technology (UIST '20), pp. 249-260. ACM. DOI: 10.1145/3379337.3415825 (arXiv:2008.02912)",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://arxiv.org/abs/2008.02912"
+    ],
+    "paywall_urls": [
+      "https://doi.org/10.1145/3379337.3415825"
+    ],
+    "all_sources": [
+      {
+        "url": "https://api.crossref.org/works/10.1145/3379337.3415825",
+        "kind": "Crossref DOI metadata",
+        "note": "Verified metadata (UIST '20, pp.249-260)."
+      },
+      {
+        "url": "https://arxiv.org/abs/2008.02912",
+        "kind": "arXiv abstract page",
+        "note": "HTTP 200 verified."
+      },
+      {
+        "url": "https://doi.org/10.1145/3379337.3415825",
+        "kind": "doi",
+        "note": "Publisher/DOI landing page (paywalled)."
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-BYLINSKII-2017-IMP",
+    "citation": "Bylinskii, Z., Kim, N. W., O'Donovan, P., Alsheikh, S., Madan, S., Pfister, H., Durand, F., Russell, B., & Hertzmann, A. (2017). Learning Visual Importance for Graphic Designs and Data Visualizations. Proceedings of the 30th Annual ACM Symposium on User Interface Software and Technology (UIST '17), pp. 57-69. ACM. DOI: 10.1145/3126594.3126653",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [],
+    "paywall_urls": [
+      "https://doi.org/10.1145/3126594.3126653"
+    ],
+    "all_sources": [
+      {
+        "url": "https://api.crossref.org/works/10.1145/3126594.3126653",
+        "kind": "Crossref DOI metadata",
+        "note": "Verified full 9-author list and pp.57-69."
+      },
+      {
+        "url": "https://doi.org/10.1145/3126594.3126653",
+        "kind": "doi",
+        "note": "Publisher/DOI landing page (paywalled)."
+      }
+    ]
+  },
+  {
+    "law_id": "EMP-MATZEN-2018-DVS",
+    "citation": "Matzen, L. E., Haass, M. J., Divis, K. M., Wang, Z., & Wilson, A. T. (2018). Data Visualization Saliency Model: A Tool for Evaluating Abstract Data Visualizations. IEEE Transactions on Visualization and Computer Graphics, 24(1), 563-573. DOI: 10.1109/TVCG.2017.2743939",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [],
+    "paywall_urls": [
+      "https://doi.org/10.1109/TVCG.2017.2743939"
+    ],
+    "all_sources": [
+      {
+        "url": "https://api.crossref.org/works/10.1109/TVCG.2017.2743939",
+        "kind": "Crossref DOI metadata",
+        "note": "Verified metadata (TVCG 24(1):563-573)."
+      },
+      {
+        "url": "https://doi.org/10.1109/TVCG.2017.2743939",
+        "kind": "doi",
+        "note": "Publisher/DOI landing page (paywalled)."
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-IBM-CARBON-GRID-SHELL",
+    "citation": "IBM Carbon Design System. 2x Grid Overview & UI Shell Left Panel Guidelines.",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/overview",
+      "https://www.carbondesignsystem.com/building-blocks/core/components/ui-shell-left-panel/guidelines"
+    ],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/overview",
+        "kind": "vendor_doc",
+        "note": "HTTP 200 verified after redirect."
+      },
+      {
+        "url": "https://www.carbondesignsystem.com/building-blocks/core/components/ui-shell-left-panel/guidelines",
+        "kind": "vendor_doc",
+        "note": "HTTP 200 verified after redirect."
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-M3-SUPPORTING-PANE",
+    "citation": "Android Developers / Material Design 3 Adaptive. Canonical layouts (List-detail, Supporting pane, Feed).",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts"
+    ],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts",
+        "kind": "vendor_doc",
+        "note": "HTTP 200 verified (m3.material.io supporting-pane path returned 404)."
+      }
+    ]
+  },
+  {
+    "law_id": "LAW-BI-GRID-BASELINES",
+    "citation": "Microsoft Learn. Tips for designing a great Power BI dashboard; Grafana Labs. Grafana dashboard best practices.",
+    "verdict": "PARTIALLY_CONFIRMED",
+    "gate": "SHOULD_ONLY",
+    "oa_urls": [
+      "https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboards-design-tips",
+      "https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/best-practices/"
+    ],
+    "paywall_urls": [],
+    "all_sources": [
+      {
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboards-design-tips",
+        "kind": "vendor_doc",
+        "note": "HTTP 200 verified."
+      },
+      {
+        "url": "https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/best-practices/",
+        "kind": "vendor_doc",
+        "note": "HTTP 200 verified."
+      }
+    ]
   }
 ]

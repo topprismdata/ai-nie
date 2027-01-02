@@ -1,0 +1,161 @@
+{
+  "group": "J_layout_saliency",
+  "verified_at": "2027-01-02",
+  "items": [
+    {
+      "law_id": "EMP-YANG-2025-DVSAL",
+      "ontology_node_id": "EV-YANG-2025-DVSAL",
+      "doi": "10.1109/TVCG.2025.3532497",
+      "doi_resolves": true,
+      "title": "Dashboard Vision: Using Eye-Tracking to Understand and Predict Dashboard Viewing Behaviors",
+      "authors": ["Yang, Manling", "Hou, Yihan", "Li, Ling", "Chang, Remco", "Zeng, Wei"],
+      "venue": "IEEE Transactions on Visualization and Computer Graphics",
+      "volume": "31",
+      "issue": "10",
+      "page": "6930-6945",
+      "year": 2025,
+      "gate_eligibility": "SHOULD_ONLY",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "verification_scope": "CROSSREF_METADATA_ONLY",
+      "honest_limit": "Observational dashboard eye-tracking and System-1 saliency prediction (DVSal); full paywalled PDF not audited; must not be cited as causal proof that one layout design is universally falsified."
+    },
+    {
+      "law_id": "LAW-BALDONADO-2000-MULTIVIEW",
+      "ontology_node_id": "EV-BALDONADO-2000-MULTIVIEW",
+      "doi": "10.1145/345513.345271",
+      "doi_resolves": true,
+      "title": "Guidelines for using multiple views in information visualization",
+      "authors": ["Wang Baldonado, Michelle Q.", "Woodruff, Allison", "Kuchinsky, Allan"],
+      "venue": "Proceedings of the working conference on Advanced visual interfaces",
+      "page": "110-119",
+      "year": 2000,
+      "gate_eligibility": "SHOULD_ONLY",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "verification_scope": "CROSSREF_METADATA_AND_SECONDARY_SUMMARIES",
+      "honest_limit": "Qualitative 8-guideline framework (Diversity, Complementarity, Decomposition, Parsimony, Space/Time Resource Optimization, Self-Evidence, Consistency, Attention Management); no quantitative view-count hard threshold."
+    },
+    {
+      "law_id": "EMP-COCKBURN-2009-FOC",
+      "ontology_node_id": "EV-COCKBURN-2009-FOC",
+      "doi": "10.1145/1456650.1456652",
+      "doi_resolves": true,
+      "title": "A review of overview+detail, zooming, and focus+context interfaces",
+      "authors": ["Cockburn, Andy", "Karlson, Amy", "Bederson, Benjamin B."],
+      "venue": "ACM Computing Surveys",
+      "volume": "41",
+      "issue": "1",
+      "page": "1-31",
+      "year": 2009,
+      "gate_eligibility": "SHOULD_ONLY",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "verification_scope": "CROSSREF_METADATA_ONLY",
+      "honest_limit": "Literature review comparing spatial/temporal separation tradeoffs; optimal choice depends on task and viewport constraints."
+    },
+    {
+      "law_id": "EMP-FOSCO-2020-UMSI",
+      "ontology_node_id": "EV-FOSCO-2020-UMSI",
+      "doi": "10.1145/3379337.3415825",
+      "arxiv_id": "2008.02912",
+      "doi_resolves": true,
+      "title": "Predicting Visual Importance Across Graphic Design Types",
+      "authors": ["Fosco, Camilo", "Casser, Vincent", "Bedi, Amish Kumar", "O'Donovan, Peter", "Hertzmann, Aaron", "Bylinskii, Zoya"],
+      "venue": "Proceedings of the 33rd Annual ACM Symposium on User Interface Software and Technology",
+      "page": "249-260",
+      "year": 2020,
+      "gate_eligibility": "SHOULD_ONLY",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "verification_scope": "CROSSREF_METADATA_AND_ARXIV_HTTP_200",
+      "honest_limit": "System-1 visual importance prediction trained across graphic design types (UMSI / Imp1k); does not model System-2 analytical task intent or dynamic interaction."
+    },
+    {
+      "law_id": "EMP-BYLINSKII-2017-IMP",
+      "ontology_node_id": "EV-BYLINSKII-2017-IMP",
+      "doi": "10.1145/3126594.3126653",
+      "doi_resolves": true,
+      "title": "Learning Visual Importance for Graphic Designs and Data Visualizations",
+      "authors": ["Bylinskii, Zoya", "Kim, Nam Wook", "O'Donovan, Peter", "Alsheikh, Sami", "Madan, Spandan", "Pfister, Hanspeter", "Durand, Fredo", "Russell, Bryan", "Hertzmann, Aaron"],
+      "venue": "Proceedings of the 30th Annual ACM Symposium on User Interface Software and Technology",
+      "page": "57-69",
+      "year": 2017,
+      "gate_eligibility": "SHOULD_ONLY",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "verification_scope": "CROSSREF_METADATA_ONLY",
+      "honest_limit": "Visual importance prediction on static graphic designs and single data visualizations; not equivalent to live eye-tracking on multi-view B2B dashboards."
+    },
+    {
+      "law_id": "EMP-MATZEN-2018-DVS",
+      "ontology_node_id": "EV-MATZEN-2018-DVS",
+      "doi": "10.1109/TVCG.2017.2743939",
+      "doi_resolves": true,
+      "title": "Data Visualization Saliency Model: A Tool for Evaluating Abstract Data Visualizations",
+      "authors": ["Matzen, Laura E.", "Haass, Michael J.", "Divis, Kristin M.", "Wang, Zhiyuan", "Wilson, Andrew T."],
+      "venue": "IEEE Transactions on Visualization and Computer Graphics",
+      "volume": "24",
+      "issue": "1",
+      "page": "563-573",
+      "year": 2018,
+      "gate_eligibility": "SHOULD_ONLY",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "verification_scope": "CROSSREF_METADATA_ONLY",
+      "honest_limit": "Natural-scene saliency models underperform on abstract charts; DVS is a System-1 visualization saliency proxy, not task-completion validation."
+    },
+    {
+      "law_id": "LAW-IBM-CARBON-GRID-SHELL",
+      "ontology_node_id": "EV-IBM-CARBON",
+      "doi": null,
+      "doi_resolves": null,
+      "http_verified_urls": [
+        "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/overview",
+        "https://www.carbondesignsystem.com/building-blocks/core/components/ui-shell-left-panel/guidelines"
+      ],
+      "year": 2024,
+      "gate_eligibility": "SHOULD_ONLY",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "verification_scope": "VENDOR_DOCS_HTTP_200",
+      "honest_limit": "Industry design system guidance (not a peer-reviewed empirical experiment). Reuses existing L0 node EV-IBM-CARBON (year 2024)."
+    },
+    {
+      "law_id": "LAW-M3-SUPPORTING-PANE",
+      "ontology_node_id": "EV-MATERIAL3-CANONICAL",
+      "doi": null,
+      "doi_resolves": null,
+      "http_verified_urls": [
+        "https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts"
+      ],
+      "year": 2027,
+      "gate_eligibility": "SHOULD_ONLY",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "verification_scope": "VENDOR_DOCS_HTTP_200",
+      "honest_limit": "Industry design system guidance (Material 3 adaptive canonical layouts, verified via Android Developers documentation; m3.material.io supporting-pane path returned HTTP 404 at audit time)."
+    },
+    {
+      "law_id": "LAW-BI-GRID-BASELINES",
+      "ontology_node_id": "EV-BI-GRID-BASELINES",
+      "doi": null,
+      "doi_resolves": null,
+      "http_verified_urls": [
+        "https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboards-design-tips",
+        "https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/best-practices/"
+      ],
+      "year": 2027,
+      "gate_eligibility": "SHOULD_ONLY",
+      "claim_verdict": "PARTIALLY_CONFIRMED",
+      "verification_scope": "VENDOR_DOCS_HTTP_200",
+      "honest_limit": "Vendor documentation (Power BI dashboard design tips & Grafana dashboard best practices); industry baseline, not peer-reviewed causal proof."
+    }
+  ],
+  "group_summary": {
+    "total_items": 9,
+    "doi_verified": 6,
+    "vendor_doc_http_200": 3,
+    "gate_eligibility_counts": {
+      "MUST_GATE_OK": 0,
+      "SHOULD_ONLY": 9,
+      "NOT_USABLE": 0
+    },
+    "claim_verdict_counts": {
+      "PARTIALLY_CONFIRMED": 9
+    },
+    "verification_policy": "BIBLIOGRAPHIC_METADATA_AND_HTTP_STATUS_ONLY — full paywalled PDFs were NOT downloaded or redistributed, and no numerical gate thresholds are claimed from full-text tables. All 9 entries enter at SHOULD_ONLY and PARTIALLY_CONFIRMED until full-text review justifies any promotion."
+  }
+}

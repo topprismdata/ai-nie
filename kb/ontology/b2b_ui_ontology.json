@@ -100,6 +100,14 @@
     {"id": "EV-NNG-COMPLEX-APPS", "type": "EvidenceSource", "evidence_class": "INDUSTRY_DESIGN_SYSTEM", "doi": null, "year": 2024, "title": "Nielsen Norman Group — Complex Application & Dashboard Usability Guidelines (progressive disclosure, glanceability)"},
     {"id": "EV-WCAG-22", "type": "EvidenceSource", "evidence_class": "NORMATIVE_STANDARD", "doi": null, "year": 2023, "title": "W3C WCAG 2.2 AA — SC 1.4.3 (4.5:1 normal / 3:1 large text), SC 1.4.1 (non-color-only), SC 1.4.11 (3:1 UI), SC 2.4.11 (focus not obscured)"},
     {"id": "EV-CASE-JINGPAI-2026", "type": "EvidenceSource", "evidence_class": "CASE_MEASURED_EVIDENCE", "doi": null, "year": 2026, "title": "Jingpai GoGeo live audit (2026-12): lazy-load false empty (18 placeholders, 3→18 API calls), 98px sticky bar overlap, 9/162 solid-bg WCAG AA violations, 1366px bottom-dock collision, 30.93% unattributed gap"},
+    {"id": "EV-YANG-2025-DVSAL", "type": "EvidenceSource", "evidence_class": "LITERATURE_VERIFIED_DOI", "doi": "10.1109/TVCG.2025.3532497", "year": 2025, "title": "Yang et al. (IEEE TVCG / VIS 2025): Dashboard Vision — eye-tracking study & DVSal System-1 dashboard saliency model (observational, non-causal)"},
+    {"id": "EV-BALDONADO-2000-MULTIVIEW", "type": "EvidenceSource", "evidence_class": "LITERATURE_VERIFIED_DOI", "doi": "10.1145/345513.345271", "year": 2000, "title": "Wang Baldonado, Woodruff, & Kuchinsky (AVI 2000): Guidelines for using multiple views in information visualization"},
+    {"id": "EV-COCKBURN-2009-FOC", "type": "EvidenceSource", "evidence_class": "LITERATURE_VERIFIED_DOI", "doi": "10.1145/1456650.1456652", "year": 2009, "title": "Cockburn, Karlson, & Bederson (ACM CSUR 2009): A review of overview+detail, zooming, and focus+context interfaces"},
+    {"id": "EV-FOSCO-2020-UMSI", "type": "EvidenceSource", "evidence_class": "LITERATURE_VERIFIED_DOI", "doi": "10.1145/3379337.3415825", "year": 2020, "title": "Fosco et al. (UIST 2020): Predicting Visual Importance Across Graphic Design Types (UMSI / Imp1k; arXiv:2008.02912)"},
+    {"id": "EV-BYLINSKII-2017-IMP", "type": "EvidenceSource", "evidence_class": "LITERATURE_VERIFIED_DOI", "doi": "10.1145/3126594.3126653", "year": 2017, "title": "Bylinskii et al. (UIST 2017): Learning Visual Importance for Graphic Designs and Data Visualizations"},
+    {"id": "EV-MATZEN-2018-DVS", "type": "EvidenceSource", "evidence_class": "LITERATURE_VERIFIED_DOI", "doi": "10.1109/TVCG.2017.2743939", "year": 2018, "title": "Matzen et al. (IEEE TVCG 2018): Data Visualization Saliency Model (DVS) for abstract data visualizations"},
+    {"id": "EV-MATERIAL3-CANONICAL", "type": "EvidenceSource", "evidence_class": "INDUSTRY_DESIGN_SYSTEM", "doi": null, "year": 2027, "title": "Material Design 3 Adaptive Canonical Layouts (list-detail, supporting pane, feed; Android Developers docs)"},
+    {"id": "EV-BI-GRID-BASELINES", "type": "EvidenceSource", "evidence_class": "INDUSTRY_DESIGN_SYSTEM", "doi": null, "year": 2027, "title": "BI Dashboard Layout Baselines — Microsoft Power BI dashboard design tips & Grafana dashboard best practices"},
 
     {"id": "ROLE-EXEC-RGM", "type": "ActorRole", "name_zh": "总部营销 VP / RGM 总监"},
     {"id": "ROLE-REGIONAL-DIR", "type": "ActorRole", "name_zh": "省办 / 大区总监"},
@@ -261,6 +269,14 @@
     {"from": "CASE-JP-RECON-GAP", "predicate": "BINDS_TO", "to": "DC-RECONCILIATION"},
     {"from": "CASE-JP-RECON-GAP", "predicate": "SUPPORTED_BY", "to": "EV-CASE-JINGPAI-2026"},
     {"from": "CASE-JP-1366-COLLISION", "predicate": "EXHIBITS", "to": "AP-B2B-05-FLOATING-COLLISION"},
-    {"from": "CASE-JP-1366-COLLISION", "predicate": "SUPPORTED_BY", "to": "EV-CASE-JINGPAI-2026"}
+    {"from": "CASE-JP-1366-COLLISION", "predicate": "SUPPORTED_BY", "to": "EV-CASE-JINGPAI-2026"},
+    {"from": "MOD-L0-B2B", "predicate": "SUPPORTED_BY", "to": "EV-YANG-2025-DVSAL"},
+    {"from": "MOD-L0-B2B", "predicate": "SUPPORTED_BY", "to": "EV-BALDONADO-2000-MULTIVIEW"},
+    {"from": "MOD-L0-B2B", "predicate": "SUPPORTED_BY", "to": "EV-COCKBURN-2009-FOC"},
+    {"from": "MOD-L0-B2B", "predicate": "SUPPORTED_BY", "to": "EV-FOSCO-2020-UMSI"},
+    {"from": "MOD-L0-B2B", "predicate": "SUPPORTED_BY", "to": "EV-BYLINSKII-2017-IMP"},
+    {"from": "MOD-L0-B2B", "predicate": "SUPPORTED_BY", "to": "EV-MATZEN-2018-DVS"},
+    {"from": "LR-RIGHT-DRAWER", "predicate": "SUPPORTED_BY", "to": "EV-MATERIAL3-CANONICAL"},
+    {"from": "FP-OVERVIEW", "predicate": "SUPPORTED_BY", "to": "EV-BI-GRID-BASELINES"}
   ]
 }
