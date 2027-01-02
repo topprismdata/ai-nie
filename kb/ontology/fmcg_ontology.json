@@ -1,0 +1,240 @@
+{
+  "schema_version": "1.0.0",
+  "ontology_id": "AINIE-ONT-FMCG-V1",
+  "layer": "L1_INDUSTRY_FMCG",
+  "extends": "AINIE-ONT-B2B-V1",
+  "title_zh": "快消行业通用商业与零售管理本体（FMCG / CPG Industry Ontology）",
+  "created_at": "2027-01-02",
+  "scope_note": "Company-agnostic FMCG/CPG domain ontology grounded in Crossref-verified empirical marketing science and international retail standards (APQC PCF, GS1 CBV, NRF ARTS). Specializes L0 B2B concepts without binding to any single company's SQL or terminology.",
+  "nodes": [
+    {
+      "id": "EV-DIRICHLET-1984",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.2307/2981696",
+      "year": 1984,
+      "title": "Goodhardt, Ehrenberg & Chatfield (1984): The Dirichlet: A Comprehensive Model of Buying Behaviour (JRSS A)"
+    },
+    {
+      "id": "EV-REIBSTEIN-FARRIS-1995",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1287/mksc.14.3.G190",
+      "year": 1995,
+      "title": "Reibstein & Farris (1995): Market Share and Distribution: A Generalization, a Speculation, and Some Implications (Marketing Science)"
+    },
+    {
+      "id": "EV-FADER-BGNBD-2005",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1287/mksc.1040.0098",
+      "year": 2005,
+      "title": "Fader, Hardie & Lee (2005): Counting Your Customers the Easy Way: An Alternative to the Pareto/NBD Model (Marketing Science)"
+    },
+    {
+      "id": "EV-FADER-RFM-2005",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1509/jmkr.2005.42.4.415",
+      "year": 2005,
+      "title": "Fader, Hardie & Lee (2005): RFM and CLV: Using Iso-Value Curves for Customer Base Analysis (JMR)"
+    },
+    {
+      "id": "EV-KELLER-1993",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1177/002224299305700101",
+      "year": 1993,
+      "title": "Keller (1993): Conceptualizing, Measuring, and Managing Customer-Based Brand Equity (Journal of Marketing)"
+    },
+    {
+      "id": "EV-AILAWADI-FARRIS-2017",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1016/j.jretai.2016.12.003",
+      "year": 2017,
+      "title": "Ailawadi & Farris (2017): Managing Multi- and Omni-Channel Distribution: Metrics and Research Directions (J. Retailing)"
+    },
+    {
+      "id": "EV-AILAWADI-FARRIS-2020",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1002/9781119632894",
+      "year": 2020,
+      "title": "Ailawadi & Farris (2020): Getting Multi-Channel Distribution Right (Wiley)"
+    },
+    {
+      "id": "EV-AILAWADI-PASSTHROUGH-2009",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1287/mksc.1080.0447",
+      "year": 2009,
+      "title": "Ailawadi & Harlam (2009): Retailer Promotion Pass-Through: A Measure, Its Magnitude, and Its Determinants (Marketing Science)"
+    },
+    {
+      "id": "EV-AILAWADI-PROMO-2006",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1509/jmkr.43.4.518",
+      "year": 2006,
+      "title": "Ailawadi, Harlam, César & Trounce (2006): Promotion Profitability for a Retailer (JMR)"
+    },
+    {
+      "id": "EV-AILAWADI-TPE-2007",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1287/mksc.1060.0245",
+      "year": 2007,
+      "title": "Ailawadi, Harlam, César & Trounce (2007): Quantifying and Improving Promotion Effectiveness (Marketing Science)"
+    },
+    {
+      "id": "EV-TAHIROV-GLOCK-2022",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1016/j.ejor.2021.12.006",
+      "year": 2022,
+      "title": "Tahirov & Glock (2022): Manufacturer encroachment and channel conflicts: A systematic review (EJOR)"
+    },
+    {
+      "id": "EV-AHMADI-YANG-2000",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1287/mksc.19.3.279.11799",
+      "year": 2000,
+      "title": "Ahmadi & Yang (2000): Parallel Imports: Challenges from Unauthorized Distribution Channels (Marketing Science)"
+    },
+    {
+      "id": "EV-STD-APQC-GS1-ARTS",
+      "type": "EvidenceSource",
+      "evidence_class": "NORMATIVE_STANDARD",
+      "doi": null,
+      "year": 2024,
+      "title": "APQC PCF (Consumer Products/Retail), GS1 CBV/EPCIS supply-chain events, NRF ARTS retail data model"
+    },
+    {
+      "id": "DO-FMCG-TERRITORY",
+      "type": "DomainObject",
+      "name_zh": "销售区域/战区（Territory）"
+    },
+    {
+      "id": "DO-FMCG-CHANNEL",
+      "type": "DomainObject",
+      "name_zh": "渠道层级（经销商/二批/终端）"
+    },
+    {
+      "id": "DO-FMCG-OUTLET",
+      "type": "DomainObject",
+      "name_zh": "零售售点/门店（Outlet）"
+    },
+    {
+      "id": "DO-FMCG-SKU",
+      "type": "DomainObject",
+      "name_zh": "商品规格单元（SKU / 价格带 / 包装架构）"
+    },
+    {
+      "id": "DO-FMCG-CONSUMER-TIER",
+      "type": "DomainObject",
+      "name_zh": "消费者生命周期分层（潜在/首购/活跃/复购/核心忠诚）"
+    },
+    {
+      "id": "DO-FMCG-PROMO",
+      "type": "DomainObject",
+      "name_zh": "贸易促销与消费者激励事件"
+    },
+    {
+      "id": "MET-FMCG-PENETRATION",
+      "type": "CommercialMetric",
+      "name_zh": "渗透率（Penetration）"
+    },
+    {
+      "id": "MET-FMCG-FREQUENCY",
+      "type": "CommercialMetric",
+      "name_zh": "购买频次与复购率（Purchase Frequency）"
+    },
+    {
+      "id": "MET-FMCG-ND-ACV",
+      "type": "CommercialMetric",
+      "name_zh": "数值铺市率（ND）与加权铺市率（ACV/PCV）"
+    },
+    {
+      "id": "MET-FMCG-VELOCITY",
+      "type": "CommercialMetric",
+      "name_zh": "单点动销速度（Velocity / Off-Take）"
+    },
+    {
+      "id": "MET-FMCG-PASSTHROUGH",
+      "type": "CommercialMetric",
+      "name_zh": "促销传导率与 ROI（Pass-Through）"
+    },
+    {
+      "id": "MET-FMCG-RFM-CLV",
+      "type": "CommercialMetric",
+      "name_zh": "RFM / CLV 客户资产价值"
+    },
+    {
+      "id": "MET-FMCG-BRAND-EQUITY",
+      "type": "CommercialMetric",
+      "name_zh": "消费者品牌资产（CBBE）"
+    },
+    {
+      "id": "DQ-FMCG-GROWTH-DECOMP",
+      "type": "DecisionQuestion",
+      "name_zh": "区域增长差距来自「渗透覆盖」还是「单点/复购效率」？"
+    },
+    {
+      "id": "DQ-FMCG-ROI-PRIORITY",
+      "type": "DecisionQuestion",
+      "name_zh": "预算优先投向哪几个「大盘 × 低效」市场？"
+    },
+    {
+      "id": "DR-FMCG-SCALE-X-EFFICIENCY",
+      "type": "DesignRule",
+      "necessity": "MUST",
+      "name_zh": "区域诊断不可仅看绝对总量，必须同步呈现规模与归一化效率（渗透率/转化率）"
+    },
+    {
+      "id": "DR-FMCG-NO-PROMO-BLIND",
+      "type": "DesignRule",
+      "necessity": "PREFERS",
+      "name_zh": "促销评估须分离渠道压货投入、终端传导率与真实消费拉动"
+    },
+    {
+      "id": "ACT-FMCG-PRIORITIZE",
+      "type": "ActionCTA",
+      "name_zh": "锁定高 ROI 攻坚区域并下钻查看行动建议"
+    }
+  ],
+  "edges": [
+    {"from": "DO-FMCG-TERRITORY", "predicate": "MAPS_TO_FLOORPLAN", "to": "FP-ANALYTICAL-MAP"},
+    {"from": "DO-FMCG-CHANNEL", "predicate": "SUPPORTED_BY", "to": "EV-STD-APQC-GS1-ARTS"},
+    {"from": "DO-FMCG-OUTLET", "predicate": "CONTAINS", "to": "MET-FMCG-ND-ACV"},
+    {"from": "DO-FMCG-SKU", "predicate": "SUPPORTED_BY", "to": "EV-STD-APQC-GS1-ARTS"},
+    {"from": "DO-FMCG-CONSUMER-TIER", "predicate": "BINDS_TO", "to": "MET-FMCG-RFM-CLV"},
+    {"from": "DO-FMCG-PROMO", "predicate": "BINDS_TO", "to": "MET-FMCG-PASSTHROUGH"},
+    {"from": "MET-FMCG-PENETRATION", "predicate": "SUPPORTED_BY", "to": "EV-DIRICHLET-1984"},
+    {"from": "MET-FMCG-FREQUENCY", "predicate": "SUPPORTED_BY", "to": "EV-DIRICHLET-1984"},
+    {"from": "MET-FMCG-ND-ACV", "predicate": "SUPPORTED_BY", "to": "EV-REIBSTEIN-FARRIS-1995"},
+    {"from": "MET-FMCG-ND-ACV", "predicate": "SUPPORTED_BY", "to": "EV-AILAWADI-FARRIS-2017"},
+    {"from": "MET-FMCG-ND-ACV", "predicate": "SUPPORTED_BY", "to": "EV-AILAWADI-FARRIS-2020"},
+    {"from": "MET-FMCG-VELOCITY", "predicate": "SUPPORTED_BY", "to": "EV-REIBSTEIN-FARRIS-1995"},
+    {"from": "MET-FMCG-PASSTHROUGH", "predicate": "SUPPORTED_BY", "to": "EV-AILAWADI-PASSTHROUGH-2009"},
+    {"from": "MET-FMCG-PASSTHROUGH", "predicate": "SUPPORTED_BY", "to": "EV-AILAWADI-PROMO-2006"},
+    {"from": "MET-FMCG-PASSTHROUGH", "predicate": "SUPPORTED_BY", "to": "EV-AILAWADI-TPE-2007"},
+    {"from": "MET-FMCG-RFM-CLV", "predicate": "SUPPORTED_BY", "to": "EV-FADER-BGNBD-2005"},
+    {"from": "MET-FMCG-RFM-CLV", "predicate": "SUPPORTED_BY", "to": "EV-FADER-RFM-2005"},
+    {"from": "MET-FMCG-BRAND-EQUITY", "predicate": "SUPPORTED_BY", "to": "EV-KELLER-1993"},
+    {"from": "DO-FMCG-CHANNEL", "predicate": "SUPPORTED_BY", "to": "EV-TAHIROV-GLOCK-2022"},
+    {"from": "DO-FMCG-CHANNEL", "predicate": "SUPPORTED_BY", "to": "EV-AHMADI-YANG-2000"},
+    {"from": "DQ-FMCG-GROWTH-DECOMP", "predicate": "DECOMPOSES_INTO", "to": "MET-FMCG-PENETRATION"},
+    {"from": "DQ-FMCG-GROWTH-DECOMP", "predicate": "DECOMPOSES_INTO", "to": "MET-FMCG-FREQUENCY"},
+    {"from": "DQ-FMCG-GROWTH-DECOMP", "predicate": "DECOMPOSES_INTO", "to": "MET-FMCG-ND-ACV"},
+    {"from": "DQ-FMCG-GROWTH-DECOMP", "predicate": "DECOMPOSES_INTO", "to": "MET-FMCG-VELOCITY"},
+    {"from": "DQ-FMCG-ROI-PRIORITY", "predicate": "MAPS_TO_FLOORPLAN", "to": "FP-ANALYTICAL-MAP"},
+    {"from": "DQ-FMCG-ROI-PRIORITY", "predicate": "BINDS_TO", "to": "CMP-QUADRANT"},
+    {"from": "DQ-FMCG-ROI-PRIORITY", "predicate": "TRIGGERS", "to": "ACT-FMCG-PRIORITIZE"},
+    {"from": "DR-FMCG-SCALE-X-EFFICIENCY", "predicate": "ANSWERS", "to": "DQ-FMCG-ROI-PRIORITY"},
+    {"from": "DR-FMCG-SCALE-X-EFFICIENCY", "predicate": "SUPPORTED_BY", "to": "EV-DIRICHLET-1984"},
+    {"from": "DR-FMCG-NO-PROMO-BLIND", "predicate": "SUPPORTED_BY", "to": "EV-AILAWADI-PASSTHROUGH-2009"},
+    {"from": "ACT-FMCG-PRIORITIZE", "predicate": "OPERATES_ON", "to": "DO-FMCG-TERRITORY"}
+  ]
+}

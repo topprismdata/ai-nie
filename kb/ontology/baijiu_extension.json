@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0.0",
+  "ontology_id": "AINIE-ONT-BAIJIU-V1",
+  "layer": "L2_SUBINDUSTRY_BAIJIU",
+  "extends": "AINIE-ONT-FMCG-V1",
+  "title_zh": "白酒与保健酒子行业扩展本体（Baijiu & Health-Spirit Sub-Industry Extension）",
+  "created_at": "2027-01-02",
+  "scope_note": "Extends L1 FMCG with China Baijiu / health-spirit specifics. Peer-reviewed consumer behavior findings carry Crossref-verified DOIs; China-specific channel serialization and price-disk terms are honestly tagged INDUSTRY_PRACTICE (never fabricated DOIs).",
+  "nodes": [
+    {
+      "id": "EV-METCALF-BAIJIU-2021",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1186/s13011-021-00369-8",
+      "year": 2021,
+      "title": "Metcalf, Saliba, McKenzie & Gao (2021): Relationships between consumption patterns, health beliefs, and subjective wellbeing in Chinese Baijiu consumers"
+    },
+    {
+      "id": "EV-LI-BAIJIU-2025",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.59865/abacj.2025.32",
+      "year": 2025,
+      "title": "Li, Liang & Zhu (2025): Analysis of the Satisfaction of Chinese Young Consumers to Baijiu (ABAC Journal)"
+    },
+    {
+      "id": "EV-BAIJIU-PRACTICE",
+      "type": "EvidenceSource",
+      "evidence_class": "INDUSTRY_PRACTICE",
+      "doi": null,
+      "year": 2026,
+      "title": "中国酒业通行渠道与数字化实务（五码关联、开瓶扫码动销、批价/倒挂、跨区窜货、四大场景与双节脉冲）"
+    },
+    {
+      "id": "DO-BJ-FIVE-CODE",
+      "type": "DomainObject",
+      "name_zh": "五码关联溯源链（托/箱/盒/瓶/盖内码）"
+    },
+    {
+      "id": "DO-BJ-OCCASION",
+      "type": "DomainObject",
+      "name_zh": "饮用场景渠道（餐饮即饮/宴席/团购/流通）"
+    },
+    {
+      "id": "MET-BJ-OPEN-SCAN-RATE",
+      "type": "CommercialMetric",
+      "name_zh": "开瓶扫码率（真实消费动销 vs 渠道压货）"
+    },
+    {
+      "id": "MET-BJ-PRICE-INVERSION",
+      "type": "CommercialMetric",
+      "name_zh": "批价与顺价/倒挂监控"
+    },
+    {
+      "id": "MET-BJ-TRANSSHIPMENT",
+      "type": "CommercialMetric",
+      "name_zh": "跨区窜货异常率（码流 GPS 偏离）"
+    },
+    {
+      "id": "MET-BJ-SEASONAL-PULSE",
+      "type": "CommercialMetric",
+      "name_zh": "春节/中秋双节基数脉冲"
+    },
+    {
+      "id": "MET-BJ-HEALTH-BELIEF",
+      "type": "CommercialMetric",
+      "name_zh": "健康信念与年轻客群满意度因子"
+    },
+    {
+      "id": "DR-BJ-SCAN-VS-SHIP",
+      "type": "DesignRule",
+      "necessity": "MUST",
+      "name_zh": "酒类动销评估必须以开瓶扫码/终端动销校验出货，警惕渠道库存虚高"
+    },
+    {
+      "id": "DR-BJ-BASE-EFFECT-CHECK",
+      "type": "DesignRule",
+      "necessity": "PREFERS",
+      "name_zh": "新增同比骤降须叠加当月绝对量与双节/促销基数对比（上下拆轴展示）"
+    }
+  ],
+  "edges": [
+    {"from": "DO-BJ-FIVE-CODE", "predicate": "EXTENDS", "to": "DO-FMCG-SKU"},
+    {"from": "DO-BJ-FIVE-CODE", "predicate": "SUPPORTED_BY", "to": "EV-BAIJIU-PRACTICE"},
+    {"from": "DO-BJ-OCCASION", "predicate": "EXTENDS", "to": "DO-FMCG-CHANNEL"},
+    {"from": "DO-BJ-OCCASION", "predicate": "SUPPORTED_BY", "to": "EV-BAIJIU-PRACTICE"},
+    {"from": "MET-BJ-OPEN-SCAN-RATE", "predicate": "EXTENDS", "to": "MET-FMCG-VELOCITY"},
+    {"from": "MET-BJ-OPEN-SCAN-RATE", "predicate": "BINDS_TO", "to": "DO-BJ-FIVE-CODE"},
+    {"from": "MET-BJ-OPEN-SCAN-RATE", "predicate": "SUPPORTED_BY", "to": "EV-BAIJIU-PRACTICE"},
+    {"from": "MET-BJ-PRICE-INVERSION", "predicate": "EXTENDS", "to": "MET-FMCG-PASSTHROUGH"},
+    {"from": "MET-BJ-PRICE-INVERSION", "predicate": "SUPPORTED_BY", "to": "EV-BAIJIU-PRACTICE"},
+    {"from": "MET-BJ-TRANSSHIPMENT", "predicate": "SUPPORTED_BY", "to": "EV-AHMADI-YANG-2000"},
+    {"from": "MET-BJ-TRANSSHIPMENT", "predicate": "SUPPORTED_BY", "to": "EV-BAIJIU-PRACTICE"},
+    {"from": "MET-BJ-SEASONAL-PULSE", "predicate": "BINDS_TO", "to": "CMP-SPLIT-TREND"},
+    {"from": "MET-BJ-SEASONAL-PULSE", "predicate": "SUPPORTED_BY", "to": "EV-BAIJIU-PRACTICE"},
+    {"from": "MET-BJ-HEALTH-BELIEF", "predicate": "EXTENDS", "to": "MET-FMCG-BRAND-EQUITY"},
+    {"from": "MET-BJ-HEALTH-BELIEF", "predicate": "SUPPORTED_BY", "to": "EV-METCALF-BAIJIU-2021"},
+    {"from": "MET-BJ-HEALTH-BELIEF", "predicate": "SUPPORTED_BY", "to": "EV-LI-BAIJIU-2025"},
+    {"from": "DR-BJ-SCAN-VS-SHIP", "predicate": "BINDS_TO", "to": "MET-BJ-OPEN-SCAN-RATE"},
+    {"from": "DR-BJ-SCAN-VS-SHIP", "predicate": "SUPPORTED_BY", "to": "EV-BAIJIU-PRACTICE"},
+    {"from": "DR-BJ-BASE-EFFECT-CHECK", "predicate": "BINDS_TO", "to": "MET-BJ-SEASONAL-PULSE"},
+    {"from": "DR-BJ-BASE-EFFECT-CHECK", "predicate": "BINDS_TO", "to": "CMP-SPLIT-TREND"}
+  ]
+}

@@ -1,0 +1,1448 @@
+{
+  "schema_version": "1.0.0",
+  "kg_id": "AINIE-KG-LAYERED-V1",
+  "layers": [
+    {
+      "id": "AINIE-ONT-B2B-V1",
+      "layer": "L0_UNIVERSAL_B2B",
+      "extends": null
+    },
+    {
+      "id": "AINIE-ONT-FMCG-V1",
+      "layer": "L1_INDUSTRY_FMCG",
+      "extends": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "AINIE-ONT-BAIJIU-V1",
+      "layer": "L2_SUBINDUSTRY_BAIJIU",
+      "extends": "AINIE-ONT-FMCG-V1"
+    }
+  ],
+  "mounted_sub_ontologies": {
+    "AINIE-ONT-HEATMAP-V1": {
+      "path": "kb/ontology/heatmap_ontology.json",
+      "node_types": [
+        "HeatmapFamily",
+        "DataSemantics",
+        "ColorScale",
+        "ClassificationMethod",
+        "PerceptualRule",
+        "AntiPattern",
+        "EvidenceSource",
+        "DiagnosticMetric",
+        "CaseFinding"
+      ]
+    }
+  },
+  "allowed_node_types": [
+    "ActorRole",
+    "DecisionQuestion",
+    "DomainObject",
+    "ActionCTA",
+    "AppShell",
+    "NavRegion",
+    "ContextScope",
+    "Floorplan",
+    "LayoutRegion",
+    "DensityProfile",
+    "ViewportConstraint",
+    "DataContract",
+    "SystemState",
+    "UIComponent",
+    "VizFamily",
+    "SubOntologyRef",
+    "CommercialMetric",
+    "DesignRule",
+    "AntiPattern",
+    "EvidenceSource",
+    "AuditProbe",
+    "CaseFinding"
+  ],
+  "allowed_predicates": [
+    "EXTENDS",
+    "MOUNTS_SUB_ONTOLOGY",
+    "CONTAINS",
+    "BINDS_TO",
+    "HAS_STATE",
+    "SERVES_ROLE",
+    "ANSWERS",
+    "OPERATES_ON",
+    "TRIGGERS",
+    "MAPS_TO_FLOORPLAN",
+    "REQUIRES",
+    "PREFERS",
+    "FORBIDS",
+    "CONFLICTS_WITH",
+    "DECOMPOSES_INTO",
+    "SUPPORTED_BY",
+    "MEASURED_BY",
+    "EXHIBITS",
+    "MITIGATES"
+  ],
+  "nodes": [
+    {
+      "id": "EV-GRUBER-1993",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1006/knac.1993.1008",
+      "year": 1993,
+      "title": "Gruber (1993): A translation approach to portable ontology specifications (Knowledge Acquisition)",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "EV-GUARINO-1998",
+      "type": "EvidenceSource",
+      "evidence_class": "FOUNDATIONAL_TEXT_NO_DOI",
+      "doi": null,
+      "year": 1998,
+      "title": "Guarino (1998): Formal Ontology and Information Systems (FOIS '98) — Top-Level / Domain / Task / Application four-tier separation",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "EV-ISO-BFO-2021",
+      "type": "EvidenceSource",
+      "evidence_class": "NORMATIVE_STANDARD",
+      "doi": null,
+      "year": 2021,
+      "title": "ISO/IEC 21838-2:2021 Basic Formal Ontology (BFO-2020) — modular hub-and-spoke upper ontology",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "EV-FIORI-FLOORPLANS",
+      "type": "EvidenceSource",
+      "evidence_class": "NORMATIVE_STANDARD",
+      "doi": null,
+      "year": 2024,
+      "title": "SAP Fiori Design Guidelines — Spaces, Pages, Overview Page, List Report, Object Page, Analytical List Page",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "EV-CARBON-ANTD-SHELL",
+      "type": "EvidenceSource",
+      "evidence_class": "NORMATIVE_STANDARD",
+      "doi": null,
+      "year": 2024,
+      "title": "IBM Carbon UI Shell & Ant Design Enterprise ProLayout — collapsible left nav, top global bar, dense tables",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "EV-NNG-COMPLEX-APPS",
+      "type": "EvidenceSource",
+      "evidence_class": "NORMATIVE_STANDARD",
+      "doi": null,
+      "year": 2024,
+      "title": "Nielsen Norman Group — Complex Application & Dashboard Usability Guidelines (progressive disclosure, glanceability)",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "EV-WCAG-22",
+      "type": "EvidenceSource",
+      "evidence_class": "NORMATIVE_STANDARD",
+      "doi": null,
+      "year": 2023,
+      "title": "W3C WCAG 2.2 AA — Contrast 4.5:1, non-obscured focus, non-color-only encoding",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "SH-FULL-COLLAPSIBLE",
+      "type": "AppShell",
+      "name_zh": "可折叠完整应用壳",
+      "sidebar_px": {
+        "expanded": 208,
+        "collapsed": 56
+      },
+      "use_when": "Multi-module enterprise portal with deep navigation and data-heavy canvases (maps, wide tables)",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "SH-FULL-FIXED",
+      "type": "AppShell",
+      "name_zh": "常驻窄左栏应用壳",
+      "sidebar_px": {
+        "expanded": 200,
+        "collapsed": 200
+      },
+      "use_when": "Standard CRUD/worklist console when right inspector drawer is on-demand (not permanently pinned)",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "SH-EMBEDDED-PORTAL",
+      "type": "AppShell",
+      "name_zh": "嵌入式门户内容区",
+      "sidebar_px": {
+        "expanded": 0,
+        "collapsed": 0
+      },
+      "use_when": "Report embedded inside a host portal shell (e.g., GoGeo/BI frame) that already owns global navigation",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "SH-STANDALONE-WALL",
+      "type": "AppShell",
+      "name_zh": "独立汇报大屏/演示壳",
+      "sidebar_px": {
+        "expanded": 0,
+        "collapsed": 0
+      },
+      "use_when": "Executive wallboard or presentation mode explicitly divorced from operational portal navigation",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "NAV-GLOBAL-TOP",
+      "type": "NavRegion",
+      "name_zh": "全局顶栏（品牌/搜索/租户/通知/用户）",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "NAV-LEFT-PRIMARY",
+      "type": "NavRegion",
+      "name_zh": "左侧主菜单（模块→页面层级）",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "NAV-BREADCRUMB",
+      "type": "NavRegion",
+      "name_zh": "面包屑路径指示",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "NAV-VIEW-TABS",
+      "type": "NavRegion",
+      "name_zh": "页内分析视角 Tab",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "CTX-TENANT-RBAC",
+      "type": "ContextScope",
+      "name_zh": "租户 / 组织范围 / RBAC 权限上下文",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "FP-OVERVIEW",
+      "type": "Floorplan",
+      "name_zh": "总览驾驶舱（Overview Page）",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "FP-LIST-REPORT",
+      "type": "Floorplan",
+      "name_zh": "列表报表（List Report）",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "FP-OBJECT-PAGE",
+      "type": "Floorplan",
+      "name_zh": "对象详情页（Object Page）",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "FP-ANALYTICAL-MAP",
+      "type": "Floorplan",
+      "name_zh": "分析型地图工作台（Analytical Map Workbench）",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "FP-WORKLIST-APPROVAL",
+      "type": "Floorplan",
+      "name_zh": "高危审核/待办工作台",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "LR-FILTER-BAR",
+      "type": "LayoutRegion",
+      "name_zh": "全局筛选栏（吸顶限高防遮挡）",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "LR-KPI-STRIP",
+      "type": "LayoutRegion",
+      "name_zh": "核心 KPI 摘要带（4–6 指标）",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "LR-MAIN-CANVAS",
+      "type": "LayoutRegion",
+      "name_zh": "主分析画布（地图/矩阵/列表）",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "LR-RIGHT-DRAWER",
+      "type": "LayoutRegion",
+      "name_zh": "辅助详情抽屉（按需弹出或受宽度预算约束）",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "LR-BOTTOM-DOCK",
+      "type": "LayoutRegion",
+      "name_zh": "统一弹性底栏（图例 + 指标切换，禁绝对定位互压）",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "DP-COMPACT",
+      "type": "DensityProfile",
+      "name_zh": "紧凑高密（运营/数据表/BI 工具）",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "DP-STANDARD",
+      "type": "DensityProfile",
+      "name_zh": "标准密度（常规 2B 表单与总览）",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "DP-SPACIOUS",
+      "type": "DensityProfile",
+      "name_zh": "舒展密度（独立演示大屏）",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "VP-1280",
+      "type": "ViewportConstraint",
+      "name_zh": "最小笔记本视口 1280×720",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "VP-1366",
+      "type": "ViewportConstraint",
+      "name_zh": "企业主力屏 1366×768",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "VP-1440",
+      "type": "ViewportConstraint",
+      "name_zh": "宽屏桌面 1440×900",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "ST-SKELETON",
+      "type": "SystemState",
+      "name_zh": "组件级骨架加载态",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "ST-TRUE-EMPTY",
+      "type": "SystemState",
+      "name_zh": "真无数据态（含原因与操作引导）",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "ST-LAZY-UNLOADED",
+      "type": "SystemState",
+      "name_zh": "懒加载尚未请求态（严禁冒充无数据）",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "ST-ERROR",
+      "type": "SystemState",
+      "name_zh": "查询/校验失败态（可重试/可跳转）",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "ST-PERM-BLOCKED",
+      "type": "SystemState",
+      "name_zh": "无权限/越权拦截态",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "DC-RECONCILIATION",
+      "type": "DataContract",
+      "name_zh": "口径对账与时效契约（as_of / 样本率 / 未落区差额）",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "CMP-DATATABLE",
+      "type": "UIComponent",
+      "name_zh": "企业级数据表（tabular-nums / 右对齐 / 固定列）",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "CMP-QUADRANT",
+      "type": "VizFamily",
+      "name_zh": "规模×效率四象限气泡矩阵",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "CMP-SPLIT-TREND",
+      "type": "VizFamily",
+      "name_zh": "量与同比上下拆轴趋势图",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "SUB-HEATMAP-ONT",
+      "type": "SubOntologyRef",
+      "ref_ontology_id": "AINIE-ONT-HEATMAP-V1",
+      "ref_path": "kb/ontology/heatmap_ontology.json",
+      "name_zh": "热力图与专题地图子本体（CIEDE2000 循证）",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "DR-B2B-SHELL-REQUIRED",
+      "type": "DesignRule",
+      "necessity": "MUST",
+      "name_zh": "多模块 2B 页面必须显式声明 AppShell 模式，禁止静默删除左侧导航上下文",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "DR-B2B-WIDTH-BUDGET",
+      "type": "DesignRule",
+      "necessity": "MUST",
+      "name_zh": "1366px 视口下固定左栏与常驻宽右抽屉不可并存（主画布须 ≥900px）",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "DR-B2B-LOADING-HONESTY",
+      "type": "DesignRule",
+      "necessity": "MUST",
+      "name_zh": "未发请求的懒加载占位禁止渲染为「暂无数据」，须展示组件级骨架屏与数据时效",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "DR-B2B-CONTRAST-AA",
+      "type": "DesignRule",
+      "necessity": "MUST",
+      "name_zh": "全文本（含菜单高亮、表头、地图标签）对比度 ≥4.5:1，禁止纯色单一编码",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "DR-B2B-DATA-HONESTY",
+      "type": "DesignRule",
+      "necessity": "MUST",
+      "name_zh": "口径差额、低样本占比、重叠分档与未落区数据必须在界面显式标注",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "AP-B2B-01-DROPPED-SIDEBAR",
+      "type": "AntiPattern",
+      "name_zh": "在多模块后台里把单页做成无左栏孤岛",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "AP-B2B-02-FALSE-EMPTY",
+      "type": "AntiPattern",
+      "name_zh": "视口外懒加载未请求却显示「暂无数据」",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "AP-B2B-03-STICKY-OVERLAP",
+      "type": "AntiPattern",
+      "name_zh": "过高的粘性筛选栏遮挡主标题或图表",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "AP-B2B-04-SQUEEZED-CANVAS",
+      "type": "AntiPattern",
+      "name_zh": "1366px 下左栏+右抽屉同时常驻导致主画布被挤废",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "AP-B2B-05-FLOATING-COLLISION",
+      "type": "AntiPattern",
+      "name_zh": "图例与切换胶囊绝对定位在窄屏下相互遮压",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "PRB-BLACKBOX-DOM",
+      "type": "AuditProbe",
+      "ref_path": "tests/blackbox_dom_probes_src.js",
+      "name_zh": "跨 iframe 对比度/焦点/懒加载/TTFB/裁剪黑盒探针",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "PRB-MULTIVP-SHOT",
+      "type": "AuditProbe",
+      "name_zh": "多视口（1280/1366/1440）防碰撞与标签可读性视觉审查",
+      "layer": "L0_UNIVERSAL_B2B",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "id": "EV-DIRICHLET-1984",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.2307/2981696",
+      "year": 1984,
+      "title": "Goodhardt, Ehrenberg & Chatfield (1984): The Dirichlet: A Comprehensive Model of Buying Behaviour (JRSS A)",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "EV-REIBSTEIN-FARRIS-1995",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1287/mksc.14.3.G190",
+      "year": 1995,
+      "title": "Reibstein & Farris (1995): Market Share and Distribution: A Generalization, a Speculation, and Some Implications (Marketing Science)",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "EV-FADER-BGNBD-2005",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1287/mksc.1040.0098",
+      "year": 2005,
+      "title": "Fader, Hardie & Lee (2005): Counting Your Customers the Easy Way: An Alternative to the Pareto/NBD Model (Marketing Science)",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "EV-FADER-RFM-2005",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1509/jmkr.2005.42.4.415",
+      "year": 2005,
+      "title": "Fader, Hardie & Lee (2005): RFM and CLV: Using Iso-Value Curves for Customer Base Analysis (JMR)",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "EV-KELLER-1993",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1177/002224299305700101",
+      "year": 1993,
+      "title": "Keller (1993): Conceptualizing, Measuring, and Managing Customer-Based Brand Equity (Journal of Marketing)",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "EV-AILAWADI-FARRIS-2017",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1016/j.jretai.2016.12.003",
+      "year": 2017,
+      "title": "Ailawadi & Farris (2017): Managing Multi- and Omni-Channel Distribution: Metrics and Research Directions (J. Retailing)",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "EV-AILAWADI-FARRIS-2020",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1002/9781119632894",
+      "year": 2020,
+      "title": "Ailawadi & Farris (2020): Getting Multi-Channel Distribution Right (Wiley)",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "EV-AILAWADI-PASSTHROUGH-2009",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1287/mksc.1080.0447",
+      "year": 2009,
+      "title": "Ailawadi & Harlam (2009): Retailer Promotion Pass-Through: A Measure, Its Magnitude, and Its Determinants (Marketing Science)",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "EV-AILAWADI-PROMO-2006",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1509/jmkr.43.4.518",
+      "year": 2006,
+      "title": "Ailawadi, Harlam, César & Trounce (2006): Promotion Profitability for a Retailer (JMR)",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "EV-AILAWADI-TPE-2007",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1287/mksc.1060.0245",
+      "year": 2007,
+      "title": "Ailawadi, Harlam, César & Trounce (2007): Quantifying and Improving Promotion Effectiveness (Marketing Science)",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "EV-TAHIROV-GLOCK-2022",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1016/j.ejor.2021.12.006",
+      "year": 2022,
+      "title": "Tahirov & Glock (2022): Manufacturer encroachment and channel conflicts: A systematic review (EJOR)",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "EV-AHMADI-YANG-2000",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1287/mksc.19.3.279.11799",
+      "year": 2000,
+      "title": "Ahmadi & Yang (2000): Parallel Imports: Challenges from Unauthorized Distribution Channels (Marketing Science)",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "EV-STD-APQC-GS1-ARTS",
+      "type": "EvidenceSource",
+      "evidence_class": "NORMATIVE_STANDARD",
+      "doi": null,
+      "year": 2024,
+      "title": "APQC PCF (Consumer Products/Retail), GS1 CBV/EPCIS supply-chain events, NRF ARTS retail data model",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "DO-FMCG-TERRITORY",
+      "type": "DomainObject",
+      "name_zh": "销售区域/战区（Territory）",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "DO-FMCG-CHANNEL",
+      "type": "DomainObject",
+      "name_zh": "渠道层级（经销商/二批/终端）",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "DO-FMCG-OUTLET",
+      "type": "DomainObject",
+      "name_zh": "零售售点/门店（Outlet）",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "DO-FMCG-SKU",
+      "type": "DomainObject",
+      "name_zh": "商品规格单元（SKU / 价格带 / 包装架构）",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "DO-FMCG-CONSUMER-TIER",
+      "type": "DomainObject",
+      "name_zh": "消费者生命周期分层（潜在/首购/活跃/复购/核心忠诚）",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "DO-FMCG-PROMO",
+      "type": "DomainObject",
+      "name_zh": "贸易促销与消费者激励事件",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "MET-FMCG-PENETRATION",
+      "type": "CommercialMetric",
+      "name_zh": "渗透率（Penetration）",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "MET-FMCG-FREQUENCY",
+      "type": "CommercialMetric",
+      "name_zh": "购买频次与复购率（Purchase Frequency）",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "MET-FMCG-ND-ACV",
+      "type": "CommercialMetric",
+      "name_zh": "数值铺市率（ND）与加权铺市率（ACV/PCV）",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "MET-FMCG-VELOCITY",
+      "type": "CommercialMetric",
+      "name_zh": "单点动销速度（Velocity / Off-Take）",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "MET-FMCG-PASSTHROUGH",
+      "type": "CommercialMetric",
+      "name_zh": "促销传导率与 ROI（Pass-Through）",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "MET-FMCG-RFM-CLV",
+      "type": "CommercialMetric",
+      "name_zh": "RFM / CLV 客户资产价值",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "MET-FMCG-BRAND-EQUITY",
+      "type": "CommercialMetric",
+      "name_zh": "消费者品牌资产（CBBE）",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "DQ-FMCG-GROWTH-DECOMP",
+      "type": "DecisionQuestion",
+      "name_zh": "区域增长差距来自「渗透覆盖」还是「单点/复购效率」？",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "DQ-FMCG-ROI-PRIORITY",
+      "type": "DecisionQuestion",
+      "name_zh": "预算优先投向哪几个「大盘 × 低效」市场？",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "DR-FMCG-SCALE-X-EFFICIENCY",
+      "type": "DesignRule",
+      "necessity": "MUST",
+      "name_zh": "区域诊断不可仅看绝对总量，必须同步呈现规模与归一化效率（渗透率/转化率）",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "DR-FMCG-NO-PROMO-BLIND",
+      "type": "DesignRule",
+      "necessity": "PREFERS",
+      "name_zh": "促销评估须分离渠道压货投入、终端传导率与真实消费拉动",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "ACT-FMCG-PRIORITIZE",
+      "type": "ActionCTA",
+      "name_zh": "锁定高 ROI 攻坚区域并下钻查看行动建议",
+      "layer": "L1_INDUSTRY_FMCG",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "id": "EV-METCALF-BAIJIU-2021",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.1186/s13011-021-00369-8",
+      "year": 2021,
+      "title": "Metcalf, Saliba, McKenzie & Gao (2021): Relationships between consumption patterns, health beliefs, and subjective wellbeing in Chinese Baijiu consumers",
+      "layer": "L2_SUBINDUSTRY_BAIJIU",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "id": "EV-LI-BAIJIU-2025",
+      "type": "EvidenceSource",
+      "evidence_class": "LITERATURE_VERIFIED_DOI",
+      "doi": "10.59865/abacj.2025.32",
+      "year": 2025,
+      "title": "Li, Liang & Zhu (2025): Analysis of the Satisfaction of Chinese Young Consumers to Baijiu (ABAC Journal)",
+      "layer": "L2_SUBINDUSTRY_BAIJIU",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "id": "EV-BAIJIU-PRACTICE",
+      "type": "EvidenceSource",
+      "evidence_class": "INDUSTRY_PRACTICE",
+      "doi": null,
+      "year": 2026,
+      "title": "中国酒业通行渠道与数字化实务（五码关联、开瓶扫码动销、批价/倒挂、跨区窜货、四大场景与双节脉冲）",
+      "layer": "L2_SUBINDUSTRY_BAIJIU",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "id": "DO-BJ-FIVE-CODE",
+      "type": "DomainObject",
+      "name_zh": "五码关联溯源链（托/箱/盒/瓶/盖内码）",
+      "layer": "L2_SUBINDUSTRY_BAIJIU",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "id": "DO-BJ-OCCASION",
+      "type": "DomainObject",
+      "name_zh": "饮用场景渠道（餐饮即饮/宴席/团购/流通）",
+      "layer": "L2_SUBINDUSTRY_BAIJIU",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "id": "MET-BJ-OPEN-SCAN-RATE",
+      "type": "CommercialMetric",
+      "name_zh": "开瓶扫码率（真实消费动销 vs 渠道压货）",
+      "layer": "L2_SUBINDUSTRY_BAIJIU",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "id": "MET-BJ-PRICE-INVERSION",
+      "type": "CommercialMetric",
+      "name_zh": "批价与顺价/倒挂监控",
+      "layer": "L2_SUBINDUSTRY_BAIJIU",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "id": "MET-BJ-TRANSSHIPMENT",
+      "type": "CommercialMetric",
+      "name_zh": "跨区窜货异常率（码流 GPS 偏离）",
+      "layer": "L2_SUBINDUSTRY_BAIJIU",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "id": "MET-BJ-SEASONAL-PULSE",
+      "type": "CommercialMetric",
+      "name_zh": "春节/中秋双节基数脉冲",
+      "layer": "L2_SUBINDUSTRY_BAIJIU",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "id": "MET-BJ-HEALTH-BELIEF",
+      "type": "CommercialMetric",
+      "name_zh": "健康信念与年轻客群满意度因子",
+      "layer": "L2_SUBINDUSTRY_BAIJIU",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "id": "DR-BJ-SCAN-VS-SHIP",
+      "type": "DesignRule",
+      "necessity": "MUST",
+      "name_zh": "酒类动销评估必须以开瓶扫码/终端动销校验出货，警惕渠道库存虚高",
+      "layer": "L2_SUBINDUSTRY_BAIJIU",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "id": "DR-BJ-BASE-EFFECT-CHECK",
+      "type": "DesignRule",
+      "necessity": "PREFERS",
+      "name_zh": "新增同比骤降须叠加当月绝对量与双节/促销基数对比（上下拆轴展示）",
+      "layer": "L2_SUBINDUSTRY_BAIJIU",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    }
+  ],
+  "edges": [
+    {
+      "from": "SH-FULL-COLLAPSIBLE",
+      "predicate": "CONTAINS",
+      "to": "NAV-GLOBAL-TOP",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "SH-FULL-COLLAPSIBLE",
+      "predicate": "CONTAINS",
+      "to": "NAV-LEFT-PRIMARY",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "SH-FULL-COLLAPSIBLE",
+      "predicate": "CONTAINS",
+      "to": "NAV-BREADCRUMB",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "SH-FULL-FIXED",
+      "predicate": "CONTAINS",
+      "to": "NAV-LEFT-PRIMARY",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "SH-EMBEDDED-PORTAL",
+      "predicate": "CONTAINS",
+      "to": "NAV-VIEW-TABS",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "SH-STANDALONE-WALL",
+      "predicate": "CONTAINS",
+      "to": "NAV-VIEW-TABS",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "NAV-LEFT-PRIMARY",
+      "predicate": "REQUIRES",
+      "to": "CTX-TENANT-RBAC",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "FP-OVERVIEW",
+      "predicate": "CONTAINS",
+      "to": "LR-KPI-STRIP",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "FP-LIST-REPORT",
+      "predicate": "CONTAINS",
+      "to": "LR-FILTER-BAR",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "FP-LIST-REPORT",
+      "predicate": "CONTAINS",
+      "to": "CMP-DATATABLE",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "FP-OBJECT-PAGE",
+      "predicate": "CONTAINS",
+      "to": "LR-RIGHT-DRAWER",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "FP-ANALYTICAL-MAP",
+      "predicate": "CONTAINS",
+      "to": "LR-MAIN-CANVAS",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "FP-ANALYTICAL-MAP",
+      "predicate": "CONTAINS",
+      "to": "LR-BOTTOM-DOCK",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "FP-ANALYTICAL-MAP",
+      "predicate": "PREFERS",
+      "to": "SH-FULL-COLLAPSIBLE",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "FP-WORKLIST-APPROVAL",
+      "predicate": "REQUIRES",
+      "to": "ST-PERM-BLOCKED",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "FP-ANALYTICAL-MAP",
+      "predicate": "MOUNTS_SUB_ONTOLOGY",
+      "to": "SUB-HEATMAP-ONT",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "LR-MAIN-CANVAS",
+      "predicate": "CONTAINS",
+      "to": "CMP-QUADRANT",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "LR-MAIN-CANVAS",
+      "predicate": "CONTAINS",
+      "to": "CMP-SPLIT-TREND",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "DP-COMPACT",
+      "predicate": "PREFERS",
+      "to": "FP-LIST-REPORT",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "DP-STANDARD",
+      "predicate": "PREFERS",
+      "to": "FP-OVERVIEW",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "DP-SPACIOUS",
+      "predicate": "PREFERS",
+      "to": "SH-STANDALONE-WALL",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "VP-1280",
+      "predicate": "REQUIRES",
+      "to": "DR-B2B-WIDTH-BUDGET",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "VP-1366",
+      "predicate": "REQUIRES",
+      "to": "DR-B2B-WIDTH-BUDGET",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "VP-1440",
+      "predicate": "REQUIRES",
+      "to": "DR-B2B-WIDTH-BUDGET",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "SH-FULL-FIXED",
+      "predicate": "CONFLICTS_WITH",
+      "to": "LR-RIGHT-DRAWER",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "ST-SKELETON",
+      "predicate": "MITIGATES",
+      "to": "AP-B2B-02-FALSE-EMPTY",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "ST-TRUE-EMPTY",
+      "predicate": "MITIGATES",
+      "to": "AP-B2B-02-FALSE-EMPTY",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "ST-LAZY-UNLOADED",
+      "predicate": "EXHIBITS",
+      "to": "AP-B2B-02-FALSE-EMPTY",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "ST-ERROR",
+      "predicate": "REQUIRES",
+      "to": "DC-RECONCILIATION",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "DR-B2B-SHELL-REQUIRED",
+      "predicate": "MITIGATES",
+      "to": "AP-B2B-01-DROPPED-SIDEBAR",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "DR-B2B-SHELL-REQUIRED",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-CARBON-ANTD-SHELL",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "DR-B2B-SHELL-REQUIRED",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-FIORI-FLOORPLANS",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "DR-B2B-WIDTH-BUDGET",
+      "predicate": "MITIGATES",
+      "to": "AP-B2B-04-SQUEEZED-CANVAS",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "DR-B2B-WIDTH-BUDGET",
+      "predicate": "MITIGATES",
+      "to": "AP-B2B-05-FLOATING-COLLISION",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "DR-B2B-WIDTH-BUDGET",
+      "predicate": "MEASURED_BY",
+      "to": "PRB-MULTIVP-SHOT",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "DR-B2B-LOADING-HONESTY",
+      "predicate": "MITIGATES",
+      "to": "AP-B2B-02-FALSE-EMPTY",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "DR-B2B-LOADING-HONESTY",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-NNG-COMPLEX-APPS",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "DR-B2B-LOADING-HONESTY",
+      "predicate": "MEASURED_BY",
+      "to": "PRB-BLACKBOX-DOM",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "DR-B2B-CONTRAST-AA",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-WCAG-22",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "DR-B2B-CONTRAST-AA",
+      "predicate": "MEASURED_BY",
+      "to": "PRB-BLACKBOX-DOM",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "DR-B2B-DATA-HONESTY",
+      "predicate": "REQUIRES",
+      "to": "DC-RECONCILIATION",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "DR-B2B-DATA-HONESTY",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-NNG-COMPLEX-APPS",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "AP-B2B-03-STICKY-OVERLAP",
+      "predicate": "MEASURED_BY",
+      "to": "PRB-BLACKBOX-DOM",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "SUB-HEATMAP-ONT",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-ISO-BFO-2021",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "EV-GRUBER-1993",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-ISO-BFO-2021",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "EV-GUARINO-1998",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-ISO-BFO-2021",
+      "source_ontology": "AINIE-ONT-B2B-V1"
+    },
+    {
+      "from": "DO-FMCG-TERRITORY",
+      "predicate": "MAPS_TO_FLOORPLAN",
+      "to": "FP-ANALYTICAL-MAP",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "DO-FMCG-CHANNEL",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-STD-APQC-GS1-ARTS",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "DO-FMCG-OUTLET",
+      "predicate": "CONTAINS",
+      "to": "MET-FMCG-ND-ACV",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "DO-FMCG-SKU",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-STD-APQC-GS1-ARTS",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "DO-FMCG-CONSUMER-TIER",
+      "predicate": "BINDS_TO",
+      "to": "MET-FMCG-RFM-CLV",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "DO-FMCG-PROMO",
+      "predicate": "BINDS_TO",
+      "to": "MET-FMCG-PASSTHROUGH",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "MET-FMCG-PENETRATION",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-DIRICHLET-1984",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "MET-FMCG-FREQUENCY",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-DIRICHLET-1984",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "MET-FMCG-ND-ACV",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-REIBSTEIN-FARRIS-1995",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "MET-FMCG-ND-ACV",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-AILAWADI-FARRIS-2017",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "MET-FMCG-ND-ACV",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-AILAWADI-FARRIS-2020",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "MET-FMCG-VELOCITY",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-REIBSTEIN-FARRIS-1995",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "MET-FMCG-PASSTHROUGH",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-AILAWADI-PASSTHROUGH-2009",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "MET-FMCG-PASSTHROUGH",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-AILAWADI-PROMO-2006",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "MET-FMCG-PASSTHROUGH",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-AILAWADI-TPE-2007",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "MET-FMCG-RFM-CLV",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-FADER-BGNBD-2005",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "MET-FMCG-RFM-CLV",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-FADER-RFM-2005",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "MET-FMCG-BRAND-EQUITY",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-KELLER-1993",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "DO-FMCG-CHANNEL",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-TAHIROV-GLOCK-2022",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "DO-FMCG-CHANNEL",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-AHMADI-YANG-2000",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "DQ-FMCG-GROWTH-DECOMP",
+      "predicate": "DECOMPOSES_INTO",
+      "to": "MET-FMCG-PENETRATION",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "DQ-FMCG-GROWTH-DECOMP",
+      "predicate": "DECOMPOSES_INTO",
+      "to": "MET-FMCG-FREQUENCY",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "DQ-FMCG-GROWTH-DECOMP",
+      "predicate": "DECOMPOSES_INTO",
+      "to": "MET-FMCG-ND-ACV",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "DQ-FMCG-GROWTH-DECOMP",
+      "predicate": "DECOMPOSES_INTO",
+      "to": "MET-FMCG-VELOCITY",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "DQ-FMCG-ROI-PRIORITY",
+      "predicate": "MAPS_TO_FLOORPLAN",
+      "to": "FP-ANALYTICAL-MAP",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "DQ-FMCG-ROI-PRIORITY",
+      "predicate": "BINDS_TO",
+      "to": "CMP-QUADRANT",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "DQ-FMCG-ROI-PRIORITY",
+      "predicate": "TRIGGERS",
+      "to": "ACT-FMCG-PRIORITIZE",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "DR-FMCG-SCALE-X-EFFICIENCY",
+      "predicate": "ANSWERS",
+      "to": "DQ-FMCG-ROI-PRIORITY",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "DR-FMCG-SCALE-X-EFFICIENCY",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-DIRICHLET-1984",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "DR-FMCG-NO-PROMO-BLIND",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-AILAWADI-PASSTHROUGH-2009",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "ACT-FMCG-PRIORITIZE",
+      "predicate": "OPERATES_ON",
+      "to": "DO-FMCG-TERRITORY",
+      "source_ontology": "AINIE-ONT-FMCG-V1"
+    },
+    {
+      "from": "DO-BJ-FIVE-CODE",
+      "predicate": "EXTENDS",
+      "to": "DO-FMCG-SKU",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "DO-BJ-FIVE-CODE",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-BAIJIU-PRACTICE",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "DO-BJ-OCCASION",
+      "predicate": "EXTENDS",
+      "to": "DO-FMCG-CHANNEL",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "DO-BJ-OCCASION",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-BAIJIU-PRACTICE",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "MET-BJ-OPEN-SCAN-RATE",
+      "predicate": "EXTENDS",
+      "to": "MET-FMCG-VELOCITY",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "MET-BJ-OPEN-SCAN-RATE",
+      "predicate": "BINDS_TO",
+      "to": "DO-BJ-FIVE-CODE",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "MET-BJ-OPEN-SCAN-RATE",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-BAIJIU-PRACTICE",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "MET-BJ-PRICE-INVERSION",
+      "predicate": "EXTENDS",
+      "to": "MET-FMCG-PASSTHROUGH",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "MET-BJ-PRICE-INVERSION",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-BAIJIU-PRACTICE",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "MET-BJ-TRANSSHIPMENT",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-AHMADI-YANG-2000",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "MET-BJ-TRANSSHIPMENT",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-BAIJIU-PRACTICE",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "MET-BJ-SEASONAL-PULSE",
+      "predicate": "BINDS_TO",
+      "to": "CMP-SPLIT-TREND",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "MET-BJ-SEASONAL-PULSE",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-BAIJIU-PRACTICE",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "MET-BJ-HEALTH-BELIEF",
+      "predicate": "EXTENDS",
+      "to": "MET-FMCG-BRAND-EQUITY",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "MET-BJ-HEALTH-BELIEF",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-METCALF-BAIJIU-2021",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "MET-BJ-HEALTH-BELIEF",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-LI-BAIJIU-2025",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "DR-BJ-SCAN-VS-SHIP",
+      "predicate": "BINDS_TO",
+      "to": "MET-BJ-OPEN-SCAN-RATE",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "DR-BJ-SCAN-VS-SHIP",
+      "predicate": "SUPPORTED_BY",
+      "to": "EV-BAIJIU-PRACTICE",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "DR-BJ-BASE-EFFECT-CHECK",
+      "predicate": "BINDS_TO",
+      "to": "MET-BJ-SEASONAL-PULSE",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    },
+    {
+      "from": "DR-BJ-BASE-EFFECT-CHECK",
+      "predicate": "BINDS_TO",
+      "to": "CMP-SPLIT-TREND",
+      "source_ontology": "AINIE-ONT-BAIJIU-V1"
+    }
+  ]
+}

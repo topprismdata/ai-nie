@@ -1,0 +1,52 @@
+{
+  "adapter_id": "AINIE-ADAPTER-JINGPAI-V1",
+  "company_name": "劲牌（保健酒 · 营销数据地图）",
+  "extends": "AINIE-ONT-BAIJIU-V1",
+  "shell_config": {
+    "shell_mode": "FULL_COLLAPSIBLE",
+    "left_sidebar_default": "expanded",
+    "breadcrumb_root": ["生意洞察", "用户热力分布"]
+  },
+  "territory_mappings": [
+    {"code": 745,  "local_name": "粤海办", "provinces": ["广东省", "海南省"]},
+    {"code": 748,  "local_name": "河南办", "provinces": ["河南省"]},
+    {"code": 747,  "local_name": "浙江办", "provinces": ["浙江省"]},
+    {"code": 782,  "local_name": "江苏办", "provinces": ["江苏省"]},
+    {"code": 808,  "local_name": "山东办", "provinces": ["山东省"]},
+    {"code": 897,  "local_name": "安徽办", "provinces": ["安徽省"]},
+    {"code": 707,  "local_name": "湖北办", "provinces": ["湖北省"]},
+    {"code": 1117, "local_name": "河北办", "provinces": ["河北省"]},
+    {"code": 781,  "local_name": "湖南办", "provinces": ["湖南省"]},
+    {"code": 1140, "local_name": "川藏办", "provinces": ["四川省", "西藏自治区"]},
+    {"code": 746,  "local_name": "福建办", "provinces": ["福建省"]},
+    {"code": 1139, "local_name": "陕宁办", "provinces": ["陕西省", "宁夏回族自治区"]},
+    {"code": 1138, "local_name": "晋蒙办", "provinces": ["山西省", "内蒙古自治区"]},
+    {"code": 899,  "local_name": "西北办", "provinces": ["甘肃省", "青海省", "新疆维吾尔自治区"]},
+    {"code": 912,  "local_name": "广西办", "provinces": ["广西壮族自治区"]},
+    {"code": 786,  "local_name": "江西办", "provinces": ["江西省"]},
+    {"code": 65,   "local_name": "云南办", "provinces": ["云南省"]},
+    {"code": 51,   "local_name": "黑吉办", "provinces": ["吉林省", "黑龙江省"]},
+    {"code": 898,  "local_name": "辽宁办", "provinces": ["辽宁省"]},
+    {"code": 911,  "local_name": "京津办", "provinces": ["北京市", "天津市"]},
+    {"code": 1119, "local_name": "贵州办", "provinces": ["贵州省"]},
+    {"code": 50,   "local_name": "上海办", "provinces": ["上海市"]},
+    {"code": 833,  "local_name": "重庆办", "provinces": ["重庆市"]}
+  ],
+  "lifecycle_aliases": {
+    "A1": "PROSPECT_POOL",
+    "A2": "ACTIVE_TRIAL_OR_SHALLOW",
+    "A3": "REPEAT_BUYER",
+    "A4": "HIGH_VALUE",
+    "A5": "CORE_LOYAL"
+  },
+  "owner_thresholds": {
+    "a4a5_target_p75_pct": 3.35,
+    "scan_rate_target_p75_pct": 82.2,
+    "large_market_users_cutoff": 2300000
+  },
+  "known_data_caveats": [
+    "顶层累计用户 8,155.23万 vs 23办已落区合计 5,632.50万（差额 2,522.73万 未归因到具体区域办）",
+    "人口画像标签样本占总用户不足 0.3%，仅代表已采集子集",
+    "收入分档存在重叠区间（6001~12000 与 6001~8000 / 8001~12000），会员等级暂缺映射"
+  ]
+}

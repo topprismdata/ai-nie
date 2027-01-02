@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "AINIE-SCHEMA-COMPANY-ADAPTER-V1",
+  "title": "AI-NIE L3 Thin Company Adapter Schema",
+  "description": "Ultra-thin binding layer mapping a specific company's local labels, territory rollups, lifecycle aliases, shell configuration, owner thresholds, and reconciliation notes onto L0/L1/L2 ontologies. Companies must NOT redefine industry laws or canonical metric formulas here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "adapter_id",
+    "company_name",
+    "extends",
+    "shell_config",
+    "territory_mappings",
+    "lifecycle_aliases",
+    "owner_thresholds",
+    "known_data_caveats"
+  ],
+  "properties": {
+    "adapter_id": {"type": "string"},
+    "company_name": {"type": "string"},
+    "extends": {"type": "string"},
+    "shell_config": {
+      "type": "object",
+      "required": ["shell_mode", "left_sidebar_default"],
+      "properties": {
+        "shell_mode": {
+          "type": "string",
+          "enum": ["FULL_COLLAPSIBLE", "FULL_FIXED", "EMBEDDED_IN_PORTAL", "STANDALONE_WALL"]
+        },
+        "left_sidebar_default": {"type": "string", "enum": ["expanded", "collapsed", "hidden_in_host"]},
+        "breadcrumb_root": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "territory_mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "local_name", "provinces"],
+        "properties": {
+          "code": {"type": "integer"},
+          "local_name": {"type": "string"},
+          "provinces": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+        }
+      }
+    },
+    "lifecycle_aliases": {
+      "type": "object",
+      "additionalProperties": {"type": "string"}
+    },
+    "owner_thresholds": {
+      "type": "object",
+      "additionalProperties": {"type": ["number", "string"]}
+    },
+    "known_data_caveats": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  }
+}
