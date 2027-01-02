@@ -30,7 +30,8 @@ Execute automated browser verification against `prototype.html` and `Interaction
    - Enforce width budget `viewport_width - effective_sidebar_px - persistent_right_drawer_px >= 900` (fail or auto-collapse when violated; at `1280px`, `56px + 332px` yields `892px < 900px`).
 8. **`D-VISUAL-MULTI-VP` (Multi-Viewport Layout & Real Screenshot Gate)**:
    - Inspect real rendered surfaces across `1280×720`, `1366×768`, and `1440×900` (token checks alone NEVER substitute for screenshot review).
-   - Verify zero horizontal overflow/clipping, sticky filter bars `<=64px` without obscuring titles or chart first rows, zero floating legend/control collisions (`LR-BOTTOM-DOCK`), and WCAG 2.2 AA contrast (`4.5:1` text, `3:1` large text / UI borders).
+   - **Screenshot-before-link rule**: EVERY HTML artifact shown to the user (including `ainie_layout_diff.py` wireframe/bundle outputs themselves) MUST be rendered and visually inspected via headless browser before linking — never share an uninspected output.
+   - Verify zero horizontal overflow/clipping, sticky filter bars `<=64px` without obscuring titles or chart first rows, zero floating legend/control collisions (`LR-BOTTOM-DOCK`), WCAG 2.2 AA text contrast (`4.5:1`), **non-text graphic contrast (`3:1`, SC 1.4.11)**, and **interactive target size (`>=24px`, SC 2.5.8, or document compact-overview trade-off explicitly)**.
 9. **`D-DATA-HONESTY` (Lazy-Load & Reconciliation Honesty Gate)**:
    - Run `tests/blackbox_dom_probes_src.js` across iframes where applicable (contrast, focus visibility, lazy-load API trigger ratio, TTFB, clipping).
    - `LAZY_UNLOADED` / `SKELETON` states MUST set `aria-busy="true"` and MUST NEVER emit `"暂无数据"` (nor whitespace/zero-width bypasses such as `"暂无 数据"` / `"暂\u200b无数据"`).

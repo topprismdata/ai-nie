@@ -49,6 +49,8 @@ TIER_1A_POLARITY: dict[str, str] = {
     "sticky_bar_height_px": "lower",
     "sticky_overlap_count": "lower",
     "contrast_violations": "lower",
+    "nontext_contrast_violations": "lower",
+    "small_target_count": "lower",
     "focus_visible_gaps": "lower",
     "false_empty_count": "lower",
     "iframe_depth": "lower",
@@ -542,6 +544,17 @@ def compute_diff(
         limitations.append(f"{len(cross_origin_gaps)} cross-origin iframe(s) could not be inspected (CROSS_ORIGIN_UNREACHABLE).")
     if requires_internal_override:
         limitations.append("Bitmap screenshot(s) marked share_safe=false: packaging requires explicit --allow-unredacted-internal override.")
+    regressed_metrics = [
+        r["metric"] for r in (t1a_deltas + t1b_deltas) if r.get("direction") == "REGRESSED"
+    ]
+    contradict_re = re.compile(r"(上移|缩短|减少|降低|提升|改善|improved|reduced|moved up)", re.IGNORECASE)
+    for ann in normalized_annotations:
+        blob = " ".join((ann["title"], ann["change"], ann["impact"]))
+        for m in regressed_metrics:
+            if m in blob and contradict_re.search(blob):
+                limitations.append(
+                    f"DIRECTION_WARNING: annotation {ann['id']} mentions regressed metric {m!r} alongside improvement wording; verify direction."
+                )
 
     return {
         "schema_version": "1.0.0",
