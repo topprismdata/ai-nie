@@ -318,6 +318,41 @@ class TestLayoutDiffCore(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertIn("STDLIB_OK", proc.stdout)
 
+    def test_direction_consistency_warning_on_regressed_metric(self):
+        b = copy.deepcopy(self.before)
+        a = copy.deepcopy(self.after)
+        b["tier_1b_anchored_dom"]["metrics"]["primary_kpi_y_px"] = 108.8
+        a["tier_1b_anchored_dom"]["metrics"]["primary_kpi_y_px"] = 154.0
+        b["tier_1a_zero_contract"]["nontext_contrast_violations"] = 3
+        a["tier_1a_zero_contract"]["nontext_contrast_violations"] = 0
+        b["tier_1a_zero_contract"]["small_target_count"] = 2
+        a["tier_1a_zero_contract"]["small_target_count"] = 0
+        anns = [{
+            "id": "C2",
+            "title": "KPI 条",
+            "problem": "太低",
+            "change": "重新排布",
+            "impact": "实测 DOM：primary_kpi_y_px 上移且首屏零滚动",
+        }]
+        self.assertEqual(ald.validate_snapshot(b, "before"), [])
+        self.assertEqual(ald.validate_snapshot(a, "after"), [])
+        report = ald.compute_diff(b, a, annotations=anns)
+        self.assertTrue(any("DIRECTION_WARNING" in lim and "primary_kpi_y_px" in lim for lim in report["limitations"]))
+        # Negated honest caveat must NOT trigger false positive DIRECTION_WARNING
+        neg_anns = [{
+            "id": "C2",
+            "title": "KPI 条",
+            "problem": "太低",
+            "change": "重新排布",
+            "impact": "实测 DOM：primary_kpi_y_px 没有上移（+45.2px 取舍）",
+        }]
+        neg_report = ald.compute_diff(b, a, annotations=neg_anns)
+        self.assertFalse(any("DIRECTION_WARNING" in lim for lim in neg_report["limitations"]))
+        self.assertEqual(ald.validate_diff_report(report), [])
+        t1a = {r["metric"]: r for r in report["tier_1a_deltas"]}
+        self.assertEqual(t1a["nontext_contrast_violations"]["direction"], "IMPROVED")
+        self.assertEqual(t1a["small_target_count"]["direction"], "IMPROVED")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

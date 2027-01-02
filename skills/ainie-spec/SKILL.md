@@ -80,3 +80,8 @@ ainie_generate 产出的 spec 结构由义务编译器保证；语义槽位必�
 6. 作者化**不得改动结构**（FSM/绑定/章节），只填语义——结构改动必须回到编译器并重跑全部验收。
 7. 涉及 B2B 多模块页面时，核验 `CAP-B2B-001`（AppShell 模式与 `>=900px` 宽度预算）、`CAP-B2B-002`（未请求禁止假「暂无数据」）与 `CAP-B2B-003`（`known_data_caveats` / 口径差额 / `as_of` 显式披露）。
 8. 涉及页面级布局改版对照（`CAP-UIV-008` / `layout_redesign_diff`）时，在 L0 本体中显式对齐 `LayoutArchetype` / `ScreenspaceMode` / `CoordinationPattern` / `AOIRegion` 与 `LR-COMPANION-PANE` / `LR-CONTEXTUAL-DETAIL`；用 `shared/cli/ainie_layout_diff.py` 区分 `TIER_1A / TIER_1B / TIER_2 / TIER_3`，默认 `wireframe` 脱敏输出，可选 `TIER_2` 插件统一经 `shared/cli/ainie_saliency_adapter.py` 接入（无 PyTorch 捆绑）。
+9. **Step 1 整体布局硬闸门（先骨架、后细节）**：进入配色/图标/高保真原型之前，必须先向用户交付**零数据噪声的纯骨架对比**（`--baseline-kind LIVE_SYSTEM`，基准必须是用户现有线上系统而非 AI 上一版原型，未抓屏须显式标「实测 DOM 还原示意图」）。每个分区与比例决定（如 `69%:31%`）必须附齐 4 要素：**`尺寸/比例算账 · 为什么选它 · 放弃的备选与代价 · 规范/证据 ID`**，说明收纳在数字圆标 + 画框下方独立卡片中（禁止浮层遮挡内容）。
+10. **状态真隔离、色阶极性与文献分层纪律**：
+    - **色阶极性**：比率/达标率默认使用 `diverging_blue_crimson`（蓝=稳健 / 红=待查，`chrome_primary_safe_hex=#1E293B` 与风险色互斥）；`sequential_*` 仅标 `magnitude_only`（禁默认将最高比率染成血红）；数据条在浅轨须用 `bar_safe_stops`（`>=3:1`）。
+    - **交互状态诚实**：切指标时结论句与图例断点必须同步重算（禁留过期文案）；切至部分出数月份/范围时，地图、排行、明细表与顶层 KPI 必须全链路隔离显示「待出数 / 待对账」（禁只加警告条却静默保留上期数据）。
+    - **文献审计边界**：引用 `research/literature_audit/` 时严禁把 `SHOULD_ONLY`（如 `report_J` Baldonado 2000、`report_A` SEEV）与 `MUST_GATE_OK`（如 `reports B/C`：Cowan 2001、Chandler & Sweller 1992、Cleveland & McGill 1984）混写成同一等级。

@@ -131,6 +131,8 @@ export const LAYOUT_SNAPSHOT_PROBE_SRC = `
   let stickyH = 0;
   let stickyOverlap = 0;
   let contrastFail = 0;
+  let nontextContrastFail = 0;
+  let smallTargetCount = 0;
   let focusGaps = 0;
   let emptyHits = 0;
   let canvases = 0;
@@ -192,6 +194,24 @@ export const LAYOUT_SNAPSHOT_PROBE_SRC = `
           const fs = parseFloat(cs.fontSize) || 14;
           const large = fs >= 24 || (fs >= 18.66 && (+cs.fontWeight || 400) >= 700);
           if (contrastRatio(fg, bg) < (large ? 3.0 : 4.5)) contrastFail++;
+        }
+        // WCAG 1.4.11 non-text graphic contrast (>=3:1) for progress/data bars
+        var clsStr = (typeof el.className === "string") ? el.className : (el.getAttribute ? (el.getAttribute("class") || "") : "");
+        if (cs.opacity !== "0" && el.getAttribute && (el.getAttribute("role") === "progressbar" || el.getAttribute("data-ainie-graphic") === "bar" || /\\b(?:bar-fill|div-bar|uni-bar)\\b/.test(clsStr))) {
+          const fc0 = parseColor(cs.backgroundColor);
+          if (fc0 && fc0.a > 0 && el.parentElement) {
+            const pbg = bgOf(el.parentElement, win, doc);
+            const fc = fc0.a < 1 ? comp(fc0, pbg) : fc0;
+            if (contrastRatio(fc, pbg) < 3.0) nontextContrastFail++;
+          }
+        }
+        // WCAG 2.5.8 target size floor (<24x24 CSS px) for visible interactive controls (skip inline prose links per SC 2.5.8 exception)
+        const tag = el.tagName ? el.tagName.toUpperCase() : "";
+        const roleAttr = el.getAttribute ? (el.getAttribute("role") || "") : "";
+        const isInlineLink = tag === "A" && cs.display === "inline";
+        const isInteractive = !isInlineLink && (tag === "BUTTON" || tag === "SELECT" || (tag === "A" && el.getAttribute && el.getAttribute("href")) || (tag === "INPUT" && (el.getAttribute("type") || "text").toLowerCase() !== "hidden") || roleAttr === "tab" || roleAttr === "button");
+        if (isInteractive && cs.visibility !== "hidden" && cs.display !== "none" && cs.opacity !== "0" && !el.disabled) {
+          if (rect.width < 24 || rect.height < 24) smallTargetCount++;
         }
       }
       if (stickies.length > 0 && win.document.querySelectorAll) {
@@ -343,6 +363,8 @@ export const LAYOUT_SNAPSHOT_PROBE_SRC = `
       sticky_bar_height_px: stickyH,
       sticky_overlap_count: stickyOverlap,
       contrast_violations: contrastFail,
+      nontext_contrast_violations: nontextContrastFail,
+      small_target_count: smallTargetCount,
       focus_visible_gaps: focusGaps,
       false_empty_count: emptyHits,
       iframe_depth: maxDepth,

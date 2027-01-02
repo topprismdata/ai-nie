@@ -474,6 +474,26 @@ def evaluate_must_gates(facts_doc: dict, ui_base: dict, caps: set[str],
                 record(gate, "FAIL", f"category_carrier={cat_by} 不是文字承载（label|axis_label|direct_label）",
                        {"color_semantics": color_sem, "category_carrier": cat_by})
             else:
+                chrome_hex = enc.get("chrome_primary_hex")
+                risk_hex = enc.get("risk_hex")
+                if chrome_hex and risk_hex:
+                    if hex_to_rgb(str(chrome_hex)) is None or hex_to_rgb(str(risk_hex)) is None:
+                        record(
+                            gate,
+                            "FAIL",
+                            f"chrome_primary_hex ({chrome_hex!r}) 或 risk_hex ({risk_hex!r}) 不是合法 hex 色值（fail-closed）",
+                            {"chrome_primary_hex": chrome_hex, "risk_hex": risk_hex},
+                        )
+                        continue
+                    dist = perceptual_distance(str(chrome_hex), str(risk_hex))
+                    if dist < 0.15:
+                        record(
+                            gate,
+                            "FAIL",
+                            f"操作控件主色 {chrome_hex} 与数据告警色 {risk_hex} 过近（linear-RGB 代理距离 {dist:.3f} < 0.15），易撞色引发告警疲劳",
+                            {"chrome_primary_hex": chrome_hex, "risk_hex": risk_hex, "linear_rgb_dist": round(dist, 3)},
+                        )
+                        continue
                 record(gate, "PASS", f"color={color_sem}，类别由 {cat_by} 承载，通道互斥",
                        {"color_semantics": color_sem, "category_carrier": cat_by,
                         "redundant_texture": bool(enc.get("redundant_texture"))})

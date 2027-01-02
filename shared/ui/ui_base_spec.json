@@ -108,6 +108,11 @@
           "ontology_ref": "CS-SEQ-MULTI",
           "stops": ["#FEEAAD", "#E6B35B", "#C77E19", "#A04B01", "#7C060C"],
           "adaptive_labels": ["#0F172A", "#0F172A", "#0F172A", "#FFFFFF", "#FFFFFF"],
+          "semantic_polarity": {
+            "type": "magnitude_only",
+            "forbid_default_for_ratio_health": true,
+            "note": "仅用于绝对数量/密度规模；严禁默认将最优/最高比率染成深红 #7C060C（会触发误报）。"
+          },
           "verified_metrics": {
             "L_star": [93.0, 76.0, 59.1, 42.0, 25.1],
             "L_step_ratio": 1.01,
@@ -127,6 +132,15 @@
           "stops": ["#1E4E8C", "#6BA3D6", "#F1F3F5", "#D97745", "#8B1E2D"],
           "adaptive_labels": ["#FFFFFF", "#0F172A", "#0F172A", "#0F172A", "#FFFFFF"],
           "midpoint_index": 2,
+          "semantic_polarity": {
+            "type": "diverging_health",
+            "higher_is_healthy_hex": "#1E4E8C",
+            "lower_is_risk_hex": "#8B1E2D",
+            "neutral_mid_hex": "#F1F3F5",
+            "chrome_primary_safe_hex": "#1E293B",
+            "bar_safe_stops": ["#1E4E8C", "#3B78B4", "#64748B", "#C05621", "#8B1E2D"],
+            "note": "默认蓝=高于均值稳健、红=低于均值待查；UI 主操作色用中性深灰 #1E293B 避免撞数据告警红；bar_safe_stops 在浅轨 #F8FAFC/#F1F5F9 上均 >=4.17:1（非文本对比度 SC 1.4.11）。"
+          },
           "verified_metrics": {
             "min_delta_E00": 27.46,
             "cvd_model": "Machado 2009 (severity=1.0)",

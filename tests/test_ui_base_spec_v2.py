@@ -116,6 +116,15 @@ class TestUIBaseSpecV2(unittest.TestCase):
         div_m = self.spec["tokens"]["color"]["heatmap_palettes"]["diverging_blue_crimson"]["verified_metrics"]
         self.assertEqual(div_m["cvd_model"], "Machado 2009 (severity=1.0)")
         self.assertEqual(div_m["recommended_basemap_hex"], "#E2E8F0")
+        seq_pol = self.spec["tokens"]["color"]["heatmap_palettes"]["sequential_warm_uniform"]["semantic_polarity"]
+        self.assertEqual(seq_pol["type"], "magnitude_only")
+        self.assertTrue(seq_pol["forbid_default_for_ratio_health"])
+        div_pol = self.spec["tokens"]["color"]["heatmap_palettes"]["diverging_blue_crimson"]["semantic_polarity"]
+        self.assertEqual(div_pol["higher_is_healthy_hex"], "#1E4E8C")
+        self.assertEqual(div_pol["lower_is_risk_hex"], "#8B1E2D")
+        for hx in div_pol["bar_safe_stops"]:
+            self.assertGreaterEqual(_cr(hx, "#F8FAFC"), 3.0, hx)
+            self.assertGreaterEqual(_cr(hx, "#F1F5F9"), 3.0, hx)
 
         st = self.spec["tokens"]["states"]
         self.assertEqual(st["border_role"], "decorative_only_with_text_and_icon_except_border_control")

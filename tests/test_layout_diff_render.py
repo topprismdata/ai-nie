@@ -236,6 +236,36 @@ class TestRenderHtmlModes(unittest.TestCase):
             self.assertNotIn("\u2028", o_html)
             self.assertNotIn("\u2029", o_html)
 
+    def test_pr_a_responsive_wireframe_pins_and_baseline_kind(self):
+        b = copy.deepcopy(self.before)
+        a = copy.deepcopy(self.after)
+        b["aois"][0]["bbox"]["w"] = 56  # narrow sidebar: must suppress horizontal text overflow
+        b["aois"][0]["label"] = "Flat 7-Item Sidebar"
+        anns = [{
+            "id": "A1",
+            "title": "Narrow sidebar",
+            "problem": "clips text",
+            "change": "fold into drawer",
+            "impact": "clean canvas",
+            "before_aoi_id": b["aois"][0]["aoi_id"],
+            "after_aoi_id": a["aois"][0]["aoi_id"],
+        }]
+        report = ald.compute_diff(b, a, annotations=anns, baseline_kind="LIVE_SYSTEM")
+        self.assertEqual(report["baseline_kind"], "LIVE_SYSTEM")
+        with tempfile.TemporaryDirectory() as td:
+            out = pathlib.Path(td) / "wf.html"
+            ald.render_html(report, b, a, mode="wireframe", out_path=out)
+            html = out.read_text(encoding="utf-8")
+            self.assertNotIn("max-width:420px", html)
+            self.assertIn("<title>Flat 7-Item Sidebar</title>", html)
+            self.assertNotIn(">Flat 7-Item Sidebar</text>", html)
+            self.assertIn("基准=线上现有系统", html)
+            self.assertIn('class="wf-pin"', html)
+            self.assertIn('id="note-before"', html)
+            self.assertIn('aria-pressed="true"', html)
+        with self.assertRaises(ValueError):
+            ald.compute_diff(b, a, baseline_kind="INVALID")
+
 
 class TestLayoutSnapshotProbe(unittest.TestCase):
     def test_no_bare_backtick_or_interpolation(self):
