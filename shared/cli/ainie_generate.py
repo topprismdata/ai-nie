@@ -418,12 +418,14 @@ def compile_spec(query: str, facts_doc: dict, slug: str, archetype: str | None =
             "ops": "FP-OVERVIEW",
             "form": "FP-OBJECT-PAGE",
         }
+        floorplan_ref = floorplan_map.get(archetype or "ops", "FP-OVERVIEW")
         spec["app_shell_contract"] = {
             "shell_mode": "FULL_COLLAPSIBLE",
-            "floorplan_ref": floorplan_map.get(archetype or "ops", "FP-OVERVIEW"),
+            "floorplan_ref": floorplan_ref,
             "viewport_width": 1440,
             "left_sidebar_px": 208,
             "persistent_right_drawer_px": 0,
+            "active_nav_path": ["业务工作台", floorplan_ref],
         }
         bind("CAP-B2B-001", ["app_shell_contract"])
     if "CAP-B2B-002" in caps:
@@ -646,9 +648,16 @@ def main():
         else:
             payload = build_proto_payload(args.slug, args.query, facts_doc, result["spec"])
         payload["spec_config"]["ui_base"] = {"spec_id": UI_BASE_SPEC["spec_id"], "version": UI_BASE_SPEC["version"], "tokens": UI_BASE_SPEC["tokens"]}
-        # Forward schema-valid app_shell_contract emitted by compile_spec() (CAP-B2B-001).
+        # Forward schema-valid app_shell_contract + honesty policies emitted by compile_spec().
+        # Note: unmocked `proto` generation on shipped templates awaits raw-template viewport_fixed_workbench
+        # alignment with ainie_attn_gate (tracked for S5).
         if result["spec"].get("app_shell_contract"):
             payload["spec_config"]["app_shell_contract"] = result["spec"]["app_shell_contract"]
+        spec_sections = result["spec"].get("sections", {})
+        if spec_sections.get("loading_honesty_policy"):
+            payload["spec_config"]["loading_honesty_policy"] = spec_sections["loading_honesty_policy"]
+        if spec_sections.get("data_honesty_policy"):
+            payload["spec_config"]["data_honesty_policy"] = spec_sections["data_honesty_policy"]
         payload["spec_config"]["design_rationale"] = DESIGN_RATIONALE
         # SHOULD-tier attention knowledge travels with the artifact as a post-render tuning plan.
         payload["spec_config"]["attention_refinement_plan"] = ag.get("refinement_plan", {"targets": [], "target_count": 0})

@@ -23,11 +23,11 @@ Transform raw business requirements into two machine-verifiable contracts:
    python3 shared/cli/ainie_kb.py retrieve --query "<business task description>" --mode R5 --top-k 6
    python3 shared/cli/ainie_kb.py ontology-query --layer L0_UNIVERSAL_B2B --q "<topic>"
    ```
-   - Consult the 4-layer ontology stack as needed: `L0_UNIVERSAL_B2B` (`b2b_ui_ontology.json`), `L1_FMCG_INDUSTRY` (`fmcg_ontology.json`), `L2_BAIJIU_SUBINDUSTRY` (`baijiu_extension.json`), and an optional thin L3 company adapter conforming to `kb/ontology/company_adapter.schema.json` (only tenant thresholds, lifecycle aliases, and `known_data_caveats` — never per-company SQL dictionaries).
+   - Consult the 4-layer ontology stack as needed: `L0_UNIVERSAL_B2B` (`b2b_ui_ontology.json`), `L1_INDUSTRY_FMCG` (`fmcg_ontology.json`), `L2_SUBINDUSTRY_BAIJIU` (`baijiu_extension.json`), and an optional thin L3 company adapter conforming to `kb/ontology/company_adapter.schema.json` (only tenant thresholds, lifecycle aliases, and `known_data_caveats` — never per-company SQL dictionaries).
    - If `recommended_action` is `CLARIFY` or `ABSTAIN`, stop and surface the missing constraints or ontology boundary to the user; NEVER fabricate business permissions or risk thresholds.
 2. **Draft `TaskContract.json`**:
    - Enumerate every `critical_evidence` item required before high-risk decision points (`required_at`).
-   - For multi-module B2B pages, declare `TaskContract.app_shell` using canonical `shell_mode` enum `FULL_COLLAPSIBLE | FULL_FIXED | EMBEDDED_IN_PORTAL | STANDALONE_WALL` and ensure `viewport_width - effective_sidebar_px - persistent_right_drawer_px >= 900`.
+   - For multi-module B2B pages, declare `TaskContract.app_shell` with required `shell_mode` (`FULL_COLLAPSIBLE | FULL_FIXED | EMBEDDED_IN_PORTAL | STANDALONE_WALL`) and `left_sidebar_default` (`"expanded" | "collapsed"`), ensuring `viewport_width - effective_sidebar_px - persistent_right_drawer_px >= 900`.
 3. **Compose 4-Layer `InteractionSpec.json`**:
    - Fill all applicable layers: `PAGE` (e.g., `PAT-SAP-WORK-007` + `PAT-PF-DETAIL-018`), `FLOW` (e.g., `PAT-GOV-CHK-004`), `COMPONENT` (e.g., `PAT-GOV-ERR-005`, `PAT-PF-EMPTY-017`), and `AI_BEHAVIOR` (e.g., `PAT-HAX-EXPL-019`, `PAT-HAX-REC-006`).
    - Define `fsm.states` (`loading`, `normal`, `empty`, `validation_error`, `permission_blocked`, `review`, `success`) and `fsm.transitions`. High-risk tasks MUST NOT allow `normal -> success` without passing through `review`.

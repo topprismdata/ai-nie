@@ -1,14 +1,6 @@
 #!/usr/bin/env python3
-"""S4 contract tests: shell_mode enum parity, compile_spec() CAP-B2B-* bindings, and upgraded skills.
-
-Verifies:
-  1. Canonical shell_mode enum parity across InteractionSpec.schema.json, TaskContract.schema.json,
-     company_adapter.schema.json, build_layered_kg.py, b2b_app_shell.js, and b2b_app_shell.css
-     (specifically EMBEDDED_IN_PORTAL, zero leftover EMBEDDED_PORTAL).
-  2. b2b_app_shell.js runtime accepts EMBEDDED_IN_PORTAL and falls back from breadcrumb to active_nav_path.
-  3. compile_spec() binds CAP-B2B-001/002/003 with 0 B2B obligation_gaps, emits schema-valid
-     app_shell_contract (validated with jsonschema Draft202012Validator), and leaves simple lookups clean.
-  4. ainie-audit / ainie-spec / ainie-proto SKILL.md docs include required S4 gates and contracts.
+"""S4 contract tests: shell_mode enum parity, compile_spec() CAP-B2B-* bindings,
+accept_design() static checks, and upgraded skills (incl. live ontology-query check).
 """
 from __future__ import annotations
 
@@ -26,6 +18,7 @@ sys.path.insert(0, str(REPO / "shared" / "cli"))
 INTERACTION_SCHEMA = REPO / "shared" / "schemas" / "InteractionSpec.schema.json"
 TASK_SCHEMA = REPO / "shared" / "schemas" / "TaskContract.schema.json"
 ADAPTER_SCHEMA = REPO / "kb" / "ontology" / "company_adapter.schema.json"
+BUILD_KG_PY = REPO / "kb" / "ontology" / "build_layered_kg.py"
 SHELL_JS = REPO / "shared" / "ui" / "b2b_app_shell.js"
 SHELL_CSS = REPO / "shared" / "ui" / "b2b_app_shell.css"
 SKILL_AUDIT = REPO / "skills" / "ainie-audit" / "SKILL.md"
@@ -58,15 +51,19 @@ def _facts():
 
 
 class TestS4ShellModeEnumParity(unittest.TestCase):
-    def test_exact_four_modes_across_schemas_and_runtime_assets(self):
+    def test_exact_four_modes_across_schemas_kg_builder_and_runtime(self):
         spec_modes = json.loads(INTERACTION_SCHEMA.read_text(encoding="utf-8"))["properties"]["app_shell_contract"]["properties"]["shell_mode"]["enum"]
         task_modes = json.loads(TASK_SCHEMA.read_text(encoding="utf-8"))["properties"]["app_shell"]["properties"]["shell_mode"]["enum"]
         adapter_modes = json.loads(ADAPTER_SCHEMA.read_text(encoding="utf-8"))["properties"]["shell_config"]["properties"]["shell_mode"]["enum"]
+        kg_src = BUILD_KG_PY.read_text(encoding="utf-8")
 
         expected = ["FULL_COLLAPSIBLE", "FULL_FIXED", "EMBEDDED_IN_PORTAL", "STANDALONE_WALL"]
         self.assertEqual(spec_modes, expected)
         self.assertEqual(task_modes, expected)
         self.assertEqual(adapter_modes, expected)
+        for mode in expected:
+            self.assertIn(mode, kg_src, f"missing {mode} in build_layered_kg.py")
+        self.assertNotIn("EMBEDDED_PORTAL", kg_src)
 
         js = SHELL_JS.read_text(encoding="utf-8")
         css = SHELL_CSS.read_text(encoding="utf-8")
@@ -74,10 +71,10 @@ class TestS4ShellModeEnumParity(unittest.TestCase):
             self.assertIn(mode, js, f"missing {mode} in b2b_app_shell.js")
         for mode in ("FULL_FIXED", "EMBEDDED_IN_PORTAL", "STANDALONE_WALL"):
             self.assertIn(f'data-shell-mode="{mode}"', css, f"missing {mode} selector in b2b_app_shell.css")
-        self.assertNotIn("EMBEDDED_PORTAL", js, "legacy EMBEDDED_PORTAL must be replaced by EMBEDDED_IN_PORTAL")
-        self.assertNotIn("EMBEDDED_PORTAL", css, "legacy EMBEDDED_PORTAL must be replaced by EMBEDDED_IN_PORTAL")
+        self.assertNotIn("EMBEDDED_PORTAL", js)
+        self.assertNotIn("EMBEDDED_PORTAL", css)
 
-    def test_runtime_accepts_embedded_in_portal_and_active_nav_path_fallback(self):
+    def test_runtime_embedded_in_portal_and_hardened_breadcrumb_fallback(self):
         script = f"""
 const fs = require('fs');
 const vm = require('vm');
@@ -100,42 +97,49 @@ function mk(tag) {{
     }}
   }};
 }}
-const body = mk('body'), docEl = mk('html'), main = mk('main');
-body.appendChild(main);
-const win = {{ innerWidth: 1366, CustomEvent: function(t,i){{return {{type:t,detail:i&&i.detail}};}} , dispatchEvent(){{}}, document: null }};
-const document = {{ documentElement: docEl, body, createElement: mk, querySelector: s => body.querySelector(s), getElementById: () => null }};
-win.document = document; win.window = win;
-vm.runInNewContext(fs.readFileSync({json.dumps(str(SHELL_JS))}, 'utf8'), {{ window: win, document, CustomEvent: win.CustomEvent, console }});
-const r = win.AINIE_AppShell.mount({{
-  app_shell_contract: {{
-    shell_mode: 'EMBEDDED_IN_PORTAL',
-    host_sidebar_px: 200,
-    persistent_right_drawer_px: 332,
-    active_nav_path: ['营销洞察', '热力分布']
-  }}
-}});
-const bc = body.querySelector('nav[aria-label="Breadcrumb"]');
-console.log(JSON.stringify({{ mounted: r.mounted, shell_mode: r.shell_mode, budget: r.budget, bcText: bc ? bc.textContent : '' }}));
+function runCase(sc) {{
+  const body = mk('body'), docEl = mk('html'), main = mk('main');
+  body.appendChild(main);
+  const win = {{ innerWidth: 1366, CustomEvent: function(t,i){{return {{type:t,detail:i&&i.detail}};}} , dispatchEvent(){{}}, document: null }};
+  const document = {{ documentElement: docEl, body, createElement: mk, querySelector: s => body.querySelector(s), getElementById: () => null }};
+  win.document = document; win.window = win;
+  vm.runInNewContext(fs.readFileSync({json.dumps(str(SHELL_JS))}, 'utf8'), {{ window: win, document, CustomEvent: win.CustomEvent, console }});
+  const r = win.AINIE_AppShell.mount({{ app_shell_contract: sc }});
+  const bc = body.querySelector('nav[aria-label="Breadcrumb"]');
+  return {{ mounted: r.mounted, shell_mode: r.shell_mode, budget: r.budget, bcText: bc ? bc.textContent : '' }};
+}}
+console.log(JSON.stringify({{
+  fallback: runCase({{ shell_mode: 'EMBEDDED_IN_PORTAL', host_sidebar_px: 200, persistent_right_drawer_px: 332, active_nav_path: ['营销洞察', '热力分布'] }}),
+  blankFallback: runCase({{ shell_mode: 'EMBEDDED_IN_PORTAL', host_sidebar_px: 200, breadcrumb: ['', null, '   '], active_nav_path: ['营销洞察', '热力分布'] }}),
+  precedence: runCase({{ shell_mode: 'EMBEDDED_IN_PORTAL', host_sidebar_px: 200, breadcrumb: ['显式路径'], active_nav_path: ['回退路径'] }}),
+  mixedTypes: runCase({{ shell_mode: 'EMBEDDED_IN_PORTAL', host_sidebar_px: 200, active_nav_path: [0, '真实模块', {{ bad: true }}, '   ', null] }}),
+}}));
 """
         proc = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=15)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         res = json.loads(proc.stdout.strip())
-        self.assertTrue(res["mounted"])
-        self.assertEqual(res["shell_mode"], "EMBEDDED_IN_PORTAL")
-        self.assertEqual(res["budget"]["effective_sidebar_px"], 200)
-        self.assertEqual(res["budget"]["canvas_px"], 834)
-        self.assertFalse(res["budget"]["ok"])
-        self.assertIn("营销洞察", res["bcText"])
-        self.assertIn("热力分布", res["bcText"])
+        fb = res["fallback"]
+        self.assertTrue(fb["mounted"])
+        self.assertEqual(fb["shell_mode"], "EMBEDDED_IN_PORTAL")
+        self.assertEqual(fb["budget"]["effective_sidebar_px"], 200)
+        self.assertEqual(fb["budget"]["canvas_px"], 834)
+        self.assertFalse(fb["budget"]["ok"])
+        self.assertEqual(fb["bcText"], "营销洞察/热力分布")
+        # Blank-only breadcrumb must still fall back to active_nav_path
+        self.assertEqual(res["blankFallback"]["bcText"], "营销洞察/热力分布")
+        # Non-blank breadcrumb takes precedence over active_nav_path
+        self.assertEqual(res["precedence"]["bcText"], "显式路径")
+        # Non-string objects/numbers filtered out (no [object Object])
+        self.assertEqual(res["mixedTypes"]["bcText"], "真实模块")
 
 
-class TestS4CompileSpecBindings(unittest.TestCase):
-    def test_compile_spec_binds_all_three_b2b_capabilities(self):
+class TestS4CompileSpecAndAcceptBindings(unittest.TestCase):
+    def test_compile_spec_binds_and_accept_design_verifies_all_three_b2b_caps(self):
         import ainie_generate
         import ainie_attn_gate
+        import ainie_kb
 
         q_b2b = "多模块后台管理系统中，省办总监在左侧导航切换大区热力分析页，含懒加载区块与口径差额提示"
-        # Use archetype=None for pure compile_spec test (matches pre-existing raw-template attn gate behavior)
         res = ainie_generate.compile_spec(q_b2b, _facts(), "s4-b2b-test", archetype=None)
         self.assertNotIn("error", res, res)
         spec = res["spec"]
@@ -149,23 +153,38 @@ class TestS4CompileSpecBindings(unittest.TestCase):
         self.assertIn("app_shell_contract", spec)
         jsonschema.Draft202012Validator(asc_schema).validate(spec["app_shell_contract"])
         self.assertEqual(spec["app_shell_contract"]["floorplan_ref"], "FP-OVERVIEW")
+        self.assertTrue(spec["app_shell_contract"].get("active_nav_path"))
 
-        # Validate honesty policies in sections
-        self.assertTrue(spec["sections"]["loading_honesty_policy"]["forbid_false_empty"])
-        self.assertEqual(spec["sections"]["loading_honesty_policy"]["unloaded_fallback"], "SKELETON")
-        self.assertTrue(spec["sections"]["data_honesty_policy"]["require_as_of"])
-        self.assertTrue(spec["sections"]["data_honesty_policy"]["require_caveat_banner"])
+        # Validate honesty policies in sections (all flags)
+        lp = spec["sections"]["loading_honesty_policy"]
+        dp = spec["sections"]["data_honesty_policy"]
+        self.assertTrue(lp["forbid_false_empty"])
+        self.assertEqual(lp["unloaded_fallback"], "SKELETON")
+        self.assertTrue(lp["aria_busy_required"])
+        self.assertTrue(dp["require_as_of"])
+        self.assertTrue(dp["require_caveat_banner"])
+        self.assertTrue(dp["non_color_only_marker"])
+
+        # accept_design() must verify all 3 CAP-B2B-* deterministically as VERIFIED_STATIC_SPEC
+        acc = ainie_kb.accept_design(q_b2b, _facts(), spec)
+        by_id = {c["capability_id"]: c for c in acc["coverage"]}
+        for cid in ("CAP-B2B-001", "CAP-B2B-002", "CAP-B2B-003"):
+            self.assertEqual(by_id[cid]["coverage_status"], "VERIFIED_STATIC_SPEC", by_id[cid])
+
+        # Mutation check: bad width budget (1280 - 56 - 332 = 892 < 900) must FAIL CAP-B2B-001
+        bad_spec = json.loads(json.dumps(spec))
+        bad_spec["app_shell_contract"].update({"viewport_width": 1280, "left_sidebar_px": 56, "persistent_right_drawer_px": 332})
+        acc_bad = ainie_kb.accept_design(q_b2b, _facts(), bad_spec)
+        by_bad = {c["capability_id"]: c for c in acc_bad["coverage"]}
+        self.assertEqual(by_bad["CAP-B2B-001"]["coverage_status"], "FAILED", by_bad["CAP-B2B-001"])
 
         # Archetype floorplan mapping for mapdash / ops / form
         orig_probe = ainie_attn_gate.probe_template
         ainie_attn_gate.probe_template = lambda path: {"available": False, "path": str(path), "viewport_fixed_workbench": True, "matched": []}
         try:
-            res_map = ainie_generate.compile_spec(q_b2b, _facts(), "s4-map-test", archetype="mapdash")
-            self.assertEqual(res_map["spec"]["app_shell_contract"]["floorplan_ref"], "FP-ANALYTICAL-MAP")
-            res_ops = ainie_generate.compile_spec(q_b2b, _facts(), "s4-ops-test", archetype="ops")
-            self.assertEqual(res_ops["spec"]["app_shell_contract"]["floorplan_ref"], "FP-OVERVIEW")
-            res_form = ainie_generate.compile_spec(q_b2b, _facts(), "s4-form-test", archetype="form")
-            self.assertEqual(res_form["spec"]["app_shell_contract"]["floorplan_ref"], "FP-OBJECT-PAGE")
+            for arch, fp in (("mapdash", "FP-ANALYTICAL-MAP"), ("ops", "FP-OVERVIEW"), ("form", "FP-OBJECT-PAGE")):
+                r_a = ainie_generate.compile_spec(q_b2b, _facts(), f"s4-{arch}-test", archetype=arch)
+                self.assertEqual(r_a["spec"]["app_shell_contract"]["floorplan_ref"], fp)
         finally:
             ainie_attn_gate.probe_template = orig_probe
 
@@ -191,12 +210,22 @@ class TestS4UpgradedSkills(unittest.TestCase):
         ):
             self.assertIn(token, txt, f"ainie-audit missing {token}")
 
-    def test_ainie_spec_skill_covers_layered_ontology_and_appshell(self):
+    def test_ainie_spec_skill_uses_real_ontology_layer_ids(self):
+        import ainie_kb
+
         txt = SKILL_SPEC.read_text(encoding="utf-8")
+        # Verify real layer IDs exist and return >0 nodes with zero warnings
+        for layer in ("L0_UNIVERSAL_B2B", "L1_INDUSTRY_FMCG", "L2_SUBINDUSTRY_BAIJIU"):
+            self.assertIn(layer, txt, f"ainie-spec missing {layer}")
+            q = ainie_kb.query_layered_ontology(layer=layer)
+            self.assertGreater(q["count"], 0, f"layer {layer} returned 0 nodes")
+            self.assertFalse(q.get("warnings"), f"layer {layer} warnings: {q.get('warnings')}")
+        for bad in ("L1_FMCG_INDUSTRY", "L2_BAIJIU_SUBINDUSTRY"):
+            self.assertNotIn(bad, txt, f"stale wrong layer ID {bad} in ainie-spec")
         for token in (
-            "ontology-query", "L0_UNIVERSAL_B2B", "L1_FMCG_INDUSTRY", "L2_BAIJIU_SUBINDUSTRY",
-            "company_adapter.schema.json", "app_shell_contract", "EMBEDDED_IN_PORTAL",
-            "900", "CAP-B2B-001", "CAP-B2B-002", "CAP-B2B-003",
+            "ontology-query", "company_adapter.schema.json", "app_shell_contract",
+            "left_sidebar_default", "EMBEDDED_IN_PORTAL", "900",
+            "CAP-B2B-001", "CAP-B2B-002", "CAP-B2B-003",
         ):
             self.assertIn(token, txt, f"ainie-spec missing {token}")
 

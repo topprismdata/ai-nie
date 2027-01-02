@@ -17,6 +17,8 @@ Close the S3→S4 handoff gaps and align all runtime assets, compiler outputs, a
    - `ainie-spec`: add layered ontology consultation (`ainie_kb.py ontology-query`), optional thin L3 company adapter (`company_adapter.schema.json`), `TaskContract.app_shell` / `InteractionSpec.app_shell_contract` width-budget contract (`>=900px`, exact 4-mode enum), and `CAP-B2B-001/002/003` checklist items.
    - `ainie-proto`: add `ui_base_spec.json` v2.0.0 consumption, inline `b2b_app_shell.{css,js}` single-pass + `_safe_inline_json()` contract, zero external URLs, honest async state rules (`LAZY_UNLOADED`/`SKELETON`/`STALE_DATA_BADGE`/`caveat_banners`), and multi-viewport readiness.
 
-## Non-Goals (S5)
+## Known Boundaries / Deferred to S5
+- Unmocked `ainie_generate.py proto` on shipped raw templates still hits the pre-existing `ainie_attn_gate` `viewport_fixed_workbench: False` / missing `#scheme-verdict` check.
+- `compile_spec()` emits a default `FULL_COLLAPSIBLE` 1440/208/0 `app_shell_contract` with schema-legal `active_nav_path`; explicit `TaskContract.app_shell` override flags and `nav_items` authoring are S5/future work.
 - Regenerating Jingpai「用户热力分布」`v4` prototype and multi-viewport screenshot audit.
 - Modifying pre-existing untracked files under `docs/design/` or writing to iCloud.

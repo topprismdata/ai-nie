@@ -254,10 +254,18 @@
     var brand = el("div", "ainie-shell-brand");
     brand.appendChild(el("span", "ainie-shell-title", sc.brand_title || cfg.title || "AI-NIE"));
 
-    var rawBc = Array.isArray(sc.breadcrumb) && sc.breadcrumb.length > 0
-      ? sc.breadcrumb
-      : (Array.isArray(sc.active_nav_path) ? sc.active_nav_path : []);
-    var bcItems = rawBc.filter(function (x) { return x !== null && x !== undefined && String(x).trim() !== ""; });
+    function cleanStringList(arr) {
+      if (!Array.isArray(arr)) return [];
+      var out = [];
+      for (var n = 0; n < arr.length; n++) {
+        if (typeof arr[n] === "string" && arr[n].trim() !== "") {
+          out.push(arr[n]);
+        }
+      }
+      return out;
+    }
+    var bcItems = cleanStringList(sc.breadcrumb);
+    if (bcItems.length === 0) bcItems = cleanStringList(sc.active_nav_path);
     if (bcItems.length > 0) {
       var bcNav = el("nav", "ainie-shell-breadcrumb");
       bcNav.setAttribute("aria-label", "Breadcrumb");
