@@ -338,6 +338,16 @@ class TestLayoutDiffCore(unittest.TestCase):
         self.assertEqual(ald.validate_snapshot(a, "after"), [])
         report = ald.compute_diff(b, a, annotations=anns)
         self.assertTrue(any("DIRECTION_WARNING" in lim and "primary_kpi_y_px" in lim for lim in report["limitations"]))
+        # Negated honest caveat must NOT trigger false positive DIRECTION_WARNING
+        neg_anns = [{
+            "id": "C2",
+            "title": "KPI 条",
+            "problem": "太低",
+            "change": "重新排布",
+            "impact": "实测 DOM：primary_kpi_y_px 没有上移（+45.2px 取舍）",
+        }]
+        neg_report = ald.compute_diff(b, a, annotations=neg_anns)
+        self.assertFalse(any("DIRECTION_WARNING" in lim for lim in neg_report["limitations"]))
         self.assertEqual(ald.validate_diff_report(report), [])
         t1a = {r["metric"]: r for r in report["tier_1a_deltas"]}
         self.assertEqual(t1a["nontext_contrast_violations"]["direction"], "IMPROVED")

@@ -119,6 +119,18 @@ class TestChannelDisjoint(unittest.TestCase):
         r = gate.evaluate_must_gates(d, UI, {"CAP-UIV-003"})
         self.assertEqual(r["verdict"], "PASS", r["violations"])
 
+    def test_invalid_chrome_hex_refuses_with_clear_reason(self):
+        d = facts_with(lambda a: a["encoding"].update({
+            "color_semantics": "state",
+            "category_carrier": "axis_label",
+            "chrome_primary_hex": "not-a-hex",
+            "risk_hex": "#8B1E2D",
+        }))
+        r = gate.evaluate_must_gates(d, UI, {"CAP-UIV-003"})
+        self.assertEqual(r["verdict"], "REFUSE")
+        v = next(v for v in r["violations"] if v["gate_id"] == "ATTN-M01-CHANNEL-DISJOINT")
+        self.assertIn("不是合法 hex 色值", v["detail"])
+
 
 class TestFoldConstraint(unittest.TestCase):
     def test_page_scroll_layout_refuses(self):

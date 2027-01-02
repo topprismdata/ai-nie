@@ -477,6 +477,14 @@ def evaluate_must_gates(facts_doc: dict, ui_base: dict, caps: set[str],
                 chrome_hex = enc.get("chrome_primary_hex")
                 risk_hex = enc.get("risk_hex")
                 if chrome_hex and risk_hex:
+                    if hex_to_rgb(str(chrome_hex)) is None or hex_to_rgb(str(risk_hex)) is None:
+                        record(
+                            gate,
+                            "FAIL",
+                            f"chrome_primary_hex ({chrome_hex!r}) 或 risk_hex ({risk_hex!r}) 不是合法 hex 色值（fail-closed）",
+                            {"chrome_primary_hex": chrome_hex, "risk_hex": risk_hex},
+                        )
+                        continue
                     dist = perceptual_distance(str(chrome_hex), str(risk_hex))
                     if dist < 0.15:
                         record(

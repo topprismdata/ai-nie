@@ -547,7 +547,11 @@ def compute_diff(
     regressed_metrics = [
         r["metric"] for r in (t1a_deltas + t1b_deltas) if r.get("direction") == "REGRESSED"
     ]
-    contradict_re = re.compile(r"(上移|缩短|减少|降低|提升|改善|improved|reduced|moved up)", re.IGNORECASE)
+    contradict_re = re.compile(
+        r"(?<!未)(?<!没有)(?<!并未)(?<!并非)(?<!不是)(?<!不)(?<!not )(?<!never )"
+        r"(上移|缩短|减少|降低|提升|改善|improved|reduced|moved up)",
+        re.IGNORECASE,
+    )
     for ann in normalized_annotations:
         blob = " ".join((ann["title"], ann["change"], ann["impact"]))
         for m in regressed_metrics:
@@ -954,7 +958,7 @@ def render_html(
         "function showPin(node){"
         "var s=node.getAttribute('data-pin-side'),n=node.getAttribute('data-pin-num'),a=node.getAttribute('data-pin-aoi');"
         "var info=D.pins&&D.pins[s+':'+n];var el=document.getElementById('note-'+s);if(!info||!el)return;"
-        "clearHl();var g=document.querySelector('[data-aoi=\"'+a+'\"]');if(g)g.classList.add('wf-hl');"
+        "clearHl();var gs=document.querySelectorAll('[data-aoi]');for(var gi=0;gi<gs.length;gi++){if(gs[gi].getAttribute('data-aoi')===a){gs[gi].classList.add('wf-hl');}}"
         "el.className='pin-note';el.textContent='';"
         "var h=document.createElement('div');h.style.fontWeight='700';h.textContent=info.n+'. '+info.title;"
         "var p1=document.createElement('div');p1.textContent='问题：'+info.problem;"

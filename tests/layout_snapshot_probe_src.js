@@ -196,7 +196,8 @@ export const LAYOUT_SNAPSHOT_PROBE_SRC = `
           if (contrastRatio(fg, bg) < (large ? 3.0 : 4.5)) contrastFail++;
         }
         // WCAG 1.4.11 non-text graphic contrast (>=3:1) for progress/data bars
-        if (el.getAttribute && (el.getAttribute("role") === "progressbar" || el.getAttribute("data-ainie-graphic") === "bar" || /\\b(?:bar-fill|div-bar|uni-bar)\\b/.test(String(el.className || "")))) {
+        var clsStr = (typeof el.className === "string") ? el.className : (el.getAttribute ? (el.getAttribute("class") || "") : "");
+        if (cs.opacity !== "0" && el.getAttribute && (el.getAttribute("role") === "progressbar" || el.getAttribute("data-ainie-graphic") === "bar" || /\\b(?:bar-fill|div-bar|uni-bar)\\b/.test(clsStr))) {
           const fc0 = parseColor(cs.backgroundColor);
           if (fc0 && fc0.a > 0 && el.parentElement) {
             const pbg = bgOf(el.parentElement, win, doc);
@@ -204,11 +205,12 @@ export const LAYOUT_SNAPSHOT_PROBE_SRC = `
             if (contrastRatio(fc, pbg) < 3.0) nontextContrastFail++;
           }
         }
-        // WCAG 2.5.8 target size floor (<24x24 CSS px) for visible interactive controls
+        // WCAG 2.5.8 target size floor (<24x24 CSS px) for visible interactive controls (skip inline prose links per SC 2.5.8 exception)
         const tag = el.tagName ? el.tagName.toUpperCase() : "";
         const roleAttr = el.getAttribute ? (el.getAttribute("role") || "") : "";
-        const isInteractive = tag === "BUTTON" || tag === "SELECT" || (tag === "A" && el.getAttribute && el.getAttribute("href")) || (tag === "INPUT" && (el.getAttribute("type") || "text").toLowerCase() !== "hidden") || roleAttr === "tab" || roleAttr === "button";
-        if (isInteractive && cs.visibility !== "hidden" && cs.display !== "none" && !el.disabled) {
+        const isInlineLink = tag === "A" && cs.display === "inline";
+        const isInteractive = !isInlineLink && (tag === "BUTTON" || tag === "SELECT" || (tag === "A" && el.getAttribute && el.getAttribute("href")) || (tag === "INPUT" && (el.getAttribute("type") || "text").toLowerCase() !== "hidden") || roleAttr === "tab" || roleAttr === "button");
+        if (isInteractive && cs.visibility !== "hidden" && cs.display !== "none" && cs.opacity !== "0" && !el.disabled) {
           if (rect.width < 24 || rect.height < 24) smallTargetCount++;
         }
       }
