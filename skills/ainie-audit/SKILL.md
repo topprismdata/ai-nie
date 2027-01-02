@@ -23,3 +23,18 @@ Execute automated browser verification against `prototype.html` and `Interaction
    - Triggering `validation_error` moves `document.activeElement` to the Error Summary container (`#panel-errors`) and clicking an error link focuses the corresponding unreviewed evidence/input control.
 6. **`D-A11Y-AXE` (Accessibility Gate)**:
    - Run `axe-core` or semantic ARIA/label/contrast assertions; assert `critical/serious == 0` and record `human_accessibility_review` in `manual_review_required`.
+7. **`D-SHELL-IA` (B2B AppShell & Width Budget Gate)**:
+   - Verify `app_shell_contract.shell_mode` matches canonical enum `FULL_COLLAPSIBLE | FULL_FIXED | EMBEDDED_IN_PORTAL | STANDALONE_WALL` (`InteractionSpec.schema.json`).
+   - Multi-module B2B pages MUST render semantic `<aside aria-label="主导航">` + `<nav aria-label="Breadcrumb">` (unless `EMBEDDED_IN_PORTAL` / `STANDALONE_WALL`).
+   - Collapsed `FULL_COLLAPSIBLE` rail (`208px↔56px`) MUST keep visible nav icons (`.ainie-shell-nav-icon`), `aria-label`, `title`, and synced `aria-expanded` on programmatic or click toggle.
+   - Enforce width budget `viewport_width - effective_sidebar_px - persistent_right_drawer_px >= 900` (fail or auto-collapse when violated; at `1280px`, `56px + 332px` yields `892px < 900px`).
+8. **`D-VISUAL-MULTI-VP` (Multi-Viewport Layout & Real Screenshot Gate)**:
+   - Inspect real rendered surfaces across `1280×720`, `1366×768`, and `1440×900` (token checks alone NEVER substitute for screenshot review).
+   - Verify zero horizontal overflow/clipping, sticky filter bars `<=64px` without obscuring titles or chart first rows, zero floating legend/control collisions (`LR-BOTTOM-DOCK`), and WCAG 2.2 AA contrast (`4.5:1` text, `3:1` large text / UI borders).
+9. **`D-DATA-HONESTY` (Lazy-Load & Reconciliation Honesty Gate)**:
+   - Run `tests/blackbox_dom_probes_src.js` across iframes where applicable (contrast, focus visibility, lazy-load API trigger ratio, TTFB, clipping).
+   - `LAZY_UNLOADED` / `SKELETON` states MUST set `aria-busy="true"` and MUST NEVER emit `"暂无数据"` (nor whitespace/zero-width bypasses such as `"暂无 数据"` / `"暂\u200b无数据"`).
+   - `TRUE_EMPTY` MUST explain the filter reason and recovery action; `as_of`, `STALE_DATA_BADGE`, and registered `known_data_caveats` MUST appear visibly with non-color-only icon+text markers.
+
+## Mandatory Pre-Merge Gate (`pstack`)
+Before marking an AI-NIE change ready for merge, run **`pstack`** adversarial review (`interrogate` + `blast-radius`, run-proven findings only) against the branch diff and fix every verified P0/P1 finding. State honestly when all reviewers share the host model family (no cross-vendor judge).

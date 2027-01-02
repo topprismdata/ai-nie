@@ -104,7 +104,7 @@ html[data-density="SPACIOUS"] {
   --ainie-sb-w: var(--ainie-sb-fixed);
 }
 
-.ainie-shell-root[data-shell-mode="EMBEDDED_PORTAL"],
+.ainie-shell-root[data-shell-mode="EMBEDDED_IN_PORTAL"],
 .ainie-shell-root[data-shell-mode="STANDALONE_WALL"] {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -295,7 +295,7 @@ html[data-shell-collapsed="true"] .ainie-shell-nav-item {
   overflow-x: auto;
 }
 
-.ainie-shell-root[data-shell-mode="EMBEDDED_PORTAL"] .ainie-shell-main,
+.ainie-shell-root[data-shell-mode="EMBEDDED_IN_PORTAL"] .ainie-shell-main,
 .ainie-shell-root[data-shell-mode="STANDALONE_WALL"] .ainie-shell-main {
   grid-column: 1;
 }

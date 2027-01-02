@@ -411,6 +411,38 @@ def compile_spec(query: str, facts_doc: dict, slug: str, archetype: str | None =
         S["undo_policy"] = {"reversible_actions": "即时执行+非阻断 Undo", "confirmation_modal_reserved_for": "不可逆动作"}
         bind("CAP-FRM-002", ["sections.undo_policy"])
 
+    # ---- B2B AppShell & honesty bindings (S4) ----
+    if "CAP-B2B-001" in caps:
+        floorplan_map = {
+            "mapdash": "FP-ANALYTICAL-MAP",
+            "ops": "FP-OVERVIEW",
+            "form": "FP-OBJECT-PAGE",
+        }
+        floorplan_ref = floorplan_map.get(archetype or "ops", "FP-OVERVIEW")
+        spec["app_shell_contract"] = {
+            "shell_mode": "FULL_COLLAPSIBLE",
+            "floorplan_ref": floorplan_ref,
+            "viewport_width": 1440,
+            "left_sidebar_px": 208,
+            "persistent_right_drawer_px": 0,
+            "active_nav_path": ["业务工作台", floorplan_ref],
+        }
+        bind("CAP-B2B-001", ["app_shell_contract"])
+    if "CAP-B2B-002" in caps:
+        S["loading_honesty_policy"] = {
+            "forbid_false_empty": True,
+            "unloaded_fallback": "SKELETON",
+            "aria_busy_required": True,
+        }
+        bind("CAP-B2B-002", ["sections.loading_honesty_policy"])
+    if "CAP-B2B-003" in caps:
+        S["data_honesty_policy"] = {
+            "require_as_of": True,
+            "require_caveat_banner": True,
+            "non_color_only_marker": True,
+        }
+        bind("CAP-B2B-003", ["sections.data_honesty_policy"])
+
     # ---- UIV / attention: necessity split (GPT R2 2026-11-12) ----
     # MUST-tier attention knowledge is a COMPILE-TIME CONSTRAINT, not a post-hoc polish
     # target. Salience is zero-sum and layout is an IA property: a draft violating a MUST
@@ -616,9 +648,16 @@ def main():
         else:
             payload = build_proto_payload(args.slug, args.query, facts_doc, result["spec"])
         payload["spec_config"]["ui_base"] = {"spec_id": UI_BASE_SPEC["spec_id"], "version": UI_BASE_SPEC["version"], "tokens": UI_BASE_SPEC["tokens"]}
-        # S3 passthrough hook (compile_spec() CAP-B2B-* structural binding lands in S4).
+        # Forward schema-valid app_shell_contract + honesty policies emitted by compile_spec().
+        # Note: unmocked `proto` generation on shipped templates awaits raw-template viewport_fixed_workbench
+        # alignment with ainie_attn_gate (tracked for S5).
         if result["spec"].get("app_shell_contract"):
             payload["spec_config"]["app_shell_contract"] = result["spec"]["app_shell_contract"]
+        spec_sections = result["spec"].get("sections", {})
+        if spec_sections.get("loading_honesty_policy"):
+            payload["spec_config"]["loading_honesty_policy"] = spec_sections["loading_honesty_policy"]
+        if spec_sections.get("data_honesty_policy"):
+            payload["spec_config"]["data_honesty_policy"] = spec_sections["data_honesty_policy"]
         payload["spec_config"]["design_rationale"] = DESIGN_RATIONALE
         # SHOULD-tier attention knowledge travels with the artifact as a post-render tuning plan.
         payload["spec_config"]["attention_refinement_plan"] = ag.get("refinement_plan", {"targets": [], "target_count": 0})

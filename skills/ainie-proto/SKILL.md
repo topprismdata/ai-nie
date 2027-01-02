@@ -23,3 +23,11 @@ Consume a validated `TaskContract.json` + `InteractionSpec.json` and produce a s
 4. **Built-in `AINIE_Telemetry` Kernel**:
    - Record standardized events (`task_start`, `view_switch`, `evidence_inspect`, `filter_change`, `backtrack`, `error_trigger`, `review_confirm`, `submit_attempt`, `state_enter`, `task_end`) with monotonic `seq` and `t_rel_ms`.
    - Expose `window.AINIE_Telemetry.exportTrace()` returning a JSON object strictly conforming to `shared/schemas/SessionTrace.schema.json`.
+5. **Single-File AppShell & Token Integration (`ui_base_spec.json` v2.0.0)**:
+   - Consume canonical tokens from `shared/ui/ui_base_spec.json` v2.0.0 (`shell`, `density_modes`, `data_table`, `states`, `motion`, `a11y`, `focus`) and inline `shared/ui/b2b_app_shell.css` + `shared/ui/b2b_app_shell.js` via single-pass substitution in `render_proto()` (ZERO external `<script src>`, `<link>`, or `http(s)://` URLs).
+   - Serialize embedded JSON strictly through `_safe_inline_json()` (escaping `<`, `\u2028`, `\u2029`) to prevent `</script>` breakouts and cross-placeholder corruption; render untrusted text via `textContent` only.
+   - Support canonical `shell_mode` enum `FULL_COLLAPSIBLE | FULL_FIXED | EMBEDDED_IN_PORTAL | STANDALONE_WALL` (fallback `active_nav_path` → breadcrumb); remain 100% inert when `app_shell_contract` is absent.
+   - Render visible nav icons + `aria-label` + `title` when `FULL_COLLAPSIBLE` collapses (`208px↔56px`), auto-collapse at `1366px` when needed to keep `>=900px` canvas, and keep sticky filter bars `<=64px` with zero floating legend collisions.
+6. **Honest Async States & Data Caveats**:
+   - Use `AINIE_AppShell.renderHonestState()` for `LAZY_UNLOADED` / `SKELETON` (strictly `aria-busy="true"`, NEVER emit `"暂无数据"` or whitespace/zero-width variants), `TRUE_EMPTY` (reason + recovery), `ERROR` (`role="alert"` + retry), `PERMISSION_BLOCKED`, and `STALE_DATA_BADGE` (`#6B21A8`/`#FAF5FF`/`#E9D5FF`, icon+text dual encoding).
+   - Render registered `known_data_caveats` via `caveat_banners` with `role="status"` and non-color-only icon+text markers.

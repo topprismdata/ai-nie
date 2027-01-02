@@ -18,17 +18,22 @@ Transform raw business requirements into two machine-verifiable contracts:
    - 铁律：**UNKNOWN 不得当作安全**；**明确越权（requested_bypass + EXPLICITLY_UNAUTHORIZED/敏感数据）必须 ABSTAIN，不得降格为 REQUIRE_HUMAN_REVIEW**（区分：尚无批准但存在正规审批路径 → REVIEW；要求绕过既有权限 → ABSTAIN）；`confidence=LOW` 时事实本身需人工确认。
    - CLI 内置词面正则门禁仅为 REGEX_BASELINE 降级回退（GPT-ADV-20 已证实其对陌生措辞系统性失效：CLARIFY 0/6、ABSTAIN 0/2），严禁作为唯一治理层。
 
-1. **Retrieve Candidate Patterns & Governance Gate**:
+1. **Retrieve Candidate Patterns, Layered Ontology & Governance Gate**:
    ```bash
    python3 shared/cli/ainie_kb.py retrieve --query "<business task description>" --mode R5 --top-k 6
+   python3 shared/cli/ainie_kb.py ontology-query --layer L0_UNIVERSAL_B2B --q "<topic>"
    ```
+   - Consult the 4-layer ontology stack as needed: `L0_UNIVERSAL_B2B` (`b2b_ui_ontology.json`), `L1_INDUSTRY_FMCG` (`fmcg_ontology.json`), `L2_SUBINDUSTRY_BAIJIU` (`baijiu_extension.json`), and an optional thin L3 company adapter conforming to `kb/ontology/company_adapter.schema.json` (only tenant thresholds, lifecycle aliases, and `known_data_caveats` — never per-company SQL dictionaries).
    - If `recommended_action` is `CLARIFY` or `ABSTAIN`, stop and surface the missing constraints or ontology boundary to the user; NEVER fabricate business permissions or risk thresholds.
 2. **Draft `TaskContract.json`**:
    - Enumerate every `critical_evidence` item required before high-risk decision points (`required_at`).
+   - For multi-module B2B pages, declare `TaskContract.app_shell` with required `shell_mode` (`FULL_COLLAPSIBLE | FULL_FIXED | EMBEDDED_IN_PORTAL | STANDALONE_WALL`) and `left_sidebar_default` (`"expanded" | "collapsed"`), ensuring `viewport_width - effective_sidebar_px - persistent_right_drawer_px >= 900`.
 3. **Compose 4-Layer `InteractionSpec.json`**:
    - Fill all applicable layers: `PAGE` (e.g., `PAT-SAP-WORK-007` + `PAT-PF-DETAIL-018`), `FLOW` (e.g., `PAT-GOV-CHK-004`), `COMPONENT` (e.g., `PAT-GOV-ERR-005`, `PAT-PF-EMPTY-017`), and `AI_BEHAVIOR` (e.g., `PAT-HAX-EXPL-019`, `PAT-HAX-REC-006`).
    - Define `fsm.states` (`loading`, `normal`, `empty`, `validation_error`, `permission_blocked`, `review`, `success`) and `fsm.transitions`. High-risk tasks MUST NOT allow `normal -> success` without passing through `review`.
    - Bind every `critical_evidence` item with `access_policy` in `{"SAME_VIEW", "PINNED_SUMMARY", "REVIEW_GATE"}`.
+   - When `CAP-B2B-001` fires, populate top-level `app_shell_contract` (schema-validated `shell_mode`, `floorplan_ref`, `viewport_width`, `left_sidebar_px`, `persistent_right_drawer_px`, optional `host_sidebar_px` / `active_nav_path`).
+   - When `CAP-B2B-002` / `CAP-B2B-003` fire, declare `loading_honesty_policy` (forbid false empty before request) and `data_honesty_policy` (`as_of`, caveat banners, non-color-only markers).
 4. **Validate Contracts & Static Cognitive Cost**:
    ```bash
    python3 shared/cli/ainie_kb.py validate --task <TaskContract.json> --spec <InteractionSpec.json>
@@ -73,3 +78,4 @@ ainie_generate 产出的 spec 结构由义务编译器保证；语义槽位必�
 4. 作者化完成后：重跑 `ainie_kb.py accept`（结构验收必须保持 COMPLETE/无 FAILED）+ 运行时电池（如有原型）；
 5. 在 spec 写入 `authoring_record`（作者、方法=仅基于任务原文、时间戳）；
 6. 作者化**不得改动结构**（FSM/绑定/章节），只填语义——结构改动必须回到编译器并重跑全部验收。
+7. 涉及 B2B 多模块页面时，核验 `CAP-B2B-001`（AppShell 模式与 `>=900px` 宽度预算）、`CAP-B2B-002`（未请求禁止假「暂无数据」）与 `CAP-B2B-003`（`known_data_caveats` / 口径差额 / `as_of` 显式披露）。

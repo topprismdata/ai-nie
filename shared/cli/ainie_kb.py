@@ -2388,6 +2388,30 @@ def accept_design(query: str, facts_doc: Dict[str, Any], spec_doc: Optional[Dict
         "CAP-APE-001": (lambda: bool(spec_doc) and all(b.get("access_policy") in ("SAME_VIEW", "PINNED_SUMMARY", "REVIEW_GATE") for b in spec_doc.get("critical_evidence_bindings", [])) and len(spec_doc.get("critical_evidence_bindings", [])) > 0),
         "CAP-APE-002": (lambda: bool(spec_doc) and any(dp.get("requires_explicit_review") for dp in spec_doc.get("decision_points", []))),
         "CAP-FRM-001": (lambda: has("VALIDATION_ERROR")),
+        "CAP-B2B-001": (lambda: (
+            isinstance((spec_doc or {}).get("app_shell_contract"), dict)
+            and spec_doc["app_shell_contract"].get("shell_mode") in ("FULL_COLLAPSIBLE", "FULL_FIXED", "EMBEDDED_IN_PORTAL", "STANDALONE_WALL")
+            and bool(spec_doc["app_shell_contract"].get("floorplan_ref"))
+            and (
+                spec_doc["app_shell_contract"].get("viewport_width", 0)
+                - (
+                    spec_doc["app_shell_contract"].get("host_sidebar_px", 0)
+                    if spec_doc["app_shell_contract"].get("shell_mode") == "EMBEDDED_IN_PORTAL"
+                    else spec_doc["app_shell_contract"].get("left_sidebar_px", 0)
+                )
+                - spec_doc["app_shell_contract"].get("persistent_right_drawer_px", 0)
+            ) >= 900
+        )),
+        "CAP-B2B-002": (lambda: (
+            sec.get("loading_honesty_policy", {}).get("forbid_false_empty") is True
+            and sec.get("loading_honesty_policy", {}).get("unloaded_fallback") == "SKELETON"
+            and sec.get("loading_honesty_policy", {}).get("aria_busy_required") is True
+        )),
+        "CAP-B2B-003": (lambda: (
+            sec.get("data_honesty_policy", {}).get("require_as_of") is True
+            and sec.get("data_honesty_policy", {}).get("require_caveat_banner") is True
+            and sec.get("data_honesty_policy", {}).get("non_color_only_marker") is True
+        )),
     }
     for cap in required:
         cid = cap["capability_id"]
