@@ -1206,9 +1206,8 @@
     ]
    },
    "not_applicable_when": "single standalone lookup or embedded fragment where host portal owns shell",
-   "law_refs": [
-    "LAW-WCAG22-2023-TARGET-REDUNDANT"
-   ],
+   "law_refs": [],
+   "law_refs_note": "OWNER_MANDATE_MEASURED / ENGINEERING_DERIVED: AppShell sidebar presence and 900px canvas budget derive from B2B design systems (Carbon/AntD/Fiori) and live audit, not WCAG SC 2.5.8/2.4.11.",
    "ontology_refs": [
     "DR-B2B-SHELL-REQUIRED",
     "DR-B2B-WIDTH-BUDGET"
@@ -1228,8 +1227,7 @@
      "PROCEED"
     ],
     "features_any": [
-     "lazy_loaded_widgets",
-     "async_multi_source"
+     "lazy_loaded_widgets"
     ]
    },
    "not_applicable_when": "fully synchronous static data with zero deferred requests",
@@ -1254,9 +1252,7 @@
      "PROCEED"
     ],
     "features_any": [
-     "known_data_caveats",
-     "reconciliation",
-     "multi_source_metrics"
+     "known_data_caveats"
     ]
    },
    "not_applicable_when": "single-source verified record with zero known caveats",

@@ -28,5 +28,6 @@ Wire the L0 B2B ontology design rules (`DR-B2B-SHELL-REQUIRED`, `DR-B2B-WIDTH-BU
 7. Open PR #7 and run mandatory `pstack` `interrogate` + `blast-radius` review; fix verified findings and re-verify.
 
 ## Out of Scope (S4/S5)
+- `ainie_generate.py:compile_spec()` `CAP-B2B-001/002/003` structural bindings and emitting `app_shell_contract` directly from `TaskContract.app_shell` (S3 exposes the `render_proto()` payload + `SPEC_CONFIG` passthrough hook only).
 - `ainie-audit` / `ainie-spec` / `ainie-proto` skill doc upgrades (`D-SHELL-IA`, `D-VISUAL-MULTI-VP`, `D-DATA-HONESTY`).
 - Jingpai `v4` pilot regeneration and multi-viewport visual audit.

@@ -1,7 +1,7 @@
 /* AI-NIE B2B AppShell Stylesheet (single source of truth, zero external deps)
  * Consumes tokens aligned with shared/ui/ui_base_spec.json v2.0.0.
- * Purely scoped under .ainie-shell-mounted / .ainie-honest-state so legacy
- * templates remain pixel-identical when app_shell_contract is omitted.
+ * Purely scoped under .ainie-shell-* / .ainie-honest-* / .ainie-data-table so
+ * legacy templates remain untouched when app_shell_contract is omitted.
  */
 :root {
   --ainie-top-h: 48px;
@@ -40,13 +40,14 @@
   --ainie-warn-bd: #FDE68A;
   --ainie-err-fg: #991B1B;
   --ainie-err-bg: #FEF2F2;
-  --ainie-err-bd: #FECACA;
+  --ainie-err-bd: #DC2626;
   --ainie-perm-fg: #334155;
   --ainie-perm-bg: #F1F5F9;
   --ainie-perm-bd: #CBD5E1;
   --ainie-stale-fg: #6B21A8;
   --ainie-stale-bg: #FAF5FF;
   --ainie-stale-bd: #E9D5FF;
+  --ainie-ctrl-border: #64748B;
 
   --ainie-row-h: 44px;
   --ainie-card-pad: 16px;
@@ -161,7 +162,7 @@ html[data-shell-collapsed="true"] .ainie-shell-root[data-shell-mode="FULL_COLLAP
   padding: 4px 8px;
   border-radius: 6px;
   background: #F1F5F9;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #CBD5E1;
   white-space: nowrap;
 }
 
@@ -192,7 +193,7 @@ html[data-shell-collapsed="true"] .ainie-shell-root[data-shell-mode="FULL_COLLAP
 .ainie-shell-nav-item {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 8px;
   min-height: max(var(--ainie-ctrl-h), var(--ainie-target-min));
   padding: 6px 10px;
@@ -208,6 +209,23 @@ html[data-shell-collapsed="true"] .ainie-shell-root[data-shell-mode="FULL_COLLAP
   transition: background var(--ainie-dur-fast) var(--ainie-ease), color var(--ainie-dur-fast) var(--ainie-ease);
 }
 
+.ainie-shell-nav-icon {
+  flex: 0 0 20px;
+  width: 20px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.ainie-shell-nav-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .ainie-shell-nav-item:hover {
   background: var(--ainie-nav-hover-bg);
 }
@@ -219,8 +237,9 @@ html[data-shell-collapsed="true"] .ainie-shell-root[data-shell-mode="FULL_COLLAP
   font-weight: 600;
 }
 
-.ainie-shell-nav-item[aria-current="page"] .ainie-shell-nav-meta {
+.ainie-shell-nav-item[aria-current="page"] .ainie-shell-nav-badge {
   color: var(--ainie-nav-active-fg-2);
+  background: #FFFFFF;
 }
 
 .ainie-shell-nav-item:focus-visible,
@@ -246,7 +265,7 @@ html[data-shell-collapsed="true"] .ainie-shell-root[data-shell-mode="FULL_COLLAP
   min-width: var(--ainie-target-min);
   padding: 4px 8px;
   border-radius: 6px;
-  border: 1px solid #CBD5E1;
+  border: 1px solid var(--ainie-ctrl-border);
   background: #FFFFFF;
   color: #334155;
   cursor: pointer;
@@ -263,11 +282,17 @@ html[data-shell-collapsed="true"] .ainie-shell-nav-badge {
   display: none;
 }
 
+html[data-shell-collapsed="true"] .ainie-shell-nav-item {
+  justify-content: center;
+  padding: 6px;
+}
+
 .ainie-shell-main {
   grid-column: 2;
   grid-row: 2;
   min-width: 0;
   padding: var(--ainie-gap);
+  overflow-x: auto;
 }
 
 .ainie-shell-root[data-shell-mode="EMBEDDED_PORTAL"] .ainie-shell-main,
@@ -304,6 +329,10 @@ html[data-shell-collapsed="true"] .ainie-shell-nav-badge {
   border-bottom: 1px solid var(--ainie-tbl-border);
 }
 
+.ainie-data-table tbody td {
+  padding: 0 12px;
+}
+
 .ainie-data-table tbody tr:hover {
   background: var(--ainie-tbl-hover-bg);
 }
@@ -327,7 +356,7 @@ html[data-shell-collapsed="true"] .ainie-shell-nav-badge {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px;
+  padding: 8px var(--ainie-card-pad);
   margin-bottom: 12px;
   border-radius: 6px;
   background: var(--ainie-warn-bg);
@@ -341,7 +370,7 @@ html[data-shell-collapsed="true"] .ainie-shell-nav-badge {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 16px;
+  padding: 12px var(--ainie-card-pad);
   border-radius: 8px;
   font-size: 13px;
   line-height: 20px;
@@ -364,7 +393,7 @@ html[data-shell-collapsed="true"] .ainie-shell-nav-badge {
 .ainie-honest-error {
   background: var(--ainie-err-bg);
   color: var(--ainie-err-fg);
-  border: 1px solid var(--ainie-err-bd);
+  border: 1px solid #FECACA;
 }
 
 .ainie-honest-perm {

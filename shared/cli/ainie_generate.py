@@ -11,7 +11,7 @@ Principle: LLM/host authors semantics (facts, evidence meanings); this compiler 
 obligation-compliant STRUCTURE; the accept layer + runtime battery verify independently.
 """
 from __future__ import annotations
-import argparse, datetime, hashlib, json, pathlib, sys
+import argparse, datetime, hashlib, json, pathlib, re, sys
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "shared/cli"))
@@ -533,25 +533,45 @@ def build_form_payload(slug: str, query: str, facts_doc: dict, spec: dict) -> di
     return {"spec_config": spec_config, "obligations": obligations, "task_meta": task_meta}
 
 
+def _safe_inline_json(obj) -> str:
+    """Serialize JSON safely for embedding inside an HTML <script> block."""
+    raw = json.dumps(obj, ensure_ascii=False)
+    return (
+        raw.replace("<", "\\u003c")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
+
+
 def render_proto(slug: str, payload: dict, archetype: str = "ops") -> pathlib.Path:
     template = TEMPLATES.get(archetype, TEMPLATES["ops"])
     if not template.exists():
         raise FileNotFoundError(f"template missing: {template}")
-    html = template.read_text()
-    shell_css = APP_SHELL_CSS.read_text(encoding="utf-8") if APP_SHELL_CSS.exists() else ""
-    shell_js = APP_SHELL_JS.read_text(encoding="utf-8") if APP_SHELL_JS.exists() else ""
+    if not APP_SHELL_CSS.exists():
+        raise FileNotFoundError(f"AppShell CSS missing: {APP_SHELL_CSS}")
+    if not APP_SHELL_JS.exists():
+        raise FileNotFoundError(f"AppShell JS missing: {APP_SHELL_JS}")
+    shell_css = APP_SHELL_CSS.read_text(encoding="utf-8")
+    shell_js = APP_SHELL_JS.read_text(encoding="utf-8")
     if "</style>" in shell_css.lower():
         raise ValueError("b2b_app_shell.css must not contain </style>")
     if "</script>" in shell_js.lower():
         raise ValueError("b2b_app_shell.js must not contain </script>")
-    html = html.replace("/*__B2B_APP_SHELL_CSS__*/", shell_css)
-    html = html.replace("/*__B2B_APP_SHELL_JS__*/", shell_js)
-    html = html.replace("/*__SPEC_CONFIG__*/{}", json.dumps(payload["spec_config"], ensure_ascii=False))
-    html = html.replace("/*__OBLIGATIONS__*/{}", json.dumps(payload["obligations"], ensure_ascii=False))
-    html = html.replace("/*__TASK_META__*/{}", json.dumps(payload["task_meta"], ensure_ascii=False))
-    for ph in ("/*__SPEC_CONFIG__*/", "/*__OBLIGATIONS__*/", "/*__TASK_META__*/", "/*__B2B_APP_SHELL_CSS__*/", "/*__B2B_APP_SHELL_JS__*/"):
-        if ph in html:
-            raise ValueError(f"placeholder not substituted: {ph}")
+
+    html = template.read_text(encoding="utf-8")
+    replacements = {
+        "/*__B2B_APP_SHELL_CSS__*/": shell_css,
+        "/*__B2B_APP_SHELL_JS__*/": shell_js,
+        "/*__SPEC_CONFIG__*/{}": _safe_inline_json(payload["spec_config"]),
+        "/*__OBLIGATIONS__*/{}": _safe_inline_json(payload["obligations"]),
+        "/*__TASK_META__*/{}": _safe_inline_json(payload["task_meta"]),
+    }
+    for ph in replacements:
+        cnt = html.count(ph)
+        if cnt != 1:
+            raise ValueError(f"placeholder {ph} expected once in template {template.name}, found {cnt}")
+    pattern = re.compile("|".join(re.escape(k) for k in replacements))
+    html = pattern.sub(lambda m: replacements[m.group(0)], html)
     out_dir = OUT_ROOT / slug
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "prototype.html").write_text(html)
@@ -596,6 +616,7 @@ def main():
         else:
             payload = build_proto_payload(args.slug, args.query, facts_doc, result["spec"])
         payload["spec_config"]["ui_base"] = {"spec_id": UI_BASE_SPEC["spec_id"], "version": UI_BASE_SPEC["version"], "tokens": UI_BASE_SPEC["tokens"]}
+        # S3 passthrough hook (compile_spec() CAP-B2B-* structural binding lands in S4).
         if result["spec"].get("app_shell_contract"):
             payload["spec_config"]["app_shell_contract"] = result["spec"]["app_shell_contract"]
         payload["spec_config"]["design_rationale"] = DESIGN_RATIONALE
