@@ -268,7 +268,25 @@
           "type": "array",
           "items": {"type": "string", "minLength": 1}
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"shell_mode": {"const": "FULL_FIXED"}}},
+          "then": {"properties": {"left_sidebar_default": {"const": "expanded"}}}
+        },
+        {
+          "if": {"properties": {"shell_mode": {"const": "FULL_COLLAPSIBLE"}}},
+          "then": {"properties": {"left_sidebar_default": {"enum": ["expanded", "collapsed"]}}}
+        },
+        {
+          "if": {"properties": {"shell_mode": {"const": "EMBEDDED_IN_PORTAL"}}},
+          "then": {"properties": {"left_sidebar_default": {"const": "hidden_in_host"}}}
+        },
+        {
+          "if": {"properties": {"shell_mode": {"const": "STANDALONE_WALL"}}},
+          "then": {"properties": {"left_sidebar_default": {"const": "none"}}}
+        }
+      ]
     }
   },
   "additionalProperties": false

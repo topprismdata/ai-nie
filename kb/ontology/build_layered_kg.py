@@ -108,12 +108,16 @@ def build_layered_kg() -> dict[str, Any]:
     }
 
 
-def validate_adapter(adapter: dict[str, Any], schema: dict[str, Any], canonical_tiers: set[str]) -> list[str]:
+def validate_adapter(adapter: Any, schema: dict[str, Any], canonical_tiers: set[str]) -> list[str]:
     problems: list[str] = []
+    if not isinstance(adapter, dict):
+        return ["adapter root must be a JSON object"]
     validator = Draft202012Validator(schema)
     for err in sorted(validator.iter_errors(adapter), key=lambda e: list(e.path)):
         loc = ".".join(str(p) for p in err.path) or "<root>"
         problems.append(f"adapter schema error at {loc}: {err.message}")
+    if problems:
+        return problems
 
     # Enforce uniqueness across territory codes, local names, and provinces
     seen_codes: set[int] = set()
@@ -334,14 +338,22 @@ def check_shell_viewport_conflict(
     budget = l0["shell_width_budget"]
     min_canvas = int(budget["min_canvas_px"])
     fixed_min = int(budget["default_sidebar_fixed_px"])
+    collapsed_min = int(budget["default_sidebar_collapsed_px"])
     violations: list[str] = []
 
     if shell_mode == "FULL_FIXED" and left_sidebar_px < fixed_min:
         violations.append(f"FULL_FIXED requires left_sidebar_px >= {fixed_min} (got {left_sidebar_px})")
+    if shell_mode == "FULL_COLLAPSIBLE" and left_sidebar_px < collapsed_min:
+        violations.append(f"FULL_COLLAPSIBLE requires left_sidebar_px >= {collapsed_min} (got {left_sidebar_px})")
     if shell_mode == "STANDALONE_WALL" and left_sidebar_px != 0:
         violations.append(f"STANDALONE_WALL requires left_sidebar_px == 0 (got {left_sidebar_px})")
-    if shell_mode == "EMBEDDED_IN_PORTAL" and left_sidebar_px != 0:
-        violations.append("EMBEDDED_IN_PORTAL must declare host width via host_sidebar_px, not left_sidebar_px")
+    if shell_mode == "EMBEDDED_IN_PORTAL":
+        if left_sidebar_px != 0:
+            violations.append("EMBEDDED_IN_PORTAL must declare host width via host_sidebar_px, not left_sidebar_px")
+        if host_sidebar_px <= 0:
+            violations.append("EMBEDDED_IN_PORTAL requires host_sidebar_px > 0")
+    elif host_sidebar_px != 0:
+        violations.append(f"{shell_mode} must have host_sidebar_px == 0 (got {host_sidebar_px})")
 
     effective_sidebar = left_sidebar_px + host_sidebar_px
     remaining = viewport_width - effective_sidebar - persistent_right_drawer_px
