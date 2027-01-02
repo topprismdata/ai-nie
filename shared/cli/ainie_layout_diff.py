@@ -366,7 +366,10 @@ def compute_diff(
     after_ref: str = "after.json",
     annotations: list[dict[str, Any]] | None = None,
     tasks: list[dict[str, Any]] | None = None,
+    baseline_kind: str = "UNKNOWN",
 ) -> dict[str, Any]:
+    if baseline_kind not in ("LIVE_SYSTEM", "PRIOR_PROTOTYPE", "UNKNOWN"):
+        raise ValueError(f"Invalid baseline_kind: {baseline_kind!r}")
     inv_errors = _check_snapshot_semantic_invariants(before, "before") + _check_snapshot_semantic_invariants(after, "after")
     inv_errors.extend(_validate_safe_rel_path(before_ref, "before_ref"))
     inv_errors.extend(_validate_safe_rel_path(after_ref, "after_ref"))
@@ -546,6 +549,7 @@ def compute_diff(
         "generated_at_utc": _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "before_snapshot_ref": before_ref,
         "after_snapshot_ref": after_ref,
+        "baseline_kind": baseline_kind,
         "share_safe": share_safe,
         "requires_internal_override": requires_internal_override,
         "cross_origin_gaps": cross_origin_gaps,
@@ -649,22 +653,25 @@ def _esc(val: Any) -> str:
     return _html.escape(str(val)).replace("\u2028", " ").replace("\u2029", " ")
 
 
-def _render_aoi_svg(snap: dict[str, Any], max_w: int = 420) -> str:
+def _render_aoi_svg(snap: dict[str, Any], *, pin_map: dict[str, list[int]] | None = None, side: str = "before") -> str:
     vp = snap.get("viewport") or {}
     vw = max(float(vp.get("inner_w") or vp.get("w") or 1280), 1.0)
     vh = max(float(vp.get("h") or 720), 1.0)
     colors = {
-        "PRIMARY_KPI": ("#dbeafe", "#1d4ed8"),
-        "FILTER_BAR": ("#fef3c7", "#b45309"),
-        "PRIMARY_VISUAL": ("#e2e8f0", "#334155"),
-        "COMPANION_VIEW": ("#d1fae5", "#047857"),
-        "DETAIL_PANE": ("#e0e7ff", "#4338ca"),
+        "PRIMARY_KPI": ("#eff6ff", "#1d4ed8"),
+        "FILTER_BAR": ("#fffbeb", "#b45309"),
+        "PRIMARY_VISUAL": ("#f8fafc", "#334155"),
+        "COMPANION_VIEW": ("#ecfdf5", "#047857"),
+        "DETAIL_PANE": ("#eef2ff", "#4338ca"),
         "NAV_CHROME": ("#f1f5f9", "#64748b"),
-        "NOISE_CHROME": ("#fee2e2", "#b91c1c"),
+        "NOISE_CHROME": ("#fef2f2", "#b91c1c"),
         "OTHER": ("#f8fafc", "#94a3b8"),
     }
+    pin_color = "#991b1b" if side == "before" else "#1e4e8c"
     rects = [
-        f'<svg viewBox="0 0 {vw:.0f} {vh:.0f}" width="100%" style="max-width:{max_w}px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;display:block" role="img" aria-label="{_esc(snap.get("label") or "wireframe")}">'
+        f'<svg viewBox="0 0 {vw:.0f} {vh:.0f}" width="100%" '
+        f'style="width:100%;height:auto;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;display:block" '
+        f'role="img" aria-label="{_esc(snap.get("label") or "wireframe")}">'
     ]
     rects.append(f'<rect x="0" y="0" width="{vw:.0f}" height="{vh:.0f}" fill="#f8fafc"/>')
     for aoi in snap.get("aois") or []:
@@ -674,16 +681,49 @@ def _render_aoi_svg(snap: dict[str, Any], max_w: int = 420) -> str:
             continue
         vis_h = min(h, vh - y)
         fill, stroke = colors.get(str(aoi.get("role")), colors["OTHER"])
-        lbl = _esc(str(aoi.get("label") or aoi.get("role") or aoi.get("aoi_id"))[:28])
+        raw_lbl = str(aoi.get("label") or aoi.get("role") or aoi.get("aoi_id"))
+        full_lbl = _esc(raw_lbl)
+        # Preserve strict 28-char truncate-before-escape for special chars / narrow boxes; allow full labels on wide boxes
+        cap = 28 if any(ch in raw_lbl for ch in "<>&") else max(28, min(64, int(w / 10)))
+        short_lbl = _esc(raw_lbl[:cap])
+        aid = _esc(aoi.get("aoi_id") or "")
         rects.append(
+            f'<g data-aoi="{_esc(side)}:{aid}">'
+            f'<title>{full_lbl}</title>'
             f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{max(vis_h, 4):.1f}" '
-            f'fill="{fill}" stroke="{stroke}" stroke-width="2" rx="4"/>'
+            f'fill="{fill}" stroke="{stroke}" stroke-width="2" rx="6"/>'
         )
-        if w >= 40 and vis_h >= 18:
+        # Avoid unreadable clipping inside ultra-narrow side rails or ultra-thin bars
+        if w >= 110 and vis_h >= 24:
+            fsize = min(22, max(13, int(min(vis_h * 0.42, w * 0.08))))
+            ty = y + min(vis_h * 0.5 + fsize * 0.35, fsize + 12)
             rects.append(
-                f'<text x="{x + 8:.1f}" y="{y + min(vis_h / 2 + 5, 22):.1f}" '
-                f'font-size="18" fill="{stroke}" font-family="sans-serif">{lbl}</text>'
+                f'<text x="{x + 12:.1f}" y="{ty:.1f}" '
+                f'font-size="{fsize}" font-weight="600" fill="{stroke}" font-family="sans-serif">{short_lbl}</text>'
             )
+        rects.append("</g>")
+    if pin_map:
+        by_id = {str(a.get("aoi_id")): a for a in snap.get("aois") or []}
+        for aid, nums in pin_map.items():
+            aoi = by_id.get(aid)
+            if not aoi:
+                continue
+            b = aoi.get("bbox") or {}
+            x, y, w, h = float(b.get("x", 0)), float(b.get("y", 0)), float(b.get("w", 0)), float(b.get("h", 0))
+            if y >= vh:
+                continue
+            vis_h = min(h, vh - y)
+            px = min(vw - 22, max(22, x + w - 22))
+            py = min(vh - 22, max(22, y + min(22, max(18, vis_h / 2))))
+            for idx, num in enumerate(nums):
+                cx = max(22, px - idx * 32)
+                rects.append(
+                    f'<g class="wf-pin" tabindex="0" role="button" aria-label="annotation {num}" '
+                    f'data-pin-side="{_esc(side)}" data-pin-num="{num}" data-pin-aoi="{_esc(side)}:{_esc(aid)}" style="cursor:pointer">'
+                    f'<circle cx="{cx:.1f}" cy="{py:.1f}" r="16" fill="{pin_color}" stroke="#ffffff" stroke-width="3"/>'
+                    f'<text x="{cx:.1f}" y="{py + 6:.1f}" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff" font-family="sans-serif">{num}</text>'
+                    f'</g>'
+                )
     rects.append("</svg>")
     return "".join(rects)
 
@@ -707,28 +747,44 @@ def _metric_rows_html(rows: list[dict[str, Any]], badge_label: str) -> str:
 def _shared_css() -> str:
     return (
         "*{box-sizing:border-box}"
-        "body{margin:0;padding:16px;font:13px/1.45 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;"
-        "background:var(--background,#fff);color:var(--foreground,#171717)}"
-        "h1{font-size:16px;margin:0 0 8px}h2{font-size:14px;margin:16px 0 8px}"
-        ".banner{padding:8px 12px;border-radius:6px;margin:8px 0;font-size:12px}"
-        ".warn{background:#fef3c7;border:1px solid #f59e0b;color:#92400e}"
-        ".danger{background:#fee2e2;border:1px solid #dc2626;color:#991b1b;font-weight:700}"
-        ".sbs{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:760px){.sbs{grid-template-columns:1fr}}"
-        ".card{border:1px solid var(--border,#cbd5e1);border-radius:8px;padding:12px;background:var(--card,#f8fafc)}"
+        "body{margin:0;padding:16px;font:13px/1.45 var(--font-sans,-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif);"
+        "background:var(--background,#fff);color:var(--foreground,#0f172a)}"
+        ".hdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;"
+        "padding-bottom:10px;border-bottom:1px solid var(--border,#e2e8f0);margin-bottom:10px}"
+        ".hdr-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}"
+        "h1{font-size:15px;margin:0;font-weight:700}h2{font-size:13.5px;margin:14px 0 8px}"
+        ".pill{font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--muted,#f1f5f9);"
+        "color:var(--muted-foreground,#334155);border:1px solid var(--border,#cbd5e1);white-space:nowrap}"
+        ".pill.warn{background:#fffbeb;border-color:#f59e0b;color:#92400e}"
+        ".pill.danger{background:#fef2f2;border-color:#dc2626;color:#991b1b;font-weight:700}"
+        ".sbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}"
+        "@media(max-width:760px){.sbs{grid-template-columns:minmax(0,1fr)}}"
+        ".col{display:flex;flex-direction:column;gap:6px;min-width:0}"
+        ".col-hdr{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px}"
+        ".card{border:1px solid var(--border,#cbd5e1);border-radius:8px;padding:10px;background:var(--card,#fff)}"
         ".card img{max-width:100%;height:auto;display:block;border:1px solid #cbd5e1;border-radius:6px}"
-        "table{width:100%;border-collapse:collapse;font-size:12px;background:var(--card,#f8fafc)}"
+        ".pin-note{min-height:66px;padding:8px 10px;border:1px solid var(--border,#cbd5e1);border-radius:8px;"
+        "background:var(--card,#f8fafc);color:var(--card-foreground,#0f172a);font-size:11.5px;line-height:1.45}"
+        ".pin-note.idle{color:var(--muted-foreground,#64748b);display:flex;align-items:center}"
+        "table{width:100%;border-collapse:collapse;font-size:12px;background:var(--card,#fff)}"
         "th,td{padding:6px 8px;border:1px solid var(--border,#e2e8f0);text-align:left;vertical-align:top}"
-        "th{background:var(--muted,#f1f5f9)}"
-        ".pill{font-size:10px;padding:1px 6px;border-radius:999px;background:#e2e8f0;color:#1e293b;white-space:nowrap}"
-        ".ok{color:#047857;font-weight:700}.bad{color:#b91c1c;font-weight:700}.mut{color:#64748b}"
+        "th{background:var(--muted,#f8fafc);font-weight:700}"
+        ".ok{color:#065f46;font-weight:700}.bad{color:#991b1b;font-weight:700}.mut{color:#64748b}"
         ".psi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}"
         "@media(max-width:700px){.psi{grid-template-columns:1fr}}"
-        ".tab-radio{display:none}.tab-lbl{display:inline-block;padding:5px 10px;border:1px solid #cbd5e1;"
-        "border-radius:6px 6px 0 0;cursor:pointer;margin-right:4px;background:#f1f5f9;font-size:12px}"
+        ".seg{display:inline-flex;border:1px solid var(--border,#cbd5e1);border-radius:6px;overflow:hidden;background:var(--card,#fff)}"
+        ".tab-radio{display:none}.tab-lbl{display:inline-block;padding:4px 10px;border:0;border-right:1px solid var(--border,#e2e8f0);"
+        "cursor:pointer;background:transparent;color:var(--muted-foreground,#475569);font-size:11.5px;font-weight:600;white-space:nowrap}"
+        ".tab-lbl:last-child{border-right:0}"
+        ".tab-lbl:hover{background:var(--accent,#f1f5f9);color:var(--accent-foreground,#0f172a)}"
+        ".tab-lbl[aria-pressed='true']{background:var(--primary,#1e293b);color:var(--primary-foreground,#fff)}"
+        ".tab-lbl:focus-visible,.wf-pin:focus-visible{outline:2.5px solid var(--ring,#1e4e8c);outline-offset:2px}"
         ".tab-panel{display:none;margin-top:8px}"
         "#t-sbs:checked~.tab-labels label[for=t-sbs],#t-metrics:checked~.tab-labels label[for=t-metrics],"
-        "#t-psi:checked~.tab-labels label[for=t-psi]{background:#2563eb;color:#fff;font-weight:700;border-bottom:2px solid #facc15}"
+        "#t-psi:checked~.tab-labels label[for=t-psi]{background:#1e293b;color:#fff;font-weight:700}"
         "#t-sbs:checked~#p-sbs,#t-metrics:checked~#p-metrics,#t-psi:checked~#p-psi{display:block}"
+        ".wf-hl rect{stroke-width:4!important;filter:brightness(0.96)}"
+        ".foot{margin-top:10px;font-size:11px;color:var(--muted-foreground,#64748b);line-height:1.45}"
         ".onion{position:relative;overflow:hidden;border-radius:6px}.onion img.top{opacity:.5;position:absolute;inset:0}"
     )
 
@@ -765,21 +821,36 @@ def render_html(
             "Use --mode wireframe for safe external sharing or pass --allow-unredacted-internal for internal-only review."
         )
 
-    title = f"AI-NIE LayoutDiff · {report['diff_id']}"
-    banners: list[str] = [
-        '<div class="banner warn">证据声明：TIER_1A/1B 为 DOM 实测；TIER_2 为 System-1 预测显著性（非眼动仪）；TIER_3 为规则推导概念假设（非实测）。</div>'
-    ]
+    human_title = f"{before.get('label') or 'Before'} → {after.get('label') or 'After'}"
+    bkind = report.get("baseline_kind") or "UNKNOWN"
+    bkind_label = {"LIVE_SYSTEM": "基准=线上现有系统", "PRIOR_PROTOTYPE": "基准=历史原型", "UNKNOWN": "基准未声明"}.get(bkind, "基准未声明")
+    hdr_pills: list[str] = [f'<span class="pill">{_esc(bkind_label)}</span>']
     if mode == "bundle" and unsafe_bitmap and allow_unredacted_internal:
-        banners.append(
-            '<div class="banner danger">内部评审专用（未脱敏截图）— share_safe=false，严禁外发或提交至公开仓库！</div>'
-        )
+        hdr_pills.append('<span class="pill danger">内部评审专用（未脱敏截图）</span>')
     if report.get("cross_origin_gaps"):
-        banners.append(
-            f'<div class="banner warn">存在 {len(report["cross_origin_gaps"])} 个跨域 iframe 不可达（CROSS_ORIGIN_UNREACHABLE），绝不计作 0 违例。</div>'
-        )
+        hdr_pills.append(f'<span class="pill warn">{len(report["cross_origin_gaps"])} 跨域 iframe 不可达</span>')
 
-    before_visual = _render_aoi_svg(before)
-    after_visual = _render_aoi_svg(after)
+    before_pin_map: dict[str, list[int]] = {}
+    after_pin_map: dict[str, list[int]] = {}
+    pin_lookup: dict[str, dict[str, Any]] = {}
+    for idx, ann in enumerate(report.get("tier_3_annotations") or [], start=1):
+        entry = {
+            "n": idx,
+            "title": str(ann.get("title") or ""),
+            "problem": str(ann.get("problem") or ""),
+            "change": str(ann.get("change") or ""),
+            "impact": str(ann.get("impact") or ""),
+            "refs": ", ".join(str(x) for x in (ann.get("law_refs") or [])),
+        }
+        if ann.get("before_aoi_id"):
+            before_pin_map.setdefault(str(ann["before_aoi_id"]), []).append(idx)
+            pin_lookup[f"before:{idx}"] = entry
+        if ann.get("after_aoi_id"):
+            after_pin_map.setdefault(str(ann["after_aoi_id"]), []).append(idx)
+            pin_lookup[f"after:{idx}"] = entry
+
+    before_visual = _render_aoi_svg(before, pin_map=before_pin_map, side="before")
+    after_visual = _render_aoi_svg(after, pin_map=after_pin_map, side="after")
     copied_assets: list[tuple[pathlib.Path, str]] = []
     if mode == "bundle":
         root = assets_root if assets_root is not None else pathlib.Path(".")
@@ -813,27 +884,31 @@ def render_html(
         for t in report.get("tasks") or []
     )
     lim_html = "".join(f"<li>{_esc(x)}</li>" for x in report.get("limitations") or [])
+    footer_note = (
+        '<div class="foot">证据分级：<code>TIER_1A/1B</code> 为 DOM 实测；'
+        '<code>TIER_2</code> 为 System-1 预测显著性（非眼动仪）；'
+        '<code>TIER_3</code> 为规则推导概念假设（非实测）。</div>'
+    )
 
     if mode == "orca-inline":
         doc = (
             f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/>'
             f'<meta name="viewport" content="width=device-width,initial-scale=1"/>'
-            f'<title>{_esc(title)}</title><style>{_shared_css()}</style></head><body>'
-            f'<h1>{_esc(title)} <span class="pill">orca-inline · 纯 CSS 无脚本</span></h1>'
-            + "".join(banners)
-            + '<input class="tab-radio" type="radio" name="t" id="t-sbs" checked/>'
-            + '<input class="tab-radio" type="radio" name="t" id="t-metrics"/>'
-            + '<input class="tab-radio" type="radio" name="t" id="t-psi"/>'
-            + '<div class="tab-labels"><label class="tab-lbl" for="t-sbs">并排对照</label>'
-            + '<label class="tab-lbl" for="t-metrics">实测指标差值</label>'
-            + '<label class="tab-lbl" for="t-psi">原因卡 (TIER_3)</label></div>'
-            + f'<div class="tab-panel" id="p-sbs"><div class="sbs">'
-            + f'<div class="card"><b>Before · {_esc(before["label"])}</b>{before_visual}</div>'
-            + f'<div class="card"><b>After · {_esc(after["label"])}</b>{after_visual}</div></div></div>'
-            + f'<div class="tab-panel" id="p-metrics"><table><thead><tr><th>指标</th><th>证据层</th><th>Before</th><th>After</th><th>Delta</th><th>变化</th></tr></thead><tbody>{t1a_html}{t1b_html}</tbody></table></div>'
-            + f'<div class="tab-panel" id="p-psi">{psi_html}'
+            f'<title>{_esc(human_title)}</title><style>{_shared_css()}</style></head><body>'
+            f'<input class="tab-radio" type="radio" name="t" id="t-sbs" checked/>'
+            f'<input class="tab-radio" type="radio" name="t" id="t-metrics"/>'
+            f'<input class="tab-radio" type="radio" name="t" id="t-psi"/>'
+            f'<div class="hdr"><div class="hdr-left"><h1>{_esc(human_title)}</h1>{"".join(hdr_pills)}</div>'
+            f'<div class="tab-labels seg"><label class="tab-lbl" for="t-sbs">并排对照</label>'
+            f'<label class="tab-lbl" for="t-metrics">实测指标</label>'
+            f'<label class="tab-lbl" for="t-psi">原因与取舍</label></div></div>'
+            f'<div class="tab-panel" id="p-sbs"><div class="sbs">'
+            f'<div class="col"><div class="col-hdr"><b>Before · {_esc(before["label"])}</b></div><div class="card">{before_visual}</div></div>'
+            f'<div class="col"><div class="col-hdr"><b>After · {_esc(after["label"])}</b></div><div class="card">{after_visual}</div></div></div></div>'
+            f'<div class="tab-panel" id="p-metrics"><table><thead><tr><th>指标</th><th>证据层</th><th>Before</th><th>After</th><th>Delta</th><th>变化</th></tr></thead><tbody>{t1a_html}{t1b_html}</tbody></table></div>'
+            f'<div class="tab-panel" id="p-psi">{psi_html}'
             + (f'<h2>任务步骤对比</h2><table><thead><tr><th>任务</th><th>Before</th><th>After</th></tr></thead><tbody>{tasks_html}</tbody></table>' if tasks_html else "")
-            + f'<h2>局限声明</h2><ul>{lim_html}</ul></div></body></html>'
+            + f'<h2>局限声明</h2><ul>{lim_html}</ul></div>{footer_note}</body></html>'
         )
         html_bytes = doc.encode("utf-8")
         if len(html_bytes) > 512 * 1024:
@@ -841,7 +916,12 @@ def render_html(
         _atomic_write_text(out_path, doc)
         return out_path
 
-    payload = _safe_inline_json({"report": report, "mode": mode, "effective_share_safe": effective_share_safe})
+    payload = _safe_inline_json({
+        "report": report,
+        "mode": mode,
+        "effective_share_safe": effective_share_safe,
+        "pins": pin_lookup,
+    })
     js = (
         "(function(){"
         "var D=JSON.parse(document.getElementById('ainie-diff-data').textContent);"
@@ -850,13 +930,34 @@ def render_html(
         "var v=this.getAttribute('data-view');"
         "var ps=document.querySelectorAll('[data-panel]');"
         "for(var j=0;j<ps.length;j++){ps[j].style.display=ps[j].getAttribute('data-panel')===v?'block':'none';}"
-        "for(var k=0;k<btns.length;k++){btns[k].style.fontWeight=btns[k]===this?'700':'400';}"
+        "for(var k=0;k<btns.length;k++){btns[k].setAttribute('aria-pressed',btns[k]===this?'true':'false');}"
         "});}"
         "var rng=document.getElementById('onion-range');"
         "var topImg=document.getElementById('onion-top');"
         "if(rng&&topImg){rng.addEventListener('input',function(){topImg.style.opacity=(Number(this.value)/100).toFixed(2);});}"
+        "var pins=document.querySelectorAll('.wf-pin');"
+        "function resetNote(side){var el=document.getElementById('note-'+side);if(!el)return;el.className='pin-note idle';el.textContent='悬停、聚焦或点击上方数字圆标，在此查看对应区块的改动说明。';}"
+        "function clearHl(){var hs=document.querySelectorAll('.wf-hl');for(var i=0;i<hs.length;i++){hs[i].classList.remove('wf-hl');}}"
+        "function showPin(node){"
+        "var s=node.getAttribute('data-pin-side'),n=node.getAttribute('data-pin-num'),a=node.getAttribute('data-pin-aoi');"
+        "var info=D.pins&&D.pins[s+':'+n];var el=document.getElementById('note-'+s);if(!info||!el)return;"
+        "clearHl();var g=document.querySelector('[data-aoi=\"'+a+'\"]');if(g)g.classList.add('wf-hl');"
+        "el.className='pin-note';el.textContent='';"
+        "var h=document.createElement('div');h.style.fontWeight='700';h.textContent=info.n+'. '+info.title;"
+        "var p1=document.createElement('div');p1.textContent='问题：'+info.problem;"
+        "var p2=document.createElement('div');p2.textContent='改动：'+info.change;"
+        "var p3=document.createElement('div');p3.style.fontSize='10.5px';p3.style.opacity='0.8';p3.textContent='预期（概念假设）：'+info.impact+(info.refs?' | 依据：'+info.refs:'');"
+        "el.appendChild(h);el.appendChild(p1);el.appendChild(p2);el.appendChild(p3);"
+        "}"
+        "for(var p=0;p<pins.length;p++){(function(nd){"
+        "nd.addEventListener('mouseenter',function(){showPin(nd);});"
+        "nd.addEventListener('focus',function(){showPin(nd);});"
+        "nd.addEventListener('click',function(){showPin(nd);});"
+        "nd.addEventListener('mouseleave',function(){clearHl();resetNote(nd.getAttribute('data-pin-side'));});"
+        "})(pins[p]);}"
+        "document.addEventListener('keydown',function(e){if(e.key==='Escape'){clearHl();resetNote('before');resetNote('after');}});"
         "var meta=document.getElementById('js-meta');"
-        "if(meta){meta.textContent='mode='+D.mode+' | share_safe='+String(D.effective_share_safe);}"
+        "if(meta){meta.textContent=D.mode+' · share_safe='+String(D.effective_share_safe);}"
         "})();"
     )
     onion_block = ""
@@ -867,25 +968,26 @@ def render_html(
             f'<div class="onion">{before_visual}<div id="onion-top" class="top" style="position:absolute;inset:0;opacity:0.5">{after_visual}</div></div>'
             '</div>'
         )
+    before_note = '<div class="pin-note idle" id="note-before">悬停、聚焦或点击上方数字圆标，在此查看对应区块的改动说明。</div>' if before_pin_map and mode != "bundle" else ""
+    after_note = '<div class="pin-note idle" id="note-after">悬停、聚焦或点击上方数字圆标，在此查看对应区块的改动说明。</div>' if after_pin_map and mode != "bundle" else ""
     doc = (
         f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/>'
         f'<meta name="viewport" content="width=device-width,initial-scale=1"/>'
-        f'<title>{_esc(title)}</title><style>{_shared_css()}</style></head><body>'
-        f'<h1>{_esc(title)} <span class="pill" id="js-meta"></span></h1>'
-        + "".join(banners)
-        + '<div style="margin:8px 0;display:flex;gap:6px;flex-wrap:wrap">'
-        + '<button class="tab-lbl" data-view="sbs" style="font-weight:700">并排对照</button>'
-        + ('<button class="tab-lbl" data-view="onion">叠图透视</button>' if onion_block else "")
-        + '<button class="tab-lbl" data-view="metrics">实测指标差值</button>'
-        + '<button class="tab-lbl" data-view="psi">原因卡 (TIER_3)</button></div>'
+        f'<title>{_esc(human_title)}</title><style>{_shared_css()}</style></head><body>'
+        f'<div class="hdr"><div class="hdr-left"><h1>{_esc(human_title)}</h1>{"".join(hdr_pills)}<span class="pill" id="js-meta"></span></div>'
+        '<div class="seg" role="group" aria-label="视图切换">'
+        '<button class="tab-lbl" type="button" data-view="sbs" aria-pressed="true">并排对照</button>'
+        + ('<button class="tab-lbl" type="button" data-view="onion" aria-pressed="false">叠图透视</button>' if onion_block else "")
+        + '<button class="tab-lbl" type="button" data-view="metrics" aria-pressed="false">实测指标</button>'
+        + '<button class="tab-lbl" type="button" data-view="psi" aria-pressed="false">原因与取舍</button></div></div>'
         + f'<div data-panel="sbs"><div class="sbs">'
-        + f'<div class="card"><b>Before · {_esc(before["label"])}</b>{before_visual}</div>'
-        + f'<div class="card"><b>After · {_esc(after["label"])}</b>{after_visual}</div></div></div>'
+        + f'<div class="col"><div class="col-hdr"><b>Before · {_esc(before["label"])}</b></div><div class="card">{before_visual}</div>{before_note}</div>'
+        + f'<div class="col"><div class="col-hdr"><b>After · {_esc(after["label"])}</b></div><div class="card">{after_visual}</div>{after_note}</div></div></div>'
         + onion_block
         + f'<div data-panel="metrics" style="display:none"><table><thead><tr><th>指标</th><th>证据层</th><th>Before</th><th>After</th><th>Delta</th><th>变化</th></tr></thead><tbody>{t1a_html}{t1b_html}</tbody></table></div>'
         + f'<div data-panel="psi" style="display:none">{psi_html}'
         + (f'<h2>任务步骤对比</h2><table><thead><tr><th>任务</th><th>Before</th><th>After</th></tr></thead><tbody>{tasks_html}</tbody></table>' if tasks_html else "")
-        + f'<h2>局限声明</h2><ul>{lim_html}</ul></div>'
+        + f'<h2>局限声明</h2><ul>{lim_html}</ul></div>{footer_note}'
         + f'<script type="application/json" id="ainie-diff-data">{payload}</script>'
         + f'<script>{js}</script></body></html>'
     )
@@ -920,6 +1022,7 @@ def main(argv: list[str] | None = None) -> int:
     p_diff.add_argument("--annotations", type=pathlib.Path, default=None, help="Optional JSON array of TIER_3 PSI annotations")
     p_diff.add_argument("--tasks", type=pathlib.Path, default=None, help="Optional JSON array of task step lists")
     p_diff.add_argument("--diff-id", default=None)
+    p_diff.add_argument("--baseline-kind", choices=("LIVE_SYSTEM", "PRIOR_PROTOTYPE", "UNKNOWN"), default="UNKNOWN")
     p_diff.add_argument("--out", type=pathlib.Path, default=None)
 
     p_val = sub.add_parser("validate", help="Validate LayoutSnapshot or LayoutDiffReport JSON (requires jsonschema)")
@@ -932,6 +1035,7 @@ def main(argv: list[str] | None = None) -> int:
     p_ren.add_argument("--annotations", type=pathlib.Path, default=None)
     p_ren.add_argument("--tasks", type=pathlib.Path, default=None)
     p_ren.add_argument("--mode", choices=("wireframe", "orca-inline", "bundle"), default="wireframe")
+    p_ren.add_argument("--baseline-kind", choices=("LIVE_SYSTEM", "PRIOR_PROTOTYPE", "UNKNOWN"), default="UNKNOWN")
     p_ren.add_argument("--assets-root", type=pathlib.Path, default=None)
     p_ren.add_argument("--allow-unredacted-internal", action="store_true")
     p_ren.add_argument("--out", required=True, type=pathlib.Path)
@@ -951,6 +1055,7 @@ def main(argv: list[str] | None = None) -> int:
                 after_ref=args.after.name,
                 annotations=annotations,
                 tasks=tasks,
+                baseline_kind=args.baseline_kind,
             )
             out_txt = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False)
             if args.out:
@@ -977,6 +1082,7 @@ def main(argv: list[str] | None = None) -> int:
                 after_ref=args.after.name,
                 annotations=annotations,
                 tasks=tasks,
+                baseline_kind=args.baseline_kind,
             )
             written = render_html(
                 report,
