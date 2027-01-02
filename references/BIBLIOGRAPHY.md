@@ -1,10 +1,10 @@
 # 文献库（BIBLIOGRAPHY）
 
-**66 条实证主张的一手来源登记**。核实后的完整引用、真实 DOI、开放获取状态与门控授权。
+**75 条实证主张与规范基线的一手来源登记**。核实后的完整引用、真实 DOI、开放获取状态与门控授权。
 
 获取政策见 [README.md](README.md)：**本仓库不转发第三方 PDF**，只提供核实引用与一手获取链接。
 
-**版本**：RC3.2 · commit `21bad41` · 2026-11-12
+**版本**：RC3.2 + PR-2（2027-01-02 新增 9 条多视图布局/显著性/设计系统基线）
 
 授权列含义：`MUST` = MUST_GATE_OK（可作编译期硬约束）；`SHOULD` = SHOULD_ONLY；`RECITED` = 原引用有误已重引。
 
@@ -787,5 +787,95 @@
   - [doi] https://doi.org/10.1109/TVCG.2011.187
   - [pmc] https://pubmed.ncbi.nlm.nih.gov/22144529
 - **重引说明**：原 DOI 10.1109/TVCG.2011.187 经 Crossref 解析为 Bae & Watson『Developing and Evaluating Quilts…』（无关论文）；真实 DOI 10.1109/TVCG.2011.279（PubMed PMID 22144529 确认），TVCG 18(9):1520-1536。
+
+---
+
+## 多视图布局、显著性与设计系统基线（PR-2）
+
+> 核验边界：以下 9 条于 2027-01-02 仅完成 Crossref API 元数据与官方文档 HTTP 200 校验（未下载/转发付费墙全文），全部初始授权 `SHOULD_ONLY`、`PARTIALLY_CONFIRMED`。
+
+### `EMP-YANG-2025-DVSAL`
+
+**Dashboard Vision：面向仪表盘的眼动理解与 System-1 显著性预测（DVSal）**
+
+- **引用**：Yang, M., Hou, Y., Li, L., Chang, R., & Zeng, W. (2025). Dashboard Vision: Using Eye-Tracking to Understand and Predict Dashboard Viewing Behaviors. *IEEE Transactions on Visualization and Computer Graphics*, 31(10), 6930-6945. https://doi.org/10.1109/TVCG.2025.3532497
+- **核查判定**：`PARTIALLY_CONFIRMED` · **授权**：`SHOULD` · **获取**：`PAYWALL`
+- **一手来源**：
+  - [doi] https://doi.org/10.1109/TVCG.2025.3532497
+
+### `LAW-BALDONADO-2000-MULTIVIEW`
+
+**信息可视化多视图设计八准则（Diversity / Complementarity / Decomposition / Parsimony / Space-Time / Self-Evidence / Consistency / Attention Management）**
+
+- **引用**：Wang Baldonado, M. Q., Woodruff, A., & Kuchinsky, A. (2000). Guidelines for using multiple views in information visualization. *Proceedings of the working conference on Advanced visual interfaces (AVI '00)*, 110-119. https://doi.org/10.1145/345513.345271
+- **核查判定**：`PARTIALLY_CONFIRMED` · **授权**：`SHOULD` · **获取**：`PAYWALL`
+- **一手来源**：
+  - [doi] https://doi.org/10.1145/345513.345271
+
+### `EMP-COCKBURN-2009-FOC`
+
+**Overview+Detail、Zooming 与 Focus+Context 界面综述**
+
+- **引用**：Cockburn, A., Karlson, A., & Bederson, B. B. (2009). A review of overview+detail, zooming, and focus+context interfaces. *ACM Computing Surveys*, 41(1), 1-31. https://doi.org/10.1145/1456650.1456652
+- **核查判定**：`PARTIALLY_CONFIRMED` · **授权**：`SHOULD` · **获取**：`PAYWALL`
+- **一手来源**：
+  - [doi] https://doi.org/10.1145/1456650.1456652
+
+### `EMP-FOSCO-2020-UMSI`
+
+**跨平面设计类型的视觉重要性统一预测模型（UMSI / Imp1k）**
+
+- **引用**：Fosco, C., Casser, V., Bedi, A. K., O'Donovan, P., Hertzmann, A., & Bylinskii, Z. (2020). Predicting Visual Importance Across Graphic Design Types. *Proceedings of the 33rd Annual ACM Symposium on User Interface Software and Technology (UIST '20)*, 249-260. https://doi.org/10.1145/3379337.3415825 (arXiv:2008.02912)
+- **核查判定**：`PARTIALLY_CONFIRMED` · **授权**：`SHOULD` · **获取**：`OA_ARXIV`
+- **一手来源**：
+  - [doi] https://doi.org/10.1145/3379337.3415825
+  - [arxiv] https://arxiv.org/abs/2008.02912
+
+### `EMP-BYLINSKII-2017-IMP`
+
+**平面设计与数据可视化的视觉重要性学习模型**
+
+- **引用**：Bylinskii, Z., Kim, N. W., O'Donovan, P., Alsheikh, S., Madan, S., Pfister, H., Durand, F., Russell, B., & Hertzmann, A. (2017). Learning Visual Importance for Graphic Designs and Data Visualizations. *Proceedings of the 30th Annual ACM Symposium on User Interface Software and Technology (UIST '17)*, 57-69. https://doi.org/10.1145/3126594.3126653
+- **核查判定**：`PARTIALLY_CONFIRMED` · **授权**：`SHOULD` · **获取**：`PAYWALL`
+- **一手来源**：
+  - [doi] https://doi.org/10.1145/3126594.3126653
+
+### `EMP-MATZEN-2018-DVS`
+
+**抽象数据可视化显著性模型（DVS）**
+
+- **引用**：Matzen, L. E., Haass, M. J., Divis, K. M., Wang, Z., & Wilson, A. T. (2018). Data Visualization Saliency Model: A Tool for Evaluating Abstract Data Visualizations. *IEEE Transactions on Visualization and Computer Graphics*, 24(1), 563-573. https://doi.org/10.1109/TVCG.2017.2743939
+- **核查判定**：`PARTIALLY_CONFIRMED` · **授权**：`SHOULD` · **获取**：`PAYWALL`
+- **一手来源**：
+  - [doi] https://doi.org/10.1109/TVCG.2017.2743939
+
+### `LAW-IBM-CARBON-GRID-SHELL`
+
+**IBM Carbon 2x Grid 与 UI Shell 左侧导航规范**
+
+- **引用**：IBM Carbon Design System. *2x Grid Overview* & *UI Shell Left Panel Guidelines* (checked 2027-01-02, HTTP 200). 复用 L0 既有节点 `EV-IBM-CARBON`。
+- **核查判定**：`PARTIALLY_CONFIRMED` · **授权**：`SHOULD` · **获取**：`VENDOR_DOC`
+- **一手来源**：
+  - [vendor_doc] https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/overview
+  - [vendor_doc] https://www.carbondesignsystem.com/building-blocks/core/components/ui-shell-left-panel/guidelines
+
+### `LAW-M3-SUPPORTING-PANE`
+
+**Material 3 自适应规范布局（List-Detail / Supporting Pane / Feed）**
+
+- **引用**：Android Developers / Material Design 3 Adaptive. *Canonical layouts* (checked 2027-01-02, HTTP 200; 注：`m3.material.io/.../supporting-pane` 本次核查返回 HTTP 404)。
+- **核查判定**：`PARTIALLY_CONFIRMED` · **授权**：`SHOULD` · **获取**：`VENDOR_DOC`
+- **一手来源**：
+  - [vendor_doc] https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts
+
+### `LAW-BI-GRID-BASELINES`
+
+**主流 BI 平台仪表盘布局基线（Power BI & Grafana）**
+
+- **引用**：Microsoft Learn. *Tips for designing a great Power BI dashboard*; Grafana Labs. *Grafana dashboard best practices* (checked 2027-01-02, HTTP 200).
+- **核查判定**：`PARTIALLY_CONFIRMED` · **授权**：`SHOULD` · **获取**：`VENDOR_DOC`
+- **一手来源**：
+  - [vendor_doc] https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboards-design-tips
+  - [vendor_doc] https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/best-practices/
 
 ---

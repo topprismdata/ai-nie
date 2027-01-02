@@ -376,5 +376,59 @@
     "gate_eligibility": "SHOULD_ONLY",
     "claim_verdict": "PARTIALLY_CONFIRMED",
     "report": "report_G_cognitive_classics.json"
+  },
+  "EMP-YANG-2025-DVSAL": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_J_layout_saliency.json",
+    "note": "PR-2: Crossref metadata verified (10.1109/TVCG.2025.3532497); full paywalled PDF not audited; System-1 observational saliency only."
+  },
+  "LAW-BALDONADO-2000-MULTIVIEW": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_J_layout_saliency.json",
+    "note": "PR-2: Crossref metadata verified (10.1145/345513.345271); qualitative 8-guideline framework."
+  },
+  "EMP-COCKBURN-2009-FOC": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_J_layout_saliency.json",
+    "note": "PR-2: Crossref metadata verified (10.1145/1456650.1456652); review paper comparing overview+detail, zooming, and focus+context."
+  },
+  "EMP-FOSCO-2020-UMSI": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_J_layout_saliency.json",
+    "note": "PR-2: Crossref metadata verified (10.1145/3379337.3415825, arXiv:2008.02912); System-1 visual importance proxy."
+  },
+  "EMP-BYLINSKII-2017-IMP": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_J_layout_saliency.json",
+    "note": "PR-2: Crossref metadata verified (10.1145/3126594.3126653); static graphic/single-chart importance proxy."
+  },
+  "EMP-MATZEN-2018-DVS": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_J_layout_saliency.json",
+    "note": "PR-2: Crossref metadata verified (10.1109/TVCG.2017.2743939); abstract data visualization saliency proxy."
+  },
+  "LAW-IBM-CARBON-GRID-SHELL": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_J_layout_saliency.json",
+    "note": "PR-2: HTTP 200 verified official Carbon 2x Grid & UI Shell guidelines; industry design system, not empirical experiment."
+  },
+  "LAW-M3-SUPPORTING-PANE": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_J_layout_saliency.json",
+    "note": "PR-2: HTTP 200 verified Android Developers Material 3 Adaptive canonical layouts docs; industry design system."
+  },
+  "LAW-BI-GRID-BASELINES": {
+    "gate_eligibility": "SHOULD_ONLY",
+    "claim_verdict": "PARTIALLY_CONFIRMED",
+    "report": "report_J_layout_saliency.json",
+    "note": "PR-2: HTTP 200 verified Microsoft Power BI dashboard design tips & Grafana dashboard best practices; vendor guidance."
   }
 }
