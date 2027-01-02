@@ -232,6 +232,61 @@
         "REQUIRES_AUTHORIZED_HUMAN_APPROVAL",
         "BLOCKED"
       ]
+    },
+    "ontology_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain_module"],
+      "properties": {
+        "adapter_path": {"type": "string", "minLength": 1},
+        "domain_module": {"type": "string", "minLength": 1},
+        "actor_role_ref": {"type": "string", "minLength": 1},
+        "decision_question_refs": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "app_shell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shell_mode", "left_sidebar_default"],
+      "properties": {
+        "shell_mode": {
+          "type": "string",
+          "enum": ["FULL_COLLAPSIBLE", "FULL_FIXED", "EMBEDDED_IN_PORTAL", "STANDALONE_WALL"]
+        },
+        "left_sidebar_default": {
+          "type": "string",
+          "enum": ["expanded", "collapsed", "hidden_in_host", "none"]
+        },
+        "viewport_width": {"type": "integer", "minimum": 320},
+        "left_sidebar_px": {"type": "integer", "minimum": 0},
+        "host_sidebar_px": {"type": "integer", "minimum": 0},
+        "persistent_right_drawer_px": {"type": "integer", "minimum": 0},
+        "breadcrumb_root": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"shell_mode": {"const": "FULL_FIXED"}}},
+          "then": {"properties": {"left_sidebar_default": {"const": "expanded"}}}
+        },
+        {
+          "if": {"properties": {"shell_mode": {"const": "FULL_COLLAPSIBLE"}}},
+          "then": {"properties": {"left_sidebar_default": {"enum": ["expanded", "collapsed"]}}}
+        },
+        {
+          "if": {"properties": {"shell_mode": {"const": "EMBEDDED_IN_PORTAL"}}},
+          "then": {"properties": {"left_sidebar_default": {"const": "hidden_in_host"}}}
+        },
+        {
+          "if": {"properties": {"shell_mode": {"const": "STANDALONE_WALL"}}},
+          "then": {"properties": {"left_sidebar_default": {"const": "none"}}}
+        }
+      ]
     }
   },
   "additionalProperties": false

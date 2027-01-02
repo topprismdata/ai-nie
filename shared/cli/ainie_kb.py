@@ -1612,7 +1612,7 @@ def validate_contracts(task_path: pathlib.Path, spec_path: pathlib.Path) -> Dict
     }
 
     p0_fails = sum(1 for f in findings if f["severity"] == "P0" and f["status"] == "FAIL")
-    return {
+    out: Dict[str, Any] = {
         "verdict": "PASS" if p0_fails == 0 else "FAIL",
         "p0_failures": p0_fails,
         "reachable_states": len(visited),
@@ -1620,6 +1620,274 @@ def validate_contracts(task_path: pathlib.Path, spec_path: pathlib.Path) -> Dict
         "static_cognitive_profile": static_cognitive_profile,
         "findings": findings,
     }
+    _validate_s1_ontology_and_shell(task_data, spec_data, findings, out)
+    p0_fails = sum(1 for f in findings if f["severity"] == "P0" and f["status"] == "FAIL")
+    out["p0_failures"] = p0_fails
+    out["verdict"] = "PASS" if p0_fails == 0 else "FAIL"
+    return out
+
+
+_LAYERED_KG_MOD_CACHE: Dict[str, Any] = {}
+
+
+def _load_layered_kg_module() -> Any:
+    if "mod" in _LAYERED_KG_MOD_CACHE:
+        return _LAYERED_KG_MOD_CACHE["mod"]
+    import importlib.util
+    mod_path = REPO_ROOT / "kb/ontology/build_layered_kg.py"
+    spec = importlib.util.spec_from_file_location("ainie_build_layered_kg", mod_path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Cannot load {mod_path}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    _LAYERED_KG_MOD_CACHE["mod"] = mod
+    return mod
+
+
+def _safe_int(val: Any) -> Optional[int]:
+    return val if isinstance(val, int) and not isinstance(val, bool) else None
+
+
+def _allowed_layers_for_module(kg: Dict[str, Any], module_id: str) -> set:
+    layers_by_id = {l["id"]: l for l in kg.get("layers", [])}
+    allowed = set()
+    cur = module_id
+    while cur and cur not in allowed:
+        info = layers_by_id.get(cur)
+        if not info:
+            break
+        allowed.add(info["layer"])
+        cur = info.get("extends")
+    return allowed
+
+
+def _value_contains(obj: Any, needle: str) -> bool:
+    if isinstance(obj, str):
+        return needle in obj.lower()
+    if isinstance(obj, list):
+        return any(_value_contains(x, needle) for x in obj)
+    if isinstance(obj, dict):
+        return any(_value_contains(v, needle) for v in obj.values())
+    return False
+
+
+def _validate_s1_ontology_and_shell(
+    task_data: Dict[str, Any],
+    spec_data: Dict[str, Any],
+    findings: List[Dict[str, Any]],
+    out: Dict[str, Any],
+) -> None:
+    """Strict, crash-safe validation of S1 AppShell, 4-layer ontology & L3 adapter contracts."""
+    task_shell = task_data.get("app_shell")
+    ont_ref = task_data.get("ontology_ref")
+    shell_c = spec_data.get("app_shell_contract")
+    ont_bind = spec_data.get("ontology_bindings")
+    if not (task_shell or ont_ref or shell_c or ont_bind):
+        return
+
+    out["ontology_checked"] = True
+    # Do not crash on malformed sub-objects already flagged by SCHEMA-TASK / SCHEMA-SPEC
+    if any(f["rule_id"] in ("SCHEMA-TASK", "SCHEMA-SPEC") for f in findings):
+        return
+
+    kg_path = REPO_ROOT / "kb/ontology/layered_knowledge_graph.json"
+    schema_path = REPO_ROOT / "kb/ontology/company_adapter.schema.json"
+    if not kg_path.is_file():
+        findings.append({"rule_id": "ONTOLOGY-MISSING", "severity": "P0", "status": "FAIL", "message": "layered_knowledge_graph.json missing"})
+        return
+    try:
+        kg = json.loads(kg_path.read_text(encoding="utf-8"))
+        blk = _load_layered_kg_module()
+    except (OSError, RuntimeError, UnicodeDecodeError, json.JSONDecodeError) as e:
+        findings.append({"rule_id": "ONTOLOGY-MISSING", "severity": "P0", "status": "FAIL", "message": f"Failed to load ontology assets: {e}"})
+        return
+
+    nodes_by_id = {n["id"]: n for n in kg.get("nodes", [])}
+    layer_ids = {l["id"] for l in kg.get("layers", [])}
+
+    def _check_typed_ref(field: str, ref: str, expected_type: str, allowed_layers: Optional[set]) -> None:
+        node = nodes_by_id.get(ref)
+        if node is None:
+            findings.append({"rule_id": "ONTOLOGY-REF-INVALID", "severity": "P0", "status": "FAIL", "message": f"Unknown {field}: {ref}"})
+            return
+        if node.get("type") != expected_type:
+            findings.append({"rule_id": "ONTOLOGY-REF-TYPE", "severity": "P0", "status": "FAIL", "message": f"{field} {ref} has type {node.get('type')}, expected {expected_type}"})
+        if allowed_layers and node.get("layer") not in allowed_layers:
+            findings.append({"rule_id": "ONTOLOGY-LAYER-LEAK", "severity": "P0", "status": "FAIL", "message": f"{field} {ref} ({node.get('layer')}) exceeds declared domain module closure"})
+
+    def _check_budget(obj: Dict[str, Any], label: str) -> Optional[Dict[str, Any]]:
+        vw = _safe_int(obj.get("viewport_width"))
+        ls = _safe_int(obj.get("left_sidebar_px"))
+        pd = _safe_int(obj.get("persistent_right_drawer_px"))
+        hs = _safe_int(obj.get("host_sidebar_px", 0))
+        if vw is None or ls is None or pd is None or hs is None:
+            return None
+        try:
+            sb = blk.check_shell_viewport_conflict(
+                shell_mode=obj["shell_mode"],
+                viewport_width=vw,
+                left_sidebar_px=ls,
+                persistent_right_drawer_px=pd,
+                host_sidebar_px=hs,
+            )
+        except ValueError as e:
+            findings.append({"rule_id": "SHELL-WIDTH-BUDGET", "severity": "P0", "status": "FAIL", "message": f"{label}: {e}"})
+            return None
+        if sb["status"] != "PASS":
+            findings.append({"rule_id": "SHELL-WIDTH-BUDGET", "severity": "P0", "status": "FAIL", "message": f"{label}: " + "; ".join(sb["violations"])})
+        return sb
+
+    # 1. Validate L3 adapter if declared (strictly confined to kb/ontology/adapters/*.json)
+    adapter_data: Optional[Dict[str, Any]] = None
+    if isinstance(ont_ref, dict) and ont_ref.get("adapter_path"):
+        ap_str = ont_ref["adapter_path"]
+        adapters_root = (REPO_ROOT / "kb/ontology/adapters").resolve()
+        raw_p = pathlib.Path(ap_str)
+        if raw_p.is_absolute() or raw_p.suffix != ".json":
+            findings.append({"rule_id": "ADAPTER-INVALID", "severity": "P0", "status": "FAIL", "message": f"adapter_path must be a relative .json path under kb/ontology/adapters/: {ap_str}"})
+        else:
+            try:
+                ap = (REPO_ROOT / raw_p).resolve()
+                ap.relative_to(adapters_root)
+                if not ap.is_file():
+                    raise FileNotFoundError(f"not a file: {ap_str}")
+                if not schema_path.is_file():
+                    raise FileNotFoundError("company_adapter.schema.json missing")
+                adapter_schema = json.loads(schema_path.read_text(encoding="utf-8"))
+                loaded = json.loads(ap.read_text(encoding="utf-8"))
+                aerrs = blk.validate_adapter(loaded, adapter_schema, set(kg.get("canonical_lifecycle_tiers", [])))
+                if aerrs:
+                    for ae in aerrs:
+                        findings.append({"rule_id": "ADAPTER-INVALID", "severity": "P0", "status": "FAIL", "message": ae})
+                else:
+                    adapter_data = loaded
+            except (OSError, RuntimeError, ValueError, UnicodeDecodeError, json.JSONDecodeError) as e:
+                findings.append({"rule_id": "ADAPTER-INVALID", "severity": "P0", "status": "FAIL", "message": f"Invalid adapter {ap_str}: {e}"})
+
+    # 2. Shell width budgets & cross-contract consistency
+    if isinstance(shell_c, dict):
+        sb = _check_budget(shell_c, "InteractionSpec.app_shell_contract")
+        if sb is not None:
+            out["shell_budget"] = sb
+        _check_typed_ref("floorplan_ref", shell_c["floorplan_ref"], "Floorplan", None)
+
+    if isinstance(task_shell, dict):
+        tsb = _check_budget(task_shell, "TaskContract.app_shell")
+        if tsb is not None and "shell_budget" not in out:
+            out["shell_budget"] = tsb
+        # Expanded sidebar width sanity check
+        if task_shell.get("left_sidebar_default") == "expanded" and _safe_int(task_shell.get("left_sidebar_px")) is not None:
+            if task_shell["left_sidebar_px"] < 160:
+                findings.append({"rule_id": "SHELL-CONTRACT-MISMATCH", "severity": "P0", "status": "FAIL", "message": f"left_sidebar_default=expanded conflicts with left_sidebar_px={task_shell['left_sidebar_px']}"})
+
+    if isinstance(task_shell, dict) and isinstance(shell_c, dict):
+        if task_shell.get("shell_mode") != shell_c.get("shell_mode"):
+            findings.append({"rule_id": "SHELL-CONTRACT-MISMATCH", "severity": "P0", "status": "FAIL", "message": "TaskContract.app_shell.shell_mode != InteractionSpec.app_shell_contract.shell_mode"})
+        for dim in ("viewport_width", "left_sidebar_px", "host_sidebar_px", "persistent_right_drawer_px"):
+            if dim in task_shell and dim in shell_c and task_shell[dim] != shell_c[dim]:
+                findings.append({"rule_id": "SHELL-CONTRACT-MISMATCH", "severity": "P0", "status": "FAIL", "message": f"Dimension mismatch on {dim}: task={task_shell[dim]} vs spec={shell_c[dim]}"})
+
+    # 3. Domain module closure & typed ontology references
+    declared_module: Optional[str] = None
+    if isinstance(ont_ref, dict):
+        dm = ont_ref.get("domain_module")
+        if dm not in layer_ids:
+            findings.append({"rule_id": "ONTOLOGY-REF-INVALID", "severity": "P0", "status": "FAIL", "message": f"Unknown domain_module: {dm}"})
+        else:
+            declared_module = dm
+    if isinstance(ont_bind, dict):
+        mid = ont_bind.get("module_id")
+        if mid not in layer_ids:
+            findings.append({"rule_id": "ONTOLOGY-REF-INVALID", "severity": "P0", "status": "FAIL", "message": f"Unknown module_id: {mid}"})
+        elif declared_module and declared_module != mid:
+            findings.append({"rule_id": "ONTOLOGY-MODULE-MISMATCH", "severity": "P0", "status": "FAIL", "message": f"domain_module ({declared_module}) != module_id ({mid})"})
+        else:
+            declared_module = mid
+
+    allowed_layers = _allowed_layers_for_module(kg, declared_module) if declared_module else None
+    if isinstance(ont_ref, dict):
+        if ont_ref.get("actor_role_ref"):
+            _check_typed_ref("actor_role_ref", ont_ref["actor_role_ref"], "ActorRole", allowed_layers)
+        for dq in ont_ref.get("decision_question_refs", []):
+            _check_typed_ref("decision_question_ref", dq, "DecisionQuestion", allowed_layers)
+    if isinstance(ont_bind, dict):
+        for ref in ont_bind.get("metric_refs", []):
+            _check_typed_ref("metric_ref", ref, "CommercialMetric", allowed_layers)
+        for ref in ont_bind.get("rule_refs", []):
+            _check_typed_ref("rule_ref", ref, "DesignRule", allowed_layers)
+
+    # 4. Adapter <-> contract consistency & caveat_gates enforcement
+    if adapter_data is not None:
+        ad_shell = adapter_data.get("shell_config", {})
+        if isinstance(task_shell, dict) and task_shell.get("shell_mode") != ad_shell.get("shell_mode"):
+            findings.append({"rule_id": "ADAPTER-MISMATCH", "severity": "P0", "status": "FAIL", "message": "TaskContract.app_shell.shell_mode != adapter.shell_config.shell_mode"})
+        if isinstance(shell_c, dict) and shell_c.get("shell_mode") != ad_shell.get("shell_mode"):
+            findings.append({"rule_id": "ADAPTER-MISMATCH", "severity": "P0", "status": "FAIL", "message": "InteractionSpec.app_shell_contract.shell_mode != adapter.shell_config.shell_mode"})
+        if declared_module and adapter_data.get("extends") != declared_module:
+            findings.append({"rule_id": "ADAPTER-MISMATCH", "severity": "P0", "status": "FAIL", "message": f"adapter.extends ({adapter_data.get('extends')}) != declared module ({declared_module})"})
+
+        ad_cavs = {c["id"]: c for c in adapter_data.get("known_data_caveats", [])}
+        bound_cavs = set(ont_bind.get("caveat_gates", [])) if isinstance(ont_bind, dict) else set()
+        for cg in sorted(bound_cavs):
+            if cg not in ad_cavs:
+                findings.append({"rule_id": "CAVEAT-GATE-INVALID", "severity": "P0", "status": "FAIL", "message": f"Unknown caveat_gate: {cg}"})
+        required_cavs = {cid for cid, c in ad_cavs.items() if c.get("severity") == "CRITICAL" or c.get("ui_gate") == "BLOCK_RANKING"}
+        missing_cavs = sorted(required_cavs - bound_cavs)
+        if missing_cavs:
+            findings.append({"rule_id": "CAVEAT-GATE-MISSING", "severity": "P0", "status": "FAIL", "message": f"Missing required CRITICAL/BLOCK_RANKING caveat_gates: {missing_cavs}"})
+    elif isinstance(ont_bind, dict) and ont_bind.get("caveat_gates"):
+        findings.append({"rule_id": "CAVEAT-GATE-INVALID", "severity": "P0", "status": "FAIL", "message": "caveat_gates declared without a valid adapter_path"})
+
+
+def query_layered_ontology(
+    layer: Optional[str] = None,
+    node_type: Optional[str] = None,
+    q: str = "",
+    edge_mode: str = "incident",
+) -> Dict[str, Any]:
+    """Query compiled 4-layer ontology graph (nodes + incident/induced edges)."""
+    kg_path = REPO_ROOT / "kb/ontology/layered_knowledge_graph.json"
+    if not kg_path.is_file():
+        return {"error": "layered_knowledge_graph.json missing", "count": 0, "nodes": [], "edges": []}
+    kg = json.loads(kg_path.read_text(encoding="utf-8"))
+    avail_layers = sorted({n.get("layer", "") for n in kg.get("nodes", []) if n.get("layer")})
+    avail_types = sorted({n.get("type", "") for n in kg.get("nodes", []) if n.get("type")})
+    warnings: List[str] = []
+
+    lay = layer.strip() if isinstance(layer, str) and layer.strip() else None
+    nt = node_type.strip() if isinstance(node_type, str) and node_type.strip() else None
+    if lay and lay not in avail_layers:
+        warnings.append(f"Unknown layer '{lay}'. Available: {avail_layers}")
+    if nt and nt not in avail_types:
+        warnings.append(f"Unknown type '{nt}'. Available: {avail_types}")
+
+    ql = q.strip().lower()
+    nodes = []
+    for n in kg.get("nodes", []):
+        if lay and n.get("layer") != lay:
+            continue
+        if nt and n.get("type") != nt:
+            continue
+        if ql and not _value_contains(n, ql):
+            continue
+        nodes.append(n)
+    ids = {n["id"] for n in nodes}
+    if edge_mode == "induced":
+        edges = [e for e in kg.get("edges", []) if e.get("from") in ids and e.get("to") in ids]
+    else:
+        edges = [e for e in kg.get("edges", []) if e.get("from") in ids or e.get("to") in ids]
+    res: Dict[str, Any] = {
+        "kg_id": kg.get("kg_id"),
+        "count": len(nodes),
+        "edge_mode": edge_mode,
+        "available_layers": avail_layers,
+        "available_types": avail_types,
+        "nodes": nodes,
+        "edges": edges,
+    }
+    if warnings:
+        res["warnings"] = warnings
+    return res
 
 
 def compute_trace_metrics(trace_data: Dict[str, Any], required_evidence_ids: List[str]) -> Dict[str, Any]:
@@ -2224,6 +2492,12 @@ def main() -> None:
     p_tg.add_argument("--query", required=True)
     p_tg.add_argument("--top-k", type=int, default=5)
 
+    p_oq = sub.add_parser("ontology-query", help="Query the compiled 4-layer B2B/FMCG/Baijiu ontology graph")
+    p_oq.add_argument("--layer", default=None)
+    p_oq.add_argument("--type", dest="node_type", default=None)
+    p_oq.add_argument("--q", default="")
+    p_oq.add_argument("--edge-mode", choices=["incident", "induced"], default="incident")
+
     args = parser.parse_args()
 
     if args.cmd == "index":
@@ -2335,6 +2609,8 @@ def main() -> None:
         print(json.dumps(res, ensure_ascii=False, indent=2))
         if res["verdict"] in ("INCOMPLETE", "INCOMPLETE_UNVERIFIED"):
             sys.exit(1)
+    elif args.cmd == "ontology-query":
+        print(json.dumps(query_layered_ontology(layer=args.layer, node_type=args.node_type, q=args.q, edge_mode=args.edge_mode), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
