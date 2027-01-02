@@ -109,9 +109,21 @@
           "metric_ref": {"type": "string", "minLength": 3},
           "value": {"type": "number"},
           "unit": {"type": "string", "minLength": 1},
+          "status": {"type": "string", "enum": ["CONFIRMED_KPI", "PROVISIONAL_P75_TRIAL", "PROXY_REFERENCE"]},
           "product_line": {"type": "string", "minLength": 1},
           "denominator_note": {"type": "string", "minLength": 1}
         }
+      }
+    },
+    "scale_split_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["object_ref", "value", "unit", "note"],
+      "properties": {
+        "object_ref": {"type": "string", "minLength": 3},
+        "value": {"type": "number", "minimum": 0},
+        "unit": {"type": "string", "minLength": 1},
+        "note": {"type": "string", "minLength": 1}
       }
     },
     "known_data_caveats": {

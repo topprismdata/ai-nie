@@ -4,12 +4,26 @@ diagnostics (Sharma, Wu & Dalal 2005), and optionally export a self-contained
 interactive HTML knowledge graph visualization.
 """
 from __future__ import annotations
-import argparse, json, math, pathlib
+import argparse, importlib.util, json, math, pathlib, re
 from typing import Iterable
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 ONT_PATH = REPO / "kb/ontology/heatmap_ontology.json"
 KG_PATH = REPO / "kb/ontology/heatmap_knowledge_graph.json"
+HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
+DOI_RE = re.compile(r"^10\.\d{4,9}/[^\s<>\"']+$")
+
+
+def _known_bad_dois() -> set[str]:
+    bad: set[str] = set()
+    tri_path = REPO / "tests/test_reference_integrity.py"
+    if tri_path.exists():
+        spec = importlib.util.spec_from_file_location("tri_hm_bad", tri_path)
+        if spec and spec.loader:
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            bad.update(getattr(mod, "KNOWN_BAD_DOIS", ()))
+    return bad
 
 
 # ---------------------------------------------------------------- CIEDE2000 (ΔE00)
@@ -93,8 +107,10 @@ def ciede2000(lab1: tuple[float, float, float], lab2: tuple[float, float, float]
 
 
 def hex_to_rgb(h: str) -> tuple[int, int, int]:
-    h = h.lstrip("#")
-    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
+    if not isinstance(h, str) or not HEX_COLOR_RE.fullmatch(h.strip()):
+        raise ValueError(f"invalid 6-digit hex color: {h!r}")
+    s = h.strip().lstrip("#")
+    return (int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16))
 
 
 def audit_ramp(hex_stops: Iterable[str], basemap_hex: str | None = None) -> dict:
@@ -128,38 +144,59 @@ def audit_ramp(hex_stops: Iterable[str], basemap_hex: str | None = None) -> dict
 
 # ---------------------------------------------------------------- KG validation
 def validate_kg(ont: dict | None = None, kg: dict | None = None) -> dict:
-    ont = ont or json.loads(ONT_PATH.read_text())
-    kg = kg or json.loads(KG_PATH.read_text())
+    ont = ont or json.loads(ONT_PATH.read_text(encoding="utf-8"))
+    kg = kg or json.loads(KG_PATH.read_text(encoding="utf-8"))
     node_types = set(ont["node_types"])
     preds = set(ont["edge_predicates"])
+    bad_dois = _known_bad_dois()
     ids: dict[str, dict] = {}
     problems = []
-    for n in kg["nodes"]:
+    for n in kg.get("nodes", []):
+        if not isinstance(n, dict) or "id" not in n or "type" not in n:
+            problems.append(f"MALFORMED_NODE:{n!r}")
+            continue
         nid = n["id"]
         if nid in ids:
             problems.append(f"DUPLICATE_NODE:{nid}")
         if n["type"] not in node_types:
             problems.append(f"BAD_NODE_TYPE:{nid}:{n['type']}")
+        doi = n.get("doi")
+        if doi is not None:
+            if not isinstance(doi, str) or not DOI_RE.fullmatch(doi):
+                problems.append(f"MALFORMED_DOI:{nid}:{doi}")
+            elif doi in bad_dois:
+                problems.append(f"BANNED_DOI:{nid}:{doi}")
         ids[nid] = n
     deg = {nid: 0 for nid in ids}
-    for e in kg["edges"]:
-        if e["src"] not in ids:
-            problems.append(f"MISSING_SRC:{e['src']}")
-        if e["dst"] not in ids:
-            problems.append(f"MISSING_DST:{e['dst']}")
-        if e["pred"] not in preds:
-            problems.append(f"BAD_PRED:{e['pred']}")
-        if e["src"] in deg:
-            deg[e["src"]] += 1
-        if e["dst"] in deg:
-            deg[e["dst"]] += 1
+    seen_edges: set[tuple[str, str, str]] = set()
+    for e in kg.get("edges", []):
+        if not isinstance(e, dict) or not {"src", "pred", "dst"}.issubset(e):
+            problems.append(f"MALFORMED_EDGE:{e!r}")
+            continue
+        src, pred, dst = e["src"], e["pred"], e["dst"]
+        if src == dst:
+            problems.append(f"SELF_LOOP:{src}:{pred}")
+        ekey = (src, pred, dst)
+        if ekey in seen_edges:
+            problems.append(f"DUPLICATE_EDGE:{src}:{pred}:{dst}")
+        seen_edges.add(ekey)
+        if src not in ids:
+            problems.append(f"MISSING_SRC:{src}")
+        if dst not in ids:
+            problems.append(f"MISSING_DST:{dst}")
+        if pred not in preds:
+            problems.append(f"BAD_PRED:{pred}")
+        if src in deg:
+            deg[src] += 1
+        if dst in deg:
+            deg[dst] += 1
     orphans = [nid for nid, d in deg.items() if d == 0]
     if orphans:
         problems.append(f"ORPHAN_NODES:{orphans}")
     return {
         "verdict": "PASS" if not problems else "FAIL",
         "node_count": len(ids),
-        "edge_count": len(kg["edges"]),
+        "edge_count": len(kg.get("edges", [])),
         "problems": problems,
     }
 

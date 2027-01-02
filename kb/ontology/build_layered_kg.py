@@ -10,9 +10,11 @@ Grounded in Gruber (1993), Guarino (1998), and ISO/IEC 21838-2:2021 (BFO).
 """
 from __future__ import annotations
 import argparse
+import datetime
 import html
 import importlib.util
 import json
+import math
 import pathlib
 import re
 from typing import Any
@@ -39,6 +41,57 @@ SESSION_CAUGHT_BAD_DOIS = {
     "10.1287/mksc.19.3.274.11797",
 }
 VALID_SHELL_MODES = {"FULL_COLLAPSIBLE", "FULL_FIXED", "EMBEDDED_IN_PORTAL", "STANDALONE_WALL"}
+MAINLAND_31_PROVINCES = frozenset({
+    "北京市", "天津市", "河北省", "山西省", "内蒙古自治区",
+    "辽宁省", "吉林省", "黑龙江省",
+    "上海市", "江苏省", "浙江省", "安徽省", "福建省", "江西省", "山东省",
+    "河南省", "湖北省", "湖南省", "广东省", "广西壮族自治区", "海南省",
+    "重庆市", "四川省", "贵州省", "云南省", "西藏自治区",
+    "陕西省", "甘肃省", "青海省", "宁夏回族自治区", "新疆维吾尔自治区",
+})
+NON_NEGATIVE_UNITS = frozenset({"pct", "users", "count", "outlets", "ratio", "cny"})
+ACYCLIC_PREDICATES = frozenset({"EXTENDS", "CONTAINS", "DECOMPOSES_INTO"})
+PREDICATE_DOMAIN_RANGE: dict[str, tuple[set[str] | None, set[str] | None]] = {
+    "SUPPORTED_BY": (None, {"EvidenceSource"}),
+    "SERVES_ROLE": (None, {"ActorRole"}),
+    "MAPS_TO_FLOORPLAN": (None, {"Floorplan"}),
+    "OPERATES_ON": ({"ActionCTA"}, {"DomainObject"}),
+    "EXHIBITS": ({"CaseFinding"}, {"AntiPattern"}),
+    "MITIGATES": (None, {"AntiPattern"}),
+    "TRIGGERS": ({"DecisionQuestion"}, {"ActionCTA"}),
+    "ANSWERS": ({"DesignRule"}, {"DecisionQuestion"}),
+    "DECOMPOSES_INTO": ({"DecisionQuestion"}, {"CommercialMetric"}),
+    "FORBIDS": ({"DesignRule"}, {"AntiPattern"}),
+    "MOUNTS_SUB_ONTOLOGY": (None, {"SubOntologyRef"}),
+    "MEASURED_BY": ({"DesignRule", "DomainObject"}, {"AuditProbe", "CommercialMetric"}),
+}
+
+
+def _valid_calendar_date(raw: Any) -> bool:
+    if not isinstance(raw, str):
+        return False
+    m = re.fullmatch(r"(\d{4})-(\d{2})(?:-(\d{2}))?", raw)
+    if not m:
+        return False
+    y, mo, d = int(m.group(1)), int(m.group(2)), m.group(3)
+    if not (1900 <= y <= 2100 and 1 <= mo <= 12):
+        return False
+    if d is not None:
+        try:
+            datetime.date(y, mo, int(d))
+        except ValueError:
+            return False
+    return True
+
+
+def _safe_repo_path(rel_path: str) -> pathlib.Path | None:
+    if not isinstance(rel_path, str) or not rel_path or rel_path.startswith("/") or ".." in pathlib.PurePosixPath(rel_path).parts:
+        return None
+    repo_res = REPO.resolve()
+    target = (repo_res / rel_path).resolve()
+    if not target.is_relative_to(repo_res):
+        return None
+    return target
 
 
 def _load(path: pathlib.Path) -> dict[str, Any]:
@@ -77,16 +130,44 @@ def build_layered_kg() -> dict[str, Any]:
             ee["source_ontology"] = ont_id
             edges.append(ee)
 
+    l0_ids = {n["id"] for n in nodes}
     mounted: dict[str, Any] = {}
     for m in l0.get("mounted_sub_ontologies", []):
         mid = m["ontology_id"]
-        mpath = REPO / m["path"]
-        sub = _load(mpath) if mpath.exists() else {}
-        mounted[mid] = {
+        mpath = _safe_repo_path(m["path"])
+        sub = _load(mpath) if (mpath and mpath.exists()) else {}
+        aliases = dict(m.get("node_aliases") or {})
+        meta: dict[str, Any] = {
             "path": m["path"],
             "node_types": sub.get("node_types", []),
             "note": m.get("note", ""),
         }
+        if m.get("kg_path"):
+            kg_p = _safe_repo_path(m["kg_path"])
+            meta["kg_path"] = m["kg_path"]
+            meta["node_aliases"] = aliases
+            if kg_p and kg_p.exists():
+                sub_kg = _load(kg_p)
+                fed_nodes = []
+                for sn in sub_kg.get("nodes", []):
+                    nid = aliases.get(sn["id"], sn["id"])
+                    fed_nodes.append({**sn, "id": nid, "native_id": sn["id"], "source_ontology": mid})
+                fed_edges = [
+                    {
+                        "from": aliases.get(se["src"], se["src"]),
+                        "predicate": se["pred"],
+                        "to": aliases.get(se["dst"], se["dst"]),
+                        "source_ontology": mid,
+                    }
+                    for se in sub_kg.get("edges", [])
+                ]
+                fed_ids = {n["id"] for n in fed_nodes}
+                meta["federated_node_count"] = len(fed_nodes)
+                meta["federated_edge_count"] = len(fed_edges)
+                meta["shared_canonical_nodes"] = sorted(l0_ids & fed_ids)
+                meta["federated_nodes"] = fed_nodes
+                meta["federated_edges"] = fed_edges
+        mounted[mid] = meta
 
     return {
         "schema_version": "1.1.0",
@@ -108,7 +189,12 @@ def build_layered_kg() -> dict[str, Any]:
     }
 
 
-def validate_adapter(adapter: Any, schema: dict[str, Any], canonical_tiers: set[str]) -> list[str]:
+def validate_adapter(
+    adapter: Any,
+    schema: dict[str, Any],
+    canonical_tiers: set[str],
+    kg_node_types: dict[str, str] | None = None,
+) -> list[str]:
     problems: list[str] = []
     if not isinstance(adapter, dict):
         return ["adapter root must be a JSON object"]
@@ -119,7 +205,11 @@ def validate_adapter(adapter: Any, schema: dict[str, Any], canonical_tiers: set[
     if problems:
         return problems
 
-    # Enforce uniqueness across territory codes, local names, and provinces
+    if not _valid_calendar_date(adapter.get("as_of_date")):
+        problems.append(f"invalid calendar as_of_date: {adapter.get('as_of_date')!r}")
+
+    cov = adapter.get("coverage_scope") or {}
+    excluded = set(cov.get("excluded_regions") or [])
     seen_codes: set[int] = set()
     seen_names: set[str] = set()
     seen_provs: set[str] = set()
@@ -133,9 +223,57 @@ def validate_adapter(adapter: Any, schema: dict[str, Any], canonical_tiers: set[
                 problems.append(f"duplicate territory local_name: {nm}")
             seen_names.add(nm)
             for prov in t.get("provinces", []):
+                if prov in excluded:
+                    problems.append(f"excluded region leaked into territory_mappings: {prov}")
                 if prov in seen_provs:
                     problems.append(f"duplicate province assignment: {prov}")
                 seen_provs.add(prov)
+
+    if "中国大陆 31 个省级行政区" in str(cov.get("label", "")):
+        missing = sorted(MAINLAND_31_PROVINCES - seen_provs)
+        extra = sorted(seen_provs - MAINLAND_31_PROVINCES)
+        if missing:
+            problems.append(f"missing mainland provinces ({len(missing)}): {missing}")
+        if extra:
+            problems.append(f"unexpected provinces outside mainland 31: {extra}")
+
+    seen_roles: set[str] = set()
+    for r in adapter.get("decision_roles", []):
+        rr = r.get("role_ref")
+        if rr in seen_roles:
+            problems.append(f"duplicate decision_role: {rr}")
+        seen_roles.add(rr)
+
+    seen_caveats: set[str] = set()
+    for cv in adapter.get("known_data_caveats", []):
+        cid = cv.get("id")
+        if cid in seen_caveats:
+            problems.append(f"duplicate caveat id: {cid}")
+        seen_caveats.add(cid)
+
+    declared_lines = set(adapter.get("product_lines") or [])
+    for thr in adapter.get("owner_thresholds", []):
+        mref = thr.get("metric_ref")
+        pl = thr.get("product_line")
+        val = thr.get("value")
+        unit = thr.get("unit")
+        if pl not in declared_lines:
+            problems.append(f"owner_threshold product_line not declared in product_lines: {pl}")
+        if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val):
+            problems.append(f"owner_threshold value must be finite number: {mref} -> {val!r}")
+        elif unit in NON_NEGATIVE_UNITS and val < 0:
+            problems.append(f"negative owner_threshold value for non-negative unit {unit}: {mref} -> {val}")
+        if kg_node_types is not None:
+            mtype = kg_node_types.get(mref)
+            if mtype != "CommercialMetric":
+                problems.append(f"owner_threshold metric_ref must reference CommercialMetric: {mref} (got {mtype})")
+
+    ssr = adapter.get("scale_split_reference")
+    if isinstance(ssr, dict) and kg_node_types is not None:
+        oref = ssr.get("object_ref")
+        otype = kg_node_types.get(oref)
+        if otype != "DomainObject":
+            problems.append(f"scale_split_reference object_ref must reference DomainObject: {oref} (got {otype})")
 
     # Cross-check lifecycle aliases against L1 canonical tiers
     for k, v in (adapter.get("lifecycle_aliases") or {}).items():
@@ -191,6 +329,9 @@ def validate_layered_kg(check_disk_parity: bool = False, validate_adapters: bool
         if n["type"] == "EvidenceSource":
             ec = n.get("evidence_class")
             doi = n.get("doi")
+            yr = n.get("year")
+            if yr is not None and (isinstance(yr, bool) or not isinstance(yr, int) or not (1800 <= yr <= 2100)):
+                problems.append(f"invalid EvidenceSource year: {nid} -> {yr!r}")
             if ec not in allowed_ev:
                 problems.append(f"invalid evidence_class: {nid} -> {ec}")
             if doi is not None:
@@ -210,17 +351,24 @@ def validate_layered_kg(check_disk_parity: bool = False, validate_adapters: bool
                 problems.append(f"invalid DesignRule support_tier: {nid} -> {n.get('support_tier')}")
 
         rp = n.get("ref_path")
-        if rp and not (REPO / rp).exists():
-            problems.append(f"missing ref_path: {nid} -> {rp}")
+        if rp is not None:
+            safe_rp = _safe_repo_path(rp)
+            if safe_rp is None:
+                problems.append(f"ref_path escapes repository: {nid} -> {rp}")
+            elif not safe_rp.exists():
+                problems.append(f"missing ref_path: {nid} -> {rp}")
 
     if dups:
         problems.append(f"duplicate node ids: {dups}")
 
-    # Verify acyclic exact layer chain L0 <- L1 <- L2
+    # Verify acyclic exact layer chain L0 <- L1 <- L2 (no layer skipping)
     layer_map = {l["id"]: l["extends"] for l in kg["layers"]}
+    layer_rank_by_id = {l["id"]: LAYER_RANK.get(l["layer"], 9) for l in kg["layers"]}
     for lid, ext in layer_map.items():
         if ext is not None and ext not in layer_map:
             problems.append(f"broken extends: {lid} -> {ext}")
+        elif ext is not None and layer_rank_by_id.get(lid, 9) - layer_rank_by_id.get(ext, 9) != 1:
+            problems.append(f"invalid layer jump in extends: {lid} -> {ext}")
         # cycle check
         visited: set[str] = set()
         cur: str | None = lid
@@ -231,15 +379,35 @@ def validate_layered_kg(check_disk_parity: bool = False, validate_adapters: bool
             visited.add(cur)
             cur = layer_map.get(cur)
 
-    # Verify mounted sub-ontologies exist
+    # Verify mounted sub-ontologies exist and validate federated heatmap KG
     for sub_id, meta in kg["mounted_sub_ontologies"].items():
-        if not (REPO / meta["path"]).exists():
+        mp = _safe_repo_path(meta["path"])
+        if mp is None or not mp.exists():
             problems.append(f"missing mounted sub-ontology: {sub_id} ({meta['path']})")
+        kg_rel = meta.get("kg_path")
+        if kg_rel:
+            kp = _safe_repo_path(kg_rel)
+            if kp is None or not kp.exists():
+                problems.append(f"missing mounted sub-ontology KG: {sub_id} ({kg_rel})")
+            elif sub_id == "AINIE-ONT-HEATMAP-V1":
+                hm_path = REPO / "kb/ontology/build_heatmap_kg.py"
+                if hm_path.exists():
+                    spec = importlib.util.spec_from_file_location("hm_kg_fed", hm_path)
+                    if spec and spec.loader:
+                        hm = importlib.util.module_from_spec(spec)
+                        spec.loader.exec_module(hm)
+                        hm_res = hm.validate_kg(ont=_load(mp), kg=_load(kp))
+                        if hm_res["verdict"] != "PASS":
+                            problems.append(f"mounted sub-ontology {sub_id} invalid: {hm_res['problems']}")
+                if not meta.get("shared_canonical_nodes"):
+                    problems.append(f"mounted sub-ontology {sub_id} has zero shared canonical nodes with L0-L2")
 
     dangling: list[dict[str, Any]] = []
     invalid_preds: list[dict[str, Any]] = []
     reverse_edges: list[dict[str, Any]] = []
     anachronistic: list[dict[str, Any]] = []
+    seen_edges: set[tuple[str, str, str]] = set()
+    acyclic_adj: dict[str, dict[str, list[str]]] = {p: {} for p in ACYCLIC_PREDICATES}
     degree: dict[str, int] = {nid: 0 for nid in by_id}
     rules_with_ev: set[str] = set()
     used_preds: set[str] = set()
@@ -247,6 +415,12 @@ def validate_layered_kg(check_disk_parity: bool = False, validate_adapters: bool
     for e in kg["edges"]:
         f, t, p = e["from"], e["to"], e["predicate"]
         used_preds.add(p)
+        if f == t:
+            problems.append(f"self-loop edge: {f} -[{p}]-> {t}")
+        ekey = (f, p, t)
+        if ekey in seen_edges:
+            problems.append(f"duplicate parallel edge: {f} -[{p}]-> {t}")
+        seen_edges.add(ekey)
         if p not in allowed_preds:
             invalid_preds.append(e)
             problems.append(f"invalid predicate: {p}")
@@ -257,6 +431,14 @@ def validate_layered_kg(check_disk_parity: bool = False, validate_adapters: bool
         degree[f] += 1
         degree[t] += 1
         fn, tn = by_id[f], by_id[t]
+        if p in PREDICATE_DOMAIN_RANGE:
+            dom, rng = PREDICATE_DOMAIN_RANGE[p]
+            if dom is not None and fn["type"] not in dom:
+                problems.append(f"domain violation: {f}({fn['type']}) -[{p}]-> {t}({tn['type']})")
+            if rng is not None and tn["type"] not in rng:
+                problems.append(f"range violation: {f}({fn['type']}) -[{p}]-> {t}({tn['type']})")
+        if p in ACYCLIC_PREDICATES:
+            acyclic_adj[p].setdefault(f, []).append(t)
         # Prevent lower-layer dependency leaks (L0 -> L1/L2, L1 -> L2)
         if LAYER_RANK.get(fn["layer"], 9) < LAYER_RANK.get(tn["layer"], 9):
             reverse_edges.append(e)
@@ -270,6 +452,24 @@ def validate_layered_kg(check_disk_parity: bool = False, validate_adapters: bool
         if fn["type"] == "DesignRule" and p == "SUPPORTED_BY":
             rules_with_ev.add(f)
 
+    # Directed cycle check on acyclic predicates (EXTENDS / CONTAINS / DECOMPOSES_INTO)
+    for pred, adj in acyclic_adj.items():
+        color: dict[str, int] = {}  # 0=unvisited, 1=visiting, 2=done
+        def _dfs(u: str) -> bool:
+            color[u] = 1
+            for v in adj.get(u, []):
+                st = color.get(v, 0)
+                if st == 1:
+                    return True
+                if st == 0 and _dfs(v):
+                    return True
+            color[u] = 2
+            return False
+        for start in list(adj.keys()):
+            if color.get(start, 0) == 0 and _dfs(start):
+                problems.append(f"directed cycle detected on predicate {pred} starting near {start}")
+                break
+
     orphans = sorted([nid for nid, deg in degree.items() if deg == 0])
     if orphans:
         problems.append(f"orphan nodes: {orphans}")
@@ -280,13 +480,18 @@ def validate_layered_kg(check_disk_parity: bool = False, validate_adapters: bool
     if rules_missing_ev:
         problems.append(f"DesignRule missing SUPPORTED_BY: {rules_missing_ev}")
 
-    # Validate L3 adapters
+    # Validate L3 adapters (refuse symlinks or escapes outside ADAPTERS_DIR)
     adapter_problems: list[str] = []
     if validate_adapters and ADAPTER_SCHEMA_PATH.exists() and ADAPTERS_DIR.exists():
         schema = _load(ADAPTER_SCHEMA_PATH)
         canonical_tiers = set(kg["canonical_lifecycle_tiers"])
+        kg_node_types = {nid: n["type"] for nid, n in by_id.items()}
+        adapters_root = ADAPTERS_DIR.resolve()
         for apath in sorted(ADAPTERS_DIR.glob("*.json")):
-            for msg in validate_adapter(_load(apath), schema, canonical_tiers):
+            if apath.is_symlink() or not apath.resolve().is_relative_to(adapters_root):
+                adapter_problems.append(f"{apath.name}: symlink or path escaping adapters directory refused")
+                continue
+            for msg in validate_adapter(_load(apath), schema, canonical_tiers, kg_node_types=kg_node_types):
                 adapter_problems.append(f"{apath.name}: {msg}")
         problems.extend(adapter_problems)
 
