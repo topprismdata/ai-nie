@@ -5,7 +5,7 @@
 **适用范围**：RC3.2 的生成与验收管线。
 **非适用范围**：本文不解释理论依据（见 `../research/THEORY_FOUNDATIONS.md`），也不声称认知效果（见 `../research/EVIDENCE_AND_LIMITS.md`）。
 
-**版本**：RC3.2 · commit `21bad41` · 义务规则 v2.2.3
+**版本**：RC3.2+（PR #1–#13 已合入） · 义务规则 v2.3.2 · `ui_base_spec` v2.1.0
 
 ---
 
@@ -33,8 +33,8 @@
 | 交互模式 | 59 | 可复用的交互解法及其适用/禁用条件 | `kb/patterns/AI-NIE_pattern_catalog_v2_2.jsonl` |
 | 索引视图 | 236 | 检索入口（任务意图 / 条件 / 机制多视角） | `kb/views/AI-NIE_v2_4_index_views_SEED.jsonl` |
 | 实证定律 | 66 | 带一手核查结论的机制证据 | `kb/evidence/AI-NIE_empirical_ux_laws.jsonl` |
-| 能力族 | 66 | 可执行验收的能力定义（含负例） | `kb/capabilities/AI-NIE_required_capabilities.jsonl` |
-| 义务规则 | 47 | 必要性（MUST 39 / SHOULD 8）+ 授权 + 探针绑定 | `kb/rules/design_obligation_rules.json` |
+| 能力族 | 69 | 可执行验收的能力定义（含负例） | `kb/capabilities/AI-NIE_required_capabilities.jsonl` |
+| 义务规则 | 53 | 必要性（MUST 42 / SHOULD 11）+ 授权 + 探针 / `ontology_refs` 绑定 | `kb/rules/design_obligation_rules.json` |
 | 案例卡 | 253 | 场景到决策的可教学映射 | `kb/cases/AI-NIE_curated_ux_cases.jsonl` |
 
 检索引擎 `shared/cli/ainie_kb.py`：SQLite FTS5 + SVD 稠密语义，R0–R5 消融模式，对比边界重排。派生索引不入库，首次需 `python3 shared/cli/ainie_kb.py index`。
@@ -51,7 +51,7 @@ facts + query
   → 授权判定 + 必要性分流       ← ainie_attn_gate.gate_report()
       ├─ MUST FAIL → return {"error":"generation_refused"}  · exit 1 · 不落产物
       └─ MUST PASS → spec.sections + attention_contract
-  → 令牌注入（ui_base_spec.json v1.1.0）
+  → 令牌注入（ui_base_spec.json v2.1.0）
   → 原型渲染（ops / form / mapdash 原型档）
   → 产物 + AttentionGateReport.json + attention_refinement_plan
 ```
@@ -175,7 +175,7 @@ FAIL ATTN-M04-PRIMARY-TASK-IN-FOLD
 python3 shared/cli/ainie_kb.py index          # 首次构建索引
 python3 tests/test_attention_gate.py          # 36/36
 python3 tests/test_attention_probes.py        # 14/14
-for t in tests/test_*.py; do python3 "$t"; done   # 14/14 套件
+for t in tests/test_*.py; do python3 "$t"; done   # 23/23 套件
 ```
 
 ## 12. 参考
@@ -186,4 +186,4 @@ for t in tests/test_*.py; do python3 "$t"; done   # 14/14 套件
 
 ## 13. 版本
 
-RC3.2 · commit `21bad41` · 2026-11-12
+RC3.2+（`PR-A → PR-E` 已合入 `bd358c8`） · 义务规则 v2.3.2 · `ui_base_spec` v2.1.0 · 2027-01-02

@@ -5,7 +5,7 @@
 # AI-NIE 理论基座：从认知机制到可执行交互设计约束
 
 文件路径：docs/research/THEORY_FOUNDATIONS.md
-适用版本：AI-NIE RC3.2 / 义务规则 v2.2.3
+适用版本：AI-NIE RC3.2+ / 义务规则 v2.3.2 / `ui_base_spec` v2.1.0
 研究状态：SCIENTIFIC_NOT_ESTABLISHED
 技术成熟度：TRL 4/9
 文献核查基线：66/66 完成核查，18 CONFIRMED / 34 PARTIALLY_CONFIRMED / 9 MISATTRIBUTED / 5 OVERSTATED

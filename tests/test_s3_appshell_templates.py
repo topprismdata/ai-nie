@@ -391,7 +391,7 @@ class TestS3AppShellAssets(unittest.TestCase):
             self.assertNotIn("</style>", txt.lower(), f"</style> in {name}")
             self.assertNotIn("</script>", txt.lower(), f"</script> in {name}")
 
-        # Token parity with ui_base_spec.json v2.0.0
+        # Token parity with ui_base_spec.json v2.1.0
         for expected in (
             "48px", "208px", "200px", "56px", "332px", "900px",
             "#6B21A8", "#FAF5FF", "#E9D5FF", "#E8EEF5", "#475569",

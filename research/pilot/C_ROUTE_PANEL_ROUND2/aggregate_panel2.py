@@ -3,7 +3,7 @@
 import json, pathlib, re, sys
 from collections import Counter
 
-ROOT = pathlib.Path("/Users/ghb/ai-nie/research/pilot/C_ROUTE_PANEL_ROUND2")
+ROOT = pathlib.Path(__file__).resolve().parent
 
 def spearman(xs, ys):
     n = len(xs)

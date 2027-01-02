@@ -209,6 +209,28 @@ class TestPRBEvidenceAndRuleIntegrity(unittest.TestCase):
         pie = evm["pie_many_categories_and_embellishment_forbidden"]
         self.assertNotIn("EMP-BATEMAN-2010-EMBELLISHMENT", pie["law_ids"])
         self.assertNotEqual(pie["support_tier"], "DIRECTLY_SUPPORTED")
+        # Every NORMATIVE_REQUIREMENT must be backed by at least one MUST_GATE_OK law
+        auth = json.loads(AUTH_PATH.read_text(encoding="utf-8"))
+        for rule_key, entry in evm.items():
+            if entry.get("support_tier") == "NORMATIVE_REQUIREMENT":
+                ok = any(auth.get(lid, {}).get("gate_eligibility") == "MUST_GATE_OK" for lid in entry["law_ids"])
+                self.assertTrue(ok, f"NORMATIVE_REQUIREMENT {rule_key} lacks MUST_GATE_OK law: {entry['law_ids']}")
+
+    def test_no_hardcoded_local_user_paths(self):
+        offenders = []
+        for root_name in ("research", "shared", "tests", "skills", "docs"):
+            root = REPO / root_name
+            if not root.exists():
+                continue
+            for p in root.rglob("*"):
+                if not p.is_file() or "__pycache__" in p.parts or p.suffix in {".sqlite", ".pyc", ".png", ".jpg", ".svg"}:
+                    continue
+                if p.resolve() == pathlib.Path(__file__).resolve():
+                    continue
+                txt = p.read_text(encoding="utf-8", errors="ignore")
+                if "/Users/" + "ghb" in txt:
+                    offenders.append(str(p.relative_to(REPO)))
+        self.assertEqual(offenders, [], f"hardcoded local user paths found: {offenders}")
 
     def test_cases_042_and_253_cleaned(self):
         cases = {

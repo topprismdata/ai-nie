@@ -43,13 +43,13 @@
     "law_ids": [
       "EMP-KANBAN-2026-WIP-SCAN"
     ],
-    "support_tier": "NORMATIVE_REQUIREMENT"
+    "support_tier": "DERIVED_HEURISTIC"
   },
   "board_list_lens_desync_and_silent_mutation": {
     "law_ids": [
       "EMP-KANBAN-2026-WIP-SCAN"
     ],
-    "support_tier": "NORMATIVE_REQUIREMENT"
+    "support_tier": "DERIVED_HEURISTIC"
   },
   "wcag_focus_reset_on_auto_refresh_forbidden": {
     "law_ids": [
@@ -75,13 +75,13 @@
       "EMP-LAI-2021-SCIENCE-HAI",
       "EMP-LAM-2012-EMPIRICAL-EVAL"
     ],
-    "support_tier": "NORMATIVE_REQUIREMENT"
+    "support_tier": "DERIVED_HEURISTIC"
   },
   "modality_outside_enterprise_web_ontology": {
     "law_ids": [
       "EMP-LAM-2012-EMPIRICAL-EVAL"
     ],
-    "support_tier": "NORMATIVE_REQUIREMENT"
+    "support_tier": "DERIVED_HEURISTIC"
   },
   "trigger_x_criticality_x_interruption_forbids_hover_blocking_modal": {
     "law_ids": [
