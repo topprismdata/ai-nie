@@ -35,6 +35,10 @@ Execute automated browser verification against `prototype.html` and `Interaction
    - Run `tests/blackbox_dom_probes_src.js` across iframes where applicable (contrast, focus visibility, lazy-load API trigger ratio, TTFB, clipping).
    - `LAZY_UNLOADED` / `SKELETON` states MUST set `aria-busy="true"` and MUST NEVER emit `"暂无数据"` (nor whitespace/zero-width bypasses such as `"暂无 数据"` / `"暂\u200b无数据"`).
    - `TRUE_EMPTY` MUST explain the filter reason and recovery action; `as_of`, `STALE_DATA_BADGE`, and registered `known_data_caveats` MUST appear visibly with non-color-only icon+text markers.
+10. **`D-LAYOUT-DIFF` (Page-Level Before/After LayoutDiff & Evidence Tiers)**:
+   - When auditing a layout redesign (`CAP-UIV-008` / `layout_redesign_diff`), capture snapshots via `tests/layout_snapshot_probe_src.js` (Playwright/CDP or DevTools Console paste for SSO/CAPTCHA apps; record cross-origin iframes as `CROSS_ORIGIN_UNREACHABLE`, never `0`).
+   - Run `shared/cli/ainie_layout_diff.py` (`diff` / `validate` / `render-html --mode wireframe|orca-inline|bundle`). Keep strict separation across `TIER_1A_ZERO_CONTRACT`, `TIER_1B_ANCHORED_DOM` (`null` when unanchored — never guessed), `TIER_2_MODEL_SALIENCY` (System-1 proxy via optional `shared/cli/ainie_saliency_adapter.py`, never real eye tracking), and `TIER_3_CONCEPTUAL_HYPOTHESIS`.
+   - Default to `--mode wireframe` (zero-bitmap, `<512 KB`, XSS-safe). `share_safe=false` bitmaps require `--allow-unredacted-internal` and stay strictly internal. Attach outputs via `AuditReport.test_artifacts[]` / `findings[].artifact_ref` without altering `AuditReport.schema.json`.
 
 ## Mandatory Pre-Merge Gate (`pstack`)
 Before marking an AI-NIE change ready for merge, run **`pstack`** adversarial review (`interrogate` + `blast-radius`, run-proven findings only) against the branch diff and fix every verified P0/P1 finding. State honestly when all reviewers share the host model family (no cross-vendor judge).
