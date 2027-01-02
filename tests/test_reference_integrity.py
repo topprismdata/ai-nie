@@ -217,19 +217,18 @@ class TestPRBEvidenceAndRuleIntegrity(unittest.TestCase):
                 self.assertTrue(ok, f"NORMATIVE_REQUIREMENT {rule_key} lacks MUST_GATE_OK law: {entry['law_ids']}")
 
     def test_no_hardcoded_local_user_paths(self):
+        pat = re.compile(r"(/Users/[A-Za-z0-9._-]+/|/home/[A-Za-z0-9._-]+/|[A-Za-z]:\\Users\\)")
+        skip_suffixes = {".sqlite", ".pyc", ".png", ".jpg", ".svg", ".pdf", ".woff2"}
+        skip_dirs = {".git", "__pycache__", "node_modules"}
         offenders = []
-        for root_name in ("research", "shared", "tests", "skills", "docs"):
-            root = REPO / root_name
-            if not root.exists():
+        for p in REPO.rglob("*"):
+            if not p.is_file() or any(d in p.parts for d in skip_dirs) or p.suffix.lower() in skip_suffixes:
                 continue
-            for p in root.rglob("*"):
-                if not p.is_file() or "__pycache__" in p.parts or p.suffix in {".sqlite", ".pyc", ".png", ".jpg", ".svg"}:
-                    continue
-                if p.resolve() == pathlib.Path(__file__).resolve():
-                    continue
-                txt = p.read_text(encoding="utf-8", errors="ignore")
-                if "/Users/" + "ghb" in txt:
-                    offenders.append(str(p.relative_to(REPO)))
+            if p.resolve() == pathlib.Path(__file__).resolve():
+                continue
+            txt = p.read_text(encoding="utf-8", errors="ignore")
+            if pat.search(txt):
+                offenders.append(str(p.relative_to(REPO)))
         self.assertEqual(offenders, [], f"hardcoded local user paths found: {offenders}")
 
     def test_cases_042_and_253_cleaned(self):

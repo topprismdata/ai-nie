@@ -2,7 +2,7 @@
 
 以业务任务语义与实证文献驱动的 AI 交互设计工程套件：**知识检索 → 义务感知 spec 编译 → 原型生成 → 分层验收 → 外部盲评**。
 
-**当前状态：RC3.2 / TRL 4/9 / SCIENTIFIC_NOT_ESTABLISHED**（尚无真人对照实验，详见 §6 诚实边界）。
+**当前状态：RC3.2+ / TRL 4/9 / SCIENTIFIC_NOT_ESTABLISHED**（尚无真人对照实验，详见 §6 诚实边界）。
 
 ---
 
@@ -134,7 +134,7 @@ for t in tests/test_*.py; do python3 "$t"; done
 |---|---|
 | [docs/index.md](docs/index.md) | 四条阅读路径（业务 / 工程 / 理论 / 评审） |
 | [系统架构](docs/architecture/SYSTEM_ARCHITECTURE.md) | 从一张图追踪到代码、规则、探针、测试 |
-| [理论基座](docs/research/THEORY_FOUNDATIONS.md) | GPT 顾问主笔，52 节；每条定律的实验域→效应量→机制→迁移边界→规则地位 |
+| [理论基座](docs/research/THEORY_FOUNDATIONS.md) | GPT 顾问主笔，47 编号节；每条定律的实验域→效应量→机制→迁移边界→规则地位 |
 | [证据与边界](docs/research/EVIDENCE_AND_LIMITS.md) | 核查方法、14 条归属错误类型学、为何不能声称节省 |
 | [文献库](references/BIBLIOGRAPHY.md) | 66 条核实引用与真实 DOI；获取政策见 [references/README.md](references/README.md) |
 | `RELEASE_NOTES_RC1.md` | RC1.0 → RC3.2 全量演进与裁决记录（历史，非当前规范） |
