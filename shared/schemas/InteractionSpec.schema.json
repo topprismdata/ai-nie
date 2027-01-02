@@ -496,6 +496,46 @@
     },
     "content_hash": {
       "type": "string"
+    },
+    "app_shell_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shell_mode", "floorplan_ref", "viewport_width", "left_sidebar_px", "persistent_right_drawer_px"],
+      "properties": {
+        "shell_mode": {
+          "type": "string",
+          "enum": ["FULL_COLLAPSIBLE", "FULL_FIXED", "EMBEDDED_IN_PORTAL", "STANDALONE_WALL"]
+        },
+        "floorplan_ref": {"type": "string", "minLength": 1},
+        "viewport_width": {"type": "integer", "minimum": 320},
+        "left_sidebar_px": {"type": "integer", "minimum": 0},
+        "host_sidebar_px": {"type": "integer", "minimum": 0},
+        "persistent_right_drawer_px": {"type": "integer", "minimum": 0},
+        "active_nav_path": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "ontology_bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["module_id"],
+      "properties": {
+        "module_id": {"type": "string", "minLength": 1},
+        "metric_refs": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "rule_refs": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "caveat_gates": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
     }
   },
   "additionalProperties": false

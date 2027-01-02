@@ -1612,7 +1612,7 @@ def validate_contracts(task_path: pathlib.Path, spec_path: pathlib.Path) -> Dict
     }
 
     p0_fails = sum(1 for f in findings if f["severity"] == "P0" and f["status"] == "FAIL")
-    return {
+    out: Dict[str, Any] = {
         "verdict": "PASS" if p0_fails == 0 else "FAIL",
         "p0_failures": p0_fails,
         "reachable_states": len(visited),
@@ -1620,6 +1620,96 @@ def validate_contracts(task_path: pathlib.Path, spec_path: pathlib.Path) -> Dict
         "static_cognitive_profile": static_cognitive_profile,
         "findings": findings,
     }
+    # S1: Optional 4-layer ontology, AppShell width-budget & L3 adapter validation
+    ont_ref = task_data.get("ontology_ref")
+    shell_c = spec_data.get("app_shell_contract")
+    ont_bind = spec_data.get("ontology_bindings")
+    if ont_ref or shell_c or ont_bind:
+        out["ontology_checked"] = True
+        kg_path = REPO_ROOT / "kb/ontology/layered_knowledge_graph.json"
+        if not kg_path.exists():
+            findings.append({"rule_id": "ONTOLOGY-MISSING", "severity": "P0", "status": "FAIL", "message": "layered_knowledge_graph.json missing"})
+        else:
+            ont_dir = str(REPO_ROOT / "kb/ontology")
+            if ont_dir not in sys.path:
+                sys.path.insert(0, ont_dir)
+            import build_layered_kg as blk
+            kg = json.loads(kg_path.read_text(encoding="utf-8"))
+            node_ids = {n["id"] for n in kg.get("nodes", [])}
+            layer_ids = {l["id"] for l in kg.get("layers", [])}
+
+            if shell_c:
+                fp_ref = shell_c.get("floorplan_ref")
+                if fp_ref and fp_ref not in node_ids:
+                    findings.append({"rule_id": "ONTOLOGY-REF-INVALID", "severity": "P0", "status": "FAIL", "message": f"Unknown floorplan_ref: {fp_ref}"})
+                try:
+                    sb = blk.check_shell_viewport_conflict(
+                        shell_mode=shell_c["shell_mode"],
+                        viewport_width=int(shell_c["viewport_width"]),
+                        left_sidebar_px=int(shell_c["left_sidebar_px"]),
+                        persistent_right_drawer_px=int(shell_c["persistent_right_drawer_px"]),
+                        host_sidebar_px=int(shell_c.get("host_sidebar_px", 0)),
+                    )
+                    out["shell_budget"] = sb
+                    if sb["status"] != "PASS":
+                        findings.append({"rule_id": "SHELL-WIDTH-BUDGET", "severity": "P0", "status": "FAIL", "message": "; ".join(sb["violations"])})
+                except ValueError as e:
+                    findings.append({"rule_id": "SHELL-WIDTH-BUDGET", "severity": "P0", "status": "FAIL", "message": str(e)})
+
+            if ont_bind:
+                if ont_bind.get("module_id") not in layer_ids:
+                    findings.append({"rule_id": "ONTOLOGY-REF-INVALID", "severity": "P0", "status": "FAIL", "message": f"Unknown module_id: {ont_bind.get('module_id')}"})
+                for ref in list(ont_bind.get("metric_refs", [])) + list(ont_bind.get("rule_refs", [])):
+                    if ref not in node_ids:
+                        findings.append({"rule_id": "ONTOLOGY-REF-INVALID", "severity": "P0", "status": "FAIL", "message": f"Unknown ontology ref: {ref}"})
+
+            if ont_ref:
+                if ont_ref.get("domain_module") not in layer_ids:
+                    findings.append({"rule_id": "ONTOLOGY-REF-INVALID", "severity": "P0", "status": "FAIL", "message": f"Unknown domain_module: {ont_ref.get('domain_module')}"})
+                if ont_ref.get("actor_role_ref") and ont_ref["actor_role_ref"] not in node_ids:
+                    findings.append({"rule_id": "ONTOLOGY-REF-INVALID", "severity": "P0", "status": "FAIL", "message": f"Unknown actor_role_ref: {ont_ref['actor_role_ref']}"})
+                for dq in ont_ref.get("decision_question_refs", []):
+                    if dq not in node_ids:
+                        findings.append({"rule_id": "ONTOLOGY-REF-INVALID", "severity": "P0", "status": "FAIL", "message": f"Unknown decision_question_ref: {dq}"})
+                ap_str = ont_ref.get("adapter_path")
+                if ap_str:
+                    ap = (REPO_ROOT / ap_str).resolve()
+                    try:
+                        ap.relative_to(REPO_ROOT.resolve())
+                        in_repo = True
+                    except ValueError:
+                        in_repo = False
+                    if not ap.exists() or not in_repo:
+                        findings.append({"rule_id": "ADAPTER-INVALID", "severity": "P0", "status": "FAIL", "message": f"Adapter not found or outside repo: {ap_str}"})
+                    else:
+                        schema = json.loads((REPO_ROOT / "kb/ontology/company_adapter.schema.json").read_text(encoding="utf-8"))
+                        adapter_errs = blk.validate_adapter(json.loads(ap.read_text(encoding="utf-8")), schema, set(kg.get("canonical_lifecycle_tiers", [])))
+                        for ae in adapter_errs:
+                            findings.append({"rule_id": "ADAPTER-INVALID", "severity": "P0", "status": "FAIL", "message": ae})
+
+        p0_fails = sum(1 for f in findings if f["severity"] == "P0" and f["status"] == "FAIL")
+        out["p0_failures"] = p0_fails
+        out["verdict"] = "PASS" if p0_fails == 0 else "FAIL"
+    return out
+
+
+def query_layered_ontology(layer: Optional[str] = None, node_type: Optional[str] = None, q: str = "") -> Dict[str, Any]:
+    """Query compiled 4-layer ontology graph (nodes + incident edges)."""
+    kg_path = REPO_ROOT / "kb/ontology/layered_knowledge_graph.json"
+    kg = json.loads(kg_path.read_text(encoding="utf-8"))
+    ql = q.strip().lower()
+    nodes = []
+    for n in kg.get("nodes", []):
+        if layer and n.get("layer") != layer:
+            continue
+        if node_type and n.get("type") != node_type:
+            continue
+        if ql and ql not in json.dumps(n, ensure_ascii=False).lower():
+            continue
+        nodes.append(n)
+    ids = {n["id"] for n in nodes}
+    edges = [e for e in kg.get("edges", []) if e.get("from") in ids or e.get("to") in ids]
+    return {"kg_id": kg.get("kg_id"), "count": len(nodes), "nodes": nodes, "edges": edges}
 
 
 def compute_trace_metrics(trace_data: Dict[str, Any], required_evidence_ids: List[str]) -> Dict[str, Any]:
@@ -2224,6 +2314,11 @@ def main() -> None:
     p_tg.add_argument("--query", required=True)
     p_tg.add_argument("--top-k", type=int, default=5)
 
+    p_oq = sub.add_parser("ontology-query", help="Query the compiled 4-layer B2B/FMCG/Baijiu ontology graph")
+    p_oq.add_argument("--layer", default=None)
+    p_oq.add_argument("--type", dest="node_type", default=None)
+    p_oq.add_argument("--q", default="")
+
     args = parser.parse_args()
 
     if args.cmd == "index":
@@ -2335,6 +2430,8 @@ def main() -> None:
         print(json.dumps(res, ensure_ascii=False, indent=2))
         if res["verdict"] in ("INCOMPLETE", "INCOMPLETE_UNVERIFIED"):
             sys.exit(1)
+    elif args.cmd == "ontology-query":
+        print(json.dumps(query_layered_ontology(layer=args.layer, node_type=args.node_type, q=args.q), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
