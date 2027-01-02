@@ -124,6 +124,9 @@ STATES = [
 
 
 def compile_spec(query: str, facts_doc: dict, slug: str, archetype: str | None = None) -> dict:
+    if not isinstance(slug, str) or not _SAFE_SLUG_RE.fullmatch(slug):
+        return {"error": "generation_refused", "refusal_kind": "INVALID_SLUG",
+                "slug": str(slug), "note": "slug must match [a-zA-Z0-9][a-zA-Z0-9_-]{0,63}"}
     gov = ainie_kb.judge_governance_facts(facts_doc)
     if gov["decision"] != "PROCEED_TO_RETRIEVAL":
         return {"error": "generation_refused", "governance": gov,
@@ -565,12 +568,12 @@ def build_form_payload(slug: str, query: str, facts_doc: dict, spec: dict) -> di
     return {"spec_config": spec_config, "obligations": obligations, "task_meta": task_meta}
 
 
-_SAFE_SLUG_RE = re.compile(r"^[a-zA-Z0-9_-]{1,64}$")
+_SAFE_SLUG_RE = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}")
 
 
 def _safe_out_dir(slug: str) -> pathlib.Path:
-    if not isinstance(slug, str) or not _SAFE_SLUG_RE.match(slug):
-        raise ValueError(f"invalid slug {slug!r}: must match ^[a-zA-Z0-9_-]{{1,64}}$")
+    if not isinstance(slug, str) or not _SAFE_SLUG_RE.fullmatch(slug):
+        raise ValueError(f"invalid slug {slug!r}: must match [a-zA-Z0-9][a-zA-Z0-9_-]{{0,63}}")
     out_root_res = OUT_ROOT.resolve()
     out_dir = (out_root_res / slug).resolve()
     if not out_dir.is_relative_to(out_root_res) or out_dir == out_root_res:
@@ -589,6 +592,7 @@ def _safe_inline_json(obj) -> str:
 
 
 def render_proto(slug: str, payload: dict, archetype: str = "ops") -> pathlib.Path:
+    out_dir = _safe_out_dir(slug)
     template = TEMPLATES.get(archetype, TEMPLATES["ops"])
     if not template.exists():
         raise FileNotFoundError(f"template missing: {template}")
@@ -617,7 +621,6 @@ def render_proto(slug: str, payload: dict, archetype: str = "ops") -> pathlib.Pa
             raise ValueError(f"placeholder {ph} expected once in template {template.name}, found {cnt}")
     pattern = re.compile("|".join(re.escape(k) for k in replacements))
     html = pattern.sub(lambda m: replacements[m.group(0)], html)
-    out_dir = _safe_out_dir(slug)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "prototype.html").write_text(html)
     (out_dir / "SPEC_CONFIG.json").write_text(json.dumps(payload["spec_config"], ensure_ascii=False, indent=2) + "\n")
@@ -631,11 +634,12 @@ def main():
     p2 = sub.add_parser("proto"); p2.add_argument("--facts", required=True, type=pathlib.Path); p2.add_argument("--query", required=True); p2.add_argument("--slug", required=True); p2.add_argument("--archetype", default="ops", choices=["ops", "form", "mapdash"])
     args = ap.parse_args()
 
+    out_dir = _safe_out_dir(args.slug)
     facts_doc = json.loads(args.facts.read_text())
     result = compile_spec(args.query, facts_doc, args.slug, getattr(args, "archetype", None))
     if "error" in result:
         print(json.dumps(result, ensure_ascii=False, indent=2)); sys.exit(1)
-    out_dir = _safe_out_dir(args.slug); out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "InteractionSpec.generated.json").write_text(json.dumps(result["spec"], ensure_ascii=False, indent=2) + "\n")
     (out_dir / "GenerationReport.json").write_text(json.dumps({k: v for k, v in result.items() if k != "spec"}, ensure_ascii=False, indent=2) + "\n")
     ag = result["spec"].get("attention_gate", {})

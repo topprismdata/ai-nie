@@ -428,7 +428,7 @@ def export_html(out_path: pathlib.Path, allow_fail: bool = False) -> None:
             for n in kg["nodes"]
         },
         ensure_ascii=False,
-    ).replace("<", "\\u003c")
+    ).replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
 
     node_els = []
     for n in kg["nodes"]:
@@ -507,7 +507,7 @@ document.querySelectorAll('.node').forEach(g => g.addEventListener('click', () =
     const dp = document.createElement('p');
     dp.appendChild(document.createTextNode('DOI：'));
     const a = document.createElement('a');
-    a.href = 'https://doi.org/' + encodeURIComponent(String(n.doi));
+    a.href = 'https://doi.org/' + String(n.doi).split('/').map(encodeURIComponent).join('/');
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
     a.textContent = String(n.doi);

@@ -296,7 +296,7 @@ nodes.forEach(n => {{
       const dd = document.createElement("div");
       dd.appendChild(document.createTextNode("DOI: "));
       const a = document.createElement("a");
-      a.href = "https://doi.org/" + encodeURIComponent(String(n.doi));
+      a.href = "https://doi.org/" + String(n.doi).split("/").map(encodeURIComponent).join("/");
       a.target = "_blank";
       a.rel = "noopener noreferrer";
       a.textContent = String(n.doi);

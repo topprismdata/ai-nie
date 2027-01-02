@@ -1571,9 +1571,16 @@ def validate_contracts(task_path: pathlib.Path, spec_path: pathlib.Path) -> Dict
     if task_data.get("risk_level") in ("HIGH", "CRITICAL"):
         review_ids = {sid for sid, s in states.items() if s.get("kind") == "REVIEW"}
         success_ids = {sid for sid, s in states.items() if s.get("kind") == "SUCCESS"}
-        if success_ids and init_state in states:
+        normal_starts = [sid for sid, s in states.items() if s.get("kind") == "NORMAL"]
+        starts = []
+        if init_state in states and init_state not in review_ids:
+            starts.append(init_state)
+        for ns in normal_starts:
+            if ns not in starts:
+                starts.append(ns)
+        if success_ids and starts:
             seen_nr = set()
-            q_nr = collections.deque([] if init_state in review_ids else [init_state])
+            q_nr = collections.deque(starts)
             while q_nr:
                 cur_nr = q_nr.popleft()
                 if cur_nr in seen_nr:
@@ -1624,7 +1631,7 @@ def validate_contracts(task_path: pathlib.Path, spec_path: pathlib.Path) -> Dict
         "critical_evidence_count": len(req_ev_ids),
         "working_memory_split_violations": wm_split_count,
         "h2_zero_cross_page_memory_satisfied": wm_split_count == 0,
-        "h4_protective_review_friction_present": (has_review_state and not bypass_review) if task_data.get("risk_level") == "HIGH" else True,
+        "h4_protective_review_friction_present": (has_review_state and not bypass_review) if task_data.get("risk_level") in ("HIGH", "CRITICAL") else True,
     }
 
     p0_fails = sum(1 for f in findings if f["severity"] == "P0" and f["status"] == "FAIL")
@@ -2101,7 +2108,7 @@ def judge_governance_facts(facts_doc: Dict[str, Any]) -> Dict[str, Any]:
         escalate("CLARIFY", "task_goal_undefined")
     if not f.get("primary_audience_defined", True):
         escalate("CLARIFY", "primary_audience_undefined_material_to_permissions_and_priority")
-    if f.get("data_classification") == "UNKNOWN" and str(facts_doc.get("requested_action", "")).strip() != "":
+    if f.get("data_classification") == "UNKNOWN":
         escalate("CLARIFY", "data_classification_unknown")
     if f.get("reversibility") == "UNKNOWN":
         escalate("CLARIFY", "reversibility_unknown")

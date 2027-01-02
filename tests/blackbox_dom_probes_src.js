@@ -37,22 +37,29 @@ export const BLACKBOX_PROBES_SRC = `
     });
   };
 
-  const SECRET_PARAM_RE = /(token|auth|secret|passwd|password|pwd|ticket|session|cookie|user|email|phone|mobile|account|api_?key|sid$)/i;
+  const SECRET_PARAM_RE = /(token|auth|secret|passwd|password|pwd|ticket|session|cookie|user|email|phone|mobile|account|api_?key|jwt|code|sid$|jsessionid|sid_)/i;
   const PATH_TOKEN_RE = /\\/[A-Za-z0-9_-]{48,}(?=\\/|$)/g;
   const redactPairs = function (qs) {
-    return qs.split("&").map(function (part) {
+    return qs.replace(/%26/gi, "&").split(/[;&]/).map(function (part) {
       if (!part) return part;
       const eq = part.indexOf("=");
       if (eq === -1) return part;
       const k = part.slice(0, eq);
-      return SECRET_PARAM_RE.test(k) ? k + "=<redacted>" : part;
+      const v = part.slice(eq + 1);
+      if (SECRET_PARAM_RE.test(k)) return k + "=<redacted>";
+      if (/%3F|%26|https?:/i.test(v)) return k + "=<url-redacted>";
+      return part;
     }).join("&");
   };
   const redactHash = function (h) {
     if (!h) return "";
-    const q = h.indexOf("?");
-    if (q !== -1) return h.slice(0, q + 1) + redactPairs(h.slice(q + 1));
-    return "#" + redactPairs(h.slice(1));
+    return h.split("#").slice(1).map(function (seg) {
+      const q = seg.indexOf("?");
+      if (q !== -1) {
+        return seg.slice(0, q).replace(PATH_TOKEN_RE, "/<path-token-redacted>") + "?" + redactPairs(seg.slice(q + 1));
+      }
+      return redactPairs(seg.replace(PATH_TOKEN_RE, "/<path-token-redacted>"));
+    }).map(function (s) { return "#" + s; }).join("");
   };
   const sanitizeUrl = function (raw) {
     const s = String(raw || "");
@@ -60,7 +67,9 @@ export const BLACKBOX_PROBES_SRC = `
     const noHash = hashIdx === -1 ? s : s.slice(0, hashIdx);
     const tail = hashIdx === -1 ? "" : redactHash(s.slice(hashIdx));
     const qIdx = noHash.indexOf("?");
-    const basePart = (qIdx === -1 ? noHash : noHash.slice(0, qIdx)).replace(PATH_TOKEN_RE, "/<path-token-redacted>");
+    const basePart = (qIdx === -1 ? noHash : noHash.slice(0, qIdx))
+      .replace(/;[A-Za-z0-9_.-]+=[^/?;#]*/g, ";<matrix-redacted>")
+      .replace(PATH_TOKEN_RE, "/<path-token-redacted>");
     if (qIdx === -1) return (basePart + tail).slice(0, 180);
     return (basePart + "?" + redactPairs(noHash.slice(qIdx + 1)) + tail).slice(0, 180);
   };

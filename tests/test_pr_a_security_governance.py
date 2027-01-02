@@ -145,9 +145,11 @@ class TestPRASecurity(unittest.TestCase):
             orig = ainie_generate.OUT_ROOT
             ainie_generate.OUT_ROOT = pathlib.Path(td) / "out"
             try:
-                for bad in ("../../pwned", "../escape", "/tmp/abs", "a/b", "", "bad<script>"):
+                for bad in ("../../pwned", "../escape", "/tmp/abs", "a/b", "", "bad<script>", "ok\n", "-leading-dash"):
                     with self.assertRaises(ValueError, msg=f"slug={bad!r}"):
                         ainie_generate.render_proto(bad, {"spec_config": {}, "obligations": {}, "task_meta": {}}, "ops")
+                bad_res = ainie_generate.compile_spec("test", _facts(), "../../evil")
+                self.assertEqual(bad_res.get("refusal_kind"), "INVALID_SLUG")
                 p = ainie_generate.render_proto("valid-slug_01", {"spec_config": {}, "obligations": {}, "task_meta": {}}, "ops")
                 self.assertTrue(p.exists())
                 self.assertTrue(p.resolve().is_relative_to(ainie_generate.OUT_ROOT.resolve()))
@@ -182,36 +184,52 @@ class TestPRASecurity(unittest.TestCase):
 
             ly_out = pathlib.Path(td) / "ly.html"
             ly_kg = {
+                "kg_id": "TEST-LY-KG",
                 "layers": [{"id": "MOD-L0-B2B", "layer": "L0_UNIVERSAL_B2B"}],
-                "nodes": [{"id": "N1", "layer": "L0_UNIVERSAL_B2B", "type": "DesignRule", "name_zh": "</script><img src=x>", "doi": "10.1109/VL.1996.545307"}],
+                "mounted_sub_ontologies": {},
+                "nodes": [{"id": "N1", "layer": "L0_UNIVERSAL_B2B", "type": "DesignRule", "name_zh": "SENTINEL</script><img src=x>\u2028bad", "doi": "10.1109/VL.1996.545307"}],
                 "edges": [{"from": "N1", "predicate": "REQUIRES", "to": "N1"}],
             }
-            bl.export_html(ly_out, ly_kg)
+            orig_build = bl.build_layered_kg
+            orig_val = bl.validate_layered_kg
+            bl.build_layered_kg = lambda: ly_kg
+            bl.validate_layered_kg = lambda validate_adapters=True: {
+                "verdict": "PASS", "problems": [], "node_count": 1, "edge_count": 1, "connected_components": 1,
+            }
+            try:
+                bl.export_html(ly_out)
+            finally:
+                bl.build_layered_kg = orig_build
+                bl.validate_layered_kg = orig_val
             ly_html = ly_out.read_text(encoding="utf-8")
+            self.assertIn("SENTINEL", ly_html)
+            self.assertNotIn("\u2028", ly_html)
             self.assertEqual(len(re.findall(r"</script>", ly_html, re.I)), 1)
             self.assertNotIn("<img src=x", ly_html)
             self.assertNotIn(".innerHTML", ly_html)
 
     def test_blackbox_probe_redacts_fragment_secrets(self):
-        script = r"""
-import { BLACKBOX_PROBES_SRC } from "/Users/ghb/ai-nie/tests/blackbox_dom_probes_src.js";
-const m = BLACKBOX_PROBES_SRC.match(/const redactPairs = [\s\S]*?return \(basePart \+ "\?" \+ redactPairs\(noHash\.slice\(qIdx \+ 1\)\) \+ tail\)\.slice\(0, 180\);\s*\};/);
+        probe_uri = (REPO / "tests" / "blackbox_dom_probes_src.js").as_uri()
+        script = f"""
+import {{ BLACKBOX_PROBES_SRC }} from {json.dumps(probe_uri)};
+const m = BLACKBOX_PROBES_SRC.match(/const SECRET_PARAM_RE =[\\s\\S]*?return \\(basePart \\+ "\\?" \\+ redactPairs\\(noHash\\.slice\\(qIdx \\+ 1\\)\\) \\+ tail\\)\\.slice\\(0, 180\\);\\s*\\}};/);
 if (!m) throw new Error("sanitizeUrl block not found");
-const SECRET_PARAM_RE = /(token|auth|secret|passwd|password|pwd|ticket|session|cookie|user|email|phone|mobile|account|api_?key|sid$)/i;
-const PATH_TOKEN_RE = /\/[A-Za-z0-9_-]{48,}(?=\/|$)/g;
-const fn = new Function("SECRET_PARAM_RE", "PATH_TOKEN_RE", m[0] + "\nreturn sanitizeUrl;");
-const sanitizeUrl = fn(SECRET_PARAM_RE, PATH_TOKEN_RE);
-console.log(JSON.stringify({
+const fn = new Function(m[0].replace(/\\\\\\\\/g, "\\\\") + "\\nreturn sanitizeUrl;");
+const sanitizeUrl = fn();
+console.log(JSON.stringify({{
   u1: sanitizeUrl("https://example.com/app?token=QSEC#access_token=FSEC"),
   u2: sanitizeUrl("https://example.com/app#/route?secret=HSEC&ok=1"),
   u3: sanitizeUrl("https://example.com/app#access_token=NOQSEC"),
-}));
+  u4: sanitizeUrl("https://example.com/app#/{"A"*52}/view"),
+  u5: sanitizeUrl("https://example.com/app?a=1;token=SEMISEC%26jwt=JWTSEC#code=CODESEC"),
+  u6: sanitizeUrl("https://example.com/app;jsessionid=JSEC"),
+}}));
 """
         proc = subprocess.run(["node", "--input-type=module", "-e", script], capture_output=True, text=True, timeout=15)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         res = json.loads(proc.stdout.strip())
         for k, val in res.items():
-            for secret in ("QSEC", "FSEC", "HSEC", "NOQSEC"):
+            for secret in ("QSEC", "FSEC", "HSEC", "NOQSEC", "A"*52, "SEMISEC", "JWTSEC", "CODESEC", "JSEC"):
                 self.assertNotIn(secret, val, f"{k} leaked {secret}: {val}")
 
 
